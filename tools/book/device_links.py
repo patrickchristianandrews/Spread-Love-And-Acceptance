@@ -4,7 +4,7 @@
     python3 tools/book/device_links.py        adds the rows to book/download.html (safe to run again)
 
 build_book.py calls add() on the page it writes, so a rebuild keeps them. Each book gets its own file for each device:
-the story books as EPUB (it fits any screen and remembers your page), the picture and coloring books as PDF (page for
+the free story books as EPUB (Books 1 to 4 offer only a Chapter 1 sample, so they get no row) (it fits any screen and remembers your page), the picture and coloring books as PDF (page for
 page). The picture book is a fixed-layout EPUB, which Apple Books and Google Play Books show well, so iPad and Android
 get the EPUB and Kindle gets the PDF. Tapping a button downloads the file (behind the same one-time email step as the
 books) and shows a few lines on how to open it on that device (assets/js/book-download.js).
@@ -18,10 +18,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 E = lambda f: '/book/print/epub/%s.epub' % f
 # li id on the page: (name for the email step, file base name, iPad file, Android file, Kindle file)
 BOOKS = {
-    'book-1': ('Book 1, Know Yourself Kindly', 'Know-Yourself-Kindly', E('book-1-know-yourself-kindly'), None, None),
-    'book-2': ('Book 2, Heal and Steady', 'Heal-and-Steady', E('book-2-heal-and-steady'), None, None),
-    'book-3': ('Book 3, Understanding Each Other', 'Understanding-Each-Other', E('book-3-understanding-each-other'), None, None),
-    'book-4': ('Book 4, Share the Load', 'Share-the-Load', E('book-4-share-the-load'), None, None),
     'workbook': ('The Workpapers', 'The-Workpapers', '/book/print/workbook.pdf', None, None),
     'pocket': ('The Logic Behind It', 'The-Logic-Behind-It', E('pocket-the-logic-behind-it'), None, None),
     'kids-picture-book': ('Tidbit and Sugarfoot’s Big Picnic', 'Tidbit-and-Sugarfoots-Big-Picnic', '/book/kids/epub/picture-book.epub', None, '/book/kids/picture-book-screen.pdf'),

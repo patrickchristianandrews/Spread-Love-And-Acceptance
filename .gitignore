@@ -1,2 +1,9 @@
 __pycache__/
 tools/word-games/build/
+
+# listing26 (owner): Books 1 to 4 are not free to download. Their full PDFs and ebooks are built for the Amazon
+# packages only and never published on the site (Chapter 1 of each is, as book/print/sample-*.pdf).
+/book/print/book-[1-4]-*.pdf
+/book/print/epub/book-[1-4]-*.epub
+/book/print/epub/boxset-complete-series.epub
+/book/pdf/*.pdf

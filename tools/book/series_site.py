@@ -207,7 +207,7 @@ def patch_home(path):
 DL_START, DL_END = '<!-- book-dl-books:start -->', '<!-- book-dl-books:end -->'
 # the one sentence about email, the same everywhere it is said (download page, book page, Professor Puddles)
 EMAIL_LINE = 'Read every chapter free online. To download a book as a PDF, we’ll ask for your email.'
-FREE_LINE = 'Both use the same one-time email step as the books.'
+FREE_LINE = 'Both are free to download, with the same one-time email step as the samples.'
 DL_CSS = '''<style>
 .bk-dl .bk-dl-books{ list-style:none; padding:0 !important; margin:.6rem 0 1.4rem; display:grid; gap:1rem; }
 @media (min-width:760px){ .bk-dl .bk-dl-books{ grid-template-columns:1fr 1fr; } }
@@ -265,19 +265,23 @@ def download_html():
     c = config()
     made = built().get('books', {})
     rows = []
+    # listing26 (owner): Books 1 to 4 are not free to download; Chapter 1 of each is, as a sample (tools/book/make_samples.py)
+    try:
+        samples = json.load(open(os.path.join(ROOT, 'book', 'print', 'samples.json'), encoding='utf-8'))['samples']
+    except (OSError, ValueError, KeyError):
+        samples = {}
     for b in c['books']:
-        m = made.get(b['id'], {})
-        f = _file(b['id'], m)
-        if not os.path.exists(os.path.join(ROOT, 'book', 'print', f)):
+        sm = samples.get(b['id'])
+        if not sm or not os.path.exists(os.path.join(ROOT, 'book', 'print', sm['file'])):
             continue
         rows.append(('<li class="bk-dl-book" id="%s" style="--bc:%s">%s<div class="bk-dl-book-body"><p class="bk-dl-book-k">Book %d · %s</p>'
                      '<h3>%s</h3><p class="bk-dl-book-line">%s</p><p class="bk-dl-book-links">'
-                     '<a class="bk-dl-file" href="/book/print/%s" data-dl="%s" data-series="%s" data-name="Book %d, %s" download="%s">'
-                     '<span class="bk-dl-v">Download Book %d (PDF)</span><span class="bk-dl-m" data-series-meta>%s</span></a> '
-                     '<a class="bk-dl-read" href="/book/%s.html">Read it free online</a></p></div></li>') % (
+                     '<a class="bk-dl-file" href="/book/print/%s" data-dl="sample-%s" data-name="a sample of Book %d, %s" download="%s">'
+                     '<span class="bk-dl-v">Download a free sample: Chapter 1 (PDF)</span><span class="bk-dl-m">%d pages · %.1f MB</span></a> '
+                     '<a class="bk-dl-read" href="/book/%s.html">Read it online</a></p></div></li>') % (
             book_anchor(b), b['color'], cover_img(b['id'], '').replace('class="bk-sb-cover"', 'class="bk-dl-book-cover"'), b['n'], chap_label(b),
-            esc(b['title']), esc(b['line']), esc(f), esc(b['id']), esc(b['id']), b['n'], esc(b['title']), _save_name(b['title'], b['n']),
-            b['n'], _meta(m), b['chapters'][0]))
+            esc(b['title']), esc(b['line']), esc(sm['file']), esc(b['id']), b['n'], esc(b['title']), _save_name(b['title'] + ' Sample', b['n']),
+            sm['pages'], sm['bytes'] / 1048576, b['chapters'][0]))
     free = []
     w = c['workbook']
     m = made.get(w['id'], {})
@@ -309,8 +313,7 @@ def download_html():
                 esc(_file(pk['id'], m)), esc(pk['id']), _save_name(pk['title']), _meta(m)))
     out = ['%s\n%s' % (DL_START, DL_CSS),
            '<section class="bk-dl-four" aria-labelledby="bk-dl-four-h"><h2 id="bk-dl-four-h">The books</h2>'
-           '<p>The same books as the paperbacks, page for page, as PDFs to keep and print. The codes and printed addresses in them are made to be scanned or typed from a printed page; on a phone or tablet, the same pages are on this website. '
-           'Each chapter holds the core of the chapter, with a code to scan for the expanded version.</p>'
+           '<p>Try any of the four books first: Chapter 1 of each is free to download as a sample, with the opening pages. The expanded chapters are on this website to read.</p>'
            '<ul class="bk-dl-books no-bubble" data-no-bubble>%s</ul></section>' % '\n'.join(rows)]
     if free:
         out.append('<section class="bk-dl-free" aria-labelledby="bk-dl-free-h"><h2 id="bk-dl-free-h">The workbook and the pocket guide</h2>'
@@ -329,6 +332,11 @@ def patch_download(path):
     if DL_START not in s:
         return False
     s2 = re.sub(re.escape(DL_START) + r'.*?' + re.escape(DL_END), lambda m: download_html(), s, flags=re.S)
+    try:   # listing26: Read it on iPad, Android or Kindle, under each free book
+        import device_links
+        s2 = device_links.add(s2)
+    except ImportError:
+        pass
     if s2 != s:
         with open(path, 'w', encoding='utf-8') as f:
             f.write(s2)
