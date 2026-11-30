@@ -132,7 +132,7 @@ def thanks_page():
     pg = A.Pg()
     import ac_words as W
     pg.page(lambda p: W.sprig_arc(p, A.CX, 520, 150, A.PI * 0.0, A.PI * 2, 18, 40, 11))
-    url = 'https://' + T.SITE + T.PAGE_TARGET
+    url = FD.go(T.PAGE_TARGET)   # listing26: the permanent /go/ card, so the code keeps working
     h = ('<div class="t" style="top:1.0in"><h2 style="font-size:38pt">%s</h2></div>'
          '<div class="t body" style="top:1.95in;left:1.25in;right:1.15in;font-size:13pt">%s</div>'
          '<div class="t" style="top:5.55in;left:1.3in;right:1.2in;text-align:left">%s</div>'

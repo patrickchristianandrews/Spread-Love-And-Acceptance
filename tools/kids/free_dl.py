@@ -17,8 +17,18 @@ ANCHOR = {'picture-book': 'kids-picture-book', 'chapter-book': 'kids-chapter-boo
 _CACHE = {}
 
 
+def go(path):
+    """the permanent /go/ card for a site path (tools/go/map.json), so a printed code keeps working if the page moves;
+    the path itself if it has no card yet (add it to tools/go/targets.json and run tools/go/build_go.py)"""
+    try:
+        m = json.load(open(os.path.join(ROOT, 'tools', 'go', 'map.json'), encoding='utf-8'))['map']
+    except (OSError, ValueError, KeyError):
+        m = {}
+    return SITE + m.get(path, path)
+
+
 def url(key):
-    return '%s/book/download.html#%s' % (SITE, ANCHOR[key])
+    return go('/book/download.html#' + ANCHOR[key])
 
 
 def qr_svg(u):

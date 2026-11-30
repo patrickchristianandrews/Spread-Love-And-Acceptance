@@ -1,0 +1,25 @@
+# Keeps every printed QR code working.
+# Each code in the books opens a permanent card on a /go/ page, and the card opens the tool. This checks, on every
+# change to the site and once a week, that every card and every printed code still opens a page that exists
+# (tools/go/check_links.py). If one doesn't, this run fails and GitHub emails the owner, so it can be fixed on the
+# /go/ card the same day; the printed books never need to change.
+name: QR codes still work
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every code and card
+        run: python3 tools/go/check_links.py
