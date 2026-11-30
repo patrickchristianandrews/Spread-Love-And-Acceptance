@@ -229,9 +229,11 @@ def copyright_html(p, S):
     s += ('<p><em>%s: %s</em>. Part of the %s series.<br>By %s. Independently published.</p>') % (
         esc(p['title']), esc(p['sub']), esc(S.SERIES_TITLE), S.B.AUTHOR)
     s += '<p>Text and pictures © 2026 %s. First print edition, %s. Printed on demand.</p>' % (S.B.AUTHOR, S.B.UPDATED)
-    s += ('<p><strong>Free online, always.</strong> Every situation in this guide, and more than seventy in all, is free at '
-          'spreadloveandacceptance.com/the-logic-behind-it, with no account and no paid version. The print book is optional. You may copy pages of this guide '
-          'for personal use and for non-commercial teaching, with credit to “%s, spreadloveandacceptance.com.”</p>') % esc(p['title'])
+    # listing26 (owner): the pocket guide is free to download, with a code to its place on the download page
+    s += ('<div class="ps-copy-dl">%s<p><strong>Free to download.</strong> This guide is free to download as a PDF or ebook, with no account, at '
+          '<span class="ps-addr">%s</span>. Scan the code to go straight to it. Every situation in it, and more than seventy in all, is also free at '
+          'spreadloveandacceptance.com/the-logic-behind-it. The print book is optional.</p></div>') % (S.qr('/book/download.html#pocket'), S.DL_ADDR)
+    s += ('<p>You may copy pages of this guide for personal use and for non-commercial teaching, with credit to “%s, spreadloveandacceptance.com.”</p>') % esc(p['title'])
     s += '<p><strong>Not therapy.</strong> This guide is general education about people and relationships. It is not a diagnosis or a treatment, and it can’t know your situation. No page labels anyone.</p>'
     s += ('<p><strong>The examples are made up.</strong> The situations in this guide are drawn from common patterns, and nobody in them is a real person; '
           'any likeness is coincidence. None of them is a testimonial.</p>')
@@ -319,7 +321,8 @@ def online_html(p, S, epub=False):
           '<li><strong>Find the logic.</strong> Type what happened in your own words, and it shows the closest situations.</li>'
           '<li><strong>Another picture.</strong> Most situations have two or three analogies; one of them may click where another doesn’t.</li>'
           '<li><strong>Build your own.</strong> Fill in the six parts and get a card to save or share.</li>'
-          '<li><strong>The full guide.</strong> How the lens works, the research behind it, and when logic isn’t an excuse.</li></ul>'
+          '<li><strong>The full guide.</strong> How the lens works, the research behind it, and when logic isn’t an excuse.</li>'
+          '<li><strong>This guide, free.</strong> Download it as a PDF or ebook at spreadloveandacceptance.com/book/download.</li></ul>'
           '<p class="pk-small">Everything is free, with no account. What you type stays on your own device.</p></section>')
     return s
 

@@ -21,6 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import kids_common as C  # noqa: E402
+import free_dl as FD  # noqa: E402  (listing26: free to download, with a code)
 import coloring_text as T  # noqa: E402
 import cute as Q  # noqa: E402
 from cute import Ink, rrect, blob, curve, Path, circ, ell, fit, heart_path, star_path, rpoly, capsule  # noqa: E402
@@ -308,7 +309,7 @@ def cert_page(kind):
 
 def copyright_page(kind):
     X = T.YOUNGER if kind == 'younger' else T.OLDER
-    s = '<div class="copy">%s</div>' % T.COPYRIGHT.format(series=esc(C.SERIES), n=X['series_no'], name=esc(X['title']), author=esc(C.AUTHOR), updated=C.UPDATED, site=C.SITE)
+    s = '<div class="copy">%s</div>' % T.COPYRIGHT.format(series=esc(C.SERIES), n=X['series_no'], name=esc(X['title']), author=esc(C.AUTHOR), updated=C.UPDATED, site=C.SITE, dl=FD.block(X.get('kind_key') or ('coloring-younger' if X['series_no'] == 3 else 'coloring-older'), size_in=0.9))
     return page(s)
 
 

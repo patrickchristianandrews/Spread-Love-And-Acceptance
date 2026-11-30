@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import kids_art as A  # noqa: E402
 import kids_common as C  # noqa: E402
+import free_dl as FD  # noqa: E402  (listing26: free to download, with a code)
 from kids_art import f  # noqa: E402
 
 TRIM = 8.5
@@ -504,7 +505,7 @@ def pg_copyright():
     p = [
         '<em>%s</em>, Book %d: <em>%s</em>.<br>By %s. Independently published.' % (C.esc(BOOK['series']), BOOK['series_no'], C.esc(BOOK['title']), C.esc(C.AUTHOR)),
         'Copyright © 2026 %s. Text and pictures by %s. First print edition, %s. Printed on demand.' % (C.esc(C.AUTHOR), C.esc(C.AUTHOR), C.UPDATED),
-        '<strong>Free online, always.</strong> Tidbit, Sugarfoot and their friends live at %s, where everything is free to read and use, with no account and no paid version. The print book is optional. You may copy pages of this book for personal use and for non-commercial teaching, with credit to “%s.”' % (C.SITE, C.SITE),
+        FD.block('picture-book', size_in=0.8) + 'Tidbit, Sugarfoot and their friends have games, videos and more at %s. You may copy pages of this book for personal use and for non-commercial teaching, with credit to “%s.”' % (C.SITE, C.SITE),
         'The characters and the story are original to this book.',
         'This is a story for sharing. It is general education about feelings and getting along, not a diagnosis or treatment, and it cannot know your child.',
         'Set in Andika, Fraunces and Lora (SIL Open Font License).',

@@ -46,6 +46,10 @@ h1, h2 { font-family: "Fraunces", serif; font-weight: 800; margin: 0; color: #14
 '''
 
 
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'kids'))
+import free_dl as FD  # noqa: E402  (listing26: free to download, with a code)
+
+
 def esc(s):
     return C.esc(s)
 
@@ -120,7 +124,7 @@ def test_page():
 
 
 def copyright_page():
-    s = '<div class="copy">%s</div>' % T.COPYRIGHT.format(series=esc(T.SERIES), name=esc(T.TITLE), author=esc(T.AUTHOR), updated=T.UPDATED, site=T.SITE)
+    s = '<div class="copy">%s</div>' % T.COPYRIGHT.format(series=esc(T.SERIES), name=esc(T.TITLE), author=esc(T.AUTHOR), updated=T.UPDATED, site=T.SITE, dl=FD.block('adult', size_in=0.9))
     return page(s)
 
 

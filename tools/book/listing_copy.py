@@ -23,7 +23,7 @@ SERIES_DIFFERENT = [
     'It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.',
     'Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill in.',
     'Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.',
-    'More to read, free. Each chapter has a code that opens an expanded version online, with the research, more examples and more to try.',
+    'More to read online. Each chapter has a code that opens an expanded version, with the research, more examples and more to try.',
     'Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.',
 ]
 

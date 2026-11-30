@@ -326,7 +326,7 @@ def s_end(e, book, here, where, remember=None):
     s += '</ul></div>'
     deep = B.href(e[0], True)
     # book31: the code for the expanded chapter sits in the margin beside this line
-    s += ('<div class="ps-deeper"><p><strong>Go deeper (free online)</strong> <a href="%s">The expanded version of this chapter</a>, with the research, '
+    s += ('<div class="ps-deeper"><p><strong>Go deeper online</strong> <a href="%s">The expanded version of this chapter</a>, with the research, '
           'more examples and more to try.</p></div>') % B.absolute(deep)
     s += '</aside>'
     return s
@@ -523,6 +523,9 @@ def title_page(book):
         series_site.art(book['art']), B.AUTHOR)
 
 
+DL_ADDR = 'spreadloveandacceptance.com/book/download'
+
+
 def copyright_page(book, workbook=False, bw=False):
     # voice18 (owner, bookqa18 M5): the paperbacks use KDP's free ISBNs, which KDP prints in the barcode, so no ISBN line here,
     # and the imprint is KDP's "Independently published"
@@ -532,9 +535,16 @@ def copyright_page(book, workbook=False, bw=False):
         esc(SERIES_TITLE), (', Book %d' % book['n']) if not workbook else '', esc(book['title']), B.AUTHOR)
     s += '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s. Printed on demand%s.</p>' % (
         B.AUTHOR, B.UPDATED, ', with a black-and-white interior' if bw else '')
-    s += ('<p><strong>Free online, always.</strong> Every chapter of the series is free to read at spreadloveandacceptance.com/book, with an expanded '
-          'version that adds the research, more examples and more to try, and with no account and no paid version. The print books are optional. You may copy pages of %s for personal use and '
-          'for non-commercial teaching, with credit to “%s, spreadloveandacceptance.com.”</p>') % (what, esc(SERIES_TITLE))
+    if workbook:
+        # listing26 (owner): the workbook is free to download, with a code to its place on the download page
+        s += ('<div class="ps-copy-dl">%s<p><strong>Free to download.</strong> This workbook is free to download and print, with no account, at '
+              '<span class="ps-addr">%s</span>. Scan the code to go straight to it. Every workpaper can also be filled out on screen at '
+              'spreadloveandacceptance.com/workpapers. The print edition is optional.</p></div>') % (qr('/book/download.html#workbook'), DL_ADDR)
+    else:
+        # listing26 (owner): the four books are never described as free
+        s += ('<p><strong>More online.</strong> The expanded version of every chapter, with the research, more examples and more to try, is at '
+              'spreadloveandacceptance.com/book.</p>')
+    s += ('<p>You may copy pages of %s for personal use and for non-commercial teaching, with credit to “%s, spreadloveandacceptance.com.”</p>') % (what, esc(SERIES_TITLE))
     s += '<p><strong>Not therapy.</strong> This book is general education about people and relationships. It is not a diagnosis or a treatment, and it can’t know your situation.</p>'
     s += '<p><strong>The examples are made up.</strong> %s None of them is a testimonial.</p>' % esc(MADE_UP)
     if not workbook:
@@ -559,7 +569,7 @@ def meet_page(book, found=()):
           '<p>%s <strong>A tool</strong> is a helper you use on the website%s. You use it and it gives you something back.</p>'
           '<p class="ps-meet-note">Workpapers and tools are kept in separate lists. Both are free and need no account, and what you '
           'type stays on your own device.</p>'
-          '<p class="ps-meet-codes"><strong>The codes in the margin.</strong> A small code in the margin opens a free page from the books, '
+          '<p class="ps-meet-codes"><strong>The codes in the margin.</strong> A small code in the margin opens a page on the website, '
           'at the thing named in bold beside it. Under each code is its short address, such as go/self: type '
           'spreadloveandacceptance.com/go/self to open the same page.</p></div>') % (
         hints.tag('wp', wp), esc(hints.wp_label(wp)), esc(wp['name']), esc(wb), hints.tag('tool'),
@@ -625,7 +635,7 @@ def about_page(book, namer):
         tail = B.short_address(B.href(slug)).split('/book/', 1)[-1]
         rows += '<tr><td>%s</td><td>%s</td><td><span class="ps-addr ps-about-u" data-full="%s">…/book/%s</span></td></tr>' % (
             esc(lab), esc(B.SHORT[slug]), esc(B.short_address(B.href(slug))), esc(tail))
-    s += ('<table class="ps-about-t"><thead><tr><th scope="col">Here</th><th scope="col">About</th><th scope="col">Free online at spreadloveandacceptance.<wbr>com/<wbr>book</th></tr></thead>'
+    s += ('<table class="ps-about-t"><thead><tr><th scope="col">Here</th><th scope="col">About</th><th scope="col">Online at spreadloveandacceptance.<wbr>com/<wbr>book</th></tr></thead>'
           '<tbody>%s</tbody></table>') % rows
     # books-final9: one plain sentence per book (no semicolon list)
     others = ' '.join('%s, <em>%s</em>, is %s.' % ('Book %d' % b['n'], esc(b['title']), esc(ab['others'][str(b['n'])]))
@@ -673,7 +683,7 @@ def research_short(book, here):
     s = '<section class="pe-back ps-notes no-bubble no-cheer no-dive" data-no-bubble id="notes" style="--pc:%s;--pt:%s">%s<h1 class="pe-back-h">Research notes</h1>' % (
         book['color'], book['tint'], mark('notes'))
     s += ('<div class="ps-online-box">%s<p>The %d entries these chapters draw on, briefly. Each one was looked up and checked. The full list, '
-          'with what each study found, how strong the finding is and where to read it, is free online: '
+          'with what each study found, how strong the finding is and where to read it, is online: '
           '<span class="ps-addr">spreadloveandacceptance.com/go/read</span>.</p></div>') % (qr('/research.html'), n)
     for slug in book['chapters']:
         if slug not in notes:
@@ -722,7 +732,7 @@ def logic_free_page(book, epub=False):
              'reactions that can look odd or over the top from outside, each laid out in the same six parts, with the other person’s side and one small step.</p>'
              '<p>You can type what happened in your own words and see the closest situations, pick another picture when the first doesn’t click, and build a card of '
              'your own. It is free, with no account, and what you type stays on your device.</p>'
-             '<p>The pocket guide in this series, <em>%s</em>, collects %d of them in print, one to a page.</p>') % (esc(POCKET['title']), n)
+             '<p>The pocket guide in this series, <em>%s</em>, collects %d of them, one to a page. It is free to download as a PDF or ebook at %s.</p>') % (esc(POCKET['title']), n, DL_ADDR)
     if epub:
         return ('<section class="pe-back ps-logic" id="logic"><h1 class="pe-back-h">The Logic Behind It: more examples, free online</h1>%s'
                 '<p><a href="%s%s">spreadloveandacceptance.com/the-logic-behind-it</a></p></section>') % (words, SITE, LOGIC_PAGE)
@@ -872,12 +882,22 @@ def series_page(book):
         k = ('Book %d' % b['n']) if b.get('n') else ('Pocket guide' if b.get('id') == POCKET['id'] else 'Workbook')
         s += '<li class="%s" style="--bc:%s"><span class="ps-series-k">%s</span><span class="ps-series-t"><strong>%s</strong>%s<span class="ps-series-l">%s</span></span></li>' % (
             'is-this' if this else '', b['color'], k, esc(b['title']), ' <em>(this book)</em>' if this else '', esc(b['line']))
-    s += '</ol><p class="ps-series-note">The print books are optional; everything stays free online at spreadloveandacceptance.com/book.</p></section>'
+    s += '</ol>'
+    # listing26 (owner): the books that are free to download, with one code to the download page
+    s += ('<div class="ps-copy-dl ps-series-free">%s<p><strong>Free to download.</strong> %s, the pocket guide, and %s, the workbook, are free to download, '
+          'along with %s: four books for children with Tidbit and Sugarfoot (a picture book, a chapter book and two coloring books), and %s, a coloring book '
+          'for grown-ups. Scan the code, or go to <span class="ps-addr">%s</span>.</p></div>') % (
+        qr('/book/download.html'), esc(POCKET['title']), esc(CFG['workbook']['title']), FREE_KIDS, FREE_ADULT, DL_ADDR)
+    s += '</section>'
     return s
 
 
+FREE_KIDS = 'The Frequency Buddies Books'
+FREE_ADULT = 'Color and Breathe'
+
+
 FREE_LINKS = [
-    ('/book/', 'The whole book, free', 'Every chapter, as in the paperbacks and in an expanded version. Read it, search it, or download a free PDF.'),
+    ('/book/', 'The expanded version', 'Every chapter in an expanded version, with more research, more examples and more to try.'),
     ('/research.html', 'All the research', 'Every study the book mentions, what it found, how strong it is, and links.'),
     ('/glossary.html', 'Words used in the book', 'Each of the book’s own words, in one plain sentence.'),
     ('/workpapers/fill/index.html', 'Fill in the workpapers', 'Every workpaper on screen. It does the math, and what you type stays on your device.'),
@@ -1010,9 +1030,9 @@ def showcase(book, epub=False):
     """"Free on the website": a two-page spread at the back, left page then right page. Every item has its own code in
     print (and a link in the ebook)."""
     c = book['color']
-    head = ('<p class="ps-sc-k">Free on the website</p><h1 class="ps-sc-h">Your book has a home online</h1>'
-            '<p class="ps-sc-lede">Everything in this book is free at spreadloveandacceptance.com, along with tools that do the math for you, '
-            'guided journeys, a raindrop professor with kind answers and a few cozy games. There is no account and no paid version.</p>')
+    head = ('<p class="ps-sc-k">On the website</p><h1 class="ps-sc-h">Your book has a home online</h1>'
+            '<p class="ps-sc-lede">At spreadloveandacceptance.com you’ll find the expanded chapters, tools that do the math for you, '
+            'guided journeys, a raindrop professor with kind answers and a few cozy games. The tools and games are free, with no account.</p>')
     home = ('<div class="ps-sc-home">%s<p><strong>Start here</strong>Scan with your phone’s camera to open the home page.'
             '<span class="ps-addr">spreadloveandacceptance.com</span></p></div>') % ('' if epub else qr('/'))
 
@@ -1039,8 +1059,8 @@ def showcase(book, epub=False):
 
 
 def free_page(book):
-    s = '<section class="pe-back ps-free no-bubble" data-no-bubble id="free" style="--pc:%s">%s<h1 class="pe-back-h">Free on the site</h1>' % (book['color'], mark('free'))
-    s += ('<p class="pe-back-lede">Everything in this book, and more, is free at spreadloveandacceptance.com, with no account and no paid version. '
+    s = '<section class="pe-back ps-free no-bubble" data-no-bubble id="free" style="--pc:%s">%s<h1 class="pe-back-h">On the website</h1>' % (book['color'], mark('free'))
+    s += ('<p class="pe-back-lede">More for this book is at spreadloveandacceptance.com, and the tools are free, with no account. '
           'Scan a code with your phone’s camera.</p><ul class="ps-free-list">')
     for u, t, d in FREE_LINKS:
         s += '<li>%s<span><strong>%s</strong><span class="ps-free-d">%s</span><span class="ps-addr">%s</span></span></li>' % (
@@ -1164,7 +1184,7 @@ def build_book(book, where):
     extra += numbers
     extra.append(('glossary', 'Words used in this book', glossary_short(book, chs, ''.join(a for _s, a in arts))))
     extra.append(('ideas', 'How the ideas connect', ideas_map(book, chs)))
-    back = [(k, t) for k, t, _h in extra] + [('notes', 'Research notes'), ('free', 'Free on the website'), ('logic', 'The Logic Behind It: more examples'),
+    back = [(k, t) for k, t, _h in extra] + [('notes', 'Research notes'), ('free', 'On the website'), ('logic', 'The Logic Behind It: more examples'),
                                              ('series', 'The series'), ('jot', 'Your notes')]
     for k, t in back:
         toc.append(B.toc_row(k, '', esc(t), 'is-back'))
@@ -1230,7 +1250,7 @@ WB_ONE_PAGE = {'wp02', 'wp09'}
 WB_SUMS = {'wp01', 'wp02', 'wp03', 'wp04', 'setup'}
 # printfix13: what each sheet's opening page says where no book chapter teaches it, and how to read the answers
 WB_EXPLAINED = {
-    'wp12': ('Book 3, Chapter 1 (Why we get out of tune), and in full, free online at spreadloveandacceptance.com/go/worksheets',
+    'wp12': ('Book 3, Chapter 1 (Why we get out of tune), and in full at spreadloveandacceptance.com/go/worksheets',
              'Look at Part B first. A gap of two or more steps on the same moment is where most friction starts, so that’s the moment for Part C. '
              'A gap in speed is about pace. It says nothing about how much either of you cares. If your answers barely differ, the friction is probably coming '
              'from somewhere else, tiredness or pressure from outside.'),
@@ -1399,8 +1419,8 @@ def build_workbook(where, bw=False):
               '<li><strong>On your own, or together.</strong> Some sheets are only about you, so fill those in for yourself and never for anyone else. On shared sheets, '
               'each person writes only their own rows, even when it’s very tempting to help.</li>'
               '<li><strong>Write what happened.</strong> “Trash missed Tuesday” is useful. “Typical” is not. The sheets look at the setup and the week, and leave everyone’s character alone.</li>'
-              '<li><strong>Need more copies?</strong> Copy a page for your own use, or fill the sheet out free on the website, where it does the math and keeps '
-              'what you type on your own device.</li>'
+              '<li><strong>Need more copies?</strong> Copy a page for your own use, download this whole workbook free and print what you need (the code on the copyright page opens it), '
+              'or fill the sheet out free on the website, where it does the math and keeps what you type on your own device.</li>'
               '<li><strong>Go gently.</strong> If a sheet stirs up something heavy, stop. A “not right now” is fine.</li></ul>'
               '<p class="wb-how-h">Six-week program</p><p>If you’d like an order to follow, the six-week program uses the workpapers one small step a week. '
               'The next page is a planner for it. Most people miss a week somewhere. That’s built in.</p></section>') % mark('wb-how')

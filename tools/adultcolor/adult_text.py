@@ -38,7 +38,7 @@ THANKS_QR_LABEL = 'Calm games and a place to relax'
 COPYRIGHT = ('<p><em>{series}</em>: <em>{name}</em>. A companion to the series.<br>By {author}. Independently published.</p>'
              '<p>Copyright © 2026 {author}. Pictures by the author. First print edition, {updated}. Printed on demand, with a black-and-white interior.</p>'
              '<p><strong>The back of every picture is blank</strong>, so markers will not soak through to the next one. Slide a sheet of paper under the page you are coloring.</p>'
-             '<p><strong>Free online, always.</strong> {series} lives at {site}, where everything is free to read and use, with no account and no paid version. This print book is optional. You may copy pages for personal use and for non-commercial teaching, with credit to “{site}.”</p>'
+             '{dl}<p>The website has calm games, tools and more at {site}. You may copy pages for personal use and for non-commercial teaching, with credit to “{site}.”</p>'
              '<p><strong>Original.</strong> The pictures, and the two pups who appear in a few of them, are original to this book.</p>'
              '<p>Set in Fraunces, Andika and Lora (SIL Open Font License).</p>')
 

@@ -397,3 +397,9 @@ body { font-size: 11pt; line-height: 1.55; }
 .ps-about-t td { padding: .45mm 1.4mm .45mm 0; }
 .ps-about h1 { margin-bottom: 1.8mm; }
 .ps-about p, .ps-about li { font-size: 7.95pt; }
+
+/* listing26: "Free to download", with a code (the workbook's copyright page and the series page) */
+.ps-copy-dl { display: flex; gap: 3mm; align-items: center; margin: 0 0 2.6mm; }
+.ps-copy-dl p { margin: 0 !important; }
+.ps-copy-dl .pe-qr, .ps-copy-dl .pe-qr svg { flex: 0 0 17mm; width: 17mm; height: 17mm; }
+.ps-series-free { margin-top: 4mm; border: 1pt solid var(--pc, #6A52A0); border-radius: 2mm; padding: 3mm; font-size: 8.6pt; line-height: 1.45; }

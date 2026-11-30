@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import kids_art as A  # noqa: E402
 import kids_common as C  # noqa: E402
+import free_dl as FD  # noqa: E402  (listing26: free to download, with a code)
 from kids_art import f  # noqa: E402
 
 BOOK = C.load_json(os.path.join(C.MS, 'chapter-book', '00-book.json'))
@@ -442,11 +443,12 @@ def front_html():
         C.esc(t), C.esc(BOOK['subtitle']), C.esc(C.AUTHOR), C.esc(BOOK['series']), BOOK['series_no'], C.SITE)
     copy = ('<section class="front copy"><p><em>%s</em>, Book %d: <em>%s</em>.<br>By %s. Independently published.</p>'
             '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s. Printed on demand, with a black-and-white interior.</p>'
-            '<p><strong>Free online, always.</strong> The characters in this book live at %s, where everything is free to read and use, with no account and no paid version. The print book is optional. You may copy pages of this book for personal use and for non-commercial teaching, with credit to “%s.”</p>'
+            '%s'
+            '<p>The characters in this book have games, videos and more at %s. You may copy pages of this book for personal use and for non-commercial teaching, with credit to “%s.”</p>'
             '<p><strong>Made up.</strong> Wren, Theo and their family and friends are made up. Nobody in this book is a real person. The story and characters are original to this book.</p>'
             '<p>This is a story. It is general education about feelings and getting along, not a diagnosis or treatment, and it cannot know your family.</p>'
             '<p>Set in Lora, Fraunces and Andika (SIL Open Font License).</p></section>') % (
-        C.esc(BOOK['series']), BOOK['series_no'], C.esc(t), C.esc(C.AUTHOR), C.esc(C.AUTHOR), C.UPDATED, C.SITE, C.SITE)
+        C.esc(BOOK['series']), BOOK['series_no'], C.esc(t), C.esc(C.AUTHOR), C.esc(C.AUTHOR), C.UPDATED, FD.block('chapter-book', size_in=0.8), C.SITE, C.SITE)
     return half + cast + title + copy
 
 

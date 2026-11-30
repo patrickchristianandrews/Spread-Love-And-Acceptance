@@ -556,21 +556,21 @@ def book_docs(book, where):
     docs.append(Doc('notes.xhtml', 'Research notes', S.research_short(book, here).replace('<section class="pe-back ps-notes', '<section epub:type="bibliography" class="pe-back ps-notes', 1)))
     docs.append(Doc('series.xhtml', 'The series', series_page(book)))
     # logicbook14: "The Logic Behind It: more examples, free online", then printfix13's "Free on the website", with links
-    docs.append(Doc('free.xhtml', 'Free on the website', S.showcase(book, epub=True)))
+    docs.append(Doc('free.xhtml', 'On the website', S.showcase(book, epub=True)))
     docs.append(Doc('logic.xhtml', 'The Logic Behind It: more examples', S.logic_free_page(book, epub=True)))
     return docs, figs, exs
 
 
 def series_page(book):
     s = '<section class="pe-back ps-series" id="series"><h1 class="pe-back-h">The series</h1>'
-    s += ('<p class="pe-back-lede">%s is a series of books. Each one stands on its own; read them in any order. Every chapter is also free to read '
-          'online, with an expanded version that adds the research, more examples and more to try.</p><ol class="ps-series-list">') % B.esc(SERIES_TITLE)
+    s += ('<p class="pe-back-lede">%s is a series of books. Each one stands on its own; read them in any order. Every chapter has an expanded version '
+          'online that adds the research, more examples and more to try.</p><ol class="ps-series-list">') % B.esc(SERIES_TITLE)
     for b in S.series_items():
         this = b.get('id') == book.get('id')
         pocket_ = b.get('id') == S.POCKET['id']
         k = ('Book %d' % b['n']) if b.get('n') else ('Pocket guide' if pocket_ else 'Workbook')
-        online = ('%s/book/%s.html' % (SITE, b['chapters'][0])) if b.get('chapters') else (SITE + S.LOGIC_PAGE if pocket_ else SITE + '/workpapers/fill/index.html')
-        links = ['<a href="%s">%s</a>' % (online, 'Read it free online' if b.get('chapters') else ('Every situation, free online' if pocket_ else 'Print or fill out the forms free online'))]
+        online = ('%s/book/%s.html' % (SITE, b['chapters'][0])) if b.get('chapters') else ('%s/book/download.html#%s' % (SITE, 'pocket' if pocket_ else 'workbook'))
+        links = ['<a href="%s">%s</a>' % (online, 'Read the expanded version online' if b.get('chapters') else ('Download it free, and every situation online' if pocket_ else 'Download it free, or fill out the forms online'))]
         st = STORE_LINKS.get(b['id'], {})
         if st.get('kindle'):
             links.append('<a href="%s">Kindle edition</a>' % B.esc(st['kindle']))
@@ -580,14 +580,15 @@ def series_page(book):
               '<p class="ps-series-a">%s</p></li>') % (
             'is-this' if this else '', k, B.esc(b['title']), ' <em>(this book)</em>' if this else '', B.esc(b['line']), ' · '.join(links))
     s += ('</ol><p class="ps-series-note">All the books, in print and as ebooks: <a href="%s/book/#print-series">spreadloveandacceptance.com/book</a>. '
-          'The workbook is a print book only: its forms are made to be written in, and every one is free to print or fill out on the website.</p></section>') % SITE
+          'The workbook is free to download and print, and every form can be filled out on the website.</p>'
+          '<p class="ps-series-note"><strong>Free to download:</strong> %s, %s, The Frequency Buddies Books (four books for children with Tidbit and Sugarfoot) and Color and Breathe, a coloring book for grown-ups, at <a href="%s/book/download.html">spreadloveandacceptance.com/book/download</a>.</p></section>') % (SITE, B.esc(S.POCKET['title']), B.esc(S.CFG['workbook']['title']), SITE)
     return s
 
 
 def free_page(book):
-    s = '<section class="pe-back ps-free" id="free"><h1 class="pe-back-h">Free on the site</h1>'
-    s += ('<p class="pe-back-lede">Everything in this book, and more, is free at <a href="%s/">spreadloveandacceptance.com</a>, with no account and no '
-          'paid version.</p><ul class="ps-free-list">') % SITE
+    s = '<section class="pe-back ps-free" id="free"><h1 class="pe-back-h">On the website</h1>'
+    s += ('<p class="pe-back-lede">More for this book is at <a href="%s/">spreadloveandacceptance.com</a>, and the tools are free, with no account.</p>'
+          '<ul class="ps-free-list">') % SITE
     for u, t, d in S.FREE_LINKS:
         s += '<li><p><a href="%s"><strong>%s</strong></a></p><p class="ps-free-d">%s</p></li>' % (SITE + u, B.esc(t), B.esc(d))
     s += '</ul><p class="ps-free-note">Looking for a word? Every chapter can be searched online, and the research page lists every source.</p></section>'
