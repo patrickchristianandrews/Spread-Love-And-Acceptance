@@ -402,4 +402,4 @@ body { font-size: 11pt; line-height: 1.55; }
 .ps-copy-dl { display: flex; gap: 3mm; align-items: center; margin: 0 0 2.6mm; }
 .ps-copy-dl p { margin: 0 !important; }
 .ps-copy-dl .pe-qr, .ps-copy-dl .pe-qr svg { flex: 0 0 17mm; width: 17mm; height: 17mm; }
-.ps-series-free { margin-top: 4mm; border: 1pt solid var(--pc, #6A52A0); border-radius: 2mm; padding: 3mm; font-size: 8.6pt; line-height: 1.45; }
+.ps-series-free { margin-top: 3mm; border: 1pt solid var(--pc, #6A52A0); border-radius: 2mm; padding: 2.4mm 3mm; font-size: 8.1pt; line-height: 1.4; break-inside: avoid; }

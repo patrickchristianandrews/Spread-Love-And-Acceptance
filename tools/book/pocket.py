@@ -463,6 +463,7 @@ def epub_docs(S, Doc, B):
         esc(S.SERIES_TITLE), esc(p['kicker']), esc(p['title']), esc(p['sub']), p['art'], B.AUTHOR, S.SITE)))
     cp = copyright_html(p, S)
     cp = cp.replace('First print edition, %s. Printed on demand.</p>' % B.UPDATED, 'First ebook edition, %s.</p>' % B.UPDATED)
+    cp = cp.replace('Scan the code to go straight to it. ', '')   # no code to scan in the ebook
     cp = cp.replace('The print book is optional.', 'The print book and ebook are optional.').replace('<p>Set in Lora, Fraunces and IBM Plex Mono.</p>', '')
     cp = cp.replace('<section class="ps-copy pe-only">', '<section class="ps-copy" epub:type="copyright-page"><h1 class="ps-copy-h">Copyright and notes</h1>', 1)
     docs.append(Doc('copyright.xhtml', 'Copyright and notes', cp))

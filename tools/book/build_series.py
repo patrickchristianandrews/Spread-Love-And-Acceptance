@@ -884,10 +884,10 @@ def series_page(book):
             'is-this' if this else '', b['color'], k, esc(b['title']), ' <em>(this book)</em>' if this else '', esc(b['line']))
     s += '</ol>'
     # listing26 (owner): the books that are free to download, with one code to the download page
-    s += ('<div class="ps-copy-dl ps-series-free">%s<p><strong>Free to download.</strong> %s, the pocket guide, and %s, the workbook, are free to download, '
-          'along with %s: four books for children with Tidbit and Sugarfoot (a picture book, a chapter book and two coloring books), and %s, a coloring book '
-          'for grown-ups. Scan the code, or go to <span class="ps-addr">%s</span>.</p></div>') % (
-        qr('/book/download.html'), esc(POCKET['title']), esc(CFG['workbook']['title']), FREE_KIDS, FREE_ADULT, DL_ADDR)
+    s += ('<div class="ps-copy-dl ps-series-free">%s<p><strong>Free to download:</strong> <em>%s</em> (the pocket guide), <em>%s</em> (the workbook), '
+          'four books for children with Tidbit and Sugarfoot, and <em>%s</em>, a coloring book for grown-ups. Scan the code, or go to '
+          '<span class="ps-addr">%s</span>.</p></div>') % (
+        qr('/book/download.html'), esc(POCKET['title']), esc(CFG['workbook']['title'].split(':')[0]), FREE_ADULT, DL_ADDR)
     s += '</section>'
     return s
 

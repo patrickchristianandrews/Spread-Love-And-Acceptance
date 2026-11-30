@@ -497,7 +497,6 @@ def book_docs(book, where):
     # copyright page: the print words, for an ebook
     cp = S.copyright_page(book)
     cp = swap(cp, 'First print edition, %s. Printed on demand.' % B.UPDATED, 'First ebook edition, %s.' % B.UPDATED, 'copyright')
-    cp = swap(cp, 'The print books are optional.', 'The print books and ebooks are optional.', 'copyright')
     cp = swap(cp, '<p>Set in Lora, Fraunces and IBM Plex Mono.</p>', '', 'copyright')
     cp = cp.replace('<section class="ps-copy pe-only">', '<section class="ps-copy" epub:type="copyright-page"><h1 class="ps-copy-h">Copyright and notes</h1>', 1)
     docs.append(Doc('copyright.xhtml', 'Copyright and notes', cp))
