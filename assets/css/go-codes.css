@@ -1,0 +1,25 @@
+/* go-codes.css: go/codes.html, every tool with a QR code (tools/go/build_codes.py) */
+.gc .gc-note { margin: .4rem 0 1rem; padding: .7rem .9rem; border-radius: 12px; background: var(--card, rgba(0,0,0,.04)); line-height: 1.5; }
+.gc .gc-actions { margin: 0 0 .8rem; }
+.gc .gc-jump { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.4rem; }
+.gc .gc-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .85rem; border: 1.5px solid var(--line, #d9d0c0); border-radius: 999px; text-decoration: none; color: inherit; font-weight: 600; }
+.gc .gc-sec { margin: 1.6rem 0 0; scroll-margin-top: 5rem; }
+.gc .gc-sec h2 { margin: 0 0 .2rem; }
+.gc .gc-lede { margin: 0 0 .8rem; color: var(--ink-soft, #5c544a); }
+.gc .gc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .7rem; }
+.gc .gc-item { display: flex; gap: .8rem; align-items: flex-start; padding: .75rem; border: 1px solid var(--line, #e3dccf); border-radius: 14px; background: var(--card, #fff); break-inside: avoid; }
+.gc .gc-qr { flex: 0 0 84px; width: 84px; height: 84px; background: #fff; border-radius: 6px; padding: 3px; box-sizing: border-box; }
+.gc .gc-qr svg { width: 100%; height: 100%; display: block; }
+.gc .gc-tx { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.gc .gc-name { font-weight: 700; color: inherit; }
+.gc .gc-line { font-size: .92rem; line-height: 1.45; }
+.gc .gc-addr { font: 500 .72rem/1.3 "IBM Plex Mono", ui-monospace, monospace; color: var(--ink-soft, #6b6257); overflow-wrap: anywhere; }
+@media print {
+  @page { margin: .5in; }
+  .gc .gc-list { grid-template-columns: repeat(3, 1fr); gap: .12in; }
+  .gc .gc-item { border: 1px solid #ccc; padding: .08in; background: #fff; color: #000; }
+  .gc .gc-qr { flex-basis: .85in; width: .85in; height: .85in; }
+  .gc .gc-line { font-size: 8pt; } .gc .gc-name { font-size: 9pt; } .gc .gc-addr { font-size: 6.5pt; }
+  .gc .gc-sec { break-before: auto; } .gc .gc-sec h2 { break-after: avoid; }
+  .no-print, .go-nav { display: none !important; }
+}
