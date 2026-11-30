@@ -1525,7 +1525,7 @@ def cover_html(item, trim, pages_hint=0, workbook=False, pocket=False, boxset=Fa
     hook, rest = (item['hook'], item.get('blurb', '')) if item.get('hook') else back_hook(item.get('blurb', ''))
     free_url, free_t, free_l = ('%s%s' % (SITE, LOGIC_PAGE), 'Every situation, free online', 'The 38 in this book and more, at spreadloveandacceptance.com/<wbr>the-logic-behind-it') if pocket else (
         ('%s/workpapers/fill/' % SITE, 'Fill them in online, free', 'Every workpaper, ready to fill in on screen, at spreadloveandacceptance.com') if workbook else
-        (go_url('/book/'), 'Read more online', 'The expanded version of every chapter, at spreadloveandacceptance.com/<wbr>go/read'))   # listing26: Books 1 to 4 are never called free
+        (SITE + '/', 'Learn more about the program', 'Visit spreadloveandacceptance.com'))   # owner: Books 1 to 4 point to the home page only
     extra_css = ('.cv-text { top: .92in; left: .64in; right: .38in; } .cv-sub { font-size: 10.6pt; max-width: 3.9in; } .cv-art { left: .64in; right: .38in; } '
                  '.cv-foot { left: .64in; right: .38in; bottom: .42in; } .cv-line { font-size: 8.6pt; } .cv-by { font-size: 11pt; } .cv-back-in { left: .42in; right: .45in; top: .5in; } '
                  '.cv-bk { margin-bottom: .14in; } .cv-q { font-size: 9.4pt; margin-bottom: .14in; } .cv-series { font-size: 7.6pt; line-height: 1.46; } '

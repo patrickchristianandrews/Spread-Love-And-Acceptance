@@ -465,11 +465,24 @@ def pretty_url(url):
 
 
 # ---------- 0. what each chapter says, gathered once ----------
+# listing26 (owner): the full short chapters are the manuscript of Books 1 to 4, so they live in _manuscripts/book/,
+# which the published site leaves out (_config.yml). The site's book/<chapter>.html is written from them, and then
+# becomes a preview (tools/book/preview_pages.py). The expanded (-in-depth) pages stay where they are, in full.
+MANU = os.path.join(ROOT, '_manuscripts', 'book')
+
+
+def src_path(slug, deep):
+    m = os.path.join(MANU, slug + '.html')
+    if not deep and os.path.exists(m):
+        return m
+    return os.path.join(BOOK, slug + ('-in-depth' if deep else '') + '.html')
+
+
 SLUGS = set(e[0] for e in ORDER)
 TITLES, WORDS, LEDES, PAGES = {}, {}, {}, {}
 for _e in ORDER:
     for _deep in (False, True):
-        _pg = read(os.path.join(BOOK, _e[0] + ('-in-depth' if _deep else '') + '.html'))
+        _pg = read(src_path(_e[0], _deep))
         PAGES[(_e[0], _deep)] = _pg
         WORDS[(_e[0], _deep)] = words(main_inner(_pg))
         if not _deep:
@@ -819,7 +832,8 @@ GROWING_CHIP = re.compile(r'\s*<a class="growing-chip"[^>]*>.*?</a>', re.S)
 def patch_chapter(i, deep):
     e = ORDER[i]
     p = os.path.join(BOOK, e[0] + ('-in-depth' if deep else '') + '.html')
-    s = read(p)
+    src = src_path(e[0], deep)
+    s = read(src)
     s = re.sub(r'\n?<!-- book-end:start -->.*?<!-- book-end:end -->', '', s, flags=re.S)
     s = re.sub(r'<!-- book-open:start -->.*?<!-- book-open:end -->\n?', '', s, flags=re.S)
     # the chapters are written; the "still growing" notes made a finished book look unfinished
@@ -847,6 +861,8 @@ def patch_chapter(i, deep):
     s = s[:k] + blk + '\n' + s[k:]
     PAGES[(e[0], deep)] = s
     write(p, s)
+    if src != p:
+        write(src, s)   # the manuscript keeps the full chapter; the site's copy becomes a preview at the end
 
 
 # ---------- 3. the packages: one page each, and the print edition inside it ----------
@@ -1329,13 +1345,13 @@ def research_notes(here):
     sn = {}
     for c in here:
         try:
-            sn[c] = set(re.findall(r'class="side-note[^"]*"[^>]*\bdata-ref="([^"]+)"', read(os.path.join(ROOT, 'book', c + '.html'))))
+            sn[c] = set(re.findall(r'class="side-note[^"]*"[^>]*\bdata-ref="([^"]+)"', read(src_path(c, False))))   # listing26: the full chapter, not the site's preview
         except Exception:
             sn[c] = set()
         # book28 (proofreader): a study cited inline in the chapter text (a link to research.html#ref-ID) is listed too
         for suffix in ('',):
             try:
-                sn[c] |= set(re.findall(r'research\.html#ref-([a-z0-9-]+)', read(os.path.join(ROOT, 'book', c + suffix + '.html'))))
+                sn[c] |= set(re.findall(r'research\.html#ref-([a-z0-9-]+)', read(src_path(c, False) if not suffix else os.path.join(ROOT, 'book', c + suffix + '.html'))))
             except Exception:
                 pass
     for r in refs:
