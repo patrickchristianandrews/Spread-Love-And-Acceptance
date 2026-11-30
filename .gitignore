@@ -7,3 +7,5 @@ tools/word-games/build/
 /book/print/epub/book-[1-4]-*.epub
 /book/print/epub/boxset-complete-series.epub
 /book/pdf/*.pdf
+# listing26: the HTML the four books are printed from is the whole book: built here, never published
+/book/print/src/book-[1-4]-*.html

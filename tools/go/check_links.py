@@ -93,20 +93,33 @@ def main():
     # 3. every code printed in a book
     srcs = glob.glob(os.path.join(ROOT, 'book', 'print', 'src', '*.html')) + glob.glob(os.path.join(ROOT, 'book', 'kids', 'src', '*.html')) + \
         glob.glob(os.path.join(ROOT, 'book', 'adult', 'src', '*.html'))
-    n = 0
+    # the codes in Books 1 to 4: their source pages are built for the Amazon files and not published (listing26), so
+    # when they are here the list of their codes is saved (tools/go/printed-codes.json), and checked from that list
+    rec = os.path.join(ROOT, 'tools', 'go', 'printed-codes.json')
+    codes = {}
     for f in sorted(srcs):
-        for u in set(re.findall(r'data-qr="([^"]+)"', open(f, encoding='utf-8').read())):
+        codes[os.path.basename(f)] = sorted(set(re.findall(r'data-qr="([^"]+)"', open(f, encoding='utf-8').read())))
+    held = [k for k in codes if re.match(r'book-[1-4]-', k)]
+    if held:
+        json.dump({'about': 'Every code printed in Books 1 to 4 (their source pages are not published). Written by check_links.py.',
+                   'codes': {k: codes[k] for k in held}}, open(rec, 'w', encoding='utf-8'), indent=1)
+    elif os.path.exists(rec):
+        codes.update(json.load(open(rec, encoding='utf-8'))['codes'])
+    n = 0
+    for name, us in sorted(codes.items()):
+        for u in us:
+            f = name
             n += 1
             u = html.unescape(u).replace(DOM, '')
             p, _, card = u.partition('#')
             if p.startswith('/go/'):
                 p = p.replace('.html', '')
                 if p not in cards or (card and card not in cards[p]):
-                    bad.append('%s: code %s: no such /go/ card' % (os.path.basename(f), u))
+                    bad.append('%s: code %s: no such /go/ card' % (f, u))
             else:
                 why = exists(u)
                 if why:
-                    bad.append('%s: code %s: %s' % (os.path.basename(f), u, why))
+                    bad.append('%s: code %s: %s' % (f, u, why))
     if bad:
         print('Broken links behind printed codes (%d):' % len(bad))
         print('\n'.join('  ' + b for b in bad))

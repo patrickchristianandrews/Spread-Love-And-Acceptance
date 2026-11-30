@@ -270,8 +270,20 @@ def site_sections():
     return meta
 
 
+def unpublished():
+    """files kept off the site (.gitignore), such as the full Books 1 to 4 the paperbacks are printed from (listing26):
+    Professor Puddles learns only from what the site publishes"""
+    import subprocess
+    try:
+        out = subprocess.check_output(['git', 'ls-files', '--others', '--ignored', '--exclude-standard', '*.html'], cwd=ROOT).decode()
+        return set('/' + f for f in out.split('\n') if f)
+    except Exception:
+        return set()
+
+
 def find_pages():
     pages = []
+    hidden = unpublished()
     for dp, dns, fns in os.walk(ROOT):
         rel = os.path.relpath(dp, ROOT)
         top = rel.split(os.sep)[0]
@@ -283,7 +295,9 @@ def find_pages():
             if not fn.endswith('.html') or fn in SKIP_FILES:
                 continue
             p = os.path.join(dp, fn)
-            pages.append('/' + os.path.relpath(p, ROOT).replace(os.sep, '/'))
+            u = '/' + os.path.relpath(p, ROOT).replace(os.sep, '/')
+            if u not in hidden:
+                pages.append(u)
     return pages
 
 
