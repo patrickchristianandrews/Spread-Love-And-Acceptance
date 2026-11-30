@@ -1525,7 +1525,7 @@ def cover_html(item, trim, pages_hint=0, workbook=False, pocket=False, boxset=Fa
     hook, rest = (item['hook'], item.get('blurb', '')) if item.get('hook') else back_hook(item.get('blurb', ''))
     free_url, free_t, free_l = ('%s%s' % (SITE, LOGIC_PAGE), 'Every situation, free online', 'The 38 in this book and more, at spreadloveandacceptance.com/<wbr>the-logic-behind-it') if pocket else (
         ('%s/workpapers/fill/' % SITE, 'Fill them in online, free', 'Every workpaper, ready to fill in on screen, at spreadloveandacceptance.com') if workbook else
-        (go_url('/book/'), 'Free to read online', 'Every chapter, plus its expanded version, at spreadloveandacceptance.com/go/read'))
+        (go_url('/book/'), 'Read more online', 'The expanded version of every chapter, at spreadloveandacceptance.com/<wbr>go/read'))   # listing26: Books 1 to 4 are never called free
     extra_css = ('.cv-text { top: .92in; left: .64in; right: .38in; } .cv-sub { font-size: 10.6pt; max-width: 3.9in; } .cv-art { left: .64in; right: .38in; } '
                  '.cv-foot { left: .64in; right: .38in; bottom: .42in; } .cv-line { font-size: 8.6pt; } .cv-by { font-size: 11pt; } .cv-back-in { left: .42in; right: .45in; top: .5in; } '
                  '.cv-bk { margin-bottom: .14in; } .cv-q { font-size: 9.4pt; margin-bottom: .14in; } .cv-series { font-size: 7.6pt; line-height: 1.46; } '
@@ -1565,7 +1565,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
 .cv-q { font-style: italic; font-size: 10.5pt; margin: 0 0 0.2in; }
 .cv-series { list-style: none; padding: 0; margin: 0; font-size: 8.6pt; line-height: 1.55; max-width: 3.2in; }
 .cv-series li span { display: inline-block; min-width: 0.98in; font-family: "IBM Plex Mono", monospace; font-size: 7pt; letter-spacing: .06em; opacity: .9; }
-.cv-free { position: absolute; left: 0; bottom: 0; display: flex; gap: 0.12in; align-items: center; max-width: 2.85in; font-size: 8.6pt; line-height: 1.4; }
+.cv-free { position: absolute; left: 0; bottom: 0; display: flex; gap: 0.12in; align-items: center; max-width: 2.7in; font-size: 8.6pt; line-height: 1.4; }
 .cv-free .pe-qr { flex: 0 0 0.88in; width: 0.88in; height: 0.88in; background: #fff; padding: 0.04in; border-radius: 0.04in; }
 .cv-free .pe-qr svg { width: 100%%; height: 100%%; display: block; }
 .cv-free strong { display: block; font-weight: 600; }
