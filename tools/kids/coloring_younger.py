@@ -498,7 +498,7 @@ def s_sled(ink):
 
 
 # 21 ------------------------------------------------------------------------------------------
-@scene('Beep, beep! Wagon taxi coming through.', alt='Sugarfoot riding in a wagon, with Tidbit walking alongside')
+@scene('Honk, honk! Wagon taxi coming through.', alt='Sugarfoot riding in a wagon, with Tidbit walking alongside')
 def s_wagon(ink):
     frame_begin(ink)
     pr.sun(ink, 150, 170, 54)

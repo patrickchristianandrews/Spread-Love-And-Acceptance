@@ -29,14 +29,14 @@ SERIES_DIFFERENT = [
 
 SERIES = {
     'book-1-know-yourself-kindly': {
-        'hook': 'Why do you react the way you do? This book helps you find out, gently, one layer at a time.',
+        'hook': 'Why do you react the way you do? This book helps you find out, kindly, one layer at a time.',
         'body': [
             'Some of it started long before today: the home you grew up in, the rules nobody wrote down, the things life taught you to expect. Some of it is how you are wired, how much noise, change and talk you can take in before it costs you. And some of it is simply the week you are having. Know Yourself Kindly helps you tell these apart, so you can stop blaming yourself for the wrong thing and start changing the right one.',
             'In plain words, it explains how feelings work and why they show up in the body first, why your worth is not a score you have to earn, why personality is more like a set of sliders than a box, and how minds work differently, from ADHD and autism to sensory and learning differences. Then it helps you choose who you want to become, one small, doable step at a time.',
         ],
         'inside': ['Where your way of seeing came from: home, the rules nobody wrote down, and what life taught you',
                    'Your wiring, your weather and your words: what you can take in, what you need, and what lands',
-                   'How feelings work, and how naming them helps you hold them',
+                   'How feelings work, and why naming them helps',
                    'Self-worth and shame, and a kinder inner voice',
                    'Personality and temperament as sliders, not boxes',
                    'Minds that work differently: ADHD, autism, sensory and learning differences, and meeting in the middle',
@@ -50,7 +50,7 @@ SERIES = {
                'personal growth habits small steps beginners'],
     },
     'book-2-heal-and-steady': {
-        'hook': 'Some days are heavy. This book helps you get your balance back, gently and without blame.',
+        'hook': 'Some days are heavy. This book helps you get your balance back, calmly and without blame.',
         'body': [
             'Pressure piles up until a missing shoe sets off an argument. Anger flares hot and fast. Worry keeps you awake, low mood drains the color from things, or a loss changes everything. Heal and Steady explains what is going on inside you in plain words, and gives you small, practical things to try in the moment and over time.',
             'It covers what stress does to the body and why it adds up, what anger is for and what helps in the hot minutes, and how worry, low mood and trauma work. It walks with you through grief in its many forms, including the losses nobody sees, through repair and apologies that land, and through the slow work of change. It ends with what matters most to you, and what a good life can mean.',
@@ -63,7 +63,7 @@ SERIES = {
         'cats': ['Books › Self-Help › Stress Management', 'Books › Self-Help › Anger Management', 'Books › Self-Help › Death & Grief › Grief & Bereavement'],
         'alt': ['Books › Self-Help › Anxieties & Phobias', 'Books › Self-Help › Emotions', 'Books › Health, Fitness & Dieting › Mental Health › Depression'],
         'kw': ['burnout and feeling overwhelmed self help', 'anxiety relief and calming racing thoughts', 'grief after a death divorce or breakup',
-               'temper irritability and emotional regulation', 'how to apologize forgive and rebuild trust', 'trauma depression and gentle self care',
+               'temper irritability and emotional regulation', 'how to apologize forgive and rebuild trust', 'trauma depression and kind self care',
                'resilience and coping skills for hard times'],
     },
     'book-3-understanding-each-other': {
@@ -87,7 +87,7 @@ SERIES = {
         'hook': 'Every shared home runs on work that nobody sees.',
         'body': [
             'Noticing the shoes are too small. Booking the dentist. Remembering trash day, the birthday card, the permission slip. When this invisible work goes uncounted, one person ends up carrying far more than anyone realizes, and resentment grows quietly on both sides.',
-            'Share the Load helps you see the whole load together, kindly and without keeping score. It gives you a simple way to check whether the way you split the work can last, shows how much of a blowup is really leftover stress, helps you agree on what fair means to each of you, and sets up a gentle monthly look-back that catches what weekly chats miss.',
+            'Share the Load helps you see the whole load together, kindly and without keeping score. It gives you a simple way to check whether the way you split the work can last, shows how much of a blowup is really leftover stress, helps you agree on what fair means to each of you, and sets up a short monthly look-back that catches what weekly chats miss.',
         ],
         'inside': ['The mental load, made visible: the noticing, planning and remembering', 'Is the split working? A simple setup score you fill in together', 'Full stress tanks, and seven angles on the same moment',
                    'Two kinds of fair, and letting words land', 'The monthly look-back', 'How the numbers work, in plain arithmetic', 'An afterword that draws the series together',
@@ -188,7 +188,7 @@ KIDS = {
     'coloring-younger': {
         'html': (
             '<p><b>Thirty-two big, joyful pictures of Tidbit and Sugarfoot, two puppy best friends, for little hands and chunky crayons.</b></p>'
-            '<p>Zoom across a hill, give a free hug, splash in a puddle, fly a kite, blast off in a rocket, build a pillow fort and tuck in for the night. Every page is one happy scene with thick, clear lines and big open spaces, so young children can stay inside the lines and feel proud of what they made.</p>'
+            '<p>Zoom across a hill, give a free hug, splash in a puddle, fly a kite, blast off in a rocket, build a pillow fort and tuck in for the night. Every page is one happy scene with thick, clear lines and big open areas, so young children can stay inside the lines and feel proud of what they made.</p>'
             '<p><b>What makes this book different</b></p><ul>'
             '<li>A blank page behind every picture, so markers do not soak through onto the next one, and every finished page can go on the fridge.</li>'
             '<li>A short, funny line from the pups on each page, for a grown-up to read aloud.</li>'
@@ -209,7 +209,7 @@ KIDS = {
             '<p>Made for kids who have outgrown simple coloring books and want something that takes time, focus and fine-tipped pens.</p>'
             '<p><b>What makes this book different</b></p><ul>'
             '<li>A calm prompt on every page ties the picture to a breath, such as “Breathe in while the light turns. Breathe out as it passes.” It turns coloring into a simple, screen-free way to settle down.</li>'
-            '<li>Intricate areas sit beside open spaces, so every page stays relaxing to finish.</li>'
+            '<li>Intricate areas sit beside open ones, so every page stays relaxing to finish.</li>'
             '<li>A blank page behind every picture, so markers do not soak through.</li>'
             '<li>A meet-the-friends page, a color-test page, a note before you begin and a certificate at the end.</li>'
             '<li>A companion to <i>Turn Down the Static</i>, a chapter book for the same ages.</li>'
@@ -226,7 +226,7 @@ KIDS = {
 ADULT = {
     'html': (
         '<p><b>Forty original designs to color at your own pace, with no timer, no rules and no wrong colors.</b></p>'
-        '<p>Color and Breathe is for anyone who wants a gentle, screen-free way to unwind at the end of the day. Choose a mandala built from layered rings of petals and paisleys, a wreath of ferns, a rainy window with a mug of tea, a lighthouse at dusk, a night sky of constellations, or a single quiet word to fill in. Some pages are intricate and some are simple, so you can pick the one that matches your energy tonight.</p>'
+        '<p>Color and Breathe is for anyone who wants a quiet, screen-free way to slow down at the end of the day. Choose a mandala built from layered rings of petals and paisleys, a wreath of ferns, a rainy window with a mug of tea, a lighthouse at dusk, a night sky of constellations, or a single quiet word to fill in. Some pages are intricate and some are simple, so you can pick the one that matches your energy tonight.</p>'
         '<p><b>What is inside</b></p>'
         '<ul>'
         '<li>%(mandala)d mandalas, each built from layered rings</li>'
@@ -243,7 +243,7 @@ ADULT = {
         '<li>Two small pups hide in a few of the pictures, a quiet nod to the Spread Love &amp; Acceptance books.</li>'
         '</ul>'
         '<p>%(pages)d pages, 8.5 x 11 inches. A thoughtful gift for a friend, a parent or yourself. This book is a pastime. It is not therapy and not a diagnosis.</p>'),
-    'kw': ['stress relief and relaxation for women and men', 'mindfulness art therapy anxiety relief', 'botanical flowers leaves and nature pages',
+    'kw': ['stress relief and relaxation for women and men', 'mindfulness and relaxing art for adults', 'botanical flowers leaves and nature pages',
            'cozy cottage lighthouse tea and reading nook', 'single sided pages no bleed through markers', 'gel pens colored pencils intricate patterns',
            'gift for mom grandma friends retirement'],
 }
