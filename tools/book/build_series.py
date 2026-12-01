@@ -160,6 +160,8 @@ def go_url(url):
     p = MC.site_path(url) or ''
     if p.startswith(LOGIC_PAGE):
         return url
+    if p in ('', '/'):
+        return SITE + '/'   # owner: a code to the home page opens the home page itself
     g = MC.go_path(url, unstub, free_form)
     return (SITE + g) if g else url
 
@@ -326,8 +328,8 @@ def s_end(e, book, here, where, remember=None):
     s += '</ul></div>'
     deep = B.href(e[0], True)
     # book31: the code for the expanded chapter sits in the margin beside this line
-    s += ('<div class="ps-deeper"><p><strong>Go deeper online</strong> <a href="%s">The expanded version of this chapter</a>, with the research, '
-          'more examples and more to try.</p></div>') % B.absolute(deep)
+    # owner: the end of every chapter points to the home page only, never to an online version of the chapter
+    s += '<div class="ps-deeper"><p><strong>Learn more about the program</strong> <a href="%s/">spreadloveandacceptance.com</a></p></div>' % SITE
     s += '</aside>'
     return s
 
@@ -477,6 +479,11 @@ def s_chapter(e, book, here, where, namer=None, panels=False):
     namer = namer or namer_for(book)
     src = override(slug) or B.main_inner(B.PAGES[(slug, False)])
     body = B.clean_for_whole(src, slug, False, here)
+    # owner: the books never point to the chapters online: a sentence that is only a link to an expanded chapter goes,
+    # so does one in brackets, and any other such link keeps its words without the link
+    body = re.sub(r'\s*<a href="/book/[^"]*-in-depth\.html[^"]*">[^<]*[Ee]xpanded[^<]*</a>[^.<]*\.', '', body)
+    body = re.sub(r'\s*\(<a href="/book/[^"]*-in-depth\.html[^"]*">[^<]*[Ee]xpanded[^<]*</a>\)', '', body)
+    body = re.sub(r'<a href="/book/[^"]*-in-depth\.html[^"]*">([^<]*[Ee]xpanded[^<]*)</a>', r'\1', body)
     body = B.drop_element(body, r'<header class="read-head', 'header')
     body = re.sub(r'<p class="simple-lede">.*?</p>', '', body, count=1, flags=re.S)
     # voice18: hints marked "print": false in hints.json stay on the website only
@@ -524,6 +531,7 @@ def title_page(book):
 
 
 DL_ADDR = 'spreadloveandacceptance.com/book/download'
+AMAZON_LINE = 'The series and other great books can be found on Amazon. To learn more about the program, visit spreadloveandacceptance.com.'
 
 
 def copyright_page(book, workbook=False, bw=False):
@@ -542,8 +550,7 @@ def copyright_page(book, workbook=False, bw=False):
               'spreadloveandacceptance.com/workpapers. The print edition is optional.</p></div>') % (qr('/book/download.html#workbook'), DL_ADDR)
     else:
         # listing26 (owner): the four books are never described as free
-        s += ('<p><strong>More online.</strong> The expanded version of every chapter, with the research, more examples and more to try, is at '
-              'spreadloveandacceptance.com/book.</p>')
+        s += '<p>%s</p>' % AMAZON_LINE
     s += ('<p>You may copy pages of %s for personal use and for non-commercial teaching, with credit to “%s, spreadloveandacceptance.com.”</p>') % (what, esc(SERIES_TITLE))
     s += '<p><strong>Not therapy.</strong> This book is general education about people and relationships. It is not a diagnosis or a treatment, and it can’t know your situation.</p>'
     s += '<p><strong>The examples are made up.</strong> %s None of them is a testimonial.</p>' % esc(MADE_UP)
@@ -633,9 +640,8 @@ def about_page(book, namer):
     for slug in book['chapters']:
         num, lab = chapter_label(slug, book)
         tail = B.short_address(B.href(slug)).split('/book/', 1)[-1]
-        rows += '<tr><td>%s</td><td>%s</td><td><span class="ps-addr ps-about-u" data-full="%s">…/book/%s</span></td></tr>' % (
-            esc(lab), esc(B.SHORT[slug]), esc(B.short_address(B.href(slug))), esc(tail))
-    s += ('<table class="ps-about-t"><thead><tr><th scope="col">Here</th><th scope="col">About</th><th scope="col">Online at spreadloveandacceptance.<wbr>com/<wbr>book</th></tr></thead>'
+        rows += '<tr><td>%s</td><td>%s</td></tr>' % (esc(lab), esc(B.SHORT[slug]))
+    s += ('<table class="ps-about-t"><thead><tr><th scope="col">Here</th><th scope="col">About</th></tr></thead>'
           '<tbody>%s</tbody></table>') % rows
     # books-final9: one plain sentence per book (no semicolon list)
     others = ' '.join('%s, <em>%s</em>, is %s.' % ('Book %d' % b['n'], esc(b['title']), esc(ab['others'][str(b['n'])]))
@@ -823,7 +829,7 @@ def tools_cell(r, lines, epub=False, nodomain=False):
         qr(r['href']), ('<i>%s</i> ' % esc(r['wp'])) if r.get('wp') else '', esc(r['name']), esc(lines.get(r['id'], '')), B.addr_html(addr.replace('spreadloveandacceptance.com', '', 1) if nodomain else addr))
 
 
-READ_ITEMS = [('The expanded chapters', 'Every chapter of the series, with the research and more to try'),
+READ_ITEMS = [
               ('Guides for your situation', 'Couples, families, friends, work, grief and more'),
               ('The research', 'Every study the books lean on, and how strong it is')]
 
@@ -844,6 +850,8 @@ def alltools_pages(book, kind='book', epub=False):
         r = reg.get(i)
         if not r:
             continue
+        if r['href'].startswith('/book/') and 'download' not in r['href']:
+            continue   # owner: the books never point to the chapters online
         g = MC.go_path(r['href'], unstub, free_form)
         if not g:
             ERRORS.append('All the free tools: %s (%s) has no /go/ page in tools/go/map.json' % (r['name'], r['href']))
@@ -897,7 +905,6 @@ FREE_ADULT = 'Color and Breathe'
 
 
 FREE_LINKS = [
-    ('/book/', 'The expanded version', 'Every chapter in an expanded version, with more research, more examples and more to try.'),
     ('/research.html', 'All the research', 'Every study the book mentions, what it found, how strong it is, and links.'),
     ('/glossary.html', 'Words used in the book', 'Each of the book’s own words, in one plain sentence.'),
     ('/workpapers/fill/index.html', 'Fill in the workpapers', 'Every workpaper on screen. It does the math, and what you type stays on your device.'),
@@ -1010,7 +1017,7 @@ SHOWCASE = [
     ('journeys', 'Guided journeys', 'Three to six small steps for what’s going on, from the same argument again to a new blended family.', '/journeys.html', 'journey'),
     ('forms', 'Every workpaper, free to print', 'All the forms in the series, to print or to fill out on screen and save as a PDF on your own device.', '/workpapers/fill/index.html', 'form'),
     ('tools', 'Tools for one person, or for two', 'Every free tool in one place, starting with the ones you can use on your own.', '/tools.html', 'tools'),
-    ('deep', 'The expanded version', 'Each chapter in this book has an expanded version online, with more research, more examples and more to try.', '/book/', 'book'),
+    ('deep', 'All the research', 'Every study the books mention, in plain words, with how strong the evidence is.', '/research.html', 'book'),
     ('arcade', 'Tidbit and Sugarfoot’s arcade', 'Six calm classic games, including the Home Run Derby. Play as either pup, and there’s no game over.', '/frequency-journey.html#derby', 'pups'),
     ('coins', 'Kindness Coin Pusher', 'A glowing coin pusher with 50 collectibles to find and a tip jar of short, useful tips. Nothing to buy.', '/coin-pusher.html', 'coin'),
     ('garden', 'The Night Garden', 'A calm breathing game. A flower blooms with every slow breath, and there are fireflies to guide and a lily pond to fill.', '/night-garden.html', 'garden'),
@@ -1031,8 +1038,8 @@ def showcase(book, epub=False):
     print (and a link in the ebook)."""
     c = book['color']
     head = ('<p class="ps-sc-k">On the website</p><h1 class="ps-sc-h">Your book has a home online</h1>'
-            '<p class="ps-sc-lede">At spreadloveandacceptance.com you’ll find the expanded chapters, tools that do the math for you, '
-            'guided journeys, a raindrop professor with kind answers and a few cozy games. The tools and games are free, with no account.</p>')
+            '<p class="ps-sc-lede">At spreadloveandacceptance.com you’ll find tools that do the math for you, guided journeys, '
+            'a raindrop professor with kind answers and a few cozy games. They are free, with no account.</p>')
     home = ('<div class="ps-sc-home">%s<p><strong>Start here</strong>Scan with your phone’s camera to open the home page.'
             '<span class="ps-addr">spreadloveandacceptance.com</span></p></div>') % ('' if epub else qr('/'))
 

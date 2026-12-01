@@ -508,7 +508,6 @@ def book_docs(book, where):
     ebook_ref = lambda s_: (namer.ref(s_)[0], None)
     about = S.about_page(book, namer).replace('<section class="ps-about pe-only"', '<section class="ps-about"', 1)
     about = re.sub(r'<span class="ps-addr ps-about-u" data-full="([^"]+)">[^<]*</span>', r'<span class="ps-addr">\1</span>', about)
-    about = swap(about, 'The code at the end of each chapter opens it on your phone.', 'The link at the end of each chapter opens it.', 'about page')
     about, n_ = re.subn(r'it gives the book, the chapter and the page in that book, as in “(Book \d, Chapter 1)(?: \(page \d+\))?([.,]?)”', r'it gives the book and the chapter, as in “\1\2”', about)
     if not n_:
         warn('about page: text to change not found: it gives the book, the chapter and the page')
@@ -562,14 +561,13 @@ def book_docs(book, where):
 
 def series_page(book):
     s = '<section class="pe-back ps-series" id="series"><h1 class="pe-back-h">The series</h1>'
-    s += ('<p class="pe-back-lede">%s is a series of books. Each one stands on its own; read them in any order. Every chapter has an expanded version '
-          'online that adds the research, more examples and more to try.</p><ol class="ps-series-list">') % B.esc(SERIES_TITLE)
+    s += ('<p class="pe-back-lede">%s is a series of books. Each one stands on its own; read them in any order.</p><ol class="ps-series-list">') % B.esc(SERIES_TITLE)
     for b in S.series_items():
         this = b.get('id') == book.get('id')
         pocket_ = b.get('id') == S.POCKET['id']
         k = ('Book %d' % b['n']) if b.get('n') else ('Pocket guide' if pocket_ else 'Workbook')
         online = ('%s/book/%s.html' % (SITE, b['chapters'][0])) if b.get('chapters') else ('%s/book/download.html#%s' % (SITE, 'pocket' if pocket_ else 'workbook'))
-        links = ['<a href="%s">%s</a>' % (online, 'Read the expanded version online' if b.get('chapters') else ('Download it free, and every situation online' if pocket_ else 'Download it free, or fill out the forms online'))]
+        links = [] if b.get('chapters') else ['<a href="%s">%s</a>' % (online, 'Download it free, and every situation online' if pocket_ else 'Download it free, or fill out the forms online')]
         st = STORE_LINKS.get(b['id'], {})
         if st.get('kindle'):
             links.append('<a href="%s">Kindle edition</a>' % B.esc(st['kindle']))
@@ -578,9 +576,9 @@ def series_page(book):
         s += ('<li class="%s"><p class="ps-series-k">%s</p><p class="ps-series-t"><strong>%s</strong>%s</p><p class="ps-series-l">%s</p>'
               '<p class="ps-series-a">%s</p></li>') % (
             'is-this' if this else '', k, B.esc(b['title']), ' <em>(this book)</em>' if this else '', B.esc(b['line']), ' · '.join(links))
-    s += ('</ol><p class="ps-series-note">All the books, in print and as ebooks: <a href="%s/book/#print-series">spreadloveandacceptance.com/book</a>. '
+    s += ('</ol><p class="ps-series-note">The series and other great books can be found on Amazon. '
           'The workbook is free to download and print, and every form can be filled out on the website.</p>'
-          '<p class="ps-series-note"><strong>Free to download:</strong> %s, %s, The Frequency Buddies Books (four books for children with Tidbit and Sugarfoot) and Color and Breathe, a coloring book for grown-ups, at <a href="%s/book/download.html">spreadloveandacceptance.com/book/download</a>.</p></section>') % (SITE, B.esc(S.POCKET['title']), B.esc(S.CFG['workbook']['title']), SITE)
+          '<p class="ps-series-note"><strong>Free to download:</strong> %s, %s, The Frequency Buddies Books (four books for children with Tidbit and Sugarfoot) and Color and Breathe, a coloring book for grown-ups, at <a href="%s/book/download.html">spreadloveandacceptance.com/book/download</a>.</p></section>') % (B.esc(S.POCKET['title']), B.esc(S.CFG['workbook']['title']), SITE)
     return s
 
 

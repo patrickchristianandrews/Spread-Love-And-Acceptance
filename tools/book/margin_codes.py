@@ -50,6 +50,8 @@ def go_path(h, unstub=None, free_form=None):
     p = site_path(h)
     if not p:
         return None
+    if p.split('#')[0] in ('/', '/index.html'):
+        return '/'   # owner: a code to the home page opens the home page itself
     cands = [p]
     if unstub:
         u = site_path(unstub(p))
@@ -84,7 +86,7 @@ def cat_of(g):
 
 
 def caption(g):
-    return 'go/' + cat_of(g)
+    return 'home page' if g == '/' else 'go/' + cat_of(g)
 
 
 def short(g):
@@ -200,7 +202,7 @@ def margin_pass(s, unstub=None, free_form=None, seen=None, crowd=3):
         if len(items) >= crowd:
             done = set()
             for pos, g in items:
-                c = '/go/' + cat_of(g)
+                c = g if g == '/' else '/go/' + cat_of(g)
                 if c in done or c in seen:
                     continue
                 done.add(c)
