@@ -31,7 +31,7 @@
     gusty: { name: 'Gusty', sub: 'revved up', ico: '🌬', row: 1 },
     fog: { name: 'Fogged in', sub: 'running on empty', ico: '🌫', row: 2 }
   };
-  var SLEEP = { bad: 'barely slept', short: 'a short night', ok: 'about enough', good: 'properly rested' };
+  var SLEEP = { bad: 'barely slept', short: 'a short night', ok: 'about enough', good: 'fully rested' };
   var LOAD = { light: 'light', building: 'building', heavy: 'heavy' };
   var PEOPLE = { none: 'barely any', some: 'a normal amount', lots: 'a lot', nonstop: 'nonstop' };
   var REL = { partner: 'a partner', family: 'family', coparent: 'a co-parent', roommates: 'roommates', coworkers: 'coworkers', care: 'someone I care for', friends: 'friends', solo: 'mostly on my own' };

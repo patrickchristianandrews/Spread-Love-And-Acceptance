@@ -494,7 +494,7 @@
   function shareLine(ctx) { return ctx.road.solo ? '' : ctx.roadId === 'partners' ? SHARE_LINE : SHARE_LINE.replace('Your partner', 'Everyone you share the file with'); }
   function notesBlocks(ctx, base, who) {
     var blocks = [];
-    var sky = opts(['Clear', 'Gusty', 'Fogged in'], ['Clear', 'Gusty', 'Fogged']), press = opts(['Light', 'Building', 'Heavy']), sleep = opts(['Barely slept', 'Short night', 'About enough', 'Properly rested'], ['Barely', 'Short', 'Enough', 'Rested']);
+    var sky = opts(['Clear', 'Gusty', 'Fogged in'], ['Clear', 'Gusty', 'Fogged']), press = opts(['Light', 'Building', 'Heavy']), sleep = opts(['Barely slept', 'Short night', 'About enough', 'Fully rested'], ['Barely', 'Short', 'Enough', 'Rested']);
     blocks.push({ kind: 'checks', title: who != null ? ctx.labels[who] + '\u2019s Wiring Card' : 'My Wiring Card', person: who, intro: who != null ? 'Only ' + ctx.labels[who] + ' fills in this card, about themselves. Tick anything true, and add your own words where the list misses.' : 'Tick anything true, and add your own words where the list misses.', groups: WIRING.map(function (line) {
       return { label: line.q, fields: line.o.map(function (o) { return f(base + 'wiring.' + line.id + '.' + o[0], o[1], 'check', { optional: true, person: who }); }).concat([f(base + 'wiring.' + line.id + '.own', 'In my own words', 'text', { optional: true, person: who })]) };
     }) });
@@ -2356,7 +2356,7 @@
     var wx = c.notes.weather, wb = wx.filter(function (w) { return w.battery != null; });
     function grp(pred) { return avgOf(wb.filter(pred).map(function (w) { return w.battery; })); }
     F.wx = { weeks: wx, bat: wb, trend: wb.length >= 2 ? wb[wb.length - 1].battery - wb[0].battery : null, first: wb[0] || null, last: wb[wb.length - 1] || null,
-      swings: [], shortAvg: grp(function (w) { return w.sleep === 'Barely slept' || w.sleep === 'Short night'; }), restAvg: grp(function (w) { return w.sleep === 'About enough' || w.sleep === 'Properly rested'; }),
+      swings: [], shortAvg: grp(function (w) { return w.sleep === 'Barely slept' || w.sleep === 'Short night'; }), restAvg: grp(function (w) { return w.sleep === 'About enough' || w.sleep === 'Fully rested'; }),
       heavyAvg: grp(function (w) { return w.pressure === 'Heavy'; }), lightAvg: grp(function (w) { return w.pressure === 'Light' || w.pressure === 'Building'; }),
       skyOdd: wb.filter(function (w) { return (w.sky === 'Clear' && w.battery >= 0.7) || (w.sky === 'Fogged in' && w.battery <= 0.2); }),
       short: wx.filter(function (w) { return w.sleep === 'Barely slept' || w.sleep === 'Short night'; }).length };
@@ -2598,7 +2598,7 @@
       },
       find: function (d, F, v) { return d.top.label + ' owns ' + d.top.recurR + ' of the ' + d.tot + ' daily or weekly ' + v.tasks + '. Recurring work is the kind that never lets up.'; },
       why: 'One-time jobs end; recurring ones come back every day or week. A fair split of recurring jobs matters more than a fair count of jobs.',
-      rec: function (d, F, v) { return isApart(F) ? { h: 'now', title: d.top.label + ' owns ' + d.top.recurR + ' of the ' + d.tot + ' daily or weekly jobs: trade one this week', first: 'On your next call, pick one daily or weekly ' + v.task + ' (a call to arrange, a visit to plan) that moves from ' + d.top.label + ' to the other of you this week.', script: '“You set up most of our calls and visits. Which one shall I take this week?”', link: linkOf('WP-03'), working: 'The daily and weekly jobs are closer to even on WP-03.' } : { h: 'month', title: 'Share the recurring jobs', first: 'Trade one daily or weekly ' + v.task + ' from ' + d.top.label + ' for one occasional job.', script: '“Could we swap one of the every-week ones for one of the now-and-then ones?”', link: linkOf('WP-03'), working: 'Recurring jobs are split closer to evenly on WP-03.' }; } },
+      rec: function (d, F, v) { return isApart(F) ? { h: 'now', title: d.top.label + ' owns ' + d.top.recurR + ' of the ' + d.tot + ' daily or weekly jobs: trade one this week', first: 'On your next call, pick one daily or weekly ' + v.task + ' (a call to arrange, a visit to plan) that moves from ' + d.top.label + ' to the other of you this week.', script: '“You set up most of our calls and visits. Which one should I take this week?”', link: linkOf('WP-03'), working: 'The daily and weekly jobs are closer to even on WP-03.' } : { h: 'month', title: 'Share the recurring jobs', first: 'Trade one daily or weekly ' + v.task + ' from ' + d.top.label + ' for one occasional job.', script: '“Could we swap one of the every-week ones for one of the now-and-then ones?”', link: linkOf('WP-03'), working: 'Recurring jobs are split closer to evenly on WP-03.' }; } },
     { id: 'battery-owns-most', pillar: 'V', src: ['WP-02', 'WP-03'], pri: 8, title: 'The highest load also owns the most',
       when: function (F) {
         if (!(F.n >= 2 && F.w3 && F.bat.scored.length >= 2)) return null;
@@ -3380,7 +3380,7 @@
       ? { h: 'week', pri: 8, pillar: 'II', from: 'together', title: 'Together: agree who leads on the kids\u2019 jobs this week',
           why: 'The first steps work best shared. When ' + who + ' agree on it together, nobody carries the change alone.',
           first: 'Sit down together for ten minutes, away from the children. Go through the kids\u2019 jobs for this week and agree who leads on each one.',
-          script: '\u201cFor this week, which of the kids\u2019 jobs would you like to lead, and which shall I?\u201d', link: linkOf('WP-03'),
+          script: '\u201cFor this week, which of the kids\u2019 jobs would you like to lead, and which should I take?\u201d', link: linkOf('WP-03'),
           working: 'Each of the kids\u2019 jobs has one grown-up leading it, and nobody had to remind anyone.',
           plan: { title: 'Agree who leads, together', wp: 'WP-03', do: 'Together, give each of the kids\u2019 jobs one grown-up who leads it this week.', pillar: 'II' } }
       : { h: 'week', pri: 8, pillar: 'II', from: 'together', title: 'Together: choose one ' + v.task + ' to share differently this week',

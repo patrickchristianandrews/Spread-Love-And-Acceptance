@@ -66,7 +66,7 @@
     "overrides": {
       "plan-changed": {
         "an.0": "A navigation app recalculating while you’re already on the highway. For a moment it has no route at all.",
-        "looks": "Ten to seven. “Oh, change of plan, we’re meeting at the other place, and Jo’s coming!” Mel says “Great.” Then she says almost nothing for the next hour.",
+        "looks": "Ten minutes to seven. “Oh, change of plan, we’re meeting at the other place, and Jo’s coming!” Mel says “Great.” Then she says almost nothing for the next hour.",
         "other": "To the person who changed it, it was nothing much, maybe even a nice surprise. Now they feel their good idea has been treated like bad news.",
         "chain": [
           "A plan is a map the mind has already walked",
@@ -90,7 +90,7 @@
       },
       "coffee-sometime": {
         "an.0": "A wave across the street. It means “hello, I see you,” not “come over.”",
-        "step": "If you want it to happen, ask “Shall we pick a day?” If you said “sometime” and don’t mean it yet, don’t worry. The other person can ask too.",
+        "step": "If you want it to happen, ask “Want to pick a day?” If you said “sometime” and don’t mean it yet, don’t worry. The other person can ask too.",
         "looks": "“We should get coffee sometime!” Then nothing. No day, no text, for about five months.",
         "other": "If you take words at face value, you heard a plan. You waited. When nothing came, it felt like a small promise broken, and you may not have said so.",
         "chain": [
@@ -172,7 +172,7 @@
           "It protects the line, the meeting, the school drop-off",
           "Often it means “not here, not now,” and leaves later open"
         ],
-        "step": "Try swapping “fine” for “Not now. Later tonight?” And if you’re the one asking, “Now or later?” goes down better than “What’s wrong?”",
+        "step": "Try swapping “fine” for “Not now. Later tonight?” And if you’re the one asking, “Now or later?” goes over better than “What’s wrong?”",
         "say": "“When I say I’m fine, sometimes I mean I’m not ready to talk yet. I’ll try to tell you that instead.”"
       },
       "hints": {
@@ -235,7 +235,7 @@
         "step": "Answer the ritual with the ritual. “Good, thanks, you?” Save the real answer for people who stop, sit down or ask twice.",
         "looks": "“You okay? How are you?” says a colleague, who is still walking, and is already most of the way down the corridor.",
         "an.0": "A nod across a busy room.",
-        "other": "A literal listener answers properly, with the hospital appointment and everything, and is left talking to the back of someone’s head. For anyone going through something hard, the ritual can feel very lonely.",
+        "other": "A literal listener answers in full, with the hospital appointment and everything, and is left talking to the back of someone’s head. For anyone going through something hard, the ritual can feel very lonely.",
         "chain": [
           "It’s a greeting that happens to be shaped like a question",
           "Its job is to say “hello, I see you”",
@@ -246,7 +246,7 @@
       "mask-crash": {
         "fits": "Research with autistic adults describes “camouflaging,” working hard to appear like everyone else, often followed by exhaustion. Long stretches of it are linked with autistic burnout. Children and adults who aren’t autistic can do a version of this too.",
         "looks": "Her teachers say she’s an absolute delight. At 4:10 she slams the front door, and at twenty after she falls apart over being given the wrong cup.",
-        "an.0": "Swimming a length underwater and gasping at the far end.",
+        "an.0": "Swimming a lap underwater and gasping at the far end.",
         "other": "The family gets the hardest hour of the day, every day, which feels unfair and baffling, especially when school sees none of it.",
         "chain": [
           "Fitting in all day takes effort that doesn’t show",

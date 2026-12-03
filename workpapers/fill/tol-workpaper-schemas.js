@@ -1202,7 +1202,7 @@
             ['Try one new place a month', 'Monthly', 'New idea', P[1] + '’s idea']] },
           { title: 'Parts C and D: restart one, let one go', lines: [
             'Restart: the Sunday walk. Smallest version: twenty minutes round the park after lunch. ' + P[0] + ' suggests it this Sunday.',
-            'Let go, with thanks: Thursday quiz night. It was great when we lived near the bar.'] }
+            'Let go, with thanks: Thursday trivia night. It was great when we lived near the bar.'] }
         ],
         note: 'One restart at a time. In three months, look again.'
       };

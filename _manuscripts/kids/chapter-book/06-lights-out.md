@@ -5,7 +5,7 @@ Theo's room had rules, and Wren had agreed to every one of them. She had even he
 
 *One. Lights out at 8:30. Two. The rain sound stays on all night. Three. Screens go in the hall drawer at 8:00. Four. If you need to talk after lights out, you whisper, and you only whisper about something that can't wait.*
 
-They had written these on a poster over her new bed, in two colors of marker, on the Sunday before. It had seemed so reasonable then. Sharing a room had seemed like a thing you could manage with a poster.
+They had written these on a poster over her new bed, in two colors of marker, the Sunday before. It had seemed so reasonable then. Sharing a room had seemed like a thing you could manage with a poster.
 
 That was before the Friday of the project.
 

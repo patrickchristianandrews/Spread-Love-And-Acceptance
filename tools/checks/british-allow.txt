@@ -1,0 +1,6 @@
+# british-allow.txt: exact words (lowercase) that british_check.py accepts where they stand: published research titles,
+# which keep the spelling they were published with. Anything else British is fixed, never allowed.
+modelling habit formation
+related behaviours induce
+behavioural activation for depression
+cards and holidays: women

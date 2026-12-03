@@ -708,7 +708,7 @@
   function calcBand(v) {
     if (v >= 0.7) return ['0.70 or more: the setup is carrying its own weight.', 'Don’t change the setup. Keep the same rhythm of check-ins.'];
     if (v >= 0.4) return ['0.40 to 0.69: something in the setup is drifting.', 'Look at the input with the biggest gap. It’s often ownership clarity, but check rather than assume.'];
-    return ['Under 0.40: the setup, as it stands, doesn’t look like it can last.', 'Rework the whole agreement, not another one-off patch. That’s a statement about the setup, not about anyone.'];
+    return ['Under 0.40: the setup, as it stands, doesn’t look like it can last.', 'Rework the whole agreement, not another one-time patch. That’s a statement about the setup, not about anyone.'];
   }
   function calculators(q, f) {
     var low = String(q).toLowerCase().replace(/[’']/g, '');

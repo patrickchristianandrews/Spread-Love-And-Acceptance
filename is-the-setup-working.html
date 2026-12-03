@@ -584,7 +584,7 @@ overall = (balance &times; 0.35) + (ownership &times; 0.30) + ((1 &minus; stress
         <tbody>
           <tr><td class="mono">0.70 or more</td><td>Working well: the setup is carrying its own weight.</td><td>Don't change the setup. Keep the same rhythm of <a href="/check-ins.html">check-ins</a>.</td></tr>
           <tr><td class="mono">0.40 up to 0.70</td><td>Needs a look.</td><td>Start with the biggest shortfall. It's often ownership, but check rather than assume.</td></tr>
-          <tr><td class="mono">below 0.40</td><td>Needs a rethink, together.</td><td>Rework the whole <a href="/workpapers/fill/wp-03.html">job list</a> together, not another one-off patch. This is about the setup, not about anyone.</td></tr>
+          <tr><td class="mono">below 0.40</td><td>Needs a rethink, together.</td><td>Rework the whole <a href="/workpapers/fill/wp-03.html">job list</a> together, not another one-time patch. This is about the setup, not about anyone.</td></tr>
         </tbody>
       </table>
       </div>
@@ -1028,7 +1028,7 @@ overall = (balance &times; 0.35) + (ownership &times; 0.30) + ((1 &minus; stress
     if (sb.key === "high" && lean) base = "The numbers hold, but " + lean + ". A high score can hide a setup that leans on one reliable person. Ask which job they would hand over first, before calling it settled.";
     else if (sb.key === "high") base = "The setup is carrying its own weight. Nothing needs changing this week. Keep the same rhythm of <a href=\"/check-ins.html\">check-ins</a> and log the read.";
     else if (sb.key === "mid") base = "It needs a look: something in the setup is slipping. The biggest shortfall is <strong>" + esc(worst.name.toLowerCase()) + "</strong>, costing " + fg(worst.short) + " of the points. Start there, not with whatever happened most recently. The first item under “What would move the score” is a good first step to bring to the others.";
-    else base = "It needs a rethink, together: the setup is asking too much as it is. That's about the setup, not anyone's effort or worth. The biggest shortfall is <strong>" + esc(worst.name.toLowerCase()) + "</strong>. Plan a calm session to rework the <a href=\"/workpapers/fill/wp-03.html\">job list</a> together, rather than another one-off patch.";
+    else base = "It needs a rethink, together: the setup is asking too much as it is. That's about the setup, not anyone's effort or worth. The biggest shortfall is <strong>" + esc(worst.name.toLowerCase()) + "</strong>. Plan a calm session to rework the <a href=\"/workpapers/fill/wp-03.html\">job list</a> together, rather than another one-time patch.";
     var extra = "";
     if (o.everyoneA && o.everyoneA.length) extra += "<p>Jobs where everyone is accountable often drift to whoever notices first. Consider naming one person to notice each of them.</p>";
     if (sb.key === "low" && ab.key === "low") extra += "<p>Both scores are low at once. Another worksheet may not be what helps most. It may be worth asking someone neutral that everyone trusts to help you rework the setup together.</p>";

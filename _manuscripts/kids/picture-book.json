@@ -20,7 +20,7 @@
     {
       "id": "plan",
       "left": "\"Today is picnic day!\" said Tidbit.\n\"The whole Hollow is coming. I will pack EVERYTHING!\"",
-      "right": "\"Everything is a lot,\" said Sugarfoot kindly.\n\"Shall we pack it together?\"\nBut Tidbit was already zooming off to the pantry."
+      "right": "\"Everything is a lot,\" said Sugarfoot kindly.\n\"Can we pack it together?\"\nBut Tidbit was already zooming off to the pantry."
     },
     {
       "id": "pack",
@@ -30,7 +30,7 @@
     {
       "id": "static",
       "left": "Tidbit's paws got buzzy.\nHer ears got hot.\nHer tummy got tight as a knotted-up knot.",
-      "right": "A little gray cloud floated in through the door.\n\"Grumble,\" it said. \"Grumble, grumble, grrr.\"\nThat was Grumble, a cloud of Static.\nStatic is only noisy feelings, floating about."
+      "right": "A little gray cloud floated in through the door.\n\"Grumble,\" it said. \"Grumble, grumble, grrr.\"\nThat was Grumble, a cloud of Static.\nStatic is only noisy feelings, floating around."
     },
     {
       "id": "puddles",

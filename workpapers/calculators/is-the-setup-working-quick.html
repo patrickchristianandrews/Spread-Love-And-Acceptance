@@ -367,7 +367,7 @@ stress  = the average of everyone&rsquo;s own score (five 0&ndash;4 answers &div
     $("next").innerHTML = bd.key === "high"
       ? "<strong>Next:</strong> nothing in the setup needs changing this week. Keep the same rhythm of <a href=\"/check-ins.html\">check-ins</a>."
       : "<strong>Next:</strong> start with the biggest shortfall, <strong>" + esc(worst.name.toLowerCase()) + "</strong>, not with whatever happened most recently. Bring the first suggestion above to the others as a question, not a ruling." +
-        (bd.key === "low" ? " A calm session to rework the <a href=\"/workpapers/fill/wp-03.html\">job list</a> together will do more than another one-off fix." : "");
+        (bd.key === "low" ? " A calm session to rework the <a href=\"/workpapers/fill/wp-03.html\">job list</a> together will do more than another one-time fix." : "");
     var L = ["Is the setup working for everyone? Quick read (Spread Love & Acceptance)", "People: " + names.map(function(_, i){ return nameOf(i); }).join(", "), "",
       "How the setup is working: " + bd.short + " (" + f2(sol.value) + " of 1; 0.70+ working well, 0.40 to 0.69 needs a look, under 0.40 needs a rethink, together)",
       "Balance " + f2(wb) + (b ? " (" + (b.mode === "agreed" ? "against our agreed split" : "against an even share") + ")" : " (from Who did what)") + " x 0.40 = " + fg(sol.parts.wb),
