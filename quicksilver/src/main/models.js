@@ -32,8 +32,32 @@ function hfHeaders() {
   return { 'User-Agent': 'Quicksilver', ...(token ? { Authorization: `Bearer ${token}` } : {}) };
 }
 
+// A network error or a "try again" HTTP status (rate limit / server hiccup). These are transient,
+// so we wait and retry rather than mark a model failed — a fresh install resolves eight models in
+// quick succession and can trip Hugging Face's rate limit, and home connections drop packets.
+const NET_ERROR = /fetch failed|ENOTFOUND|EAI_AGAIN|ECONNRESET|ECONNREFUSED|ETIMEDOUT|EPIPE|network|socket|timeout|aborted|terminated|UND_ERR/i;
+const RETRY_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
+function isNetError(e) { return NET_ERROR.test(String(e?.code || e?.cause?.code || e?.message || e || '')); }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Fetches from Hugging Face with a few retries on transient trouble (exponential backoff + jitter).
+// 401/403/404 are definitive, so they are returned immediately for the caller to explain.
+async function hfFetchRes(url, tries = 4) {
+  let last;
+  for (let i = 0; i < tries; i++) {
+    if (i) await sleep(Math.min(8000, 700 * 2 ** (i - 1)) + Math.random() * 400);
+    try {
+      const res = await fetch(url, { headers: hfHeaders(), signal: AbortSignal.timeout(30000) });
+      if (RETRY_STATUS.has(res.status) && i < tries - 1) { last = new Error(`Hugging Face returned HTTP ${res.status}.`); continue; }
+      return res;
+    } catch (e) { last = e; if (!isNetError(e) || i === tries - 1) break; }
+  }
+  if (isNetError(last)) throw new Error('Couldn’t reach Hugging Face (huggingface.co) after several tries. Check your internet or firewall — some networks and antivirus block it — then try again.');
+  throw last;
+}
+
 async function hfJSON(url) {
-  const res = await fetch(url, { headers: hfHeaders(), signal: AbortSignal.timeout(30000) });
+  const res = await hfFetchRes(url);
   if (res.status === 401 || res.status === 403) throw new Error('This model needs you to accept its license on huggingface.co first, then add a Hugging Face token in Settings → Accounts.');
   if (res.status === 404) throw new Error('That model was not found on Hugging Face.');
   if (!res.ok) throw new Error(`Hugging Face returned HTTP ${res.status}.`);
@@ -254,12 +278,21 @@ function start(plan, emit) {
     const files = {};
     for (const item of plan.items) {
       const dest = localPath(item.repo, item.path);
-      // The role key "model" is the file the engine loads first (for split files: part 1).
-      await fetchFile(item.repo, item.path, dest, (b) => {
+      const onBytes = (b) => {
         doneBytes.set(item.path, b);
         pub.downloaded = [...doneBytes.values()].reduce((a, c) => a + c, 0);
         if (Date.now() - lastEmit > 250) { lastEmit = Date.now(); emit('models:progress', pub); }
-      }, controller.signal, item.size || 0);
+      };
+      // A long download over a home connection drops packets; each retry resumes where it stopped
+      // (Range request), so a blip no longer ends the whole job. The user's own pause still wins.
+      for (let attempt = 0; ; attempt++) {
+        try { await fetchFile(item.repo, item.path, dest, onBytes, controller.signal, item.size || 0); break; }
+        catch (err) {
+          if (controller.signal.aborted || !isNetError(err) || attempt >= 5) throw err;
+          await sleep(Math.min(8000, 700 * 2 ** attempt) + Math.random() * 400);
+        }
+      }
+      // The role key "model" is the file the engine loads first (for split files: part 1).
       if (item.role && !files[item.role]) files[item.role] = dest;
     }
     const size = plan.items.reduce((t, i) => t + (fs.existsSync(localPath(i.repo, i.path)) ? fs.statSync(localPath(i.repo, i.path)).size : 0), 0);
@@ -300,14 +333,17 @@ async function planCatalog(catalogId) {
   const items = [];
   for (const [role, spec] of Object.entries(m.files)) {
     const re = new RegExp(spec.match, 'i');
-    let found = null;
+    let found = null, netErr = null;
     // Community models are often re-uploaded: try each known copy in turn.
     for (const repo of [spec.repo, ...(spec.alt || [])]) {
       let files;
-      try { files = await tree(repo); } catch { continue; }
+      try { files = await tree(repo); } catch (e) { if (isNetError(e) || /reach Hugging Face/.test(String(e?.message))) netErr = e; continue; }
       const hit = files.find((f) => re.test(f.path)) || files.find((f) => re.test(path.basename(f.path)));
       if (hit) { found = { repo, hit }; break; }
     }
+    // If we never reached Hugging Face, say so — don't claim the file is missing when the real
+    // problem is the connection (that message sent people hunting for a bug that isn't there).
+    if (!found && netErr) throw netErr;
     if (!found) throw new Error(`Could not find the ${role} file for ${m.name} on Hugging Face.`);
     items.push({ role, repo: found.repo, path: found.hit.path, size: found.hit.size });
   }
