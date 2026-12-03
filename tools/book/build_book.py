@@ -44,7 +44,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BOOK = os.path.join(ROOT, 'book')
 SITE = 'https://spreadloveandacceptance.com'
 UPDATED = 'October 2026'
-AUTHOR = 'Patrick Christian Andrews'   # owner, Nov 17 2026: the full name inside the books, none on the covers
+AUTHOR = 'Patrick Christian Andrews'   # owner, Nov 17 2026: the full name inside the books; Dec 2026: and on every cover
 # the book's name: ONE value, series_title in tools/book/series.json (print12), used here and by build_series.py
 SERIES_TITLE = series_site.config()['series_title']
 ST_H = html.escape(SERIES_TITLE, quote=True)

@@ -5,7 +5,7 @@ American English, plain and kind. No em dashes, no semicolons."""
 TITLE = 'Color and Breathe'
 SUBTITLE = 'An Adult Coloring Book of Mandalas, Gardens and Quiet Scenes for Calm and Focus'
 SERIES = 'Spread Love & Acceptance'
-AUTHOR = 'Patrick Christian Andrews'   # owner, Nov 17 2026: the full name inside the book, none on the cover
+AUTHOR = 'Patrick Christian Andrews'   # owner, Nov 17 2026: the full name inside the book; Dec 2026: and on the cover
 SITE = 'spreadloveandacceptance.com'
 UPDATED = 'November 2026'
 PAGE_TARGET = '/pause-and-play'          # the Calm games page (pause-and-play.html), the QR code on the last page

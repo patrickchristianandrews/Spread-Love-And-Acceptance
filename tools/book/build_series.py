@@ -1528,6 +1528,7 @@ def cover_html(item, trim, pages_hint=0, workbook=False, pocket=False, boxset=Fa
     label = lambda b: ('Book %d' % b['n']) if b.get('n') else ('Pocket guide' if b.get('id') == POCKET['id'] else 'Workbook')
     others = ''.join('<li style="--bc:%s"><span>%s</span> %s</li>' % (b['color'], label(b), esc(b['title'])) for b in series_items())
     spine_t = '%s · %s' % (SERIES_TITLE, ('Book %d: %s' % (item['n'], item['title'])) if not (workbook or pocket or boxset) else item['title'])
+    spine_t = esc(spine_t) + '<em>%s</em>' % esc(B.AUTHOR)   # owner, Dec 2026: the author's name on every cover
     title = item.get('short_title') or item['title']
     hook, rest = (item['hook'], item.get('blurb', '')) if item.get('hook') else back_hook(item.get('blurb', ''))
     free_url, free_t, free_l = ('%s%s' % (SITE, LOGIC_PAGE), 'Every situation, free online', 'The 38 in this book and more, at spreadloveandacceptance.com/<wbr>the-logic-behind-it') if pocket else (
@@ -1598,7 +1599,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
 <div class="cv-band"><span>spreadloveandacceptance.com</span><span>See it fairly. Say it kindly.</span></div>
 <div class="cv-text"><p class="cv-k">%(kicker)s</p><p class="cv-title">%(title)s</p><p class="cv-sub">%(sub)s</p></div>
 <div class="cv-art">%(art)s</div>
-<div class="cv-foot"><p class="cv-line">%(line)s</p></div>%(badge)s
+<div class="cv-foot"><p class="cv-line">%(line)s</p><p class="cv-by">%(author)s</p></div>%(badge)s
 </div></div>
 </div>
 %(qrscript)s
@@ -1613,7 +1614,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
         'badge': '<div class="cv-badge">Black &amp; White<br>Edition</div>' if bw else '',
         'kicker': esc(kicker), 'hook': ('<p class="cv-hook">%s</p>' % esc(hook)) if hook else '', 'blurb': esc(rest), 'others': others,
         'hsize': 15 if pocket else (22 if workbook else 19), 'site': SITE, 'author': B.AUTHOR,
-        'spine_t': esc(spine_t), 'sub': esc(item['sub']), 'art': series_site.art(item['art']), 'line': esc(item['line']), 'qrscript': QR_SCRIPT,
+        'spine_t': spine_t, 'sub': esc(item['sub']), 'art': series_site.art(item['art']), 'line': esc(item['line']), 'qrscript': QR_SCRIPT,
     }
 
 

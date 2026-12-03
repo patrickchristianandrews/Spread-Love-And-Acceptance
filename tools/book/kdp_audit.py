@@ -5,7 +5,7 @@
              picture resolution (KDP asks for 300 ppi; under 200 fails), the author's full name inside, no em dashes, no
              mention of AI, and US English (tools/book/us_english.py --check on the print source)
   cover      the full-wrap size from KDP's formula (2 x trim + spine + 2 x 0.125 in bleed; height + 0.25 in), the spine from
-             the page count and the paper, fonts embedded, and no author name on the cover
+             the page count and the paper, fonts embedded, and the author's full name on the front (owner, Dec 2026)
 Writes a table to the screen and book/kdp-audit.md; exit 1 if anything fails.
     python3 tools/book/kdp_audit.py"""
 import json, os, re, subprocess, sys
@@ -93,7 +93,7 @@ for T in TITLES:
         if abs(cw - ew) > 0.03 or abs(ch - eh) > 0.03: p.append('cover is %.3f x %.3f in, expected %.3f x %.3f' % (cw, ch, ew, eh))
         if not fonts_ok(cp): p.append('a font is not embedded (cover)')
         ctext = run('pdftotext', cp, '-')
-        if re.search(r'\bChristian\b|Andrews', ctext): p.append('an author name on the cover')
+        if NAME not in re.sub(r'\s+', ' ', ctext): p.append('the author\'s name is not on the cover')
         if '—' in ctext: p.append('em dash on the cover')
         cov = '%.3f x %.3f in, spine %.4f in' % (cw, ch, spine)
     ok = not p

@@ -55,8 +55,8 @@ def make_cover(pages):
              '<div style="font:700 9.5pt Andika;letter-spacing:.16em;color:%s">%s &middot; ADULT COLORING BOOK</div>'
              '<div style="font:800 70pt/0.98 Fraunces,serif;color:%s;margin:.12in 0 .18in;letter-spacing:-.005em">Color and<br>Breathe</div>'
              '<div style="font:italic 15.5pt/1.32 Lora,serif;color:#3A342C;width:6.4in">%s</div></div>'
-             '<div style="position:absolute;left:.62in;right:.5in;bottom:.5in;display:flex;justify-content:space-between;align-items:baseline;font:700 12pt Andika;color:%s"><span></span><span style="font:700 9pt Andika;letter-spacing:.12em">40 DESIGNS</span></div>'
-             ) % ('SPREADLOVEANDACCEPTANCE.COM', front_art(), TEAL, T.SERIES.upper(), INK, C.esc(T.SUBTITLE), INK)
+             '<div style="position:absolute;left:.62in;right:.5in;bottom:.5in;display:flex;justify-content:space-between;align-items:baseline;font:700 12pt Andika;color:%s"><span style="font:italic 600 14pt Lora,serif">%s</span><span style="font:700 9pt Andika;letter-spacing:.12em">40 DESIGNS</span></div>'
+             ) % ('SPREADLOVEANDACCEPTANCE.COM', front_art(), TEAL, T.SERIES.upper(), INK, C.esc(T.SUBTITLE), INK, C.esc(T.AUTHOR))   # owner, Dec 2026: the author's name on the cover
     back = ('<div style="position:absolute;left:0;right:0;top:0;height:.62in"></div>'
             '<div style="position:absolute;left:.75in;right:.62in;top:1.1in;color:%s">'
             '<div style="font:800 25pt Fraunces,serif;margin-bottom:.14in">%s</div>%s'
