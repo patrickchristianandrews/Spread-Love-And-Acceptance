@@ -1352,33 +1352,6 @@ function redPng(size = 64) {
   assert.ok(await win.locator('#modal #sc-list .sc-row:has-text("Web search")').count() === 1, 'web search is one of the checks');
   await win.click('#modal [data-close]');
   console.log('✓ self-check: "does everything work?" lists the web features, models and connections');
-  // Web Finder: plain-language dork builder + OSINT knowledge base and tools.
-  await win.evaluate(() => go({ view: 'finder' }));
-  await win.waitForSelector('#wf-build');
-  await win.fill('#wf-goal', 'cheapest place to buy a camera');
-  await win.fill('#wf-term', 'Sony A7IV');
-  await win.click('#wf-build');
-  await win.waitForSelector('.wf-row:has-text("retailers")');
-  assert.ok(await win.locator('.wf-q:has-text("Sony A7IV")').count() >= 1, 'built queries fill in the product');
-  assert.ok(await win.locator('.wf-cat:has-text("Hidden & exposed files")').count() >= 1, 'the file-finding category is present');
-  await win.click('[data-wf-tab="tools"]');
-  await win.waitForSelector('.wf-tool:has-text("MarineTraffic")');
-  assert.ok(await win.locator('.wf-tool:has-text("Shodan")').count() >= 1 && await win.locator('.wf-tool:has-text("EarthCam")').count() >= 1 && await win.locator('.wf-tool:has-text("Sherlock")').count() >= 1, 'OSINT tools incl. trackers, cameras and username tools are listed');
-  await win.click('[data-wf-tab="investigate"]');
-  await win.waitForSelector('.card:has-text("How an OSINT investigation works")');
-  await win.click('[data-wf-tab="operators"]');
-  await win.waitForSelector('.card:has-text("Search-operator cheat sheet")');
-  assert.match(await win.locator('.page:has-text("cheat sheet")').innerText(), /filetype:/);
-  // Reverse image search tab: engines enable once a valid image URL is entered.
-  await win.click('[data-wf-tab="reverse"]');
-  await win.waitForSelector('#wf-img-url');
-  assert.ok(await win.locator('[data-wf-rev]').count() >= 5, 'several reverse-image engines');
-  assert.equal(await win.locator('#wf-img-all[disabled]').count(), 1, 'search disabled until a URL is given');
-  await win.fill('#wf-img-url', 'https://example.com/photo.jpg');
-  await win.waitForSelector('#wf-img-all:not([disabled])');
-  assert.ok(await win.locator('.ad-row:has-text("Google Lens")').count() === 1 && await win.locator('.ad-row:has-text("Yandex")').count() === 1);
-  await shot(win, '05c-web-finder');
-  console.log('✓ Web Finder: dork builder, reverse image search, OSINT tools and cheat sheet');
   // Spaces: the browser page renders, and the in-app run panel opens for a Gradio Space.
   // (The live Hugging Face list needs network; the search box and run panel do not, so we assert those.)
   await win.evaluate(() => go({ view: 'spaces' }));

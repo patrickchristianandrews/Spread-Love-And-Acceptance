@@ -1043,6 +1043,9 @@ if (gotLock) app.whenReady().then(() => { try { require('./guide').start(); requ
   apiserver.start();
   phone.start(emit);
   updater.init(emit);
+  // On an NVIDIA PC, fetch the fast CUDA engine in the background so the graphics card is actually
+  // used (the included engine can fall back to the processor on the newest cards). Runs once.
+  setTimeout(() => { hardware.detect().then((hw) => engines.autoInstallBest(hw, (d) => emit('app:event', d))).catch(() => {}); }, 8000);
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });
 

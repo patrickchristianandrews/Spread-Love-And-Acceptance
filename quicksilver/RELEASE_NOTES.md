@@ -1,12 +1,17 @@
 ### Download
 
-**Quicksilver-Web-Setup-2.24.3.exe** (below, about 200 MB, with a matching `.sha256`) is the installer. It's small and quick to download. The first time Quicksilver opens, its setup screen downloads the whole Liquid Edition before the app starts — the three abliterated chat models (Qwen3.5 4B Brain, Gemma 3 12B Closer, Mistral Nemo 12B Muse), Lustify for pictures, Wan 2.2 for video, and the search models: about 38 GB in all — and the app opens once it's done. Keep about 45 GB free on the drive you install to. If the download stops, close and reopen Quicksilver and it picks up where it left off.
+**Quicksilver-Web-Setup-2.24.4.exe** (below, about 200 MB, with a matching `.sha256`) is the installer. It's small and quick to download. The first time Quicksilver opens, its setup screen downloads the whole Liquid Edition before the app starts — the three abliterated chat models (Qwen3.5 4B Brain, Gemma 3 12B Closer, Mistral Nemo 12B Muse), Lustify for pictures, Wan 2.2 for video, and the search models: about 38 GB in all — and the app opens once it's done. Keep about 45 GB free on the drive you install to. If the download stops, close and reopen Quicksilver and it picks up where it left off.
 
 (A full offline package — the installer with all ~38 GB of models already beside it, so it needs no internet from the first minute — is built for tagged releases and lives as the **Quicksilver-Windows-installer** build artifact on those build runs, for anyone who wants to install with no download.)
 
 Updating from 2.19 or 2.20: nothing extra to download; your chats, settings and models are kept.
 
 Updating from 2.18: the Liquid Edition now includes its Closer and its picture and video makers, and Quicksilver does not open until all of them are installed. After the update the setup screen downloads what is missing (about 38 GB) before the app starts. Your chats, settings and the models you already have are kept.
+
+### New in 2.24.4
+
+- **NVIDIA graphics cards are used automatically.** On a new NVIDIA card (especially the 50-series / Blackwell), the general-purpose engine Quicksilver ships could quietly fall back to the processor — making a 4B model crawl at a few words per second instead of 60+. Quicksilver now detects an NVIDIA card on first run and fetches the fast CUDA engine in the background (once), so your card is actually used. You can still choose the engine by hand in Settings → Advanced → Engines, and if a CUDA build can't run on an old driver it safely falls back. (If you want it right now: Settings → Advanced → Engines → download "NVIDIA CUDA 12", and make sure your NVIDIA driver is current.)
+- **Removed the Web Finder section.** The dork/OSINT page has been taken out. Reverse-image search on a web picture now opens Google Lens in your browser directly.
 
 ### New in 2.24.3
 

@@ -268,4 +268,31 @@ function version(bin) {
   try { return fs.readFileSync(v, 'utf8').trim(); } catch { return ''; }
 }
 
-module.exports = { httpGet, installed, resolve, available, install, cancelInstall, remove, version, bundledDir, downloadTo, stallGuard, openForWrite, writeChunk, closeWrite, diskError, extract, findRelease };
+// On an NVIDIA PC, make sure the fastest engine (CUDA) is installed, downloading it once in the
+// background. The included Vulkan build runs on most cards, but on brand-new NVIDIA cards (the
+// 50-series / Blackwell) it often isn't engaged and the model falls back to the slow processor;
+// the CUDA build fixes that. Guarded so it tries only once per machine and never blocks startup or
+// breaks anything if the download fails (the included engine stays in place, and if a CUDA build
+// can't launch the model loader already retries on the processor).
+async function autoInstallBest(hw, onEvent) {
+  if (process.platform !== 'win32' || !hw?.nvidia) return;
+  for (const kind of ['llama', 'sd']) {
+    try {
+      if (!(ENGINES[kind].variants.win32 || {}).cuda) continue;
+      const choice = store.config().engine?.[kind] || 'auto';
+      if (choice === 'cpu' || choice === 'vulkan') continue; // the user chose a different engine
+      if (installed(kind).some((e) => e.variant === 'cuda' && e.source === 'downloaded')) continue; // already have it
+      const flags = store.config().engineAuto || {};
+      const flagKey = `cuda-${kind}`;
+      if (flags[flagKey]) continue; // tried once already: don't re-download every launch
+      store.saveConfig({ engineAuto: { ...flags, [flagKey]: Date.now() } });
+      const what = kind === 'llama' ? 'text & vision' : 'image & video';
+      onEvent?.({ kind: 'engine', text: `Setting up the NVIDIA ${what} engine for your graphics card…` });
+      await install(kind, 'cuda', (p) => onEvent?.({ kind: 'engine', text: `Downloading the NVIDIA ${what} engine… ${p.total ? Math.round((p.downloaded / p.total) * 100) : 0}%` }));
+      onEvent?.({ kind: 'engine', text: `NVIDIA ${what} engine ready — your graphics card will be used from now on.` });
+    } catch { /* keep the included engine; nothing is broken */ }
+  }
+  onEvent?.({ kind: 'engine', text: '' });
+}
+
+module.exports = { httpGet, installed, resolve, available, install, autoInstallBest, cancelInstall, remove, version, bundledDir, downloadTo, stallGuard, openForWrite, writeChunk, closeWrite, diskError, extract, findRelease };

@@ -1740,13 +1740,13 @@ document.addEventListener('click', (e) => {
   qs.call('chat:answerNow', pending.requestId).catch(() => {});
 });
 
-// Reverse-search a web picture: open the Web Finder's Reverse image tab prefilled with its URL.
+// Reverse-search a web picture: open Google Lens for its URL in the browser.
 document.addEventListener('click', (e) => {
   const r = e.target.closest('[data-rev-img]');
   if (!r) return;
   e.preventDefault();
-  if (typeof finderState !== 'undefined') { finderState.imgUrl = r.dataset.revImg; finderState.tab = 'reverse'; }
-  go({ view: 'finder' });
+  const url = r.dataset.revImg;
+  if (url) qs.call('shell:open', `https://lens.google.com/uploadbyurl?url=${encodeURIComponent(url)}`);
 });
 // "Describe these": the pictures from the web are attached to a new message for a model that sees.
 document.addEventListener('click', async (e) => {
