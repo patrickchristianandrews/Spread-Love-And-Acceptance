@@ -123,12 +123,42 @@ function writeChunk(out, chunk) {
 const closeWrite = (out) => new Promise((r) => { if (out.destroyed || out.writeError) r(); else out.end(() => r()); });
 const diskError = (e) => new Error(e?.code === 'ENOSPC' ? 'the disk is full. Free some space, then start it again: it carries on where it stopped' : `the file couldn't be written (${e?.code || e?.message || e}). Start it again to carry on`);
 
+// Downloads go through Chromium's network stack (Electron's net) when we're in the app, not Node's
+// own http/https. Node ignores the Windows system proxy and the system certificate store, so on a
+// PC behind a proxy or security software that inspects TLS, every request fails ("fetch failed")
+// even though the browser — which uses exactly this stack — works fine. net follows redirects,
+// honours the system proxy and trusts the OS certificates, and streams with back-pressure. Tests
+// run under plain Node (no Electron), so they fall through to the Node path below.
+function electronGet(url, { headers = {}, signal } = {}) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) { const e = new Error('This operation was aborted'); e.name = 'AbortError'; reject(e); return; }
+    const req = electron.net.request({ url, method: 'GET', redirect: 'follow' });
+    req.setHeader('User-Agent', 'Quicksilver');
+    for (const [k, v] of Object.entries(headers)) { if (v != null) req.setHeader(k, String(v)); }
+    const onAbort = () => { try { req.abort(); } catch {} const e = new Error('This operation was aborted'); e.name = 'AbortError'; reject(e); };
+    req.on('response', (res) => {
+      const code = res.statusCode || 0;
+      const cancel = () => { try { req.abort(); } catch {} };
+      signal?.addEventListener('abort', () => { try { req.abort(); } catch {} const e = new Error('This operation was aborted'); e.name = 'AbortError'; res.emit('error', e); }, { once: true });
+      resolve({ status: code, ok: code >= 200 && code < 300, headers: { get: (k) => { const v = res.headers[String(k).toLowerCase()]; return v == null ? null : String(Array.isArray(v) ? v[0] : v); } }, body: res, cancel });
+    });
+    req.on('error', reject);
+    req.on('abort', () => { const e = new Error('This operation was aborted'); e.name = 'AbortError'; reject(e); });
+    signal?.addEventListener('abort', onAbort, { once: true });
+    req.end();
+  });
+}
+
 // Big downloads go through Node's own http/https streams, not fetch(): under heavy back-pressure
 // (a slow disk while gigabytes arrive) fetch's parser can hit an internal assertion when the
 // connection closes, which throws outside any try/catch and kills the whole process. A plain
 // response stream pauses and resumes safely. Redirects are followed (Hugging Face sends files
 // from its CDN), and the Authorization header is not sent on to another host.
-function httpGet(url, { headers = {}, signal } = {}, hops = 0) {
+function httpGet(url, opts = {}, hops = 0) {
+  // In the app, use Chromium's stack (system proxy + certificates). net follows redirects itself,
+  // and strips Authorization across origins, so the manual hop handling below isn't needed there.
+  if (electron?.net && hops === 0) { try { return electronGet(url, opts); } catch { /* fall back to Node */ } }
+  const { headers = {}, signal } = opts;
   return new Promise((resolve, reject) => {
     if (signal?.aborted) { const e = new Error('This operation was aborted'); e.name = 'AbortError'; reject(e); return; }
     const u = new URL(url);

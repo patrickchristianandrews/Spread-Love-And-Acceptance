@@ -9,6 +9,23 @@ const store = require('./store');
 const catalog = require('../shared/catalog');
 const hardware = require('./hardware');
 
+let electron = null;
+try { if (process.versions.electron) electron = require('electron'); } catch {}
+// In the app, Hugging Face's API is read through Chromium's network stack (system proxy + the OS
+// certificate store), the same path the browser uses and the same one the file downloads use — so
+// a proxy or TLS-inspecting security product doesn't make every request "fetch failed" while the
+// browser works. Under plain Node (the tests) this falls back to global.fetch, which they mock.
+async function hfHttp(url) {
+  if (electron?.net) {
+    const io = require('./engines');
+    const res = await io.httpGet(url, { headers: hfHeaders(), signal: AbortSignal.timeout(30000) });
+    let text = '';
+    try { for await (const c of res.body) text += c; } catch (e) { res.cancel?.(); throw e; }
+    return { status: res.status, ok: res.ok, json: async () => JSON.parse(text) };
+  }
+  return fetch(url, { headers: hfHeaders(), signal: AbortSignal.timeout(30000) });
+}
+
 const HF = 'https://huggingface.co';
 const QUANT_ORDER = ['Q4_K_M', 'Q4_K_S', 'Q4_K_XL', 'Q4_0', 'Q5_K_M', 'IQ4_XS', 'Q5_K_S', 'Q6_K', 'Q3_K_M', 'Q8_0', 'MXFP4', 'F16', 'BF16'];
 // Adaptive quantization: when a model is downloaded, if this PC has graphics-memory headroom we pick
@@ -47,7 +64,7 @@ async function hfFetchRes(url, tries = 4) {
   for (let i = 0; i < tries; i++) {
     if (i) await sleep(Math.min(8000, 700 * 2 ** (i - 1)) + Math.random() * 400);
     try {
-      const res = await fetch(url, { headers: hfHeaders(), signal: AbortSignal.timeout(30000) });
+      const res = await hfHttp(url);
       if (RETRY_STATUS.has(res.status) && i < tries - 1) { last = new Error(`Hugging Face returned HTTP ${res.status}.`); continue; }
       return res;
     } catch (e) { last = e; if (!isNetError(e) || i === tries - 1) break; }
