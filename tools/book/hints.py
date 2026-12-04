@@ -417,7 +417,7 @@ def lists_html(found, chapter_ref, h='h2'):
 
 def back_section(mark, found, chapter_ref, pc):
     """For the packages: a back-matter section (on screen and on paper), placed with the other back sections."""
-    body = ('<p class="pe-fb-lede">Every workpaper and tool this book points to, in two separate lists, with the chapters and '
+    body = ('<p class="pe-fb-lede">The main workpapers and tools this book points to, in two separate lists, with the chapters and '
             'pages that mention each one. All of them are free at %s, with no account, and what you type stays on your device.</p>') % SITE_SHORT
     body += lists_html(found, chapter_ref)
     return ('<section class="pe-fb pe-fb-back pe-back pe-fb-wt no-bubble no-cheer no-dive" data-no-bubble id="wp-tools" style="--pc:%s">%s'

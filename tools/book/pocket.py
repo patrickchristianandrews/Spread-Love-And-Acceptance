@@ -105,13 +105,13 @@ def sections(p):
 # ---------- the words around the situations ----------
 SEC_INTRO = {
     'plans': 'A plan does more than fix a time. For a lot of people it’s a map of the day, already walked through in their head, and when it changes at short notice the map has to be redrawn on the spot. These pages are about what that costs, and about the friendly plans that were never really meant to happen at all. An economist would say the plan already spent some of the day’s budget; changing it spends more.',
-    'energy': 'Noise, crowds, hunger and a long week all draw on the same supply. When it runs low, people leave early, or put their headphones in, or snap at a small question. These pages follow a battery running down, and what helps before it hits empty. Neurobiology’s phrase for it is that your state sets the volume, and holistic practice, which has modest support, starts there, with the body.',
+    'energy': 'Noise, crowds, hunger and a long week all draw on the same supply. When it runs low, people leave early, or put their headphones in, or snap at a small question. These pages follow a battery running down, and what helps before it hits empty. Neurobiology’s phrase for it is that your state sets the volume, so start with the body: food, rest and a quieter spot.',
     'talk': 'The same words can carry a plain meaning and a hidden one. Some people say exactly what they mean and hear exactly what’s said. Others hint, soften and tease, and expect the hidden meaning to be picked up. Both are systems. Either can be learned. Or you can just ask. Psychology’s short answer is that intent isn’t impact.',
-    'social': 'Small talk, white lies and “How are you?” can look pointless from outside. Each one does a quiet job, like showing goodwill or sparing a feeling. These pages set out those jobs plainly, along with what it costs to keep up appearances all day. The art of debating would add: say the other person’s strongest point first.',
+    'social': 'Small talk, white lies and “How are you?” can look pointless from outside. Each one does a quiet job, like showing goodwill or sparing a feeling. These pages set out those jobs plainly, along with what it costs to keep up appearances all day. The art of debating would add: separate the claim from the person.',
     'work': 'Deadlines, meetings and feedback come with unwritten rules, and people bring different ones into the same room. These pages are about asking for things in writing, starting late, agreeing in the meeting and disagreeing by the elevators, and wrapping criticism in praise. Business and politics agree that every job needs an owner and every group a fair way to decide.',
     'family': 'Close to home, a reaction lands harder, because it comes from someone who matters. Going quiet, asking again, giving advice nobody asked for. Each has a logic, and each has another side. Finance has a picture for it: a repair adds to a reserve of goodwill.',
     'feelings': 'Big feelings can come out as a meltdown, a shutdown, a blank face or a fight about a mug. None of these is chosen in the moment. These pages are about what’s going on inside, and what helps afterward. Music explains a lot of it, because tone and tempo carry more than words, and a shared laugh can reset a heavy room (the research on laughter is modest).',
-    'routines': 'Sameness and deep interests are ways of saving energy and finding joy. From outside they can look rigid, or one-sided. These pages show the logic, and a way to meet in the middle. Behavioral science calls these habits that save effort; the setting matters too, and aromatherapy’s modest point is that a familiar scent or a quieter room can help some people settle.',
+    'routines': 'Sameness and deep interests are ways of saving energy and finding joy. From outside they can look rigid, or one-sided. These pages show the logic, and a way to meet in the middle. Behavioral science calls these habits that save effort, and the setting matters too: a familiar place or a quieter room can help some people settle.',
     'rulebooks': 'A lot of friction comes from people following different rulebooks, each sure theirs is normal. What “seven o’clock” means. How loud a family dinner gets. How plainly feedback is given. Whether a period in a text is annoyed. All of it learned in a particular place, family or generation. Philosophy’s habit helps here: separate the fact from the guess.',
 }
 
@@ -228,16 +228,16 @@ def copyright_html(p, S):
     s = '<section class="ps-copy pe-only"><div class="ps-copy-in">'
     s += ('<p><em>%s: %s</em>. Part of the %s series.<br>By %s. Independently published.</p>') % (
         esc(p['title']), esc(p['sub']), esc(S.SERIES_TITLE), S.B.AUTHOR)
-    s += '<p>Text and pictures © 2026 %s. First print edition, %s. Printed on demand.</p>' % (S.B.AUTHOR, S.B.UPDATED)
+    s += '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s. Printed on demand.</p>' % (S.B.AUTHOR, S.B.UPDATED)
     # listing26 (owner): the pocket guide is free to download, with a code to its place on the download page
-    s += ('<div class="ps-copy-dl">%s<p><strong>Free to download.</strong> This guide is free to download as a PDF or ebook, with no account, at '
+    s += ('<div class="ps-copy-dl">%s<p><strong>Free to download.</strong> This guide is free to download as a PDF or ebook (the site asks for an email address once) at '
           '<span class="ps-addr">%s</span>. Scan the code to go straight to it. Every situation in it, and more than seventy in all, is also free at '
           'spreadloveandacceptance.com/the-logic-behind-it. The print book is optional.</p></div>') % (S.qr('/book/download.html#pocket'), S.DL_ADDR)
-    s += ('<p>You may copy pages of this guide for personal use and for non-commercial teaching, with credit to “%s, spreadloveandacceptance.com.”</p>') % esc(p['title'])
+    s += ('<p>You may copy pages of this guide for personal use and for non-commercial teaching, with credit to “%s, spreadloveandacceptance.com.” All other rights reserved.</p>') % esc(p['title'])
     s += '<p><strong>Not therapy.</strong> This guide is general education about people and relationships. It is not a diagnosis or a treatment, and it can’t know your situation. No page labels anyone.</p>'
     s += ('<p><strong>The examples are made up.</strong> The situations in this guide are drawn from common patterns, and nobody in them is a real person; '
           'any likeness is coincidence. None of them is a testimonial.</p>')
-    s += '<p>The research the pages lean on is listed briefly at the back, and in full at spreadloveandacceptance.com/research.</p>'
+    s += '<p>The research the pages lean on is listed briefly at the back, and in full at spreadloveandacceptance.com/go/read.</p>'
     s += '<p>Set in Lora, Fraunces and IBM Plex Mono.</p></div></section>'
     return s
 
@@ -362,7 +362,7 @@ def notes_html(secs, S, nums, epub=False):
             esc(S.smart(r.get('authors', ''))), esc(str(r.get('year_label') or r.get('year') or 'n.d.')), esc(S.smart(t)), where))
     return ('<section class="pk-back pk-notes" id="notes">%s<h1>Research notes</h1><p class="pk-lede">The %d studies and essays these pages lean on, briefly, with the '
             'situations that use them. Each one was looked up and checked. The full list, with what each study found and how strong the finding is, is free at '
-            'spreadloveandacceptance.com/research.</p><ul class="pe-refs ps-refs pk-refs">%s</ul></section>') % ('' if epub else S.mark('notes'), len(rows), ''.join(rows))
+            'spreadloveandacceptance.com/go/read.</p><ul class="pe-refs ps-refs pk-refs">%s</ul></section>') % ('' if epub else S.mark('notes'), len(rows), ''.join(rows))
 
 
 def series_html(p, S):

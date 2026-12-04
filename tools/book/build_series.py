@@ -329,7 +329,7 @@ def s_end(e, book, here, where, remember=None):
     deep = B.href(e[0], True)
     # book31: the code for the expanded chapter sits in the margin beside this line
     # owner: the end of every chapter points to the home page only, never to an online version of the chapter
-    s += '<div class="ps-deeper"><p><strong>Learn more about the program</strong> <a href="%s/">spreadloveandacceptance.com</a></p></div>' % SITE
+    s += '<div class="ps-deeper"><p><strong>Learn more about the program</strong> at <a href="%s/">spreadloveandacceptance.com</a></p></div>' % SITE
     s += '</aside>'
     return s
 
@@ -545,18 +545,18 @@ def copyright_page(book, workbook=False, bw=False):
         B.AUTHOR, B.UPDATED, ', with a black-and-white interior' if bw else '')
     if workbook:
         # listing26 (owner): the workbook is free to download, with a code to its place on the download page
-        s += ('<div class="ps-copy-dl">%s<p><strong>Free to download.</strong> This workbook is free to download and print, with no account, at '
+        s += ('<div class="ps-copy-dl">%s<p><strong>Free to download.</strong> This workbook is free to download and print (the site asks for an email address once) at '
               '<span class="ps-addr">%s</span>. Scan the code to go straight to it. Every workpaper can also be filled out on screen at '
               'spreadloveandacceptance.com/workpapers. The print edition is optional.</p></div>') % (qr('/book/download.html#workbook'), DL_ADDR)
     else:
         # listing26 (owner): the four books are never described as free
         s += '<p>%s</p>' % AMAZON_LINE
-    s += ('<p>You may copy pages of %s for personal use and for non-commercial teaching, with credit to “%s, spreadloveandacceptance.com.”</p>') % (what, esc(SERIES_TITLE))
-    s += '<p><strong>Not therapy.</strong> This book is general education about people and relationships. It is not a diagnosis or a treatment, and it can’t know your situation.</p>'
+    s += ('<p>You may copy pages of %s for personal use and for non-commercial teaching, with credit to “%s, spreadloveandacceptance.com.” All other rights reserved.</p>') % (what, esc(SERIES_TITLE))
+    s += '<p><strong>Not therapy.</strong> This book is general education about people and relationships. It is not a diagnosis or a treatment, and it can’t know your situation. The author and publisher are not responsible for any loss or harm from the use of this book.</p>'
     s += '<p><strong>The examples are made up.</strong> %s None of them is a testimonial.</p>' % esc(MADE_UP)
     if not workbook:
         s += ('<p>The research the chapters mention is listed briefly at the back. The full list, with what each study found and links, is at '
-              '<a href="%s/research.html">spreadloveandacceptance.com/research</a>.</p>') % SITE
+              '<a href="%s/research.html">spreadloveandacceptance.com/go/read</a>.</p>') % SITE
     s += '<p>Set in Lora, Fraunces and IBM Plex Mono.</p></div></section>'
     return s
 
@@ -641,7 +641,7 @@ def about_page(book, namer):
         num, lab = chapter_label(slug, book)
         tail = B.short_address(B.href(slug)).split('/book/', 1)[-1]
         rows += '<tr><td>%s</td><td>%s</td></tr>' % (esc(lab), esc(B.SHORT[slug]))
-    s += ('<table class="ps-about-t"><thead><tr><th scope="col">Here</th><th scope="col">About</th></tr></thead>'
+    s += ('<table class="ps-about-t"><thead><tr><th scope="col">Chapter</th><th scope="col">What it’s about</th></tr></thead>'
           '<tbody>%s</tbody></table>') % rows
     # books-final9: one plain sentence per book (no semicolon list)
     others = ' '.join('%s, <em>%s</em>, is %s.' % ('Book %d' % b['n'], esc(b['title']), esc(ab['others'][str(b['n'])]))
@@ -649,11 +649,11 @@ def about_page(book, namer):
     # a real example of a reference to another book: its first chapter and the page it starts on
     eb = next(b for b in books() if b['n'] == (2 if book['n'] != 2 else 1))
     epage = namer.other_page(eb['chapters'][0])
-    example = 'Book %d, Chapter 1%s' % (eb['n'], (' (page %s)' % epage) if epage else '')
+    example = 'Book %d, Chapter 1%s' % (eb['n'], (', page %s' % epage) if epage else '')
     s += '<p>%s %s %s.</p>' % (ab['series_lead'], others, ab['refs'].replace('{example}', example))
     s += '<p class="ps-about-h">Five big ideas</p><p class="ps-about-small">%s</p><ul class="ps-about-ideas">%s</ul>' % (
         ab['ideas_lead'], ''.join('<li><strong>%s.</strong> %s</li>' % (esc(t), d) for t, d in ab['ideas']))
-    s += '<p class="ps-about-small">%s %s</p></section>' % (ab['program'], esc(MADE_UP))
+    s += '<p class="ps-about-small">%s %s</p></section>' % (ab['program'] if book['n'] == 4 else ab.get('program_other', ab['program']), esc(MADE_UP))
     return s
 
 
@@ -734,7 +734,7 @@ def series_items():
 def logic_free_page(book, epub=False):
     """logicbook14: one short page near the end of each book: the free situations online, and the pocket guide"""
     n = len(POCKET['items'])
-    words = ('<p class="pe-back-lede">Most of the “Two ways to read this” boxes in this book hold a situation from a free page on the website. It has more than seventy everyday '
+    words = ('<p class="pe-back-lede">The “Two ways to read this” boxes in this book use the same six-part lens as a free page on the website. It has more than seventy everyday '
              'reactions that can look odd or over the top from outside, each laid out in the same six parts, with the other person’s side and one small step.</p>'
              '<p>You can type what happened in your own words and see the closest situations, pick another picture when the first doesn’t click, and build a card of '
              'your own. It is free, with no account, and what you type stays on your device.</p>'
@@ -778,7 +778,7 @@ def ideas_map(book, chs, epub=False, pocket_sections=None):
             return '<span class="ps-ideas-ch">In: %s</span>' % esc(', '.join(xs))
         return '<span class="ps-ideas-ch">%s %s</span>' % ('Chapters' if len(xs) > 1 else 'Chapter', esc(', '.join(xs)))
     cards = ''.join('<div class="ps-ideas-f"><b>%s</b>%s%s</div>' % (esc(f['name']), esc(f['idea'][0].upper() + f['idea'][1:]) + '.', at(where_f.get(f['key'], [])))
-                    for f in IDEAS['fields'])
+                    for f in IDEAS['fields'] if not (pocket_sections and f['key'] == 'AR'))   # review fix: no aromatherapy card in the pocket guide
     roots = ''.join('<li><b>%s</b> %s%s</li>' % (esc(r['name']), esc(r['line']), (' <span class="ps-ideas-ch">%s</span>' % esc(', '.join(where_r[r['key']]))) if where_r.get(r['key']) else '')
                     for r in IDEAS['roots'])
     lede = ('Many fields of study turn up in %s, from music to economics, and underneath them the same seven roots keep showing through. Learn a root once and you '
@@ -787,7 +787,7 @@ def ideas_map(book, chs, epub=False, pocket_sections=None):
         lede = 'Many fields of study turn up in this guide, from music to economics, and the same seven roots run underneath them.'
     note = 'Holistic therapies, laughter and aromatherapy appear only in their plain, everyday parts. The research on them is modest or still growing.'
     if pocket_sections:
-        note = 'Holistic therapies, laughter and aromatherapy appear only in their plain, everyday parts. The research on them is modest.'
+        note = 'Holistic therapies and laughter appear only in their plain, everyday parts. The research on them is modest.'
     body = ('<p class="pe-back-lede">%s</p><div class="ps-ideas-map"><div class="ps-ideas-roots"><p class="ps-ideas-rk">The seven roots</p><ul>%s</ul></div>%s</div>'
             '<p class="ps-ideas-note">%s</p>') % (esc(lede), roots, cards, esc(note))
     if epub:
@@ -857,7 +857,7 @@ def alltools_pages(book, kind='book', epub=False):
             ERRORS.append('All the free tools: %s (%s) has no /go/ page in tools/go/map.json' % (r['name'], r['href']))
             continue
         groups.setdefault(MC.cat_of(g), []).append((r, g))
-    lede = ('Every tool and worksheet on the website, free, with no account, on seven pages. ' +
+    lede = ('The main tools and worksheets on the website, free, with no account, on seven pages. ' +
             ('Tap a name to open it.' if epub else 'Scan a page’s code with your phone’s camera, or type its address, then pick the tool by name.') +
             ' What you type stays on your device.')
     col, tint = book['color'], book['tint']
@@ -866,8 +866,16 @@ def alltools_pages(book, kind='book', epub=False):
         items = groups.get(cid, [])
         url = '/go/' + cid
         lis = ''
+        # review fix: workpapers in number order within a page (WP-02 before WP-03)
+        slots = [n for n, (r, g) in enumerate(items) if str(r.get('wp', '')).startswith('WP-')]
+        wps = sorted((items[n] for n in slots), key=lambda x: x[0]['wp'])
+        items = list(items)
+        for n, it in zip(slots, wps):
+            items[n] = it
         for r, g in items:
-            nm = ('<i>%s</i> ' % esc(r['wp']) if r.get('wp') else '') + esc(r['name'])
+            # review fix: only real codes (WP-02, PROG-01) get a label; "Chart" and "Suite" read as part of the name
+            lab = r.get('wp') if r.get('wp') and r.get('wp') not in ('Chart', 'Suite') else ''
+            nm = ('<i>%s</i> ' % esc(lab) if lab else '') + esc(r['name'])
             if epub:
                 nm = '<a href="%s%s">%s</a>' % (SITE, esc(g), nm)
             lis += '<li><b>%s</b><span class="ps-gc-d">%s</span></li>' % (nm, esc(lines.get(r['id'], '')))
@@ -893,9 +901,9 @@ def series_page(book):
     s += '</ol>'
     # listing26 (owner): the books that are free to download, with one code to the download page
     s += ('<div class="ps-copy-dl ps-series-free">%s<p><strong>Free to download:</strong> <em>%s</em> (the pocket guide), <em>%s</em> (the workbook), '
-          'four books for children with Tidbit and Sugarfoot, and <em>%s</em>, a coloring book for grown-ups. Scan the code, or go to '
+          'the four Frequency Buddies books for children with Tidbit and Sugarfoot, and <em>%s</em>, a coloring book for grown-ups. Scan the code, or go to '
           '<span class="ps-addr">%s</span>.</p></div>') % (
-        qr('/book/download.html'), esc(POCKET['title']), esc(CFG['workbook']['title'].split(':')[0]), FREE_ADULT, DL_ADDR)
+        qr('/book/download.html'), esc(POCKET['title']), esc(CFG['workbook']['title']), FREE_ADULT, DL_ADDR)
     s += '</section>'
     return s
 

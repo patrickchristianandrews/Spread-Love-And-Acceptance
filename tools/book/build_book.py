@@ -43,7 +43,7 @@ from series_text import in_open_paren, words_follow  # noqa: E402  (proof16: "(C
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BOOK = os.path.join(ROOT, 'book')
 SITE = 'https://spreadloveandacceptance.com'
-UPDATED = 'October 2026'
+UPDATED = 'December 2026'
 AUTHOR = 'Patrick Christian Andrews'   # owner, Nov 17 2026: the full name inside the books; Dec 2026: and on every cover
 # the book's name: ONE value, series_title in tools/book/series.json (print12), used here and by build_series.py
 SERIES_TITLE = series_site.config()['series_title']
@@ -1268,13 +1268,13 @@ GLOSS_EXTRA = [
     ('monotropism', 'Monotropism', 'A theory of autistic attention: attention gathers deeply on a few things at a time, rather than spreading thinly across many. Switching away can take real effort.', r'monotrop\w*'),
     ('window-of-tolerance', 'Window of tolerance', 'The range in which you can feel strong feelings and still think and talk. Above it you are flooded or revved up; below it you shut down. A phrase from the psychiatrist Dan Siegel.', r'window of tolerance'),
     ('psychological-safety', 'Psychological safety', 'A shared sense in a group or team that you can speak up, ask a question or admit a mistake without being punished or embarrassed (Amy Edmondson).', r'psychological safety'),
-    ('groupthink', 'Groupthink', 'When a close group wants agreement so much that doubts go unsaid and a poor decision goes ahead. Irving Janis named it in 1972.', r'groupthink'),
+    ('groupthink', 'Groupthink', 'When a close group wants agreement so much that doubts go unsaid and a poor decision goes ahead. Irving Janis developed the idea in 1972.', r'groupthink'),
     ('prolonged-grief', 'Prolonged grief', 'Grief that stays intense and gets in the way of daily life for a long time after a death (6 to 12 months or more, depending on the guideline).', r'prolonged grief'),
     ('wave-code', 'Wave Code', 'Four letters from the style quiz in How you connect, one for each of four preferences about how you take in and send words. Each letter shows where you lean on a slider today: a shorthand for preferences, not a personality type.', r'Wave Code'),
     ('stress-tank', 'Stress tank', 'How much stress you are already carrying, from How much are you carrying?, scored from 0 (empty) to 1 (full). Under 0.30 is light, 0.30 to 0.59 medium, 0.60 and up high. A fuller tank means less room to take more on. (Your battery is the other side of it: energy left.)', r'stress tank|tank'),
     ('ladder', 'The ladder', 'Three everyday states: calm and connected, revved up, running on empty. My weather today calls them clear, gusty and fogged in. A best guess about your state, not a measurement.', r'ladder'),
     ('ledger', 'Ledger', 'A notebook where you write down what happened, so you can look at it calmly later. The book works the same way: see what is really going on, without blame, then change one small thing.', r'ledger'),
-    ('setup-score', 'Setup score', 'The one number from Is the setup working for everyone?: balance, ownership and stress added up with weights (0.40, 0.35 and 0.25, chosen by hand, not worked out from data), from 0 to 1. 0.70 and up is working well, 0.40 to 0.69 needs a look, under 0.40 needs a rethink, together. It judges the setup, never a person.', r'setup score'),
+    ('setup-score', 'Setup score', 'The one number from Fair split check (Is the setup working?): balance, ownership and stress added up with weights (0.40, 0.35 and 0.25, chosen by hand, not worked out from data), from 0 to 1. 0.70 and up is working well, 0.40 to 0.69 needs a look, under 0.40 needs a rethink, together. It judges the setup, never a person.', r'setup score'),
     ('backstop', 'Backstop', 'The second name on a job: someone who notices if it slipped and checks in kindly. Not a supervisor. A job counts as owned once it has an owner; the backstop is a good habit on top.', r'backstops?'),
     ('second-arrow', 'Second arrow', 'The extra pain we add on top of a hard moment, such as being angry at ourselves for being sad. The first arrow is the event; the second is what we tell ourselves about it (a Buddhist image).', r'second arrow'),
     ('mental-load', 'Mental load', 'The noticing, planning and remembering behind running a shared life: knowing the shoes are too small, booking the appointment, keeping the list. It is real work, even though nobody sees it.', r'mental load'),
@@ -1723,7 +1723,7 @@ DOWNLOAD_TMPL = '''<body data-no-offer data-no-learnplay data-no-pillars data-no
 </ul></section>
 <section class="bk-dl-more" id="dl-app" aria-labelledby="dl-app-h"><h2 id="dl-app-h">The free app</h2>
 <p>Put the whole site on your phone’s home screen, books included, so it opens like an app. It’s free. <a href="/install.html">Get the app</a></p></section>
-<p>Prefer to read online? <a href="/book/">The book’s home</a> has every chapter, free, with no email.</p>
+<p>Want a look first? <a href="/book/">The book’s home</a> has Chapter 1 of each book and a preview of every chapter.</p>
 <p class="last-updated no-bubble">Last updated: {UPDATED}</p>
 </main>
 <script src="/assets/js/book-download.js" defer></script>

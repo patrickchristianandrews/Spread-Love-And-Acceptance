@@ -278,7 +278,7 @@ def download_html():
                      '<h3>%s</h3><p class="bk-dl-book-line">%s</p><p class="bk-dl-book-links">'
                      '<a class="bk-dl-file" href="/book/print/%s" data-dl="sample-%s" data-name="a sample of Book %d, %s" download="%s">'
                      '<span class="bk-dl-v">Download a free sample: Chapter 1 (PDF)</span><span class="bk-dl-m">%d pages · %.1f MB</span></a> '
-                     '<a class="bk-dl-read" href="/book/%s.html">Read it online</a></p></div></li>') % (
+                     '<a class="bk-dl-read" href="/book/%s.html">See what’s inside</a></p></div></li>') % (
             book_anchor(b), b['color'], cover_img(b['id'], '').replace('class="bk-sb-cover"', 'class="bk-dl-book-cover"'), b['n'], chap_label(b),
             esc(b['title']), esc(b['line']), esc(sm['file']), esc(b['id']), b['n'], esc(b['title']), _save_name(b['title'] + ' Sample', b['n']),
             sm['pages'], sm['bytes'] / 1048576, b['chapters'][0]))
@@ -313,7 +313,7 @@ def download_html():
                 esc(_file(pk['id'], m)), esc(pk['id']), _save_name(pk['title']), _meta(m)))
     out = ['%s\n%s' % (DL_START, DL_CSS),
            '<section class="bk-dl-four" aria-labelledby="bk-dl-four-h"><h2 id="bk-dl-four-h">The books</h2>'
-           '<p>Try any of the four books first: Chapter 1 of each is free to download as a sample, with the opening pages. The expanded chapters are on this website to read.</p>'
+           '<p>Try any of the four books first: Chapter 1 of each is free to download as a sample, with the opening pages. The full books are on Amazon.</p>'
            '<ul class="bk-dl-books no-bubble" data-no-bubble>%s</ul></section>' % '\n'.join(rows)]
     if free:
         out.append('<section class="bk-dl-free" aria-labelledby="bk-dl-free-h"><h2 id="bk-dl-free-h">The workbook and the pocket guide</h2>'

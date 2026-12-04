@@ -238,7 +238,7 @@ def find_it_fast(ctx):
                 esc(g['title']), ''.join(rows)))
     tail = ['Each thing to try is marked as a workpaper (a page you fill in) or a tool (a helper you use on the site). All are free on the website, with nothing to sign up for; each chapter’s end has a code you can scan for them.']
     if skipped:
-        tail.insert(0, 'This copy holds only part of the book, so this map lists the problems it covers. The whole book’s map has %d more, and every chapter is free to read at spreadloveandacceptance.com/book.' % skipped)
+        tail.insert(0, 'This copy holds only part of the book, so this map lists the problems it covers. The whole book’s map has %d more. The series and other great books can be found on Amazon.' % skipped)
     tail.append('Looking for a word rather than a problem? The index at the back lists the main ideas.')
     out.append('<p class="pe-fb-small">%s</p>' % ' '.join(tail))
     return ''.join(out)

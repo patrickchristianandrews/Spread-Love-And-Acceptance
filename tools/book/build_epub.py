@@ -867,7 +867,7 @@ def opf(book, items, spine, modified, ident):
     md.append('<meta refines="#author" property="file-as">%s</meta>' % xesc(B.AUTHOR))
     md.append('<dc:language>en-US</dc:language>')
     # voice18 (owner): the Kindle "Publisher" field is left blank, so the EPUBs carry no publisher or imprint either
-    md.append('<dc:rights>Text and pictures © 2026 %s. Every chapter is also free to read at spreadloveandacceptance.com.</dc:rights>' % xesc(B.AUTHOR))
+    md.append('<dc:rights>Copyright © 2026 %s. All rights reserved.</dc:rights>' % xesc(B.AUTHOR))
     md.append('<dc:description>%s</dc:description>' % xesc(book.get('blurb', book['line'])))
     md.append('<dc:subject>Self-help</dc:subject><dc:subject>Relationships</dc:subject>')
     md.append('<dc:source>%s%s</dc:source>' % (SITE, book.get('source', '/book/')))
@@ -1153,8 +1153,8 @@ def build_boxset(built, images):
     cp = ('<section class="ps-copy" epub:type="copyright-page"><h1 class="ps-copy-h">Copyright and notes</h1>'
           '<p><em>%s</em>. %s, in one ebook.<br/>By %s. Independently published.</p>'
           '<p>Text and pictures © 2026 %s. First ebook edition, %s.</p>'
-          '<p><strong>Free online, always.</strong> Every chapter of the series is free to read at spreadloveandacceptance.com/book, and every situation in '
-          '<em>%s</em> at spreadloveandacceptance.com/the-logic-behind-it, with no account and no paid version. The print books and ebooks are optional.</p>'
+          '<p><strong>More on the website.</strong> Every situation in <em>%s</em>, and more, is at spreadloveandacceptance.com/the-logic-behind-it, '
+          'and every workpaper and tool the books mention is on the website too. The series and other great books can be found on Amazon.</p>'
           '<p><strong>Not therapy.</strong> These books are general education about people and relationships. They are not a diagnosis or a treatment, and they can’t know your situation.</p>'
           '<p><strong>The examples are made up.</strong> The people in these books’ examples are made up; any likeness to real people is coincidence. None of them is a testimonial.</p>'
           '<p>Each book that follows keeps its own title page and copyright page.</p></section>') % (

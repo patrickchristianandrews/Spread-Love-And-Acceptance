@@ -892,11 +892,11 @@ def ld_for(path, title, desc, url, kw, modified, published, body, image):
     else:
         graph.append(dict(common, **{'@type': 'WebPage'}))
     if path in ('book/index.html', 'book/download.html'):
-        book = {'@type': 'Book', '@id': BOOK_ID, 'name': BOOK_NAME, 'alternateName': BOOK_NAME + ': a free self-help book on knowing yourself, sharing the load and understanding people',
+        book = {'@type': 'Book', '@id': BOOK_ID, 'name': BOOK_NAME, 'alternateName': BOOK_NAME + ': a self-help series on knowing yourself, sharing the load and understanding people',
                 'description': BOOK_DESC, 'url': SITE + '/book/', 'author': AUTHOR, 'publisher': publisher, 'inLanguage': 'en-US',
-                'bookFormat': 'https://schema.org/EBook', 'isAccessibleForFree': True, 'image': OG_IMAGE, 'genre': ['Self-help', 'Psychology', 'Relationships'],
-                # the free PDFs: the four books (book/download.html asks for an email address before a book downloads)
-                'workExample': [{'@type': 'Book', 'name': 'Book %d: %s (PDF)' % (n, t), 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'application/pdf',
+                'bookFormat': 'https://schema.org/EBook', 'isAccessibleForFree': False, 'image': OG_IMAGE, 'genre': ['Self-help', 'Psychology', 'Relationships'],
+                # the free sample PDFs: Chapter 1 of each of the four books (the books themselves are sold on Amazon)
+                'workExample': [{'@type': 'Book', 'name': 'Book %d: %s (free sample, Chapter 1, PDF)' % (n, t), 'bookFormat': 'https://schema.org/EBook', 'encodingFormat': 'application/pdf',
                                  'url': SITE + '/book/download.html#book-%d' % n, 'inLanguage': 'en-US', 'isAccessibleForFree': True}
                                 for n, t in ((1, 'Know Yourself Kindly'), (2, 'Heal and Steady'), (3, 'Understanding Each Other'), (4, 'Share the Load'))]}
         if path == 'book/index.html':
