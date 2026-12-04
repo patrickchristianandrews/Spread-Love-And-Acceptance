@@ -112,7 +112,7 @@ Ms. Park went on putting stickers on the spines.
 After a while the bell rang. Wren went to wash her face. The hall was full of kids and noise, and it was just a hall. She was not fixed, not by a long shot. But the radios had been turned down, and she could finally hear what she was going to have to do.
 
 ::: try
-When the static comes, name the feeling and ask what it wants. "Grumble wants to be heard" is a start.
+When the Static comes, name the feeling and ask what it wants. "Grumble wants to be heard" is a start.
 Your thoughts when you're upset are guesses, even when they feel like facts. Pick one and ask: Did they say that, or did I?
 Try swapping "You always..." for "When you did this, I felt that, and I'd like this." The first is a verdict. The second is something a person can answer.
 :::

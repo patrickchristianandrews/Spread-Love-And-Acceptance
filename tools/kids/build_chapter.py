@@ -144,7 +144,6 @@ def ill_phone(P):
     P.rect(173, 50, 84, 140, '#ffffff', r=6)
     for (y, wd, x) in ((60, 56, 178), (82, 44, 202), (104, 60, 178), (126, 30, 218), (148, 52, 178)):
         P.rect(x, y, wd, 14, '#cfcfcf', r=7)
-    txt(P, 215, 158, 'k', 13, w=800) if False else None
     A.static_cloud(P, 'grumble', 330, 80, 2.8)
     A.static_cloud(P, 'mumble', 95, 100, 1.6, 'shy', fizz=False)
     A.pup_side(P, 'sugarfoot', 330, 208, 1.4, 'lie', 'calm') if False else None
@@ -234,8 +233,8 @@ def ill_call(P):
     P.rect(190, 150, 30, 56, '#e0e0e0', r=6)
     P.rect(195, 156, 20, 40, '#ffffff', r=3)
     P.raw('<path d="M240 166 q8 -8 12 -2 M248 150 q14 -14 22 -4" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round"/>')
-    P.rect(240, 44, 48, 40, '#fff', r=10); txt(P, 264, 72, 'k', 26, w=800)
-    P.rect(300, 34, 82, 38, '#fff', r=10); txt(P, 341, 59, 'worried k', 15, w=700)
+    P.rect(222, 44, 70, 40, '#fff', r=10); txt(P, 257, 71, 'fine.', 20, w=800)
+    P.rect(302, 34, 106, 38, '#fff', r=10); txt(P, 355, 58, 'worried fine', 14, w=700)
     P.rect(60, 70, 44, 36, '#fff', r=10); A.heart(P, 82, 80, 0.38)
     A.pup_side(P, 'sugarfoot', 140, 207, 1.6, 'sit', 'happy')
     P.rect(40, 200, 360, 10, '#ddd', r=3)
@@ -293,7 +292,7 @@ ALT = {
     'moon': 'The Moon over a bed, with Tidbit tucked in asleep and a rain sound machine',
     'stairs': 'A staircase with Sugarfoot stretched out on the bottom step, eyes closed, and a mug of tea',
     'cards': 'A fan of index cards with the four Static clouds drawn on them',
-    'call': 'A phone on a step with a k, a worried k and a heart, and Sugarfoot standing beside it',
+    'call': 'A phone on a step with the words fine and worried fine and a heart, and Sugarfoot standing beside it',
     'storm': 'A thundercloud holding four friendly Static clouds, with a tiny paper house below',
     'star': 'A crooked star, a rain sound machine, a barometer and Tidbit, wide awake and smiling',
     'ladder': 'Three rungs of a ladder: calm and connected, revved up and running on empty, each with a pup',
@@ -323,7 +322,7 @@ def chat_html(lines):
 
 
 def rules_html(lines):
-    return '<div class="rules"><p class="rules-h">The seven rules</p><ol>%s</ol></div>' % ''.join('<li>%s</li>' % inline(x) for x in lines)
+    return '<div class="rules"><p class="rules-h">The %s rules</p><ol>%s</ol></div>' % (['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][len(lines)], ''.join('<li>%s</li>' % inline(x) for x in lines))
 
 
 def try_html(lines):
@@ -457,12 +456,12 @@ def back_html():
          '<div class="box"><h3>Three things for an apology</h3><ol><li>Say sorry.</li><li>Say exactly what you did, in plain words.</li><li>Ask what would help. Then give it room.</li></ol></div>'
          '<div class="box"><h3>A pause with a name and a time</h3><p>“I need twenty minutes. I’ll come back at eight.” Without the time, a pause can feel like a door slamming.</p></div>'
          '<div class="box"><h3>Sentences from this book</h3><ul>'
-         '<li>“I need a minute.”</li><li>“Fine, or need a minute?”</li><li>“I’m mad, and it’s not about you.”</li>'
+         '<li>“I need a minute.”</li><li>“Fine, or need a minute?”</li><li>“I’m mad, and it’s not you.”</li>'
          '<li>“Did you mean it like that?”</li><li>“Do you want room, or do you want me close?”</li><li>“Can I be the model person?”</li></ul></div></section>']
     s.append('<section class="back rt"><h2>For grown-ups</h2>'
              '<p>This story follows one eleven-year-old through a crowded few months: a room that stops being hers, a group chat that goes wrong, a project that goes sideways, and a sentence she wishes she could take back. Each chapter ends with a short box of things to try.</p>'
              '<p>The ideas underneath come from the free site at %s. The ladder (calm and connected, revved up, running on empty) is a simple way to notice where the body is. A message has only half its meaning in the words. A job has the doing and the noticing. A pause needs a time to come back. An apology is three things, and the other person sets the pace. Theo and Wren are wired differently, and each one has to learn the other’s language. Neither is wrong.</p>'
-             '<p>Some questions to talk about together: Where was each character on the ladder in the group chat chapter? What did “k” mean to Imani, and what did it mean to Wren? Which job on your own list is invisible?</p></section>' % C.SITE)
+             '<p>Some questions to talk about together: Where was each character on the ladder in the group chat chapter? What did “fine” mean to Imani, and what did it mean to Wren? Which job on your own list is invisible?</p></section>' % C.SITE)
     s.append('<section class="back"><h2>About this book</h2>%s</section>' % ''.join('<p>%s</p>' % C.esc(p) for p in BOOK['about_paras']))
     return '\n'.join(s)
 

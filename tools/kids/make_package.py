@@ -166,7 +166,7 @@ def md_title(t):
     row('Subtitle', t['sub'])
     row('Series', 'The Frequency Buddies Books, number %d (use "Add to series" so all four show together)' % t['n'], 'the same series, the same number')
     row('Edition number', '1')
-    row('Author', 'Patrick Christian Andrews (as on the title page; the covers show no name)', 'Patrick Christian Andrews')
+    row('Author', 'Patrick Christian Andrews (as on the title page and the front cover)', 'Patrick Christian Andrews')
     row('Publisher / imprint', 'Nothing to type: with a free KDP ISBN, KDP shows "Independently published"', 'Leave blank')
     row('Contributors', 'None', 'None')
     row('Publishing rights', '"I own the copyright and I hold the necessary publishing rights."')

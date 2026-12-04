@@ -11,7 +11,7 @@ She put both hands over her face.
 
 She tried lying still. She tried counting, which didn't work. She tried the breath, in four, out six, and managed three rounds before her thoughts got loud again. After a while she gave up, slid out of bed, and padded into the hall in her socks.
 
-There was a strip of yellow light under the stairs.
+There was a strip of yellow light at the bottom of the stairs.
 
 Grandpa Lou was sitting on the third step from the bottom in his bread-loaf slippers and a bathrobe that had once been blue, with a mug of something steaming, and Sugarfoot stretched out across the step below like a furry draft stopper. He looked up as she came down. He didn't seem surprised.
 
@@ -53,7 +53,7 @@ Wren stared at him. It was nearly word for word what she'd thought on the first 
 
 Wren thought about this. "But what if it is on purpose? What if he doesn't want to talk to me ever again?"
 
-"Then you would live with that, and you would still have apologized. But I don't think so." He took a sip. "Here's how you can tell the difference between a kid taking a break and a person freezing you out. A break has a way back. Somebody says what's happening ('I need some time,' or just a face that closes up) and comes back, sooner or later, when they're ready. Freezing someone out is different. It goes on and on and nobody says why or when it's going to end, and the point of it is to make you feel bad for as long as possible."
+"Then you would live with that, and you would still have apologized. But I don't think so." He took a sip. "Here's how you can tell the difference between a kid taking a break and a person freezing you out. A break has a way back. Somebody says what's happening, like 'I need some time,' and comes back, sooner or later, when they're ready. Freezing someone out is different. It goes on and on and nobody says why or when it's going to end, and the point of it is to make you feel bad for as long as possible."
 
 "Theo doesn't do that."
 
@@ -65,7 +65,7 @@ Wren plucked at her sleeve. "You said that like you know."
 
 "What did Ray do?"
 
-"Went quiet. For a week." He shook his head. "I didn't say sorry for four days. Do you know why? I was embarrassed. And I thought if I said sorry too soon, he'd laugh. And I thought if I said it too late, it wouldn't count. So I waited, and the waiting got harder, and I started telling myself he was being silly to be mad. A great trick, by the way. I recommend nobody try it."
+"Went quiet. For five days." He shook his head. "I didn't say sorry for four days. Do you know why? I was embarrassed. And I thought if I said sorry too soon, he'd laugh. And I thought if I said it too late, it wouldn't count. So I waited, and the waiting got harder, and I started telling myself he was being silly to be mad. A great trick, by the way. I recommend nobody try it."
 
 "What happened?"
 

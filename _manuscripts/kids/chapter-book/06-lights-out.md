@@ -15,7 +15,7 @@ At 8:00, she was supposed to put her phone in the hall drawer.
 
 She didn't.
 
-She told herself it was just to check the time. She told herself she'd be quick. She got into bed, pulled the blanket up, tilted the screen so the light stayed in the cave of her knees, and opened the chat.
+She told herself it was just to check the time. She told herself she'd be quick. She got into bed, pulled the blanket up, tilted the screen so the light stayed in the cave of her knees, and opened the chat. She had unmuted it on the bus home.
 
 It had come back to life all afternoon.
 

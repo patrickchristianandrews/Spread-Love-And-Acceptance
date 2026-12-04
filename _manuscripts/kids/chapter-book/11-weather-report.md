@@ -49,7 +49,7 @@ They had all learned a lot in ten weeks.
 
 The ladder on the fridge was crowded with magnets now, and nobody's was always on green. Dad's was often orange on Mondays. Mom's, since the permission slip, spent more time on green than it had in years. Grandpa Lou's lived mostly on a rung of its own, which he'd drawn in himself with a pencil: *CHEERFULLY CONFUSED.* Theo's moved around, but he moved it himself, and he told people why. Wren's magnet had been on gray twice and orange five times since October, but she had put it there each time without being asked. That was the difference. She noticed, and she said.
 
-The group chat had a pinned message now, at the top, with all seven rules, and a drawing underneath of Tidbit and Sugarfoot sharing one heart. Imani had drawn it, and she had gotten Sugarfoot's ears exactly right.
+The group chat had a pinned message now, at the top, with all eight rules, and a drawing underneath of Tidbit and Sugarfoot sharing one heart. Imani had drawn it, and she had gotten Sugarfoot's ears exactly right.
 
 Mateo had invited everybody to the roller rink, and Josie had invited everybody to the same roller rink on the same day, and neither of them had checked with the other, which Imani said was the most Four Corners thing that had ever happened.
 
@@ -63,7 +63,7 @@ There was no rain sound. No tiny creak of Theo's bed. No small breaths. She lay 
 
 She picked up her phone. It was 8:12, which meant technically it was already in the wrong place. She took it to the hall drawer and put it in. Then she climbed the stairs in the dark and stood outside the closed door of Theo's room.
 
-*Rough day,* she had typed to the group chat earlier. *Not about you. Need an hour.* And Imani had written back: *k (worried k, but also fine k). want cobbler after?* And Wren had laughed so hard she'd had to sit down on the stairs.
+*Rough day,* she had typed to the group chat earlier. *Not about you. Need an hour.* And Imani had written back: *ok (worried fine, but also fine fine). want cobbler after?* And Wren had laughed so hard she'd had to sit down on the stairs.
 
 She raised her hand to Theo's door. Then she knocked. Three times. And waited.
 

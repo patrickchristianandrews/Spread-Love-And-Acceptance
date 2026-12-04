@@ -222,7 +222,6 @@ def _old_description(item, d, kind='book'):
         h += ('<p>Each chapter has everyday scenes (all made up), words you could use and one small thing to try this week. Three friendly characters, Professor Puddles, '
               'Tidbit and Sugarfoot, drop in with hints, and keep to the lighter pages.</p>')
         h += '<p><b>Part of a series.</b> %s is a series of books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p>' % esc(SERIES)
-        h += '<p>Each chapter holds the core of the idea. An expanded version of every chapter, with the research, more examples and more to try, is free to read online.</p>'
     if kind == 'pocket':
         h += '<p><i>This guide is general education, not therapy or a diagnosis.</i></p>'
     elif kind == 'boxset':
@@ -277,10 +276,10 @@ def kindle_net(price, mb):
     return 0.35 * price, 35
 
 
-SELECT_NO = ('**No.** Select needs the ebook to be exclusive to Amazon in digital form, and every chapter is free on your website and in free PDFs. Pros you give up: '
+SELECT_NO = ('**No.** Select needs the ebook to be exclusive to Amazon in digital form, and Chapter 1 of each book is free in full on your website, which is more than the sample Select allows. Pros you give up: '
              'Kindle Unlimited page reads, 5 free-promotion days or Countdown Deals per 90 days. Cons you avoid: 90-day auto-renewing exclusivity, and having to take '
-             'the free online book down.')
-DRM_NO = ('**No DRM.** The same chapters are free online, so DRM protects nothing and only gets in readers\' way. KDP\'s help page on DRM (kdp.amazon.com/help/topic/GDDXGH9VR22ACM8U, '
+             'Chapter 1 down from the website.')
+DRM_NO = ('**No DRM.** Chapter 1 and the tools are free online, and DRM only gets in readers\' way. KDP\'s help page on DRM (kdp.amazon.com/help/topic/GDDXGH9VR22ACM8U, '
           'checked October 2026 via search) now says you can change the setting at any time, and that a book without DRM lets verified buyers download an EPUB and PDF copy (from January 20, 2026). [OWNER]')
 
 
@@ -319,13 +318,13 @@ def main():
               'Copy each field into KDP as it stands. Anything marked **[OWNER]** is yours to decide or confirm. Page counts, spine widths and costs are the real ones from the built files.\n')
     pk = MADE.get(POCKET['id'], {})
     md.append('''## Read this first
-- **Amazon only.** The books are sold on Amazon (KDP) and nowhere else: no shop on the website, no other print service, no discount codes. Expanded distribution stays off. Everything stays free to read online.
+- **Amazon only.** The books are sold on Amazon (KDP) and nowhere else: no shop on the website, no other print service, no discount codes. Expanded distribution stays off. Chapter 1 of each book stays free to read online.
 - **Free KDP ISBNs (decided).** Every paperback uses a free KDP ISBN: on the Paperback Content screen choose **"Get a free KDP ISBN"**. KDP prints it in the barcode on the back cover, so the copyright pages carry no ISBN line. A free KDP ISBN can only be used for that book in that format on KDP and can't be moved to another publisher, and KDP shows the imprint as **"Independently published"** (the title and copyright pages already say so). The Kindle editions and the box set need no ISBN: leave the Kindle ISBN blank, and Amazon gives each one an ASIN.
 - **Prices (the owner's rule).** Every paperback under 100 pages is a short edition at **$9.99**; every longer one is **$14.99**. The build applies the rule to the final page count, so the prices below follow it: the books at $14.99, and the short editions (the pocket guide and both workbook editions) at $9.99.
 - **The short editions are listed together**, after the books: the pocket guide, then the two workbook editions. Each keeps its own name.
 - **The workbook: publish one of two editions.** The color edition and a black-and-white interior with the same color cover are both built, both at $9.99, and listed side by side; the black-and-white one is **recommended** because it earns more per copy. At $9.99 the color edition can't use expanded distribution, so it is Amazon only. See "Which workbook edition?". [OWNER]
 - **Order a proof copy of every paperback before you publish.** Check the color, the margins, the QR codes (scan each one) and the spine.
-- **Free online and on Amazon.** KDP accepts content that is free on the web when the copyright owner publishes it, and may ask you to show that you own it. Keep an email from your site's domain ready. Because every chapter is free online, **do not enrol any Kindle edition in KDP Select**, the pocket guide and the box set included (see "Kindle extras").
+- **Free online and on Amazon.** KDP accepts content that is free on the web when the copyright owner publishes it, and may ask you to show that you own it. Keep an email from your site's domain ready. Because Chapter 1 of each book is free online in full, **do not enroll any Kindle edition in KDP Select**, the pocket guide and the box set included (see "Kindle extras").
 - **The Kindle editions have their own files.** KDP takes EPUB, DOCX or KPF for ebooks; the PDFs here are for print. Upload **book/print/epub/<book>.epub** as the Kindle manuscript (EPUB 3, reflowable: the same chapters as the paperback, no page numbers, live links instead of QR codes; checked with EPUBCheck) and **book/print/cover-<book>-front.jpg** as the Kindle cover. Open each EPUB in Amazon's free Kindle Previewer before you publish. [OWNER]
 - **The workbook is print only.** Its forms are made to be written in, and every one is already free to print or fill in on the website, so a Kindle edition would only repeat links (and KDP can turn away ebooks that are mostly links or freely available content). Each Kindle book already links every workpaper to its free form. The workbook has no Kindle row to fill in.
 - **The pocket guide** (*%s*, %d pages, 5 × 8 in) is a paperback and a Kindle ebook.
@@ -385,7 +384,7 @@ def main():
         else:
             row('Series', '', 'Leave it out of the numbered series, or add it unnumbered if KDP offers that for a box set [OWNER: check the series page in KDP]')
         row('Edition number', '1', '1')
-        row('Author', 'Patrick Christian Andrews (as on the title page; the covers show no name)', 'Patrick Christian Andrews')
+        row('Author', 'Patrick Christian Andrews (as on the title page and the front cover)', 'Patrick Christian Andrews')
         row('Publisher', 'Nothing to type: with a free KDP ISBN, KDP shows "Independently published"', 'Leave blank (decided)')
         row('Imprint', '"Independently published" (set by KDP with the free KDP ISBN; the title and copyright pages say the same)', 'Leave blank')
         row('Contributors', 'None. [OWNER]', 'None')
@@ -513,7 +512,7 @@ def main():
     md.append('''- **Module 1, the series banner:** the six front covers side by side, with one line under each ("Start with yourself", "For the heavy days", "Between people", "The work nobody sees", "Every form, all in one", "The logic behind a reaction").
 - **Module 2, what a chapter looks like:** three panels: a short made-up scene, "Words you could use", and a "Two ways to read this" box, each as a cropped page image.
 - **Module 3, meet the three friends:** Professor Puddles, Tidbit and Sugarfoot, with one gentle hint each.
-- **Module 4, free online:** "The expanded version of every chapter is free online, with no account." (Words only; KDP doesn't allow web addresses in A+ content.)
+- **Module 4, the free tools:** "Every workpaper and tool the books mention is free on the website, with no account." (Words only; KDP doesn't allow web addresses in A+ content.)
 - **Module 5, the workbook and the pocket guide:** a filled-in example sheet beside a blank one, and one page of the pocket guide.
 Keep every image free of prices, review quotes and claims like "bestseller". [OWNER]
 ''')
@@ -573,7 +572,7 @@ TAGLINES = {
     'workbook': ['Every form, all in one place.', 'Room to write, and spare copies for the weeks ahead.', 'Fill it out on your own or together.', 'The same forms are free online; this one is for your shelf.'],
     POCKET['id']: ['Why did they react like that?', 'Thirty-eight everyday reactions, and the logic behind each one.', 'Both sides of the story, on a single page.', 'Small enough for a pocket. Kind enough to hand over.'],
     'workbook-bw': ['Every form, all in one place.', 'Room to write, and spare copies for the weeks ahead.', 'Fill it out on your own or together.', 'The same forms are free online; this one is for your shelf.'],
-    BOXSET['id']: ['The whole series in one Kindle edition.', 'Four books and a pocket guide.', 'Know yourself, steady yourself, understand each other, share the load.', 'Every chapter is also free to read online.'],
+    BOXSET['id']: ['The whole series in one Kindle edition.', 'Four books and a pocket guide.', 'Know yourself, steady yourself, understand each other, share the load.', 'Every workpaper and tool it mentions is free on the website.'],
 }
 
 if __name__ == '__main__':

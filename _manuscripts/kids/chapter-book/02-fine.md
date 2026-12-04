@@ -33,12 +33,12 @@ Her thumbs went fast.
 
 ::: chat
 Wren: fine.
-Imani: k
+Imani: fine.
 :::
 
-*K.*
+*Fine.*
 
-One letter. It sat there by itself, small and gray and cold. Imani had typed "weird how??" with two question marks, and then, when Wren finally said something, all she wrote back was *k*.
+One word. It sat there by itself, small and gray and cold. Imani had typed "weird how??" with two question marks, and then, when Wren finally said something, all she wrote back was *fine*.
 
 Wren turned the phone face down on the sink. Her heart was banging. She brushed her teeth so hard her gums stung.
 

@@ -21,7 +21,7 @@ Theo set down his spoon. He sat very still for several seconds, and she could se
 
 "Yes. Four-thirty to five. Then I feed the dogs at 5:30. Then I will be ready at 5:35."
 
-"Five thirty-five," said Wren. It was nine hours and thirty-five minutes away. It felt like nine years. "Okay. I'll be there. Thank you for telling me a time."
+"Five thirty-five," said Wren. It was more than eleven hours away. It felt like eleven years. "Okay. I'll be there. Thank you for telling me a time."
 
 Theo looked at her for the first time. His eyes were serious, a little wary. "You said thank you for the time," he said.
 

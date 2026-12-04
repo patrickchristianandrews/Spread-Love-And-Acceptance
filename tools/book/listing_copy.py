@@ -19,11 +19,9 @@ House rules: American English, no dashes as punctuation, no semicolons.
 # ------------------------------------------------------------------ what every book in the adult series shares
 SERIES_DIFFERENT = [
     'Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.',
-    'Quickly, then slowly. Each chapter looks at one moment fast, from the surface down to its roots, then slows down and takes each layer in turn.',
     'It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.',
     'Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill in.',
     'Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.',
-    'More to read online. Each chapter has a code that opens an expanded version, with the research, more examples and more to try.',
     'Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.',
 ]
 
@@ -41,7 +39,7 @@ SERIES = {
                    'Personality and temperament as sliders, not boxes',
                    'Minds that work differently: ADHD, autism, sensory and learning differences, and meeting in the middle',
                    'Who you are becoming: one small goal and a kind monthly look at yourself',
-                   'A closing spread of every free tool and workpaper, with a code for each'],
+                   'A closing spread of every free tool and workpaper, grouped by website page, with a code for each page'],
         'different': ['It separates three things people often mix up: your history, your wiring and your current weather, because each one needs a different kind of care.'],
         'cats': ['Books › Self-Help › Personal Transformation', 'Books › Self-Help › Emotions', 'Books › Health, Fitness & Dieting › Psychology & Counseling › Personality'],
         'alt': ['Books › Self-Help › Self-Esteem', 'Books › Health, Fitness & Dieting › Mental Health › Neuropsychology', 'Books › Self-Help › Happiness'],
@@ -57,7 +55,7 @@ SERIES = {
         ],
         'inside': ['Stress, the ladder from calm to flooded, and rest that helps', 'Anger: what it is for, and what helps in the hot minutes', 'Worry, low mood and trauma, and what helps',
                    'Grief in waves, and the losses nobody sees', 'Repair, the six parts of an apology, and what forgiveness does and does not mean',
-                   'Habits and change, one small step at a time', 'Values, meaning and a good life', 'A closing spread of every free tool and workpaper, with a code for each'],
+                   'Habits and change, one small step at a time', 'Values, meaning and a good life', 'A closing spread of every free tool and workpaper, grouped by website page, with a code for each page'],
         'different': ['It gives you two kinds of help for every hard feeling: a short step you can use while you are upset, and the bigger picture for when you are calm again.',
                       'It treats grief broadly: a death, a breakup, a move, a friendship that faded, or a future that did not happen.'],
         'cats': ['Books › Self-Help › Stress Management', 'Books › Self-Help › Anger Management', 'Books › Self-Help › Death & Grief › Grief & Bereavement'],
@@ -74,7 +72,7 @@ SERIES = {
         ],
         'inside': ['Why we fall out of tune, and how to get back', 'How communication works: meaning, tone, listening and repair', 'How we see each other: perception, shortcuts and the stories we tell',
                    'Attachment, trust and belonging', 'Closeness and love in many forms', 'Groups, influence and disagreeing kindly', 'Helping others well, without burning out',
-                   'A closing spread of every free tool and workpaper, with a code for each'],
+                   'A closing spread of every free tool and workpaper, grouped by website page, with a code for each page'],
         'different': ['It explains both sides of a misunderstanding, so neither person has to be wrong for things to get better.',
                       'It works for every kind of relationship: couples, parents and kids, siblings, friends, roommates, coworkers and teams.'],
         'cats': ['Books › Self-Help › Communication & Social Skills', 'Books › Parenting & Relationships › Marriage & Adult Relationships', 'Books › Self-Help › Relationships › Interpersonal Relations'],
@@ -91,12 +89,12 @@ SERIES = {
         ],
         'inside': ['The mental load, made visible: the noticing, planning and remembering', 'Is the split working? A simple setup score you fill in together', 'Full stress tanks, and seven angles on the same moment',
                    'Two kinds of fair, and letting words land', 'The monthly look-back', 'How the numbers work, in plain arithmetic', 'An afterword that draws the series together',
-                   'A closing spread of every free tool and workpaper, with a code for each'],
+                   'A closing spread of every free tool and workpaper, grouped by website page, with a code for each page'],
         'different': ['It counts the thinking work, the noticing, planning and remembering, alongside the chores themselves.',
                       'The setup score is filled in from both people’s own notes, so nobody has to win an argument about who does more.',
                       'It works for couples, families, roommates, co-parents and teams.'],
-        'cats': ['Books › Parenting & Relationships › Marriage & Adult Relationships', 'Books › Parenting & Relationships › Family Relationships', 'Books › Self-Help › Time Management'],
-        'alt': ['Books › Self-Help › Relationships', 'Books › Business & Money › Management & Leadership › Teams', 'Books › Parenting & Relationships › Parenting › Parenting Skills'],
+        'cats': ['Books › Parenting & Relationships › Marriage & Adult Relationships', 'Books › Parenting & Relationships › Family Relationships', 'Books › Parenting & Relationships › Parenting › Parenting Skills'],
+        'alt': ['Books › Self-Help › Relationships', 'Books › Business & Money › Management & Leadership › Teams', 'Books › Self-Help › Time Management'],
         'kw': ['mental labor and invisible chores in marriage', 'dividing household chores equally as a couple', 'chore chart for families and roommates',
                'household management for working parents', 'resentment over housework and burnout', 'equal partnership and domestic labor',
                'co parenting and family meeting planner'],
@@ -114,7 +112,7 @@ SERIES = {
         'alt': ['Books › Self-Help › Stress Management', 'Books › Parenting & Relationships › Family Relationships', 'Books › Self-Help › Personal Transformation'],
         'kw': ['relationship worksheets for couples', 'couples communication exercises and prompts', 'chore chart and family meeting planner',
                'adult self help workbook and journaling prompts', 'calm down plan and emotional check in journal', 'mental load tracker for household tasks',
-               'weekly check in log and printable worksheets'],
+               'weekly check in log and six week program planner'],
     },
     'pocket': {
         'hook': 'Why did they react like that? Most reactions that look odd, rude or over the top make sense once you can see the logic behind them.',
@@ -132,7 +130,7 @@ SERIES = {
         'alt': ['Books › Health, Fitness & Dieting › Mental Health › Neuropsychology', 'Books › Parenting & Relationships › Family Relationships', 'Books › Self-Help › Emotions'],
         'kw': ['understanding autistic adults and neurodiversity', 'unwritten social rules and hidden expectations', 'adhd and autism in relationships and friendship',
                'small talk white lies and hints explained', 'cross cultural communication differences', 'empathy and perspective taking for adults',
-               'why someone shuts down or goes quiet in a fight'],
+               'when someone shuts down or goes quiet in a fight'],
     },
     'boxset': {
         'hook': 'The whole series in one Kindle edition: four books and a pocket guide, for yourself and the people you share a life with.',
@@ -160,7 +158,7 @@ KIDS = {
             '<p>40 full-color pages, 8.5 x 8.5 inches. For ages 4 to 7, preschool through second grade, at home, at bedtime or in the classroom.</p>'
             '<p><b>Part of The Frequency Buddies Books.</b> Tidbit and Sugarfoot also star in a chapter book for ages 9 to 12 and two coloring books, and they drop in on a series of books for grown-ups, so a whole family can share the same calm words.</p>'),
         'kw': ['social emotional learning picture book preschool', 'calm down breathing for kids anger and worry', 'teamwork taking turns and asking for help',
-               'apologizing and making amends kindergarten', 'dog friends picture book ages 4 5 6 7', 'emotional regulation body signals children',
+               'apologizing and making amends kindergarten', 'puppy dog friends picture book ages 4 5 6 7', 'emotional regulation body signals children',
                'kindness friendship bedtime book for kids'],
     },
     'chapter-book': {
@@ -200,7 +198,7 @@ KIDS = {
             '<p><b>Part of The Frequency Buddies Books.</b></p>'),
         'kw': ['coloring book for toddlers and preschoolers', 'puppy dog coloring book kids ages 3 to 7', 'easy thick lines crayons kindergarten',
                'single sided coloring sheets no bleed through', 'hidden objects search activity for kids', 'cute animals best friends gift for girls boys',
-               'screen free quiet time activity preschool'],
+               'unplugged quiet time activity for preschool'],
     },
     'coloring-older': {
         'html': (
@@ -208,16 +206,16 @@ KIDS = {
             '<p>Visit a lighthouse, a treehouse, a rainy window, a night garden, a sleepy town, a carnival and a snow globe with Tidbit and Sugarfoot. Each scene is drawn in layers, with fine lines, mandalas, tangle patterns, decorative borders and tiny hidden hearts and paw prints to spot as you go.</p>'
             '<p>Made for kids who have outgrown simple coloring books and want something that takes time, focus and fine-tipped pens.</p>'
             '<p><b>What makes this book different</b></p><ul>'
-            '<li>A calm prompt on every page ties the picture to a breath, such as “Breathe in while the light turns. Breathe out as it passes.” It turns coloring into a simple, screen-free way to settle down.</li>'
+            '<li>A calm prompt on every page ties the picture to one small, calming step, such as “Breathe in while the light turns. Breathe out as it passes.” It turns coloring into a simple, screen-free way to settle down.</li>'
             '<li>Intricate areas sit beside open ones, so every page stays relaxing to finish.</li>'
             '<li>A blank page behind every picture, so markers do not soak through.</li>'
             '<li>A meet-the-friends page, a color-test page, a note before you begin and a certificate at the end.</li>'
-            '<li>A companion to <i>Turn Down the Static</i>, a chapter book for the same ages.</li>'
+            '<li>A companion to <i>Turn Down the Static</i>, a chapter book for ages 9 to 12.</li>'
             '</ul>'
             '<p>68 pages, 8.5 x 11 inches, black-and-white line art. For ages 8 to 12, grades 3 to 7.</p>'
             '<p><b>Part of The Frequency Buddies Books.</b></p>'),
         'kw': ['mindfulness coloring book for tweens', 'anxiety relief relaxation activity kids 8 to 12', 'mandalas and tangle doodle art for kids',
-               'dog and puppy coloring for older kids', 'hidden pictures search and seek activity', 'screen free stress relief gift for girls boys',
+               'dog and puppy coloring for older kids', 'hidden pictures search and seek activity', 'unplugged stress relief gift for girls and boys',
                'cozy lighthouse treehouse night garden art'],
     },
 }
@@ -230,7 +228,7 @@ ADULT = {
         '<p><b>What is inside</b></p>'
         '<ul>'
         '<li>%(mandala)d mandalas, each built from layered rings</li>'
-        '<li>%(botanical)d botanical pages: wreaths, ferns, wildflowers, a garden gate, herbs, a bouquet and lavender</li>'
+        '<li>%(botanical)d botanical pages: a wreath, ferns, wildflowers, a garden gate, herbs, a bouquet, a butterfly garden and lavender</li>'
         '<li>%(scene)d cozy scenes: a reading nook, a tea table, a kitchen shelf, a porch at dusk, a greenhouse, a stone bridge and more</li>'
         '<li>%(pattern)d pattern pages to fill with woven fields and tiles</li>'
         '<li>%(word)d calm word pages: Breathe, Enough, Soft, Begin again and Room for everyone</li>'
@@ -243,7 +241,7 @@ ADULT = {
         '<li>Two small pups hide in a few of the pictures, a quiet nod to the Spread Love &amp; Acceptance books.</li>'
         '</ul>'
         '<p>%(pages)d pages, 8.5 x 11 inches. A thoughtful gift for a friend, a parent or yourself. This book is a pastime. It is not therapy and not a diagnosis.</p>'),
-    'kw': ['stress relief and relaxation for women and men', 'mindfulness and relaxing art for adults', 'botanical flowers leaves and nature pages',
+    'kw': ['stress relief and relaxation for women and men', 'mindfulness and relaxing art for beginners', 'botanical flowers leaves and nature pages',
            'cozy cottage lighthouse tea and reading nook', 'single sided pages no bleed through markers', 'gel pens colored pencils intricate patterns',
            'gift for mom grandma friends retirement'],
 }

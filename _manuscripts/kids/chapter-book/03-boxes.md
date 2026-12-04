@@ -1,7 +1,7 @@
 # Boxes
 ill: boxes
 
-Grandpa Lou arrived on Saturday morning in the back of a rented truck, sitting on a kitchen chair.
+Grandpa Lou arrived on Saturday morning in the passenger seat of a rented truck, with three plants on his lap.
 
 "He's not supposed to ride like that," Dad muttered, as the truck pulled into the driveway. But Grandpa Lou climbed down with one hand on the tailgate and one raised in the air, like a king arriving at a very small kingdom, and called out, "Forecast for today! Bright, with a ninety percent chance of boxes!"
 
@@ -41,7 +41,7 @@ And then she noticed that she hadn't seen Theo in a while.
 
 She found him under the dining room table.
 
-He was sitting with his knees pulled up and his headphones clamped on over his ears, with the big noise-blocking kind that he wore on the bus. His eyes were shut. His lips were moving. Tidbit, who had slipped under there to find him, was lying across his feet and panting in a worried way.
+He was sitting with his knees pulled up and his headphones clamped on over his ears, the big noise-blocking kind that he wore on the bus. His eyes were shut. His lips were moving. Tidbit, who had slipped under there to find him, was lying across his feet and panting in a worried way.
 
 Wren crouched down and lifted the edge of the tablecloth.
 

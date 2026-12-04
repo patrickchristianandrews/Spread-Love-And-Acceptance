@@ -41,8 +41,8 @@ KEYWORDS = LC.ADULT['kw']   # listing26
 TAGS = ['Forty designs, no timer, no wrong colors.', 'A blank page behind every design.', 'Mandalas, gardens and quiet scenes.']
 CATS = [
     ('Crafts, Hobbies & Home > Crafts & Hobbies > Coloring Books for Grown-Ups', 'Arts & Photography > Drawing > Coloring Books for Grown-Ups'),
-    ('Crafts, Hobbies & Home > Crafts & Hobbies > Mandalas', 'Crafts, Hobbies & Home > Crafts & Hobbies > Coloring Books for Grown-Ups'),
-    ('Crafts, Hobbies & Home > Crafts & Hobbies > Flowers & Botanicals', 'Crafts, Hobbies & Home > Gardening & Landscape Design'),
+    ('Crafts, Hobbies & Home > Coloring Books for Grown-Ups > Mandalas & Patterns', 'Crafts, Hobbies & Home > Crafts & Hobbies > Coloring Books for Grown-Ups'),
+    ('Crafts, Hobbies & Home > Coloring Books for Grown-Ups > Flowers & Landscapes', 'Crafts, Hobbies & Home > Crafts & Hobbies > Coloring Books for Grown-Ups'),
 ]
 
 
@@ -145,7 +145,7 @@ def listing(info):
     a('| Publication date | Leave blank |')
     a('| Print options | Ink and paper: **Black and white, white paper**. Trim: **8.5 x 11 in (21.59 x 27.94 cm)**. Bleed: **No bleed**. Cover finish: **Matte** (calmer, less glare). |')
     a('| Page count | **%d** (KDP reads it from the file; even, as KDP prints in sheets) |' % pages)
-    a('| Spine width | **%.4f in** (%.2f mm) = %d pages x 0.002252 in. Spine text is allowed above 79 pages, so the title is printed on the spine (6 pt, white on teal; no author name, as on the front). |' % (sp, sp * 25.4, pages))
+    a('| Spine width | **%.4f in** (%.2f mm) = %d pages x 0.002252 in. Spine text is allowed above 79 pages, so the title is printed on the spine (6 pt, white on teal; no author name; the spine is too narrow). |' % (sp, sp * 25.4, pages))
     a('| Manuscript file (upload this) | `%s-interior.pdf` (page size 8.5 x 11.0 in, no bleed) |' % PFX)
     a('| Cover file (upload this, "I have a print-ready PDF cover") | `%s-cover-wrap.pdf` (full wrap %.4f x 11.25 in: 0.125 in bleed on all four sides, back, %.4f in spine, front; the 2 x 1.2 in barcode area at the bottom right of the back is left clear) |' % (PFX, W, sp))
     a('| Front cover picture | `%s-cover-front.jpg` |' % PFX)

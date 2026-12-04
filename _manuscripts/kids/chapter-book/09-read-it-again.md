@@ -23,11 +23,11 @@ There was a pause, the awkward kind. Wren could hear a television somewhere on I
 
 Wren took a breath. This was number two.
 
-"Because of the K."
+"Because of the 'fine.'"
 
 "The what?"
 
-"Your 'k.' That Monday, when I said my grandpa was moving in. I told you something really hard, and you wrote 'k.' Just one letter. It felt like..." She searched for the word. "Like closing a door."
+"Your 'fine.' That Monday, when I said my grandpa was moving in. I told you something really hard, and you wrote 'fine.' Just one word. It felt like..." She searched for the word. "Like closing a door."
 
 There was a long silence on the line.
 
@@ -35,17 +35,17 @@ There was a long silence on the line.
 
 "No?"
 
-"I was at the bus stop. It was pouring. My hood was up and my hands were wet, and I was typing with one thumb and holding my backpack in the other arm, and the bus was coming." She was talking fast. "I'd just read your message and I thought, *oh no, she's sad, I should talk to her.* But I couldn't because the bus was there, and I wanted to say 'okay, I'm here, we'll talk later.' And all I had time for was a k."
+"I was at the bus stop. It was pouring. My hood was up and my hands were wet, and I was typing with one thumb and holding my backpack in the other arm, and the bus was coming." She was talking fast. "I'd just read your message and I thought, *oh no, she's sad, I should talk to her.* But I couldn't because the bus was there, and I wanted to say 'okay, I'm here, we'll talk later.' And all I had time for was 'fine.'"
 
 Wren stared at the dog. "That's... not what it looked like at all."
 
-"I know that now. I never thought about how it would look." Imani sounded stunned. "It wasn't even a short k. It was a *worried* k."
+"I know that now. I never thought about how it would look." Imani sounded stunned. "It wasn't even a cold fine. It was a *worried* fine."
 
-"A worried k," said Wren, and the first laugh she'd had all week came out.
+"A worried fine," said Wren, and the first laugh she'd had all week came out.
 
 "I should have sent more. I could have said 'I'm worried about you.' I knew I'd be thinking it, but you couldn't see that."
 
-"No, it's not your fault. I read it in a mean voice. I heard it as cold. If somebody had asked me, 'Wren, how do you hear a one-letter message?' I would have said it sounded like a slap."
+"No, it's not your fault. I read it in a mean voice. I heard it as cold. If somebody had asked me, 'Wren, how do you hear a one-word message?' I would have said it sounded like a slap."
 
 "Because you were upset."
 
@@ -65,9 +65,9 @@ Wren sat with that for a moment. It was a very simple idea, and it had not cross
 
 "I'll say it next time. 'I'm not okay and I don't want to talk about it yet.'"
 
-"And I'll write back a real sentence," said Imani. "Not a k. I promise. Or if I'm in a hurry, I'll write 'k, worried, will talk later.'"
+"And I'll write back a real sentence," said Imani. "Not just 'fine.' I promise. Or if I'm in a hurry, I'll write 'here, worried, will talk later.'"
 
-Wren laughed again, harder this time, with the cold air on her teeth. "A worried k. I'm going to put that on a shirt."
+Wren laughed again, harder this time, with the cold air on her teeth. "A worried fine. I'm going to put that on a shirt."
 
 ---
 
@@ -124,12 +124,13 @@ They did it right there, on the phone, with Wren writing on the back of her othe
 By the time they were done, the list was long and a little silly. It said:
 
 ::: rules
+If someone freezes up, say their name gently and wait.
 If a message could be read two ways, ask "did you mean it like that?"
 If it's long or hard, talk out loud. Don't type.
 "Fine" is allowed. After "fine," someone asks "fine, or need a minute?"
 "Not about you" is a real sentence. Use it.
 Nobody makes jokes about anybody's family. Family is not a bit.
-If you're nervous, say you're nervous. Worried jokes and worried k's are okay if you say they're worried.
+If you're nervous, say you're nervous. Worried jokes and worried fines are okay if you say they're worried.
 Ask before you assign.
 :::
 
@@ -141,7 +142,7 @@ Wren read it back aloud. It sounded absurd and true.
 
 When they hung up, Wren sat for a minute on the steps in the dark. Sugarfoot, who had listened to the whole thing with her head on her paws, looked up at her with an expression of mild approval.
 
-"Yes, I know," Wren told her. "A worried k."
+"Yes, I know," Wren told her. "A worried fine."
 
 Sugarfoot thumped her tail twice on the step. Then she stood up, shook herself, and padded back into the warm house.
 

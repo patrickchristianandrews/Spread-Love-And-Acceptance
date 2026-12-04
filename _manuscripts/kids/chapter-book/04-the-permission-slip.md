@@ -43,7 +43,7 @@ At that moment, Tidbit, who had been investigating the open pantry, backed out w
 
 "Oh," said Dad.
 
-Theo, who had been sitting very still at the table with his toast cut into four equal triangles, said calmly: "The dog gets fed at 5:30. Mom feeds her at 5:30. This week Mom wasn't here at 5:30. The bag moved."
+Theo, who had been sitting very still at the table with his toast cut into four equal triangles, said calmly: "The dogs get fed at 5:30. Mom feeds them at 5:30. This week Mom wasn't here at 5:30. The bag moved."
 
 They both stared at him.
 
@@ -101,7 +101,7 @@ Wren looked at the list. She had never once thought of *remembering* as a job. I
 
 They all turned.
 
-"The Frequency Buddies had this problem," Theo said. He sat up straighter. "In the episode with the basket. Everybody thought somebody else was bringing the apples, so nobody did. Then Professor Puddles said, 'A job that belongs to everyone belongs to no one.' So they gave each friend one job."
+"The Frequency Buddies had this problem," Theo said. He sat up straighter. "In the episode with the picnic basket. Tidbit tried to carry everything by herself and couldn't. Then Professor Puddles said, 'A job that belongs to everyone belongs to no one.' So they gave each friend one job."
 
 "That's very wise," said Grandpa Lou. "Who's Professor Puddles?"
 
