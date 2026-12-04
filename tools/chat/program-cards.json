@@ -668,7 +668,7 @@
           "Building a life on my own"
         ],
         [
-          "I share a flat",
+          "I share an apartment",
           "My roommate and I need to split the chores"
         ],
         [
@@ -1571,7 +1571,7 @@
       "how": [
         "Say it as a need, not a score.",
         "Hand back the jobs you mind least first, not the ones you care about most.",
-        "Ask for a handover week before anything changes, and let some things be done differently.",
+        "Ask for a handoff week before anything changes, and let some things be done differently.",
         "Ask to be thanked if you need it. That’s a fair thing to want."
       ],
       "script": [
@@ -1706,13 +1706,13 @@
         "Coming home after time apart is a big change for everyone: the one who was away, and the one who kept things running. Feeling like a stranger, or feeling stepped on, is very common in the first weeks, and it doesn’t mean anyone is failing."
       ],
       "how": [
-        "Have a handover week: the one who held the fort shows how things run now, and the one coming back watches before changing anything.",
+        "Have a handoff week: the one who held the fort shows how things run now, and the one coming back watches before changing anything.",
         "Pick one or two jobs that are clearly the returning person’s, start to finish, so they have a real place, not leftover scraps.",
         "Try changes as “let’s test it for two weeks,” not “the right way.”",
         "Expect it to take weeks, not days. Check in once a week: what’s working, and what’s rubbing."
       ],
       "script": [
-        "I’m so glad you’re home. The systems I built kept us going, and when they change overnight I feel wiped out. Can we do a handover week before we change things?",
+        "I’m so glad you’re home. The systems I built kept us going, and when they change overnight I feel wiped out. Can we do a handoff week before we change things?",
         "I want to be useful here, and I don’t know where I fit yet. Which jobs could be mine, start to finish?"
       ],
       "scriptLabels": [
@@ -1786,7 +1786,7 @@
               "/coming-home.html#returning"
             ],
             [
-              "Handover week: a plan for both of you",
+              "Handoff week: a plan for both of you",
               "/coming-home.html#handover"
             ]
           ]
@@ -1799,7 +1799,7 @@
           "how": [
             "Say the resentment as a need, not a score. It shows how much you carried. It isn’t a flaw.",
             "Hand back the jobs you mind least first, not the ones you care about most.",
-            "Ask for a handover week: they watch before changing anything, and changes are a two-week test, not “the right way.”",
+            "Ask for a handoff week: they watch before changing anything, and changes are a two-week test, not “the right way.”",
             "Ask to be thanked if you need it. That’s a fair thing to want."
           ],
           "script": [
@@ -1816,7 +1816,7 @@
               "/coming-home.html#held-the-fort"
             ],
             [
-              "Handover week: a plan for both of you",
+              "Handoff week: a plan for both of you",
               "/coming-home.html#handover"
             ]
           ]
@@ -1859,14 +1859,14 @@
       "pat": "\\b(opposite|different|clashing|conflicting) (schedules?|shifts?|hours|rotas?)\\b|\\bnight ?shifts?\\b|\\b(i|he|she|they|we|my \\w+) (work|works|working) (nights|night shifts?|shifts|lates|earlies|evenings|weekends)\\b|\\bshift work\\w*\\b|\\bsleep\\w* (all day|during the day|in the day)\\b|\\b(working|work|works) from home\\b.{0,60}\\b(free|available|always around|do everything|does everything|house|chores|dog|errands|parcels)\\b|\\b(everyone|they|people|my family|my (partner|husband|wife)) (thinks?|assumes?) (i m|im|i am) (free|available|not working|not really working)\\b|\\bnever see each other\\b|\\bships (that pass|passing) in the night\\b",
       "keys": [],
       "what": [
-        "Different hours are hard on any home: you can love each other and still hardly overlap. What usually helps is planning around energy and handovers, rather than equal hours."
+        "Different hours are hard on any home: you can love each other and still hardly overlap. What usually helps is planning around energy and handoffs, rather than equal hours."
       ],
       "how": [
         "Count the sleep after a night shift as part of the shift. Daytime sleep is recovery, not free time.",
         "Share jobs by what each person can do in their awake, rested hours, not by equal hours.",
         "If one of you works from home, being home isn’t being free: agree your working hours, and what can and can’t be asked during them.",
         "Keep one fixed overlap a week, even 30 minutes, for something that isn’t logistics.",
-        "Use a shared list or note for handovers, so you don’t have to catch each other in person."
+        "Use a shared list or note for handoffs, so you don’t have to catch each other in person."
       ],
       "script": [
         "I know I’m asleep when the house needs doing, and I don’t want you carrying it all. Can we pick two jobs that fit my awake hours?",
@@ -1897,7 +1897,7 @@
           "how": [
             "Count their sleep as part of the shift, then share what’s left by awake hours, not equal hours.",
             "Ask for jobs that fit their awake hours, start to finish: the evening dog walk, the weekly grocery run, booking repairs.",
-            "Use a shared note for handovers, so nothing hangs on catching each other.",
+            "Use a shared note for handoffs, so nothing hangs on catching each other.",
             "Keep one fixed overlap a week for something that isn’t logistics."
           ],
           "script": [
@@ -1950,7 +1950,7 @@
         {
           "re": "\\b(i|i m|im|i am) (work|working) from home\\b|\\bworking from home (means|and|so)\\b|\\b(everyone|they|people|my family|he|she|my (husband|wife|partner)) (thinks?|assumes?|treats? me like) (i m|im|i am) (free|available|not working|not really working)\\b",
           "what": [
-            "Being home isn’t the same as being free. When you work from home, people can treat you as always available: the parcel, the dog, the plumber, the call from school. Each is small. Together they eat your working day, and the house slides onto you by default."
+            "Being home isn’t the same as being free. When you work from home, people can treat you as always available: the package, the dog, the plumber, the call from school. Each is small. Together they eat your working day, and the house slides onto you by default."
           ],
           "how": [
             "Set work hours and say them out loud, as you would in an office.",
@@ -2615,7 +2615,7 @@
           ],
           "script": [
             "I miss you and I’ve been feeling a bit left out. Could we find ten minutes this week?",
-            "I know life is full right now. No pressure to reply properly. I’d love a voice note when you can."
+            "I know life is full right now. No pressure to write a long reply. I’d love a voice note when you can."
           ],
           "scriptLabels": [
             "If you’re the one waiting",
@@ -5408,7 +5408,7 @@
       "kind": "intent",
       "first": true,
       "newTopic": true,
-      "name": "things that don’t come back at handover",
+      "name": "things that don’t come back at handoff",
       "pat": "\\b(sends?|sent|sending|brings?|brought|drops? (her|him|them) off|comes? back|came back|returns?|returned)\\b.{0,40}\\bwithout (his|her|their|the) (inhaler|medicine|medication|meds|glasses|homework|uniform|kit|charger|bag|shoes|coat|epipen|retainer|book)\\b|\\b(my |our )?ex (never|doesnt|always forgets?|forgets|keeps forgetting)\\b|\\b(never|always) (remembers?|forgets?)\\b.{0,30}\\b(for (our|my|the) (daughter|son|kid|kids|child|children))\\b",
       "notPat": "\\b(ex (husband|wife|partner|boyfriend|girlfriend)? ?(texts|messages|calls|harass\\w*))\\b",
       "keys": [],
@@ -5495,7 +5495,7 @@
       "name": "a teen on their phone on your weekend",
       "pat": "\\b(phone|screen|xbox|playstation|games?|gaming|room|bedroom)\\b.{0,40}\\b(whole|all|entire) (weekend|time|visit|day)\\b.{0,60}\\b(every (other|second) weekend|only (get|see|have) (him|her|them))\\b|\\b(only (get|see|have) (him|her|them)|every (other|second) weekend)\\b.{0,60}\\b(phone|screen|xbox|games?|gaming|in (his|her|their) room)\\b",
       "what": [
-        "When you only get them every other weekend, every hour on a phone can feel like time lost. Many teens want ordinary time at both homes: their phone, food, a lie-in, and you nearby. That still counts."
+        "When you only get them every other weekend, every hour on a phone can feel like time lost. Many teens want ordinary time at both homes: their phone, food, a chance to sleep in, and you nearby. That still counts."
       ],
       "how": [
         "Don’t fight the phone all weekend. Agree one or two phone-free times, like meals or a drive.",
@@ -6931,7 +6931,7 @@
         "Ask for specific help: “Could you take them to the park on Saturday morning?”"
       ],
       "script": [
-        "We’re both running on empty. Can we take turns on the early mornings, so each of us gets one lie-in this weekend?"
+        "We’re both running on empty. Can we take turns on the early mornings, so each of us gets to sleep in once this weekend?"
       ],
       "links": [
         [
@@ -7344,7 +7344,7 @@
         "Stay close to the kids in a way that doesn’t lean on them: a weekly call, a visit each term."
       ],
       "script": [
-        "It’s so quiet without them. I miss them. Shall we try something new together this weekend, just us?"
+        "It’s so quiet without them. I miss them. Want to try something new together this weekend, just us?"
       ],
       "links": [
         [
@@ -7480,7 +7480,7 @@
               "/book/understanding-1-feelings.html"
             ],
             [
-              "Grief has no timetable",
+              "Grief has no timeline",
               "/grief.html"
             ]
           ]
@@ -7823,7 +7823,7 @@
       ],
       "links": [
         [
-          "Roommates and housemates",
+          "Roommates",
           "/share-the-load.html#roommates"
         ],
         [
@@ -7873,7 +7873,7 @@
           "/library/conflict.html#fairness-rules"
         ],
         [
-          "Roommates and housemates",
+          "Roommates",
           "/share-the-load.html#roommates"
         ]
       ],
@@ -7903,7 +7903,7 @@
       "how": [
         "Give each job one owner for a set stretch, then rotate: weekly or monthly, whatever suits the house.",
         "Write the schedule where everyone sees it: the fridge, or pinned in the group chat.",
-        "Agree a clear handover when it rotates: who’s on trash from Monday.",
+        "Agree a clear handoff when it rotates: who’s on trash from Monday.",
         "Look at it in the weekly house meeting. If someone keeps missing a turn, talk about the job, not the person."
       ],
       "script": [
@@ -7914,7 +7914,7 @@
       ],
       "links": [
         [
-          "Roommates and housemates",
+          "Roommates",
           "/share-the-load.html#roommates"
         ],
         [
@@ -7964,7 +7964,7 @@
       ],
       "links": [
         [
-          "Roommates and housemates",
+          "Roommates",
           "/share-the-load.html#roommates"
         ],
         [
@@ -8018,7 +8018,7 @@
       ],
       "links": [
         [
-          "Roommates and housemates",
+          "Roommates",
           "/share-the-load.html#roommates"
         ],
         [
@@ -8859,13 +8859,13 @@
         "You can’t make someone stay in a talk when they’re flooded, but you can make coming back easy and certain. Asking “when will we come back to it?” instead of “stay and finish” is usually what gets the talk back."
       ],
       "how": [
-        "Ask for a time, not an answer: “Okay. When shall we pick this up?” A named time is your guarantee it isn’t being dropped.",
+        "Ask for a time, not an answer: “Okay. When can we pick this up?” A named time is your guarantee it isn’t being dropped.",
         "Let them go, and don’t follow. Following tells their body the danger isn’t over.",
         "Use the wait for yourself: write down the one thing you most want them to understand.",
         "Come back to one topic only, and let them speak first."
       ],
       "script": [
-        "Okay, take your break. When shall we pick this up? I want to hear you, and I want us to finish it."
+        "Okay, take your break. When can we pick this up? I want to hear you, and I want us to finish it."
       ],
       "plain": [
         "You can’t make them stay.",
@@ -9357,7 +9357,7 @@
         ]
       ],
       "script": [
-        "Shall we put on your old records and just sit for a bit?"
+        "Want to put on your old records and just sit for a bit?"
       ],
       "plain": [
         "This is a real loss.",
@@ -9415,7 +9415,7 @@
         ]
       ],
       "script": [
-        "Shall we put on your old records and just sit for a bit?"
+        "Want to put on your old records and just sit for a bit?"
       ],
       "plain": [
         "Play music they love.",
@@ -9769,7 +9769,7 @@
         "Good question. What you type here stays on this device and is never sent to us or anyone. But whoever runs a Wi-Fi network (or a work or school network) can usually see the names of sites a device visits, though not what you read or type on them."
       ],
       "how": [
-        "If that matters, use mobile data instead of the home Wi-Fi, or a device and network they don’t control.",
+        "If that matters, use cellular data instead of the home Wi-Fi, or a device and network they don’t control.",
         "A private (incognito) window keeps the visit out of your browser history on this device, but it doesn’t hide it from the network.",
         "You can erase what this site keeps on your device in one tap, and turn off “remember pages I visit.”"
       ],
@@ -9777,7 +9777,7 @@
       "plain": [
         "What you type stays on your device.",
         "The Wi-Fi owner may see the site name.",
-        "Use mobile data if that matters.",
+        "Use cellular data if that matters.",
         "You can erase what the site keeps."
       ],
       "links": [
@@ -9803,7 +9803,7 @@
       "how": [
         "“On this device” shows exactly what’s kept right now, and erases it in one tap.",
         "Your browser’s history can show which pages you opened. A private window, or clearing your history, keeps the visit off this device.",
-        "Whoever runs the Wi-Fi can usually see the names of sites a device visits, though not what you read or type. Mobile data avoids that."
+        "Whoever runs the Wi-Fi can usually see the names of sites a device visits, though not what you read or type. Cellular data avoids that."
       ],
       "links": [
         [
@@ -9952,7 +9952,7 @@
       "kind": "intent",
       "first": true,
       "newTopic": true,
-      "name": "shared supplies like loo roll",
+      "name": "shared supplies like toilet paper",
       "pat": "\\b(who should|who buys|who pays for|how do we split|splitting|sharing)\\b.{0,30}\\b(loo roll|toilet (roll|paper)|washing ?up liquid|dish (soap|liquid)|cleaning (stuff|supplies|products)|bin bags|milk|shared (stuff|supplies|food|things))\\b|\\b(loo roll|toilet roll|toilet paper|washing ?up liquid|shared supplies)\\b",
       "notPat": "",
       "keys": [],
@@ -9960,13 +9960,13 @@
         "Shared supplies are small, but they’re a classic source of quiet resentment: the same person always notices, buys and never gets paid back."
       ],
       "how": [
-        "Pick one of these and agree it together: a small kitty everyone tops up monthly, a schedule for who buys this month, or one owner who buys and everyone pays back by a set day.",
+        "Pick one of these and agree it together: a small kitty everyone adds to monthly, a schedule for who buys this month, or one owner who buys and everyone pays back by a set day.",
         "Keep a shared list (a note in the group chat) so whoever is at the store can see what’s low.",
         "Add the supplies to the Lemonade Stand’s Money tab, so the spend is visible and split fairly.",
         "Give “noticing what’s running low” an owner on the fridge list, so it isn’t always the same person by default."
       ],
       "script": [
-        "Can we sort out toilet paper and dish soap? I’d suggest a small kitty we all top up, or we take it in turns by month. Which works for you?"
+        "Can we sort out toilet paper and dish soap? I’d suggest a small kitty we all chip in to, or we take it in turns by month. Which works for you?"
       ],
       "plain": [
         "Agree a kitty, a schedule or one buyer.",
@@ -10128,7 +10128,7 @@
         "Plenty of people with ADHD do very well at work with a few supports that match how their attention works. It’s about the setup, not effort."
       ],
       "how": [
-        "Make the invisible visible: one task list you trust, deadlines in your calendar, and reminders for handovers.",
+        "Make the invisible visible: one task list you trust, deadlines in your calendar, and reminders for handoffs.",
         "Protect focus time: block it out, mute notifications, and batch messages.",
         "Ask for asks in writing after meetings (“Could you drop the actions in the chat?”).",
         "Share a short Wiring Card with your team or manager if you’re comfortable: how you work best, and what helps.",
@@ -10328,7 +10328,7 @@
         "I’m sorry. A rough stretch wears you both down, and small things start to land harder than they’re meant."
       ],
       "how": [
-        "First, look after the next hour: if you’re both still raw, take a proper break and agree when you’ll talk.",
+        "First, look after the next hour: if you’re both still raw, take a real break and agree when you’ll talk.",
         "When you’re calmer, have a short check-in: one thing that was hard this week, one thing you appreciated, one thing that would help.",
         "If the same argument keeps coming back, “One wants to talk now, one needs space” has a pause plan you can make together.",
         "Then something small and warm: a five-minute moment of turning toward each other, no big talk needed."
@@ -12283,7 +12283,7 @@
         "Yes, it’s common. After a loss, and a breakup is a real loss, feelings tend to come in waves: a hard hour, then an ordinary one. Over weeks, the hard waves usually come less often, and many people recover faster than they expected. As someone on the breakup page put it: “That’s a wave, not a slide.”"
       ],
       "how": [
-        "Keep three basics going: some sleep, a proper meal, and daylight every day.",
+        "Keep three basics going: some sleep, a real meal, and daylight every day.",
         "Once a day, take a one-minute reading of how you are. My weather today keeps it on this device, so you can see the waves get smaller.",
         "Tell one or two people what would help: company, a walk, or a message each evening."
       ],
@@ -12385,7 +12385,7 @@
       ],
       "links": [
         [
-          "Grief has no timetable",
+          "Grief has no timeline",
           "/grief.html#grief"
         ],
         [
@@ -12909,7 +12909,7 @@
         "I’m sorry. A breakup is a real loss, even when you wanted it. In the first days the job is small: get through each one. You don’t have to understand what happened yet, or be “over it.”"
       ],
       "how": [
-        "Keep three basics going: some sleep, a proper meal, and daylight every day.",
+        "Keep three basics going: some sleep, a real meal, and daylight every day.",
         "Tell one or two people what has happened, and what would help: company, a walk, or just a message each evening.",
         "Hold off on big decisions you don’t have to make this week.",
         "Go easy on late-night messages to your ex, alcohol, and scrolling their profiles. Muting is a kind choice for you, not a statement to them."
@@ -13332,8 +13332,8 @@
           "I’m lonely since the divorce"
         ],
         [
-          "The flat is quiet on Sundays",
-          "The flat is so quiet after they leave on Sunday"
+          "The apartment is quiet on Sundays",
+          "The apartment is so quiet after they leave on Sunday"
         ],
         [
           "What can we do this weekend that doesn’t cost much?"
@@ -13467,7 +13467,7 @@
       "notPat": "",
       "keys": [],
       "what": [
-        "That’s worth acting on as their lead. On most teams, the coordinating work (chasing, reminding, onboarding, keeping notes, smoothing handovers) lands on one or two people without anyone deciding it, and it rarely shows up in anyone’s goals."
+        "That’s worth acting on as their lead. On most teams, the coordinating work (chasing, reminding, onboarding, keeping notes, smoothing handoffs) lands on one or two people without anyone deciding it, and it rarely shows up in anyone’s goals."
       ],
       "how": [
         "Thank them for raising it, and ask them to list what they do that isn’t written down anywhere.",
@@ -13476,7 +13476,7 @@
         "Check in a month: is it still landing on the same person?"
       ],
       "script": [
-        "Thanks for telling me. Can you list the things you do that keep the team running but aren’t written down? I’d like to share them out properly and make sure they count."
+        "Thanks for telling me. Can you list the things you do that keep the team running but aren’t written down? I’d like to share them out fairly and make sure they count."
       ],
       "plain": [
         "Thank them for telling you.",
@@ -13508,7 +13508,7 @@
         "That’s one of the most common work frictions, and it’s usually a gap in the setup rather than two difficult people. When a job has no clear owner, both leads end up guarding it, or both drop it."
       ],
       "how": [
-        "List only the jobs they actually clash over. Keep it short: five to ten is plenty.",
+        "List only the jobs they actually clash over. Keep it short: between five and ten is plenty.",
         "In one calm meeting with both of them, give each job one owner and one backup. The owner does it and sees it through. The backup steps in or flags it if it slips.",
         "Write it down where both can see it, and agree a date to look at it again in a month. Disagreements after that are about the list, not about each other.",
         "Keep it separate from performance reviews, so nobody feels they’re being judged for raising a gap."
@@ -18161,7 +18161,7 @@
         "Psychology + Philosophy (signal and noise): Intent isn’t impact, and most of what’s said in a conflict is a guess wearing the costume of a fact. In the program: The Chat analyzer.",
         "Psychology + Economics (limited capacity): We each remember our own effort best, so unseen work goes uncounted, though it spends real attention. In the program: Who did what (WP-01).",
         "Psychology + Business (ownership and structure): Work with no clear owner lands on whoever notices first, and that person gets called controlling. Unclear ownership turns into hurt feelings. In the program: One owner per job (WP-03).",
-        "Psychology + Finance (balance): Goodwill works like a reserve. Thanks and repairs top it up. Sharp words draw it down, and a low reserve makes small things feel big. In the program: Turning Toward.",
+        "Psychology + Finance (balance): Goodwill works like a reserve. Thanks and repairs fill it up. Sharp words draw it down, and a low reserve makes small things feel big. In the program: Turning Toward.",
         "Psychology + Aromatherapy (state and setting): The same sentence lands differently in a calm, quiet room. The setting changes what a person can take in. In the program: Chapter IV: where and when to talk.",
         "Philosophy + Economics (balance): Efficient and fair aren’t the same thing. “It all got done” can hide who quietly did it. In the program: Chapter IV: two kinds of fair.",
         "Philosophy + Finance (balance): Double-entry bookkeeping is a fairness idea: every entry has two sides, and a book that balances from one side only isn’t balanced. In the program: Your side, their side.",

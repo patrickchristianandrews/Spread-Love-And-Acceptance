@@ -701,14 +701,14 @@ def cover(pages=PAGES):
     A.beep(P, bx + 565, 805, 1.7)
     bg = C.svg_wrap(P, wu, hu, 'bg')
     front = ('<div style="position:absolute;left:.45in;right:.45in;top:.4in;text-align:center">'
-             '<div style="font:700 11.5pt Andika;letter-spacing:.08em;color:#3A3350">%s &middot; PICTURE BOOK</div>'
-             '<div style="font:800 49pt/0.98 Fraunces,serif;color:#FFFDF5;-webkit-text-stroke:4.2px #2F3566;paint-order:stroke fill;margin-top:.1in;text-shadow:0 4px 0 #2F3566, 0 6px 10px rgba(47,53,102,.35)">%s</div>'
+             '<div style="font:700 10.5pt Andika;letter-spacing:.07em;color:#3A3350">A FREQUENCY BUDDIES BOOK &middot; %s &middot; PICTURE BOOK</div>'
+             '<div style="font:800 49pt/0.98 Fraunces,serif;color:#2F3566;-webkit-text-stroke:6px #FFFDF5;paint-order:stroke fill;margin-top:.1in;text-shadow:0 4px 8px rgba(47,53,102,.35)">%s</div>'
              '<div style="font:700 13pt/1.3 Andika;color:#2F3566;margin:.12in auto 0;width:6.4in;background:rgba(255,253,245,.82);border-radius:.2in;padding:.07in .15in">%s</div>'
-             '<div style="display:inline-block;font:italic 600 13pt Lora,serif;color:#2F3566;margin-top:.1in;background:rgba(255,253,245,.82);border-radius:.2in;padding:.04in .16in">by %s</div></div>'
+             '<div style="display:inline-block;font:italic 600 17pt Lora,serif;color:#2F3566;margin-top:.1in;background:rgba(255,253,245,.82);border-radius:.2in;padding:.04in .18in">by %s</div></div>'
              ) % (C.esc(BOOK['ages'].upper()), "Tidbit and Sugarfoot&rsquo;s<br>Big Picnic", C.esc(BOOK['subtitle']), C.esc(C.AUTHOR))   # owner, Dec 2026: the author's name on the cover
     back = ('<div style="position:absolute;left:.7in;right:.7in;top:.55in;font-size:13.5pt;line-height:1.45;background:#FFFDF5;border-radius:.25in;padding:.22in .3in;border:2.5px solid #E8D5A2">'
             '<div style="font:800 17pt Fraunces,serif;margin-bottom:.1in;color:#3A3350">Zoom. Slow. Together.</div>%s'
-            '<p style="margin:.12in 0 0;font-size:11pt;color:#4A4033">%s &middot; Free to read online at %s</p></div>') % (
+            '<p style="margin:.12in 0 0;font-size:11pt;color:#4A4033">%s &middot; Free to download at %s/book/download</p></div>') % (
         ''.join('<p style="margin:0 0 .09in">%s</p>' % C.esc(x) for x in BOOK['back_cover']), C.esc(BOOK['ages']), C.SITE)
     html, info = C.cover_doc(BOOK['title'], (TRIM, TRIM), pages, 'premium', bg, front, back, '')
     return html, info

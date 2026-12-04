@@ -45,7 +45,7 @@ def make_cover(pages):
     band = (B + 0.62) * U
     bg = ('<svg xmlns="http://www.w3.org/2000/svg" class="bg" viewBox="0 0 %s %s" preserveAspectRatio="none">'
           '<rect width="%s" height="%s" fill="%s"/><rect width="%s" height="%s" fill="%s"/><rect x="%s" y="0" width="%s" height="%s" fill="%s"/>'
-          '</svg>') % (wu, hu, wu, hu, CREAM, wu, band, TEAL, (B + w) * U, sp * U, hu, TEAL)
+          '</svg>') % (wu, hu, wu, hu, CREAM, wu, band, TEAL, (B + w - 0.125) * U, (sp + 0.25) * U, hu, TEAL)   # review fix: the teal runs 0.125 in onto each panel, so a fold that lands off the line still looks deliberate
     css = ('.cv-front .fart { position:absolute; left:0; top:0; width:8.5in; height:11in; }'
            '.cv-spine-t { color:#fff; }')
     front = ('<div style="position:absolute;left:0;right:0;top:0;height:.62in;display:flex;justify-content:space-between;align-items:center;padding:0 .5in 0 .62in;color:#FBF6E8;font:700 8pt Andika;letter-spacing:.16em">'
@@ -55,7 +55,7 @@ def make_cover(pages):
              '<div style="font:700 9.5pt Andika;letter-spacing:.16em;color:%s">%s &middot; ADULT COLORING BOOK</div>'
              '<div style="font:800 70pt/0.98 Fraunces,serif;color:%s;margin:.12in 0 .18in;letter-spacing:-.005em">Color and<br>Breathe</div>'
              '<div style="font:italic 15.5pt/1.32 Lora,serif;color:#3A342C;width:6.4in">%s</div></div>'
-             '<div style="position:absolute;left:.62in;right:.5in;bottom:.5in;display:flex;justify-content:space-between;align-items:baseline;font:700 12pt Andika;color:%s"><span style="font:italic 600 14pt Lora,serif">%s</span><span style="font:700 9pt Andika;letter-spacing:.12em">40 DESIGNS</span></div>'
+             '<div style="position:absolute;left:.62in;right:.5in;bottom:.5in;display:flex;justify-content:space-between;align-items:baseline;font:700 12pt Andika;color:%s"><span style="font:italic 500 17pt Lora,serif">%s</span><span style="font:700 9pt Andika;letter-spacing:.12em">40 DESIGNS</span></div>'
              ) % ('SPREADLOVEANDACCEPTANCE.COM', front_art(), TEAL, T.SERIES.upper(), INK, C.esc(T.SUBTITLE), INK, C.esc(T.AUTHOR))   # owner, Dec 2026: the author's name on the cover
     back = ('<div style="position:absolute;left:0;right:0;top:0;height:.62in"></div>'
             '<div style="position:absolute;left:.75in;right:.62in;top:1.1in;color:%s">'
@@ -65,7 +65,7 @@ def make_cover(pages):
             '<div style="position:absolute;left:.75in;bottom:.5in;font:700 11pt Andika;color:%s">%s</div>') % (
         INK, C.esc(T.BACK_HEAD), ''.join('<p style="margin:0 0 .12in;font:12.5pt/1.5 Lora,serif">%s</p>' % C.esc(x) for x in T.BACK),
         ''.join('<li>%s</li>' % C.esc(x) for x in T.BACK_BULLETS), TEAL, 'More free pages to print at ' + T.SITE, INK, T.SITE)
-    spine = '<div class="cv-spine-t" style="font:700 6pt Fraunces,serif">Color and Breathe</div>' if pages > 79 else ''
+    spine = '<div class="cv-spine-t" style="font:700 5.4pt Fraunces,serif">Color and Breathe</div>' if pages > 79 else ''
     html, info = C.cover_doc(T.TITLE, (w, h), pages, 'white', bg, front, back, spine, css)
     C.write(os.path.join(SRC, 'cover-coloring-adult.html'), html)
     meta = json.load(open(os.path.join(OUT, 'adult.json')))

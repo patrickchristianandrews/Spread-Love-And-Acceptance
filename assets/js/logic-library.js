@@ -627,7 +627,7 @@
       step: 'Agree on a middle ground: “I’ll be in the next room. Knock when you want me.” Check back once, gently, after a while.',
       s: ['wants to be alone when upset', 'pushes me away when sad', 'tells me to leave them alone', 'doesnt want comfort', 'wont let me help when hes upset'] },
     { id: 'last-straw', cat: 'feelings', side: 'all', t: 'Getting upset over something “small”',
-      looks: 'After a long day, a cup left on the side leads to an outburst.',
+      looks: 'After a long day, a cup left on the counter leads to an outburst.',
       chain: ['Stress adds up all day', 'Each thing fills a glass a little more', 'The small thing is the last drop', 'The spill is the whole glass, not just the drop'],
       an: ['The straw that broke the camel’s back.', 'A full glass overflowing from one more drop.', 'A balloon popping from one more breath.'],
       fits: 'Stress builds up and makes small things feel bigger. The reaction is to the whole day, not just to the cup.',

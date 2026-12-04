@@ -423,5 +423,47 @@
   "verified_by": "https://www.nhs.uk/conditions/face-blindness/",
   "note": "bookfixA, Oct 2026",
   "year_label": "n.d."
+ },
+ {
+  "id": "porges-1995",
+  "authors": "Porges, S. W.",
+  "year": 1995,
+  "title": "Orienting in a defensive world: Mammalian modifications of our evolutionary heritage. A polyvagal theory",
+  "venue": "Psychophysiology, 32(4), 301–318",
+  "doi": "10.1111/j.1469-8986.1995.tb01213.x",
+  "url": "https://doi.org/10.1111/j.1469-8986.1995.tb01213.x",
+  "kind": "theory",
+  "finding": "Proposed polyvagal theory: that the body shifts between states of safety, mobilization and shutdown, linked to branches of the vagus nerve.",
+  "strength": "theory: influential, and its main physiological claims are still debated",
+  "topics": [
+   "stress",
+   "polyvagal"
+  ],
+  "mentioned_on": [
+   "/book/understanding-2-stress.html"
+  ],
+  "verified": true,
+  "note": "Book 2 review fix: the stress chapter's figure names polyvagal theory, so it joins that chapter's notes."
+ },
+ {
+  "id": "oettingen-2014",
+  "authors": "Oettingen, G.",
+  "year": 2014,
+  "title": "Rethinking Positive Thinking: Inside the New Science of Motivation",
+  "venue": "New York: Current (book)",
+  "doi": null,
+  "url": null,
+  "kind": "book",
+  "finding": "Sets out WOOP (Wish, Outcome, Obstacle, Plan), mental contrasting with implementation intentions, and the studies behind it.",
+  "strength": "book summarizing a body of experiments by the author and colleagues",
+  "topics": [
+   "worry",
+   "goals"
+  ],
+  "mentioned_on": [
+   "/book/understanding-16-worry.html"
+  ],
+  "verified": true,
+  "note": "Book 2 review fix: the worry chapter names WOOP and Oettingen's research."
  }
 ]

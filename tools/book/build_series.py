@@ -245,8 +245,8 @@ def soft_hyphens_in_tables(body):
     the middle of a syllable with no hyphen. Needs pyphen (pip install pyphen); without it the tables are left as they are."""
     try:
         import pyphen
-    except ImportError:
-        return body
+    except ImportError:   # review fix: without it the table words break with no hyphen ("Margare t"), so stop instead
+        raise SystemExit('build_series: pip install pyphen (the worksheet tables need it to hyphenate long words)')
     dic = pyphen.Pyphen(lang='en_US')
 
     def word(m):
@@ -539,15 +539,17 @@ def copyright_page(book, workbook=False, bw=False):
     # and the imprint is KDP's "Independently published"
     what = 'this workbook' if workbook else 'this book'
     s = '<section class="ps-copy pe-only"><div class="ps-copy-in">'
-    s += '<p><em>%s</em>%s: <em>%s</em>.<br>By %s. Independently published.</p>' % (
-        esc(SERIES_TITLE), (', Book %d' % book['n']) if not workbook else '', esc(book['title']), B.AUTHOR)
+    if workbook:   # review fix: one colon, not two
+        s += '<p><em>%s</em>. Part of the <em>%s</em> series.<br>By %s. Independently published.</p>' % (esc(book['title']), esc(SERIES_TITLE), B.AUTHOR)
+    else:
+        s += '<p><em>%s</em>, Book %d: <em>%s</em>.<br>By %s. Independently published.</p>' % (esc(SERIES_TITLE), book['n'], esc(book['title']), B.AUTHOR)
     s += '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s. Printed on demand%s.</p>' % (
         B.AUTHOR, B.UPDATED, ', with a black-and-white interior' if bw else '')
     if workbook:
         # listing26 (owner): the workbook is free to download, with a code to its place on the download page
         s += ('<div class="ps-copy-dl">%s<p><strong>Free to download.</strong> This workbook is free to download and print (the site asks for an email address once) at '
               '<span class="ps-addr">%s</span>. Scan the code to go straight to it. Every workpaper can also be filled out on screen at '
-              'spreadloveandacceptance.com/workpapers. The print edition is optional.</p></div>') % (qr('/book/download.html#workbook'), DL_ADDR)
+              'spreadloveandacceptance.com/go/worksheets. The print edition is optional.</p></div>') % (qr('/book/download.html#workbook'), DL_ADDR)
     else:
         # listing26 (owner): the four books are never described as free
         s += '<p>%s</p>' % AMAZON_LINE
@@ -685,12 +687,17 @@ def research_short(book, here):
                 have = notes.setdefault(slug, {})
                 if rid in R and not any((r.get('title') or '').strip().lower() == (R[rid].get('title') or '').strip().lower() for r in have.values()):
                     have[rid] = R[rid]
+    # review fix: sources a chapter names in a figure or in passing, with no link of their own
+    for slug, rid in (('understanding-2-stress', 'porges-1995'), ('understanding-16-worry', 'oettingen-2014')):
+        if slug in book['chapters'] and rid in R:
+            notes.setdefault(slug, {}).setdefault(rid, R[rid])
     n = sum(len(v) for v in notes.values())
+    n_diff = len(set((r.get('title') or '').strip().lower() for v in notes.values() for r in v.values()))
     s = '<section class="pe-back ps-notes no-bubble no-cheer no-dive" data-no-bubble id="notes" style="--pc:%s;--pt:%s">%s<h1 class="pe-back-h">Research notes</h1>' % (
         book['color'], book['tint'], mark('notes'))
-    s += ('<div class="ps-online-box">%s<p>The %d entries these chapters draw on, briefly. Each one was looked up and checked. The full list, '
+    s += ('<div class="ps-online-box">%s<p>The %s these chapters draw on, briefly. Each one was looked up and checked. The full list, '
           'with what each study found, how strong the finding is and where to read it, is online: '
-          '<span class="ps-addr">spreadloveandacceptance.com/go/read</span>.</p></div>') % (qr('/research.html'), n)
+          '<span class="ps-addr">spreadloveandacceptance.com/go/read</span>.</p></div>') % (qr('/research.html'), ('%d entries' % n) if n == n_diff else '%d entries (%d different sources, some under more than one chapter)' % (n, n_diff))
     for slug in book['chapters']:
         if slug not in notes:
             continue
@@ -1373,7 +1380,8 @@ def build_workbook(where, bw=False):
         ol.append(['%s: %s' % (w['code'], w['name']) if key != 'setup' else w['name'], sid, 0])
         # which books explain it (from the callouts the books really print)
         ins = []
-        for s_ in ALL_FOUND.get(('wp', key), []):
+        # review fix: chapters that use a workpaper without a printed callout for it (the calm-down plan in Book 2, Chapter 3)
+        for s_ in ALL_FOUND.get(('wp', key), []) + [x for x in {'wp11': ['understanding-16-worry']}.get(key, []) if x not in ALL_FOUND.get(('wp', key), [])]:
             b = where.get(s_)
             if b:
                 lab = 'Book %d, %s (%s)' % (b['n'], chapter_label(s_, b)[1].replace('Afterword', 'the afterword'), B.SHORT[s_])  # books-final9: capital C, as everywhere else
@@ -1539,13 +1547,14 @@ def cover_html(item, trim, pages_hint=0, workbook=False, pocket=False, boxset=Fa
     spine_t = esc(spine_t) + '<em>%s</em>' % esc(B.AUTHOR)   # owner, Dec 2026: the author's name on every cover
     title = item.get('short_title') or item['title']
     hook, rest = (item['hook'], item.get('blurb', '')) if item.get('hook') else back_hook(item.get('blurb', ''))
-    free_url, free_t, free_l = ('%s%s' % (SITE, LOGIC_PAGE), 'Every situation, free online', 'The 38 in this book and more, at spreadloveandacceptance.com/<wbr>the-logic-behind-it') if pocket else (
+    free_url, free_t, free_l = ('%s%s' % (SITE, LOGIC_PAGE), 'Every situation, free online', 'All 38 and more, free at<br>spreadloveandacceptance.com<br>/the-logic-behind-it') if pocket else (
         ('%s/workpapers/fill/' % SITE, 'Fill them in online, free', 'Every workpaper, ready to fill in on screen, at spreadloveandacceptance.com') if workbook else
-        (SITE + '/', 'Learn more about the program', 'Visit spreadloveandacceptance.com'))   # owner: Books 1 to 4 point to the home page only
+        (SITE + '/', 'Learn more about the program', 'spreadloveandacceptance.com'))   # owner: Books 1 to 4 point to the home page only
     extra_css = ('.cv-text { top: .92in; left: .64in; right: .38in; } .cv-sub { font-size: 10.6pt; max-width: 3.9in; } .cv-art { left: .64in; right: .38in; } '
-                 '.cv-foot { left: .64in; right: .38in; bottom: .42in; } .cv-line { font-size: 8.6pt; } .cv-by { font-size: 11pt; } .cv-back-in { left: .42in; right: .45in; top: .5in; } '
+                 '.cv-foot { left: .64in; right: .38in; bottom: .42in; } .cv-line { font-size: 8.6pt; } .cv-by { font-size: 13pt; } .cv-back-in { left: .42in; right: .45in; top: .5in; } '
                  '.cv-bk { margin-bottom: .14in; } .cv-q { font-size: 9.4pt; margin-bottom: .14in; } .cv-series { font-size: 7.6pt; line-height: 1.46; } '
-                 'div.cv-free { max-width: 2.25in; font-size: 7.3pt; } .cv-free .pe-qr { flex-basis: .82in; width: .82in; height: .82in; }') if pocket else ''
+                 'div.cv-free { max-width: 2.15in; font-size: 6.6pt; } .cv-free .pe-qr { flex-basis: .74in; width: .74in; height: .74in; }') if pocket else (
+                 '.cv-free { max-width: 3.1in; } .cv-free strong { white-space: nowrap; }' if not (workbook or boxset) else '')
     return '''<!doctype html>
 <html lang="en-US"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Cover: %(title)s</title>
 %(gfonts)s
@@ -1573,7 +1582,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
 .cv-art .pe-art { position: relative; width: %(artw)sin; height: auto; }
 .cv-foot { position: absolute; left: 0.6in; right: 0.45in; bottom: 0.5in; border-top: .6pt solid var(--acc); padding-top: 0.12in; }
 .cv-line { font-size: 9.6pt; color: var(--soft); margin: 0; }
-.cv-by { font-family: "Lora", Georgia, serif; font-style: italic; font-weight: 500; font-size: 12pt; letter-spacing: .02em; margin: 0.16in 0 0; color: var(--ink); }
+.cv-by { font-family: "Lora", Georgia, serif; font-style: italic; font-weight: 500; font-size: 16pt; letter-spacing: .02em; margin: 0.16in 0 0; color: var(--ink); }
 .cv-back-in { position: absolute; left: 0.5in; right: 0.55in; top: 0.6in; bottom: 0.45in; }
 .cv-bk { font-family: "IBM Plex Mono", monospace; font-size: 7.4pt; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 0.2in; opacity: .92; }
 .cv-hook { font-family: "Fraunces", serif; font-weight: 600; font-size: %(hsize)spt; line-height: 1.16; margin: 0 0 0.16in; text-wrap: balance; }
@@ -1619,7 +1628,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
         'circ': 4.4 if workbook else (2.8 if pocket else 3.5), 'artw': 5.2 if workbook else (3.25 if pocket else 4.1),
         'free_url': free_url, 'free_t': free_t, 'free_l': free_l, 'extra_css': extra_css,
         'rules_b': '', 'rules_f': book_art.ledger_rules(round(w * 25.4), round(h * 25.4), '#E8DDBE', item['color'], top=22, step=7.5, left=12).replace('class="pe-rules"', 'class="cv-rules"'),
-        'badge': '<div class="cv-badge">Black &amp; White<br>Edition</div>' if bw else '',
+        'badge': '<div class="cv-badge">Black-and-White<br>Edition</div>' if bw else '',
         'kicker': esc(kicker), 'hook': ('<p class="cv-hook">%s</p>' % esc(hook)) if hook else '', 'blurb': esc(rest), 'others': others,
         'hsize': 15 if pocket else (22 if workbook else 19), 'site': SITE, 'author': B.AUTHOR,
         'spine_t': spine_t, 'sub': esc(item['sub']), 'art': series_site.art(item['art']), 'line': esc(item['line']), 'qrscript': QR_SCRIPT,

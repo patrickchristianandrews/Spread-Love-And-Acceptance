@@ -206,13 +206,27 @@ def sit_html(it, n, S, include_fits=True):
         'other': esc(it['other']), 'say': esc(it['say']), 'step': esc(it['step']), 'care': care}
 
 
+# review fix: each section's line names only what this guide holds (the website's lines cover its longer lists)
+POCKET_BLURB = {
+    'plans': 'Last-minute changes, running late, and what “sometime” and “maybe” mean.',
+    'energy': 'Leaving early, headphones, hunger and tiredness, canceled plans and time alone.',
+    'talk': 'Blunt words, “I’m fine,” hints, teasing and looking away while listening.',
+    'social': 'Small talk, white lies, “How are you?”, long goodbyes and falling apart at home.',
+    'work': 'Written instructions, last-minute work, meetings and feedback.',
+    'family': 'Love shown in deeds, going quiet, reassurance, “you’d know” and advice.',
+    'feelings': 'Meltdowns, shutdowns, not knowing how you feel, and the last straw.',
+    'routines': 'The same food every day, and long talks about one interest.',
+    'rulebooks': '“On time,” loud families, plain feedback and texting: habits learned in different places.',
+}
+
+
 def sec_html(k, c, its, S, nums):
     rows = ''.join('<li><a href="#sit-%s"><span class="pk-sec-n">%d</span><span class="pk-sec-t">%s</span><span class="pe-toc-dots"></span>%s</a></li>' % (
         it['id'], nums[it['id']], esc(it['t']), S.pg('sit-' + it['id'])) for it in its)
     return ('<section class="pk-sec pk-c-%s" id="sec-%s">%s<p class="pk-sec-k">Section %d</p><h1 class="pk-sec-h">%s</h1><p class="pk-sec-b">%s</p>'
             '<p class="pk-sec-i">%s</p><ol class="pk-sec-l">%s</ol><div class="pk-sec-code">%s<p><strong>This section online</strong>Every situation here, '
             'and more, free with more pictures to choose from.<span class="ps-addr pk-addr">spreadloveandacceptance.com/the-logic-behind-it</span></p></div></section>') % (
-        c['id'], c['id'], S.mark('sec-' + c['id']), k, esc(c['name']), esc(c['blurb']), esc(SEC_INTRO.get(c['id'], '')), rows,
+        c['id'], c['id'], S.mark('sec-' + c['id']), k, esc(c['name']), esc(POCKET_BLURB.get(c['id'], c['blurb'])), esc(SEC_INTRO.get(c['id'], '')), rows,
         S.qr('%s#cat-%s' % (PAGE, c['id'])))  # book31: one code per section (the library's own section), not one per situation
 
 
@@ -478,7 +492,7 @@ def epub_docs(S, Doc, B):
     chapters = []
     for i, (c, its) in enumerate(secs, 1):
         h = '<section class="pk-sec" id="sec-%s"><p class="pk-sec-k">Section %d</p><h1 class="pk-sec-h">%s</h1><p class="pk-sec-b">%s</p><p class="pk-sec-i">%s</p></section>' % (
-            c['id'], i, esc(c['name']), esc(c['blurb']), esc(SEC_INTRO.get(c['id'], '')))
+            c['id'], i, esc(c['name']), esc(POCKET_BLURB.get(c['id'], c['blurb'])), esc(SEC_INTRO.get(c['id'], '')))
         for it in its:
             h += sit_html(it, nums[it['id']], S, p.get('include_fits', True))
         fname = 'sec-%s.xhtml' % c['id']

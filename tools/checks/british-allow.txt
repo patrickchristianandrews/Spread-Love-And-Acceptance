@@ -17,3 +17,6 @@ look after biscuit   # a pet's name
 sweating and pupils   # the pupils of the eye
 widens the pupils   # the pupils of the eye
 stretch, squash, tilt   # squash as a verb (logo usage rules)
+amazon.co.uk £   # the UK store's price, in pounds
+amazon.co.uk. £   # the UK store's price, in pounds
+handling criticism from your housemates   # Psychology Today article title, cited as published

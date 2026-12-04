@@ -688,7 +688,7 @@
    "site": false,
    "relOk": false,
    "replies": [
-    "Sport! I’m more of a spectator. And occasionally the pitch, when it rains.",
+    "Sport! I’m more of a spectator. And occasionally the field, when it rains.",
     "I love sport. Swimming especially. I’m technically always swimming.",
     "Ooh, sport. I tried running once. I got as far as the drain and decided to stop there.",
     "Rain stopped play? Not on my watch. Rain is play, as far as I’m concerned.",
@@ -812,7 +812,7 @@
     "What would your perfect weekend look like?",
     "Busy weekend or lazy weekend?",
     "Got anything nice planned, even something small?",
-    "Lie-in or early start?",
+    "Sleep in or early start?",
     "What’s the best weekend you’ve had lately?"
    ],
    "callbacks": [
@@ -1161,7 +1161,7 @@
   "What do you call a dog magician? A labracadabrador.",
   "Why are elevators so good at telling jokes? They work on many levels.",
   "What did the ocean say to the beach? Nothing. It just waved.",
-  "Why did the teddy bear say no to pudding? It was already stuffed.",
+  "Why did the teddy bear say no to dessert? It was already stuffed.",
   "What do you call a fish with no eyes? A fsh.",
   "How do you organize a party in space? You planet.",
   "Why did the music teacher need a ladder? To reach the high notes.",
@@ -1546,7 +1546,7 @@
   {
    "q": "Would you rather live where it’s always spring, or always fall?",
    "a": "spring",
-   "b": "autumn",
+   "b": "fall",
    "aw": [
     "spring"
    ],
@@ -1554,7 +1554,7 @@
     "autumn",
     "fall"
    ],
-   "pick": "Autumn for me. Crunchy leaves and plenty of rain. Bliss."
+   "pick": "Fall for me. Crunchy leaves and plenty of rain. Bliss."
   },
   {
    "q": "Would you rather be able to fly, or breathe underwater?",
@@ -1764,7 +1764,7 @@
   },
   {
    "q": "Would you rather have pudding first, or have a surprise pudding every Friday?",
-   "a": "pudding first",
+   "a": "dessert first",
    "b": "surprise Fridays",
    "aw": [
     "first"
@@ -1774,7 +1774,7 @@
     "fridays",
     "surprise"
    ],
-   "pick": "Pudding first. Life is short and puddles are shallow."
+   "pick": "Dessert first. Life is short and puddles are shallow."
   },
   {
    "q": "Would you rather spend a day with the dinosaurs, or a day a hundred years in the future?",
@@ -1918,7 +1918,7 @@
   "I’ve met a lot of people from this puddle, and you’re one of the good ones.",
   "You have a lovely way with words. I’m writing some of them down.",
   "You’re a good friend to have. I can just tell. Professors know these things.",
-  "You make chit-chat feel like a proper conversation. That’s rarer than a double rainbow.",
+  "You make chit-chat feel like a real conversation. That’s rarer than a double rainbow.",
   "You’re great at being you. Nobody else could do it nearly as well."
  ],
  "self_jokes": [
@@ -1940,7 +1940,7 @@
  ],
  "adult": [
   "That’s not something I chat about. I keep things family-friendly in my puddle. Want a clean joke, a riddle, or something else?",
-  "I’ll pass on that one. I keep it friendly and family-safe here. Shall we do a riddle instead?"
+  "I’ll pass on that one. I keep it friendly and family-safe here. Want to do a riddle instead?"
  ],
  "quiz_intro": [
   "Quiz time! Three quick questions. No pressure, no timer, and I’m a very generous marker.",
@@ -2192,7 +2192,7 @@
  "quiz_right": [
   "Correct! Gold star. A dry one.",
   "Yes! You’re a natural.",
-  "Spot on! The three clouds approve.",
+  "Exactly right! The three clouds approve.",
   "Right! My tassel is doing a happy wiggle.",
   "Correct! Splendid."
  ],
@@ -2390,7 +2390,7 @@
  ],
  "bored": [
   "Bored? Not on my watch! I’ve got games, a quiz, riddles and terrible jokes. Pick one.",
-  "Boredom detected! Quick, everybody look busy. ... Right, I’ve got you. What shall we play?",
+  "Boredom detected! Quick, everybody look busy. ... Right, I’ve got you. What should we play?",
   "Ah, the bored zone. I know it well. I spend whole afternoons being a puddle. Let’s fix it: game, quiz or riddle?",
   "Bored? Excellent, a challenge! I can do rock, paper, scissors, a tiny quiz, a riddle, or a would-you-rather.",
   "I have the cure for boredom. It’s me. I’m the cure. Choose your entertainment.",
@@ -2447,7 +2447,7 @@
    "Okay! I’m still here, rippling quietly.",
    "Nice. A one-word answer. Very efficient. I admire efficiency.",
    "Got it! Noted in my waterproof notebook.",
-   "Lovely. Calm waters all round."
+   "Lovely. Calm waters all around."
   ],
   "yes": [
    "A yes! My favorite word, after “rain.”",
@@ -2474,7 +2474,7 @@
    "Astonishing, isn’t it? Well, drip me sideways.",
    "Wow indeed! My glasses fogged up.",
    "Ooh! Big reaction. I like it.",
-   "Right? Ripples of astonishment all round."
+   "Right? Ripples of astonishment all around."
   ],
   "emoji": [
    "A {e}! I’d send one back, but all I have is a raindrop: 💧",
@@ -2539,14 +2539,14 @@
   "to_help": [
    "Thanks for telling me{, name}. That sounds like more than small talk. Do you want to talk about it? I’m listening. Or, if you’d rather, I can keep being silly for a bit. Either is fine.",
    "I’m glad you said so{, name}. Want to talk about what’s going on, or would you rather I keep being silly for a while? You choose.",
-   "Thank you for being honest with me. Would it help to talk about it? Or shall I keep things light for a bit? Whatever you need."
+   "Thank you for being honest with me. Would it help to talk about it? Or should I keep things light for a bit? Whatever you need."
   ],
   "emoji_sad": [
    "That looks like a sad face. Are you okay? Want to talk about it, or would you rather I keep being silly for a bit?",
    "Oh. That emoji looks a bit down. I’m here. Want to talk about what’s going on, or would a gentle distraction help?"
   ],
   "emoji_cross": [
-   "That looks like a cross face. Has something annoyed you? Want to talk about it, or shall I take your mind off it?"
+   "That looks like a cross face. Has something annoyed you? Want to talk about it, or should I take your mind off it?"
   ],
   "listen": [
    "Okay. I’m listening. What’s been going on? Say it however it comes out. A few words is plenty.",
@@ -2559,13 +2559,13 @@
    "Of course. A small, kind distraction coming up. You can always come back to the other thing later, if you want to."
   ],
   "better": [
-   "That’s lovely to hear. I’m really glad. Want a joke to lighten things up, or shall we just chat?",
+   "That’s lovely to hear. I’m really glad. Want a joke to lighten things up, or should we just chat?",
    "Oh, good. That makes my puddle feel brighter. Want something light now, like a joke or a riddle?",
    "I’m so glad. Whenever you’re ready, we can keep things light. Want a joke?"
   ],
   "upset_joke": [
    "I can do that. First, though: you sound like you’re having a hard time. Do you want to talk about it, or would a gentle joke help right now?",
-   "Happy to try. Before I do: it sounds like things are hard. Shall we talk about it, or would you like a gentle joke first?"
+   "Happy to try. Before I do: it sounds like things are hard. Want to talk about it, or would you like a gentle joke first?"
   ],
   "heavy_joke": [
    "I’m so sorry. That’s not something I’d joke about. Would you like to talk about it? I’m here.",

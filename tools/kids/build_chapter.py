@@ -514,18 +514,18 @@ def make_cover(pages):
     A.puddles(P, bx + 120, 800, 1.4, 'smile')
     bg = C.svg_wrap(P, wu, hu, 'bg')
     front = ('<div style="position:absolute;left:.4in;right:.4in;top:.45in;text-align:center">'
-             '<div style="font:700 10pt Andika;letter-spacing:.16em;color:#FFF4DC">%s &middot; CHAPTER BOOK</div>'
+             '<div style="font:700 8.6pt Andika;letter-spacing:.1em;color:#FFF4DC">A FREQUENCY BUDDIES BOOK &middot; %s &middot; CHAPTER BOOK</div>'
              '<div style="font:800 46pt/0.95 Fraunces,serif;color:#FFFDF5;margin-top:.12in;text-shadow:0 3px 0 rgba(31,26,70,.55)">Turn Down the Static</div>'
              '<div style="font:600 11pt/1.3 Andika;color:#FFF4DC;margin:.14in auto 0;width:4.6in">%s</div>'
-             '<div style="font:italic 600 13pt Lora,serif;color:#FFFDF5;margin-top:.12in">by %s</div></div>'
+             '<div style="font:italic 600 17pt Lora,serif;color:#FFFDF5;margin-top:.12in">by %s</div></div>'
              ) % (C.esc(BOOK['ages'].upper()), C.esc(BOOK['subtitle']), C.esc(C.AUTHOR))   # owner, Dec 2026: the author's name on the cover
     back = ('<div style="position:absolute;left:.5in;right:.5in;top:.55in;color:#FFFDF5;font-size:10.4pt;line-height:1.45">'
             '<div style="font:800 15pt Fraunces,serif;margin-bottom:.1in;color:#FFF4DC">One word. One very crowded house.</div>%s'
-            '<p style="margin:.12in 0 0;font-size:9.5pt;color:#FFF4DC">%s &middot; Free to read online at %s</p></div>') % (
+            '<p style="margin:.12in 0 0;font-size:9.5pt;color:#FFF4DC">%s &middot; Free to download at %s/book/download</p></div>') % (
         ''.join('<p style="margin:0 0 .09in">%s</p>' % C.esc(x) for x in BOOK['back_cover']), C.esc(BOOK['ages']), C.SITE)
     spine = ''
     if pages > 79:   # KDP allows spine text above 79 pages; small enough to keep 1/16 in clear on each side of a thin spine
-        spine = '<p class="cv-spine-t" style="font-size:%spt">Turn Down the Static</p>' % ('6.5' if sp < 0.25 else '9')
+        spine = '<p class="cv-spine-t" style="font-size:%spt">Turn Down the Static</p>' % ('5.9' if sp < 0.25 else '9')
     html, info = C.cover_doc(BOOK['title'], TRIM, pages, 'white', bg, front, back, spine)
     C.write(os.path.join(C.SRC, 'cover-chapter-book.html'), html)
     meta = C.load_json(os.path.join(C.OUT, 'kids.json'), {}) or {}

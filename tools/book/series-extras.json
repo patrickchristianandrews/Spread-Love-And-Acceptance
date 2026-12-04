@@ -376,6 +376,7 @@
         "fits": "Stress builds up and makes small things feel bigger. The reaction belongs to the whole day.",
         "step": "Say “I’m nearly full today” early, before the mug. Afterward, apologize for the size of it, and talk about the mug another time, if it still matters.",
         "looks": "One mug, left on the counter, after a long, long day. And off she goes.",
+        "say": "“It’s not just the mug. It’s been a heavy day, and that was the last drop.”",
         "an.0": "The last drop of rain that makes the gutter overflow.",
         "other": "Whoever left the mug gets the whole day poured over them. That feels unfair, because it is.",
         "chain": [
@@ -494,7 +495,7 @@
       "info-dump": {
         "looks": "You asked one question about the 1950s train schedule. That was twenty minutes ago.",
         "an.0": "Showing someone around your community garden plot, bed by bed.",
-        "other": "Twenty minutes into the train tracks schedule the listener is lost, slightly trapped and far too polite to say either.",
+        "other": "Twenty minutes into the train schedule the listener is lost, slightly trapped and far too polite to say either.",
         "chain": [
           "The interest is where they feel most themselves",
           "Sharing it is sharing themselves",

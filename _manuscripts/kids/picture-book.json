@@ -24,7 +24,7 @@
     },
     {
       "id": "pack",
-      "left": "She packed the apples. She packed the pie.\nShe packed the pickles piled up high.\nShe packed the cheese and the cups and the cake,\nuntil the basket was ready to break.",
+      "left": "She packed the apples. She packed the pie.\nShe packed the pickles piled up high.\nSandwiches, crackers, cups, cheese and cake,\nuntil the basket was ready to break.",
       "right": "\"I can carry it ALL by myself!\" said Tidbit.\nShe tugged. She puffed. She wobbled.\nThe basket did not budge."
     },
     {
@@ -54,8 +54,8 @@
     },
     {
       "id": "jobs",
-      "left": "One job each. That is how it goes.\nBeep took the blanket. Hopper took the apples.\nNutmeg took the nuts.\nThe ducklings took the napkins, one each.\nLumi lit the lantern path.",
-      "right": "The basket was light as a dandelion.\nDot had the slowest job, the bag of cracker crumbs,\nand nobody hurried her.\nSlow is a speed too."
+      "left": "One job each. That is how it goes.\nBeep took the blanket. Hopper took the apples.\nNutmeg took the cheese. Ollie took the pie.\nThe ducklings took the cups, one each.\nSugarfoot took the pickles. Lumi lit the lantern path.\nTidbit carried the basket.",
+      "right": "The basket was light as a dandelion.\nDot had the slowest job, the bag of crackers,\nand nobody hurried her.\nSlow is a speed too."
     },
     {
       "id": "oops",
@@ -69,7 +69,7 @@
     },
     {
       "id": "clouds",
-      "left": "The clouds of Static drifted over to see.\nGrumble grumbled a little less.\nFuzz grabbed a cracker and zipped away.\nMumble peeked out from behind Beep,\nand Drift came wandering after.",
+      "left": "The clouds of Static drifted over to see.\nGrumble grumbled a little less.\nFuzz grabbed a cracker and zipped away.\nMumble and Drift peeked out to see.",
       "right": "\"Static is just loud feelings looking for a friend,\"\nsaid Professor Puddles.\nFuzz tiptoed back and put the cracker in the middle\nas if nothing had happened.\nEverybody laughed, even Grumble."
     },
     {
