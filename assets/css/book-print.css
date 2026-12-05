@@ -236,6 +236,7 @@ h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: 22pt; line-hei
 .pe-body h3, .pe-body h4, .pe-body h5 { break-inside: avoid; }
 .pe-body ol.ideas > li > h3 + p { break-before: avoid; orphans: 3; }
 .pe-body h3 + p, .pe-body h4 + p, .pe-body h5 + p { orphans: 3; }
+.pe-body ol.ideas > li > h3 + p + p { break-before: avoid; }
 .pe-body p, .pe-body li { widows: 2; orphans: 2; }
 
 /* the big ideas: numbered sections */

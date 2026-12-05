@@ -508,7 +508,7 @@ def book_docs(book, where):
     ebook_ref = lambda s_: (namer.ref(s_)[0], None)
     about = S.about_page(book, namer).replace('<section class="ps-about pe-only"', '<section class="ps-about"', 1)
     about = re.sub(r'<span class="ps-addr ps-about-u" data-full="([^"]+)">[^<]*</span>', r'<span class="ps-addr">\1</span>', about)
-    about, n_ = re.subn(r'it gives the book, the chapter and the page in that book, as in “(Book \d, Chapter 1)(?: \(page \d+\))?([.,]?)”', r'it gives the book and the chapter, as in “\1\2”', about)
+    about, n_ = re.subn(r'it gives the book, the chapter and the page in that book, as in “(Book \d, Chapter 1)(?: \(page \d+\)|, page \d+)?([.,]?)”', r'it gives the book and the chapter, as in “\1\2”', about)
     if not n_:
         warn('about page: text to change not found: it gives the book, the chapter and the page')
     docs.append(Doc('about.xhtml', 'About this book, and how to use it', about))

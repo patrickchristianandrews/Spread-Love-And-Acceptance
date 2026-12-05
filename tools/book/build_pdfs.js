@@ -482,6 +482,16 @@ async function makeBook(ctx, file, opts = {}) {
   // book31: the margin codes: what each marker opens, and where it landed in the last marked print
   const mqs = await page.evaluate(() => [...document.querySelectorAll('.pe-mq')].map(e => ({ id: e.getAttribute('data-mq'), u: e.getAttribute('data-mq-u'), c: e.getAttribute('data-mq-c') })));
   const mqAt = mqs.length ? mqMarks(buf) : null;
+  // review (Dec 2026): an odd page count would end the book on a blank page; drop the last "Your notes" page instead
+  if (pageCount(buf) % 2 === 1) {
+    const dropped = await page.evaluate(() => {
+      const m = [...document.querySelectorAll('.ps-jot-more, .pk-jot-more')].filter(e => getComputedStyle(e).display !== 'none');
+      if (!m.length) return false;
+      m[m.length - 1].style.display = 'none';
+      return true;
+    });
+    if (dropped) { buf = await render(page); log('one notes page fewer, so the page count is even'); }
+  }
   // the final copy, without the markers (they sit outside the flow, so nothing moves)
   const before = pageCount(buf);
   await page.evaluate(() => document.querySelectorAll('.pe-mark').forEach(m => m.remove()));

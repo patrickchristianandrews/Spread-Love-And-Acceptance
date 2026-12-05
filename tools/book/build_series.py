@@ -1075,7 +1075,7 @@ def showcase(book, epub=False):
     s = '<div class="pe-verso-pad pe-only ps-jot-pad" data-for="free"><div class="ps-lines">%s</div></div>' % ('<div></div>' * 22)
     s += ('<section class="pe-back ps-showcase ps-sc-left no-bubble" data-no-bubble id="free" style="--pc:%s;--pt:%s">%s%s%s'
           '<div class="ps-sc-grid">%s</div></section>') % (c, book['tint'], mark('free'), head, home, left)
-    s += ('<section class="pe-back ps-showcase ps-sc-right no-bubble" data-no-bubble style="--pc:%s;--pt:%s"><p class="ps-sc-k">Cozy, calm and free</p>'
+    s += ('<section class="pe-back ps-showcase ps-sc-right no-bubble" data-no-bubble style="page:sb-free;--pc:%s;--pt:%s"><p class="ps-sc-k">Cozy, calm and free</p>'
           '<div class="ps-sc-grid">%s</div>%s</section>') % (c, book['tint'], right, promise)
     return s
 
