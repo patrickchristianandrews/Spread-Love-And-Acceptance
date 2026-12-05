@@ -170,7 +170,7 @@
         return { items: items, list: { t: 'tol-list', v: 1, wp: w[0], p: p, m: {}, tb: tb } };
       },
       sub: function (d) { return (d.items.length + (d.items.length === 1 ? ' row' : ' rows')); },
-      view: { kind: 'list', next: function () { return 'Open it on the worksheet to combine the two lists properly, matched by name, with a choice wherever they differ.'; } },
+      view: { kind: 'list', next: function () { return 'Open it on the worksheet to combine the two lists correctly, matched by name, with a choice wherever they differ.'; } },
       open: function (d, n) { return C.wrap('workpaper', d.list, { page: '/workpapers/fill/wp-' + w[0].slice(3) + '.html', name: n }); },
       openLabel: ['Combine on the worksheet'] });
   });

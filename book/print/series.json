@@ -10,33 +10,33 @@
     6,
     9
    ],
-   "pages": 152,
-   "blank_pages": 4,
-   "bytes": 2251173,
+   "pages": 154,
+   "blank_pages": 5,
+   "bytes": 2252804,
    "pdf": "book-1-know-yourself-kindly.pdf",
    "cover_pdf": "cover-book-1-know-yourself-kindly.pdf",
    "front_jpg": "cover-book-1-know-yourself-kindly-front.jpg",
-   "spine_in": 0.3423,
-   "spine_mm": 8.69,
+   "spine_in": 0.3468,
+   "spine_mm": 8.81,
    "cover_in": [
-    12.5923,
+    12.5968,
     9.25
    ],
    "spine_text": true,
    "costs": {
     "list_price": 14.99,
     "kdp_amazon": {
-     "print": 4.88,
+     "print": 4.93,
      "royalty_rate": 0.6,
-     "how": "60% x $14.99 - ($1.00 + 152 x $0.0255)",
-     "net": 4.11,
-     "pct": 27.4
+     "how": "60% x $14.99 - ($1.00 + 154 x $0.0255)",
+     "net": 4.06,
+     "pct": 27.1
     },
     "kdp_expanded": {
-     "print": 4.88,
-     "min_price": 12.2,
-     "net": 1.12,
-     "pct": 7.5
+     "print": 4.93,
+     "min_price": 12.33,
+     "net": 1.07,
+     "pct": 7.1
     }
    },
    "pagemap": {
@@ -46,23 +46,23 @@
     "find": 5,
     "meet": 6,
     "self-1-then": 7,
-    "self-2-now": 23,
-    "a-self-2-now--hard-to-name": 30,
-    "self-3-next": 43,
-    "understanding-1-feelings": 57,
-    "understanding-7-worth": 73,
-    "understanding-14-personality": 91,
-    "understanding-9-minds": 109,
-    "faq": 133,
-    "wp-tools": 134,
-    "alltools": 136,
-    "glossary": 138,
-    "ideas": 140,
-    "notes": 141,
-    "free": 146,
-    "logic": 148,
-    "series": 149,
-    "jot": 150
+    "self-2-now": 25,
+    "a-self-2-now--hard-to-name": 32,
+    "self-3-next": 45,
+    "understanding-1-feelings": 59,
+    "understanding-7-worth": 75,
+    "understanding-14-personality": 93,
+    "understanding-9-minds": 111,
+    "faq": 135,
+    "wp-tools": 136,
+    "alltools": 138,
+    "glossary": 140,
+    "ideas": 142,
+    "notes": 143,
+    "free": 148,
+    "logic": 150,
+    "series": 151,
+    "jot": 152
    },
    "margin_codes": 82
   },
@@ -76,33 +76,33 @@
     6,
     9
    ],
-   "pages": 148,
-   "blank_pages": 4,
-   "bytes": 2021103,
+   "pages": 146,
+   "blank_pages": 3,
+   "bytes": 2016155,
    "pdf": "book-2-heal-and-steady.pdf",
    "cover_pdf": "cover-book-2-heal-and-steady.pdf",
    "front_jpg": "cover-book-2-heal-and-steady-front.jpg",
-   "spine_in": 0.3333,
-   "spine_mm": 8.47,
+   "spine_in": 0.3288,
+   "spine_mm": 8.35,
    "cover_in": [
-    12.5833,
+    12.5788,
     9.25
    ],
    "spine_text": true,
    "costs": {
     "list_price": 14.99,
     "kdp_amazon": {
-     "print": 4.77,
+     "print": 4.72,
      "royalty_rate": 0.6,
-     "how": "60% x $14.99 - ($1.00 + 148 x $0.0255)",
-     "net": 4.22,
-     "pct": 28.2
+     "how": "60% x $14.99 - ($1.00 + 146 x $0.0255)",
+     "net": 4.27,
+     "pct": 28.5
     },
     "kdp_expanded": {
-     "print": 4.77,
-     "min_price": 11.93,
-     "net": 1.23,
-     "pct": 8.2
+     "print": 4.72,
+     "min_price": 11.8,
+     "net": 1.28,
+     "pct": 8.5
     }
    },
    "pagemap": {
@@ -141,33 +141,33 @@
     6,
     9
    ],
-   "pages": 148,
-   "blank_pages": 7,
-   "bytes": 2036677,
+   "pages": 146,
+   "blank_pages": 5,
+   "bytes": 2025249,
    "pdf": "book-3-understanding-each-other.pdf",
    "cover_pdf": "cover-book-3-understanding-each-other.pdf",
    "front_jpg": "cover-book-3-understanding-each-other-front.jpg",
-   "spine_in": 0.3333,
-   "spine_mm": 8.47,
+   "spine_in": 0.3288,
+   "spine_mm": 8.35,
    "cover_in": [
-    12.5833,
+    12.5788,
     9.25
    ],
    "spine_text": true,
    "costs": {
     "list_price": 14.99,
     "kdp_amazon": {
-     "print": 4.77,
+     "print": 4.72,
      "royalty_rate": 0.6,
-     "how": "60% x $14.99 - ($1.00 + 148 x $0.0255)",
-     "net": 4.22,
-     "pct": 28.2
+     "how": "60% x $14.99 - ($1.00 + 146 x $0.0255)",
+     "net": 4.27,
+     "pct": 28.5
     },
     "kdp_expanded": {
-     "print": 4.77,
-     "min_price": 11.93,
-     "net": 1.23,
-     "pct": 8.2
+     "print": 4.72,
+     "min_price": 11.8,
+     "net": 1.28,
+     "pct": 8.5
     }
    },
    "pagemap": {
@@ -195,7 +195,7 @@
     "series": 143,
     "jot": 144
    },
-   "margin_codes": 68
+   "margin_codes": 67
   },
   "book-4-share-the-load": {
    "n": 4,
@@ -207,33 +207,33 @@
     6,
     9
    ],
-   "pages": 152,
-   "blank_pages": 4,
-   "bytes": 2350470,
+   "pages": 150,
+   "blank_pages": 1,
+   "bytes": 2345948,
    "pdf": "book-4-share-the-load.pdf",
    "cover_pdf": "cover-book-4-share-the-load.pdf",
    "front_jpg": "cover-book-4-share-the-load-front.jpg",
-   "spine_in": 0.3423,
-   "spine_mm": 8.69,
+   "spine_in": 0.3378,
+   "spine_mm": 8.58,
    "cover_in": [
-    12.5923,
+    12.5878,
     9.25
    ],
    "spine_text": true,
    "costs": {
     "list_price": 14.99,
     "kdp_amazon": {
-     "print": 4.88,
+     "print": 4.82,
      "royalty_rate": 0.6,
-     "how": "60% x $14.99 - ($1.00 + 152 x $0.0255)",
-     "net": 4.11,
-     "pct": 27.4
+     "how": "60% x $14.99 - ($1.00 + 150 x $0.0255)",
+     "net": 4.17,
+     "pct": 27.8
     },
     "kdp_expanded": {
-     "print": 4.88,
-     "min_price": 12.2,
-     "net": 1.12,
-     "pct": 7.5
+     "print": 4.82,
+     "min_price": 12.05,
+     "net": 1.18,
+     "pct": 7.9
     }
    },
    "pagemap": {
@@ -251,7 +251,7 @@
     "chapter-4": 69,
     "a-chapter-4--money": 86,
     "chapter-5": 91,
-    "a-chapter-5--moving-in": 107,
+    "a-chapter-5--moving-in": 108,
     "afterword": 113,
     "month": 118,
     "jobs": 119,
@@ -281,8 +281,8 @@
     11
    ],
    "pages": 78,
-   "blank_pages": 0,
-   "bytes": 778823,
+   "blank_pages": 1,
+   "bytes": 774056,
    "pdf": "workbook.pdf",
    "cover_pdf": "cover-workbook.pdf",
    "front_jpg": "cover-workbook-front.jpg",
@@ -326,9 +326,9 @@
     "wb-wp04": 58,
     "wb-wp15": 65,
     "numbers": 70,
-    "alltools": 75,
-    "wb-notes": 76,
-    "series": 78
+    "alltools": 74,
+    "wb-notes": 75,
+    "series": 77
    }
   },
   "workbook-bw": {
@@ -342,8 +342,8 @@
     11
    ],
    "pages": 78,
-   "blank_pages": 0,
-   "bytes": 792614,
+   "blank_pages": 1,
+   "bytes": 788349,
    "pdf": "workbook-bw.pdf",
    "cover_pdf": "cover-workbook-bw.pdf",
    "front_jpg": "cover-workbook-bw-front.jpg",
@@ -387,9 +387,9 @@
     "wb-wp04": 58,
     "wb-wp15": 65,
     "numbers": 70,
-    "alltools": 75,
-    "wb-notes": 76,
-    "series": 78
+    "alltools": 74,
+    "wb-notes": 75,
+    "series": 77
    }
   },
   "pocket-the-logic-behind-it": {
@@ -404,7 +404,7 @@
    ],
    "pages": 78,
    "blank_pages": 0,
-   "bytes": 760228,
+   "bytes": 758240,
    "pdf": "pocket-the-logic-behind-it.pdf",
    "cover_pdf": "cover-pocket-the-logic-behind-it.pdf",
    "front_jpg": "cover-pocket-the-logic-behind-it-front.jpg",
@@ -497,7 +497,7 @@
    }
   }
  },
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "paper_in": 0.002252,
  "paper_note": "KDP standard color (white paper): 0.002252 in a page (kdp.amazon.com/help/topic/G201953020)",
  "cost_notes": {

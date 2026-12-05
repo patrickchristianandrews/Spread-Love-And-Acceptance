@@ -1399,7 +1399,7 @@
         // second time round: don't repeat the same block; ask what happened, and offer a person to talk to
         state.last = Object.assign({}, L, { nohelp: L.nohelp + 1 });
         return { blocks: [{ k: 'p', x: tried ? 'Got it. Tell me what happened when you tried it: what they said or did, and how it ended. Even one line helps, and I’ll suggest something different.' : 'I hear you. Tell me in one line what happened, or what you’d most like to change, and I’ll come at it differently.' },
-          { k: 'note', x: 'If it keeps going round in circles, a calm third person you both trust can help you talk it through. It’s often what gets things unstuck.' }],
+          { k: 'note', x: 'If it keeps going around in circles, a calm third person you both trust can help you talk it through. It’s often what gets things unstuck.' }],
           chips: [{ label: 'Something smaller', q: 'Give me one thing to do' }, { label: 'Start over', q: 'Start over' }], kind: 'nohelp' };
       }
       if (L && L.kind === 'sit' && IDX.sit.issues[L.issue]) {
@@ -2562,7 +2562,7 @@
       : buy ? 'It sounds like they want money decisions to feel safe and fair for both of you. Agreeing before big spends, or saying no to a loan, is a common way couples look after their shared life.'
       : phones ? 'Wanting phones away at dinner is usually a wish for more of you, not less freedom.'
       : 'It sounds like they said no out of care for the relationship, or because it made them uneasy. A “no” like that can sting, especially when you were looking forward to it, but it isn’t control.';
-    var say = ownPh ? 'Could we try phones away at dinner? I miss talking with you properly. If one of us is waiting for an important call, that’s fine.'
+    var say = ownPh ? 'Could we try phones away at dinner? I miss really talking with you. If one of us is waiting for an important call, that’s fine.'
       : own ? (/\b(text|call|message|ring|let me know|check in|late|home)\b/.test(f) ? 'I worry when I don’t know you’re running late. Could you send a quick text if you’ll be more than half an hour late? If that feels like too much, tell me, and we’ll find something that works for both of us.' : 'This matters to me because I feel uneasy about it. Can we talk about what would work for both of us? If it feels like too much, tell me.')
       : home ? 'I get that you worry. Can we talk about the time? If I text you where I am, could it be eleven on weekends?'
       : health ? 'I know you’re asking because you care. It’s hard for me to hear. Can we talk about what worries you, and I’ll tell you honestly what I’m ready to do?'
@@ -3929,7 +3929,7 @@
     S.game = null;
     var right = keys.some(function (k) { return k && new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 's?\\b').test(fs); });
     var giveUp = /\b(give up|i give in|tell me|no idea|idk|dunno|don t know|dont know|what is it|whats the answer|what s the answer|the answer|pass|no clue|reveal)\b/.test(fs);
-    var x = right ? pzPick(state, ['Correct! ', 'Yes! You got it! ', 'Spot on! ', 'By my tassel, you’re right! ']) + r.a + ' ' + pzPick(state, ['Gold star for you. A dry one.', 'You’re far too clever for a puddle like me.', 'The three clouds are applauding. Quietly.'])
+    var x = right ? pzPick(state, ['Correct! ', 'Yes! You got it! ', 'Exactly right! ', 'By my tassel, you’re right! ']) + r.a + ' ' + pzPick(state, ['Gold star for you. A dry one.', 'You’re far too clever for a puddle like me.', 'The three clouds are applauding. Quietly.'])
       : giveUp ? 'The answer is: ' + r.a + ' ' + pzPick(state, ['Tricky one, that.', 'Don’t worry, it took me a week.', 'Now you can try it on someone else!'])
       : pzPick(state, ['Ooh, good guess! ', 'Not quite, but I like your thinking! ', 'Close-ish! ']) + 'The answer is: ' + r.a;
     return pzR(state, [{ k: 'p', x: x }], pzChips(state, [{ label: 'Another riddle', q: 'Tell me another riddle' }]), 'fun', 'pz-riddle-answer', 'riddle');

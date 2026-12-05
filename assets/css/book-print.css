@@ -215,7 +215,7 @@ h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: 22pt; line-hei
 
 /* ---------- chapters ---------- */
 .pe-ch { break-before: page; position: relative; }
-.ch-open { position: relative; margin: 0 0 6mm; padding: 0; break-inside: avoid; break-after: avoid; }
+.ch-open { position: relative; margin: 0 0 6mm; padding: 0; break-inside: avoid; }
 .ch-open::before { content: ""; display: block; width: 26mm; border-top: 2.4pt solid var(--pc); margin: 0 0 4mm; }
 .ch-num { font-family: "Fraunces", serif; font-weight: 600; font-size: 50pt; line-height: .95; color: var(--pc); margin: 0; font-variant-numeric: lining-nums; }
 .ch-kicker { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 7.3pt; letter-spacing: .18em; text-transform: uppercase; color: var(--pc); margin: 2.4mm 0 1.6mm; }
@@ -235,6 +235,8 @@ h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: 22pt; line-hei
 .pe-body h3 + *, .pe-body h4 + * { break-before: avoid; }
 .pe-body h3, .pe-body h4, .pe-body h5 { break-inside: avoid; }
 .pe-body ol.ideas > li > h3 + p { break-before: avoid; orphans: 3; }
+.pe-body h3 + p, .pe-body h4 + p, .pe-body h5 + p { orphans: 3; }
+.pe-body p, .pe-body li { widows: 2; orphans: 2; }
 
 /* the big ideas: numbered sections */
 .pe-body ol.ideas { list-style: none; padding: 0; margin: 2mm 0 5mm; counter-reset: idea; display: block !important; }

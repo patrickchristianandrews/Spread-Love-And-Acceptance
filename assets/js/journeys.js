@@ -171,12 +171,12 @@
       ] },
     { id: 'blended', who: 'two', title: 'Blended family: roles and kind boundaries', len: 'Two or three weeks, at a slow pace',
       intro: 'For stepfamilies and two homes. Going slowly helps: a warm adult first, a parent’s role later, if ever.',
-      leave: 'a stepparent role you both agree, calm handover words, a family plan card and a handoff-bag checklist',
+      leave: 'a stepparent role you both agree, calm handoff words, a family plan card and a handoff-bag checklist',
       back: { q: 'Did the family plan hold? Adjust it here.', id: 'familyplan', f: '/check-ins.html?for=family#card', go: 'Adjust the family plan' },
       steps: [
         { k: 'read', t: 'Stepfamilies: going slowly together', f: '/stepfamily.html#slow', mins: 5, do: 'Read why going slowly helps a new family.', leave: 'Realistic hopes for the first years' },
         { k: 'read', t: 'The stepparent role', f: '/stepfamily.html#stepparent', mins: 10, do: 'Talk through the stepparent role: a warm adult first.', leave: 'A short description of the role you both agree' },
-        { k: 'read', t: 'Co-parenting: handover day', f: '/co-parenting.html#handoff', mins: 5, do: 'For two homes: words that keep handovers calm.', leave: 'Words for handover day' },
+        { k: 'read', t: 'Co-parenting: handoff day', f: '/co-parenting.html#handoff', mins: 5, do: 'For two homes: words that keep handoffs calm.', leave: 'Words for handoff day' },
         { k: 'tool', id: 'familyplan', f: '/check-ins.html?for=family#card', mins: 15, do: 'Fill in a family plan card: routines, roles and a review date.', leave: 'A family plan card' },
         { k: 'tool', id: 'handoff', f: '/co-parenting.html#handoff-bag', mins: 10, do: 'Make a handoff-bag checklist for the two homes.', leave: 'A checklist that travels with the kids' }
       ] }

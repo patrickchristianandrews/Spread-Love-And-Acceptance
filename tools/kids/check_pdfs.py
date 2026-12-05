@@ -77,6 +77,12 @@ def main():
                       'spine_in': sp, 'spine_formula': '%d pages x %s in (%s paper)' % (pages, C.PAPER[paper], paper), 'fonts_embedded': cemb, 'pages': int(re.search(r'Pages:\s+(\d+)', ci).group(1))}
         res[bid] = r
         flag = all([r['even'], r['in_range'], r['size_ok'], r['fonts_embedded'], r.get('gray_only', True), r['cover']['size_ok'], r['cover']['fonts_embedded'], r['cover']['pages'] == 1])
+        # owner, Dec 2026: no British wording, ever
+        brit = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'checks', 'british_check.py'), path, cpath], capture_output=True, text=True)
+        r['british_ok'] = brit.returncode == 0
+        if brit.returncode:
+            print(brit.stdout)
+        flag = flag and r['british_ok']
         ok_all &= flag
         print('%-17s %3d pp  %s  fonts embedded %s  %s  cover %s x %s in, spine %s in  %s' % (bid, pages, r['size_in'], emb, ('gray only' if r.get('gray_only') else ('color' if ink == 'color' else 'NOT GRAY')), r['cover']['size_in'][0], r['cover']['size_in'][1], sp, 'OK' if flag else 'CHECK'))
     C.write(os.path.join(C.OUT, 'checks.json'), json.dumps(res, indent=1) + '\n')

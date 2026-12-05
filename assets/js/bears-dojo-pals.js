@@ -26,7 +26,7 @@
   // ---------- 1. splashing in the stream, with both pups ----------
   var SPLASH_LINES = ['Tidbit pounces on the biggest splash she can find.', 'Sugarfoot shakes off, and gets everyone wet.', 'Tidbit splashes Sugarfoot. Sugarfoot splashes back.',
     'A little fish darts between Sugarfoot’s paws. She stays very, very still.', 'Tidbit chases the ripples and never quite catches one.', 'Both pups sit down in the shallows, all at once, on purpose.',
-    'Sugarfoot finds a smooth stone and carries it about proudly.', 'Tidbit blows bubbles at the water. The water wins.'];
+    'Sugarfoot finds a smooth stone and carries it around proudly.', 'Tidbit blows bubbles at the water. The water wins.'];
   BD.offer({ id: 'splash', kind: 'Play', title: 'Splashing in the stream with Tidbit and Sugarfoot', mount: function (host, api) {
     host.innerHTML = '<p class="od-note">The stream is shallow and warm today. Tap the water to make a splash; the pups will come running. Or press Splash and let them start it.</p>';
     var C = canvas(host, 480, 300, 'A shallow stream with smooth stones. Tidbit and Sugarfoot are splashing about in the water.');

@@ -75,7 +75,7 @@
     { roman: 'IV', name: 'Tune how you send and receive', plain: 'Pick words that land the way you mean', hint: 'Is this about choosing words, or how a message is heard?' },
     { roman: 'V', name: 'Notice the quiet incentives', plain: 'Spot jobs that drift to one person unasked', hint: 'Is this about a job that slid to someone without anyone deciding?' }];
   var KIND = { quiz: 'Quick question', sort: 'Sort it', pillar: 'Which pillar is this?', match: 'Match it up', flip: 'Tap to flip', wyr: 'Would you rather', gap: 'Fill the gap', slider: 'Slide and see' };
-  var YAY = ['Yes!', 'Spot on!', 'Nailed it.', 'Exactly right.', 'Lovely!', 'You got it.'];
+  var YAY = ['Yes!', 'Exactly right!', 'Nailed it.', 'Exactly right.', 'Lovely!', 'You got it.'];
   function yay() { return YAY[Math.floor(Math.random() * YAY.length)]; }
 
   /* ---------------------------------------------------------------- rewards: a petal each */

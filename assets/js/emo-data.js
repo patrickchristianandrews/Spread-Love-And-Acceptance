@@ -176,9 +176,9 @@
       { id: 'n5', t: '4 or 5', f: 'sleep', w: 1.5, say: '4 or 5 of the last 7 nights were short or broken.' }, { id: 'n7', t: '6 or 7', f: 'sleep', w: 2, say: '6 or 7 of the last 7 nights were short or broken.' }] },
     { id: 'd_energy', stage: 'deeper', dom: 's_body2', type: 'slider', q: 'How much energy do you have today?', lo: 'Running on empty', hi: 'Plenty', def: 5,
       when: { any: ['s_body2:energy', 's_body2:sleep', 's_body2:norest', 's_body2:hungry', 's_body2:pain'] } },
-    { id: 'd_food', stage: 'deeper', dom: 's_body2', type: 'one', q: 'When did you last eat a proper meal?', when: { any: ['s_body2:hungry'] }, opts: [
-      { id: 'recent', t: 'In the last few hours', f: 'hunger', w: -1, say: 'You ate a proper meal in the last few hours.' }, { id: 'morning', t: 'This morning', f: 'hunger', w: 0.5, say: 'Your last proper meal was this morning.' },
-      { id: 'yesterday', t: 'Yesterday', f: 'hunger', w: 2, say: 'Your last proper meal was yesterday.' }, { id: 'cant', t: 'I can’t remember', f: 'hunger', w: 1.5, say: 'You can’t remember your last proper meal.' }] },
+    { id: 'd_food', stage: 'deeper', dom: 's_body2', type: 'one', q: 'When did you last eat a real meal?', when: { any: ['s_body2:hungry'] }, opts: [
+      { id: 'recent', t: 'In the last few hours', f: 'hunger', w: -1, say: 'You ate a real meal in the last few hours.' }, { id: 'morning', t: 'This morning', f: 'hunger', w: 0.5, say: 'Your last real meal was this morning.' },
+      { id: 'yesterday', t: 'Yesterday', f: 'hunger', w: 2, say: 'Your last real meal was yesterday.' }, { id: 'cant', t: 'I can’t remember', f: 'hunger', w: 1.5, say: 'You can’t remember your last real meal.' }] },
     { id: 'd_recover', stage: 'deeper', dom: 's_body2', type: 'one', q: 'When did you last have time that was fully yours?', when: { any: ['s_body2:norest', 's_work:load', 's_work:care', 's_needs:alone', 's_needs:rest'] }, opts: [
       { id: 'today', t: 'Today', f: 'recovery', w: -1, say: 'You had time that was fully yours today.' }, { id: 'week', t: 'This week', f: 'recovery', w: 0, say: 'You had time that was fully yours this week.' },
       { id: 'month', t: 'This month', f: 'recovery', w: 1, say: 'Your last time that was fully yours was weeks ago.' }, { id: 'cant', t: 'I can’t remember', f: 'recovery', w: 2, say: 'You can’t remember the last time that was fully yours.' }] },

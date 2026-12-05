@@ -149,7 +149,7 @@
     { key: 'rituals', title: 'Reconnect with someone drifting',
       todo: 'Think of someone you’ve lost touch with. Send one low-pressure message, with no need for a long reply.',
       msg: { default: 'Hey, it’s been a while and I was thinking of you. How are things?',
-             friend: 'It’s been way too long! No pressure to write back properly, just wanted to say hi. Coffee sometime?' } },
+             friend: 'It’s been way too long! No pressure to write back much, just wanted to say hi. Coffee sometime?' } },
     { key: 'rituals', title: 'Short on energy? Send ten seconds',
       todo: 'When life is full (a new baby, a new job, a hard patch), a tiny message keeps the thread. No catch-up needed.',
       msg: { default: 'Life is full right now and I’ve been quiet. I’m thinking of you, and I’m not ignoring you.',
@@ -337,7 +337,7 @@
       '<div class="tt-pair-names" id="tt-pair-names" hidden>' +
       '<label>First name <input type="text" id="tt-pn-0" maxlength="30" autocomplete="off"></label>' +
       '<label>Second name <input type="text" id="tt-pn-1" maxlength="30" autocomplete="off"></label>' +
-      '<p class="tt-note" style="margin:0!important;">Each of you ticks only your own column, so you can both see whose day is done.</p></div>';
+      '<p class="tt-note" style="margin:0!important;">Each of you checks off only your own column, so you can both see whose day is done.</p></div>';
     list.parentNode.insertBefore(tools, list);
     $('tt-pn-0').value = pair.names[0]; $('tt-pn-1').value = pair.names[1];
     function draw() {

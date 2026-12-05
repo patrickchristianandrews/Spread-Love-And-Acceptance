@@ -81,6 +81,10 @@ for T in TITLES:
     text = run('pdftotext', pdf, '-')
     if NAME not in text: p.append('the author\'s full name is not inside')
     if '—' in text: p.append('em dash in the interior (%d)' % text.count('—'))
+    # owner, Dec 2026: no British wording, ever (tools/checks/british_check.py reads the printed text)
+    bc = [pdf] + ([os.path.join(ROOT, T['cover'])] if T.get('cover') and os.path.exists(os.path.join(ROOT, T['cover'])) else [])
+    if subprocess.run([sys.executable, os.path.join(ROOT, 'tools/checks/british_check.py')] + bc, capture_output=True).returncode:
+        p.append('British wording (run tools/checks/british_check.py %s)' % T['pdf'])
     if re.search(r'\b(AI|artificial intelligence|ChatGPT|Claude)\b', text): p.append('mentions AI')
     us = run('python3', os.path.join(ROOT, 'tools/book/us_english.py'), '--check', os.path.join(ROOT, T['src'])).strip()
     if us and 'would change' in us: p.append('US English: ' + us.splitlines()[0][:90])

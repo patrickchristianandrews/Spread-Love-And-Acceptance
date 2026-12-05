@@ -161,7 +161,7 @@ aka: concessions; giving ground; reciprocity in negotiation
 see: If-then packages; Trading across issues
 go: /check-ins.html | Check-ins
 evidence: Research on reciprocity suggests concessions tend to be matched, which is why small good-faith moves can unlock a stuck conversation. It isn’t guaranteed.
-try: “I’ll let go of the weekday dishes thing. Could you meet me on the Saturday cleaning?”
+try: “I’ll let go of the weekday dishes thing. Could you meet me halfway on the weekend cleaning?”
 
 A small concession offered freely (“I can bend on this part”) often invites the other person to bend somewhere too. It signals that you’re trying to find a solution, not win.
 

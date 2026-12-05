@@ -19,7 +19,7 @@ window.TOL_PUP_LINES = {
       'Knock knock! It’s me, with a big smile.',
       'Hi! I brought you a smile. It’s a big one.',
       'Hello, hello! Just checking in on my favorite reader.',
-      'Hiya! Sugarfoot says hi too. She’s a little slower, but she’s coming.',
+      'Hey there! Sugarfoot says hi too. She’s a little slower, but she’s coming.',
       'Psst! Hi! That’s the whole message. Hi!'
     ],
     sugarfoot: [

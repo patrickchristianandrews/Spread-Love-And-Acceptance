@@ -277,7 +277,7 @@
     ['bills', 'admin', 'Paying bills'],
     ['appts', 'admin', 'Booking appointments'],
     ['bedtime', 'kids', 'Bedtime routine', 'Bedtime'],
-    ['school', 'kids', 'School drop-off & pickup', 'School or nursery runs'],
+    ['school', 'kids', 'School drop-off & pickup', 'School or daycare drop-offs'],
     ['petfeed', 'pets', 'Feeding & fresh water', 'Feeding the pets'],
     ['lowstock', 'think', 'Noticing what’s running low'],
     ['planweek', 'think', 'Planning the week ahead', 'Planning the week'],

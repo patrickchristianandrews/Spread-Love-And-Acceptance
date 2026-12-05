@@ -28,7 +28,7 @@
   or keep both. Nothing is uploaded; people pass the code between them themselves. "Share it as a link"
   sends one line and …/lemonade-stand.html#side=… (the side, deflated, after the "#", which never reaches a
   server); opening it goes straight to the preview and clears the "#" part. A "my" in a line's name from the
-  other phone becomes that person's name ("Call my mum" → "Call Amara’s mum").
+  other phone becomes that person's name ("Call my mom" → "Call Amara’s mom").
 
   Descriptive, not evaluative: it reports what was entered and states the split as a plain fact, never
   a verdict on anyone. Each person fills in only their own side.
@@ -122,7 +122,7 @@
   function isNightSleep(j) { return !j.ex && /recovery sleep|sleep after (?:a |my |the )?(?:night )?shifts?/.test(low(j.name)); }
   // The task library: [name, typical amount, how often, unit ('m' minutes, default, or 'h' hours)]
   var LIB = {
-    home: [['Dishes & kitchen reset', 20, 'day'], ['Tidying up', 15, 'day'], ['Vacuuming & floors', 45, 'week'], ['Cleaning the bathroom', 40, 'week'], ['Trash & recycling', 10, 'few'], ['Changing the sheets', 20, 'week'], ['Restocking soap, paper & supplies', 15, 'week'], ['Deep clean (fridge, oven, windows)', 60, 'month']],
+    home: [['Dishes & kitchen reset', 20, 'day'], ['Tidying up', 15, 'day'], ['Vacuuming & floors', 45, 'week'], ['Cleaning the bathroom', 40, 'week'], ['Trash & recycling', 10, 'few'], ['Changing the sheets', 20, 'week'], ['Restocking soap, paper & supplies', 15, 'week'], ['Deep cleaning (fridge, oven, windows)', 60, 'month']],
     food: [['Meal planning & the grocery list', 30, 'week'], ['Grocery shopping', 60, 'week'], ['Putting groceries away', 15, 'week'], ['Cooking dinner', 45, 'day'], ['Breakfasts', 15, 'day'], ['Packing lunches', 15, 'wkd'], ['Clearing out the fridge', 20, 'week']],
     laundry: [['Washing & drying', 20, 'few'], ['Folding & putting away', 25, 'few'], ['Towels & bedding', 20, 'week'], ['Ironing & mending', 30, 'week']],
     kids: [['Getting kids up & ready', 30, 'day'], ['Daycare drop-off & pickup', 40, 'wkd'], ['School drop-off & pickup', 40, 'wkd'], ['Toddler meals, snacks & mess', 30, 'day'], ['Naps & settling', 20, 'day'], ['Night wakings', 20, 'few'], ['Potty training', 15, 'day'], ['Bedtime routine', 30, 'day'], ['Homework help', 30, 'day'], ['Bath time', 20, 'day'], ['Playing & reading together', 30, 'day'], ['Driving to activities', 60, 'week'], ['Helping a family member at home', 120, 'week'], [SOLO_KIDS, 8, 'wkd', 'h']],
@@ -1841,7 +1841,7 @@
     return { value: most > 0 ? Math.max(0, Math.min(1, 1 - moved / most)) : 1, shares: s, target: t, gaps: gaps, mode: tg.mode, movedHours: moved * total };
   }
   function band(v) { return v >= 0.70 ? 'holding' : v >= 0.40 ? 'drifting' : 'worth a kind rethink'; }
-  // One plain line: the hours that would need to move. The score and its bands sit behind "Show the maths".
+  // One plain line: the hours that would need to move. The score and its bands sit behind "Show the math".
   // Agreement first, never an equal-hours target: "Here's the split. Does it match what you agreed?", one plain
   // sentence, and the hours that would move only as information.
   function balancePlain(b) {
@@ -2626,7 +2626,7 @@
     [/bathroom|loo|toilet|shower/, 'sink, bathroom and shower wiped'], [/grocer|shopping|food shop/, 'the fridge stocked from the list'], [/cook|dinner|meal|lunch|breakfast/, 'food on the table, pans soaking'],
     [/bill|budget|tax|receipt|insur|renew/, 'paid or filed by the due date'], [/vacuum|hoover|floor|tidy|clean/, 'floors clear in every room'], [/appoint|calendar|dates|deadline/, 'booked, and in the shared calendar'],
     [/pet|feed|litter|vet/, 'bowls full, water fresh'], [/walk|dog/, 'two walks, bags restocked'], [/garden|plant|lawn|mow|weed/, 'watered and tidy'], [/school|kids|bedtime|homework|bath/, 'done, and the next day’s things ready'],
-    [/supplies|running low|restock|loo roll|toilet paper/, 'spares in the cupboard'], [/car|repair|fix/, 'booked or fixed, and said so']];
+    [/supplies|running low|restock|loo roll|toilet paper/, 'spares in the closet'], [/car|repair|fix/, 'booked or fixed, and said so']];
   function donePh(name) { var l = low(name); for (var k = 0; k < DONE_PH.length; k++) if (DONE_PH[k][0].test(l)) return DONE_PH[k][1]; return 'what it looks like when it’s finished'; }
   // jobs on the list with nobody's name yet: said before anyone shares, prints or copies it
   function unowned() { return ownersList().filter(function (o) { return !isOwned(o); }).map(function (o) { return o.name; }); }
@@ -2819,7 +2819,7 @@
     }
     if (s > 0 || anyBad(state.jobs)) {
       lines.push('', hoursSentence());
-      // one plain sentence, never the score out of 1 (that stays behind "Show the maths" on the page)
+      // one plain sentence, never the score out of 1 (that stays behind "Show the math" on the page)
       var bb = balance(), bp = balancePlain(bb);
       if (bp) lines.push('', bp);
       var dp = dblParts(); if (dp.length && sum(dp.map(function (x) { return x.h; })) >= 0.25) lines.push('', dblText(dp));
@@ -3479,7 +3479,7 @@
       return x;
     }).filter(function (o) { return o.n; });
     if (!people.length && !jobs.length && !bills.length) return null;
-    // "Money to my mum" typed on Amara's phone reads "Money to Amara’s mum" here: a "my" in a line's name
+    // "Money to my mom" typed on Amara's phone reads "Money to Amara’s mom" here: a "my" in a line's name
     // means the person who typed it (the sender, or else the one person with numbers on that line).
     // The original name is kept (n0), so a line that comes back to the phone it was typed on still matches.
     if (!raw.household) {
@@ -3500,7 +3500,7 @@
       pn: raw.pn && typeof raw.pn === 'object' ? vals(raw.pn, 13) : null, kids: (Array.isArray(raw.kids) ? raw.kids : []).map(low),
       plan: !!raw.plan, full: !!raw.full, goal: raw.goal && typeof raw.goal === 'object' ? { a: num(raw.goal.a) <= 1e9 ? num(raw.goal.a) : 0, f: clean(raw.goal.f, 40) } : null, agreed: raw.agreed && typeof raw.agreed === 'object' ? vals(raw.agreed, 100) : null, asrc: SPLIT_SRC[raw.asrc] ? raw.asrc : '', jobs: jobs, bills: bills, own: own, household: !!raw.household };
   }
-  // "Call my mum" as Amara's line: "Call Amara’s mum". Library tasks keep their names (their columns
+  // "Call my mom" as Amara's line: "Call Amara’s mom". Library tasks keep their names (their columns
   // already say whose time it is, and both phones' times belong on the one line).
   function yourMy(name, who) {
     if (!name || !who || libMatch(name)) return name;

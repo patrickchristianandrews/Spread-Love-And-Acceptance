@@ -81,7 +81,7 @@
     "Welcome! My hobbies are reading, puddle-jumping and helping people find the right page.",
     "Hello! I’m small, I’m splashy, and I know where everything is on this site.",
     "Hi! Think of me as a librarian who floats. What are you looking for?",
-    "Hello! One drop, many answers. Where shall we start?",
+    "Hello! One drop, many answers. Where should we start?",
     "Good to meet you! My work is peer-reviewed by three clouds. They mostly approve.",
     "Welcome! My door is always open. I don’t actually have a door. It’s a puddle.",
     "Hello! Ask me in a few words or a lot of words. I read both.",
@@ -223,7 +223,7 @@
     "Sorry, I’m one small drop, and that one didn’t fit. Ask me another way?",
     "I don’t know that one. But I do know where the tools, games and guides are.",
     "I trickled over to look, and there was nothing there. Not even a rainbow.",
-    "Hmm. That’s not in my lecture notes. Shall we try a nearby topic?",
+    "Hmm. That’s not in my lecture notes. Want to try a nearby topic?",
     "I’m not the right raindrop for that one. I am the right raindrop for this site, though.",
     "Honest answer: I don’t know. Helpful answer: here’s what I can do.",
     "That one flew over my head. And I fall from the sky, so that’s saying something.",
@@ -246,7 +246,7 @@
     "My tassel is pointing in two directions. Help me choose:",
     "Hmm, that could go two ways, like a raindrop landing on a rooftop.",
     "A quick question back, so I don’t trickle off the wrong way:",
-    "I see two paths here. Which one shall we roll down?",
+    "I see two paths here. Which one should we roll down?",
     "Let me make sure I read you right. Raindrops don’t have ears, so I read very carefully.",
     "Before I start lecturing, which one is it?",
     "I don’t want to guess. Professors aren’t allowed. Did you mean:",
@@ -298,7 +298,7 @@
 
   "game_and_play": [
     "Games! Finally, a subject I’ve studied deeply. I’ve lost at every single one.",
-    "Playtime is serious science. I have a very small grant to study it.",
+    "Play is serious science. I have a very small grant to study it.",
     "Ah, the fun part of the site. I do my best research here.",
     "I love the games. I’m not good at them, but I’m very enthusiastic.",
     "Music? I sing too. Mostly one note. The note is “plip.”",
@@ -307,7 +307,7 @@
     "The Night Garden is my favorite place to unwind. It’s like my puddle, but with better lighting.",
     "In the Night Garden I try to be very calm. I last about four seconds before I start humming.",
     "Cartoons are an important part of my research. Very important. Please don’t tell the dean.",
-    "A game break? Excellent. Even professors need playtime.",
+    "A game break? Excellent. Even professors need to play.",
     "Fun fact: laughing together is good for you. Less fun fact: my jokes. You’ll see.",
     "I’d play with you, but I have no hands. I just drip on the buttons.",
     "Games are great for two. Or for one. Or for one, plus a raindrop cheering.",
@@ -318,7 +318,7 @@
     "Calm games are my favorite. Fast games make me splash everywhere.",
     "Every home needs a little silliness. I’m happy to supply it.",
     "I dance to the music too. Mostly I wobble. Raindrops are excellent wobblers.",
-    "Playtime! Grab a snack, pick a game, and I’ll stay here guarding the puddle.",
+    "Game time! Grab a snack, pick a game, and I’ll stay here guarding the puddle.",
     "Games, music, cartoons: the three classes I never skip.",
     "Fun is not a waste of time. I have a footnote that says so.",
     "Choosing a game is hard. I always pick the one with the nicest colors.",
@@ -448,7 +448,7 @@
           "^(?:(?:professor|professor puddles|puddles|mr puddles))$"
         ],
         "replies": [
-          "Well, hello there! The puddle just got brighter. What shall we chat about?",
+          "Well, hello there! The puddle just got brighter. What should we chat about?",
           "Hello, hello, HELLO! Sorry, I get excited. Professor Puddles at your service!",
           "Hi! I just did a little happy splash. That one was for you.",
           "Ahoy! Welcome aboard. Well, a-puddle. Ask me anything, or let’s just chat.",
@@ -597,7 +597,7 @@
         "replies": [
           "Right now? Chatting with my favorite visitor. Before that, I was teaching the snails to count. We reached three.",
           "I’m reading a very serious book called “Clouds: A History.” It’s a page-turner. Very fluffy.",
-          "Oh, just floating about, polishing my glasses and waiting for a good question. Like yours!",
+          "Oh, just floating around, polishing my glasses and waiting for a good question. Like yours!",
           "I was practicing my lecture in front of the frogs. They gave me a standing ovation. Well, a sitting one.",
           "Honestly? I was trying to fold a paper boat. With no hands. It’s going badly.",
           "I’m writing a poem about a puddle. So far I have: “Puddle, you’re wet.” It needs work.",
@@ -857,7 +857,7 @@
         ],
         "replies": [
           "Spring! Spring showers, new flowers, and puddles everywhere. My heart can’t take it.",
-          "Autumn. Leaves float on my puddle like little boats, and I pretend to be their captain.",
+          "Fall. Leaves float on my puddle like little boats, and I pretend to be their captain.",
           "Summer, for warm rain and long evenings. Winter, for cozy naps in a cloud. I can’t choose. I’m a professor of both.",
           "Spring, because it’s my birthday season. Everyone gets a gold star in spring.",
           "Rainy season, obviously. Every day is a pool party.",
@@ -1124,7 +1124,7 @@
           "Ah, the sleepy zone. If you can, rest a bit. The world will still be here. So will I.",
           "Nap time is sacred in my puddle. I’ll keep the frogs quiet for you. I can’t promise anything about the thunder.",
           "Sleepy? Gentle music might help. The Night Garden on this site is lovely for winding down.",
-          "Rest well when you can. And if it’s the heavy kind of tired that sleep doesn’t fix, tell me. We can talk about that properly."
+          "Rest well when you can. And if it’s the heavy kind of tired that sleep doesn’t fix, tell me. We can really talk about that."
         ],
         "chips": [
           "Tell me a bedtime joke",
@@ -1364,7 +1364,7 @@
         ],
         "replies": [
           "No need to apologize! I fall from the sky every single day. Nobody’s perfect.",
-          "Oh, don’t worry at all! You’re doing great. Shall we carry on?",
+          "Oh, don’t worry at all! You’re doing great. Want to keep going?",
           "Sorry? For what? You’re a delight. The puddle forgives everything.",
           "No harm done! Even professors press the wrong button. I once sent a lecture to a frog.",
           "All forgiven, and it was never a problem anyway. What’s next?",
@@ -1466,7 +1466,7 @@
           "Absolutely! I’ve put the kettle on. Well, I’ve offered to be the water. What’s on your mind?",
           "Yes, please! Light or deep, I’m here. And if something’s bothering you, we can talk about that too.",
           "Chat time! I’ve cleared my schedule. It was mostly napping.",
-          "Of course! I’m all yours, {name}. Shall I ask you something, or do you want to start?",
+          "Of course! I’m all yours, {name}. Should I ask you something, or do you want to start?",
           "Lovely! Small talk is like a warm bath for the brain. Let’s splash about."
         ],
         "chips": [
@@ -1487,7 +1487,7 @@
           "Keeping it light! Here’s a question: if you could have any superpower for one day, what would it be?",
           "Splendid! Let’s talk about happy, silly, small things. Did you know I have forty-one pebbles?",
           "Lighter it is! You can say “talk deep” any time you want to dive back in.",
-          "Light as a drizzle. Literally. I’m made of it. What shall we chat about?"
+          "Light as a drizzle. Literally. I’m made of it. What should we chat about?"
         ],
         "chips": [
           "Tell me a joke",
@@ -1503,9 +1503,9 @@
         "replies": [
           "Ooh, the deep end! That’s rare for a puddle. *adjusts glasses* Let’s dive. Pick a big question and we’ll explore it together.",
           "Deep mode! I’ll trade my jokes for big ideas: philosophy and psychology, seen through an autistic lens. What’s on your mind?",
-          "Diving in! *takes a very deep breath* This puddle is deeper than it looks. What big question shall we explore?",
+          "Diving in! *takes a very deep breath* This puddle is deeper than it looks. What big question should we explore?",
           "Ah, a philosopher! My favorite kind of visitor. Let’s go deep, gently and honestly.",
-          "Deep talk, coming up. I’ll keep my sentences clear, and my mortarboard serious. Where shall we start?",
+          "Deep talk, coming up. I’ll keep my sentences clear, and my mortarboard serious. Where should we start?",
           "To the deep end we go! Say “keep it light” any time you want to come back to the shallows."
         ],
         "chips": [
@@ -1588,7 +1588,7 @@
           "Tea, please! I’m already the water part. Just add a tea bag.",
           "Coffee makes me ripple too fast. Tea makes me calm. Hot chocolate makes me happy. So, all three, at different times.",
           "Tea! Rain tea, specifically. It’s just rainwater, but I serve it in a nice cup.",
-          "Ooh, coffee time! Grab yours and I’ll pretend to drink mine. Cheers! *clink*",
+          "Ooh, coffee time! Grab yours and I’ll pretend to drink mine. Here’s to you! *clink*",
           "I’m a tea raindrop. But I respect coffee people. You get so much done!",
           "Hot chocolate on a rainy day. With a tiny marshmallow. Perfection.",
           "Enjoy your drink! Taking a small break is good for you. My footnotes agree."
@@ -1740,7 +1740,7 @@
       "I hadn’t thought of that! You’ve taught the professor something.",
       "Perfect. That’s exactly the kind of answer I was hoping for.",
       "Aww. That’s lovely, {name}. Thank you.",
-      "Great! Shall I ask you another, or would you like a joke?"
+      "Great! Should I ask you another, or would you like a joke?"
     ],
     "acknowledgements_sad_guard": "Only use an acknowledgment when the answer is light. If the visitor's answer contains any sad, upset, scared, angry, lonely, grieving or unwell words (or anything about danger, dying, hurting, or someone treating them badly), skip the acknowledgment and send the answer through the normal care and safety routing instead, with no joke and no chat prompt.",
     "greeting_lines": [

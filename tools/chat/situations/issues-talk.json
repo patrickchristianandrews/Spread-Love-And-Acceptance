@@ -25,9 +25,9 @@
       "going": "This is Pillar III, Read your state first. The same topic can go fine at 10 a.m. and badly at 10 p.m., because a tired, hungry or stressed body hears everything as sharper. {They} may bring things up when {they} finally get a quiet moment, which happens to be when you have nothing left. Nobody’s wrong. The timing is.",
       "steps": ["On a calm day, agree on good times for real talks (and bad ones, like right after work or late at night).", "When something comes up at a bad moment, say your battery out loud and name a time to come back.", "Keep a short “parking lot” note, so topics wait safely instead of getting lost."],
       "scripts": {
-        "default": ["I want to talk about this properly, and I’m running on empty right now. Can we do it tomorrow after breakfast?", "Heads up, I’m carrying more than usual today. Could we save the big stuff for the weekend?"],
+        "default": ["I want to really talk about this, and I’m running on empty right now. Can we do it tomorrow after breakfast?", "Heads up, I’m carrying more than usual today. Could we save the big stuff for the weekend?"],
         "coworker": ["I’d like to give this proper attention. Could we find fifteen minutes tomorrow morning instead of end of day?"],
-        "kid": ["I want to hear this properly. Can we talk in the car on the way to practice?"]
+        "kid": ["I want to really hear this. Can we talk in the car on the way to practice?"]
       },
       "path": [["My weather today (Today’s Weather): a one-minute state check", "/quick-checks.html#today"], ["How much are you carrying? (WP-02)", "/workpapers/wp-02-how-much-are-you-carrying.html"], ["Check-ins: a good time and place", "/check-ins.html#room"]],
       "deeper": ["reading your state", "What are the three states in Today’s Weather?"],
@@ -154,7 +154,7 @@
       "steps": ["Get clear, for yourself, on the specific line and what you’ll do if it’s crossed.", "Say it once, kindly and plainly, with the reason if you want to give one: “I need…” or “I’m not able to….”", "Follow through calmly and consistently. You don’t need to argue or re-justify it each time."],
       "scripts": {
         "default": ["I love seeing you, and I need a heads-up before visits. Could you text first so I can make sure it’s a good time?", "I’m not able to take calls during work hours. I’ll call you back in the evening."],
-        "family": ["I know you mean well, and I need to make this decision myself. I’ll let you know if I want advice.", "I’d love to see you. Could you check with me before coming over, so I can be properly there for you?"],
+        "family": ["I know you mean well, and I need to make this decision myself. I’ll let you know if I want advice.", "I’d love to see you. Could you check with me before coming over, so I can really be there for you?"],
         "coworker": ["I’m not available for messages after 7. If it’s urgent, call me, otherwise I’ll pick it up first thing tomorrow."],
         "roommate": ["Please ask before borrowing my things. I’m happy to share most of it, I just like to know."]
       },

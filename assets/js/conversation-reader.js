@@ -114,7 +114,7 @@
     if (cx && cx.safety === 'crisis') html += '<section class="cr-safety" role="alert"><p><strong>' + esc(cx.notes[0].text) + '</strong></p></section>';
     if (r.safety || (cx && (cx.safety === 'fear' || cx.safety === 'threat'))) {
       html += '<section class="cr-safety" role="alert" aria-labelledby="cr-safe"><h2 id="cr-safe">Step away from this one</h2>' +
-        '<p>Something here may be more than a wording problem: a threat, or checking up on someone or cutting them off, or someone feeling afraid. Better wording can’t fix that, and the Reader can’t judge it properly. One conversation can’t tell you what a relationship is like. It’s okay to step away.</p>' +
+        '<p>Something here may be more than a wording problem: a threat, or checking up on someone or cutting them off, or someone feeling afraid. Better wording can’t fix that, and the Reader can’t judge it fairly. One conversation can’t tell you what a relationship is like. It’s okay to step away.</p>' +
         '<p>If someone is hurting, threatening, watching or controlling you, it isn’t your fault.</p>' +
         '</section>';
     }
@@ -232,7 +232,7 @@
   function ctxMoves(cx, them) {
     var mv = [];
     if (cx.flags.goal && GOAL_MOVE[cx.flags.goal]) { var g = GOAL_MOVE[cx.flags.goal]; mv.push({ key: 'goal', title: 'What you want: ' + g[0].toLowerCase(), say: g[1], script: g[2] }); }
-    if (cx.flags.recurring) mv.push({ key: 'keeps', title: 'This keeps coming back', say: 'A message thread rarely settles a topic that keeps coming back. Suggest a calm time to talk it through, not over text.', script: 'This keeps coming up, and I’d like to sort it properly. Can we talk at [a calm time], not over text?', dig: ['/workpapers/wp-04-what-keeps-coming-back.html', 'What keeps coming back (WP-04)'] });
+    if (cx.flags.recurring) mv.push({ key: 'keeps', title: 'This keeps coming back', say: 'A message thread rarely settles a topic that keeps coming back. Suggest a calm time to talk it through, not over text.', script: 'This keeps coming up, and I’d like to settle it for good. Can we talk at [a calm time], not over text?', dig: ['/workpapers/wp-04-what-keeps-coming-back.html', 'What keeps coming back (WP-04)'] });
     return mv;
   }
   // "A few quick questions so the read is fair (optional)": when the thread shows possible unfairness or pressure

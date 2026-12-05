@@ -736,7 +736,7 @@
         (hasHp || codeDone() ? '<div class="wl-nav wl-nav-quiet">' + (hasHp ? '<button type="button" class="wl-linkbtn" id="wl-tostmt">Go to my statement</button>' : '') + (codeDone() ? '<button type="button" class="wl-linkbtn" id="wl-tores">See my results</button>' : '') + '</div>' : '') +
         (started(S) && OTHERS.length < MAX_OTHERS ? '<div class="wl-nav wl-nav-quiet"><button type="button" class="wl-linkbtn" id="wl-other">' + (S.name ? 'Not ' + esc(S.name) + '? ' : 'Sharing this device? ') + 'Start someone else’s turn</button></div>' : '') +
         (OTHERS.length ? '<div class="wl-sect"><h3>Also on this device</h3>' + othersList(false) + '</div>' : '') +
-        '<p class="wl-note">Nothing you type or choose is sent anywhere. It stays in this browser: in this tab until you close it, and on this device only if you tick the box.</p>' +
+        '<p class="wl-note">Nothing you type or choose is sent anywhere. It stays in this browser: in this tab until you close it, and on this device only if you check the box.</p>' +
       '</section>';
     NOTICE = '';
     const nm = $('#wl-nm');
@@ -1291,7 +1291,7 @@
         (c.input ? '<div class="wl-cbub"><p><strong>How it connects:</strong> ' + conn + ', and more.</p><p><button type="button" class="wl-linkbtn" id="wl-seeconn">See all of its connections</button></p></div>' : '') +
         '<h3>Reflect</h3>' +
         '<p class="wl-small">Write as much or as little as you like. What you write stays in this browser and is never sent anywhere.</p>' +
-        (S.keep ? '' : '<p class="wl-mine wl-small">To keep your journal after you close this page, tick the box below.</p>') +
+        (S.keep ? '' : '<p class="wl-mine wl-small">To keep your journal after you close this page, check the box below.</p>') +
         keepBox('wl-keep-ch') +
         c.prompts(code).map((q, k) => '<div class="wl-prompt"><label for="wl-j' + k + '">' + esc(q) + '</label><textarea id="wl-j' + k + '" data-k="' + k + '">' + esc(ans[k] || '') + '</textarea></div>').join('') +
         '<p class="wl-saved" id="wl-saved" role="status"></p>' +
@@ -1303,7 +1303,7 @@
     let timer;
     $$('textarea[data-k]').forEach(t => { t.oninput = () => {
       const a = S.journal[c.id] || ['', '', '']; a[+t.dataset.k] = t.value; S.journal[c.id] = a;
-      clearTimeout(timer); timer = setTimeout(() => { save(); $('#wl-saved').textContent = S.keep ? 'Saved on this device.' : 'Not kept yet: tick the box above to keep your journal on this device.'; }, 400);
+      clearTimeout(timer); timer = setTimeout(() => { save(); $('#wl-saved').textContent = S.keep ? 'Saved on this device.' : 'Not kept yet: check the box above to keep your journal on this device.'; }, 400);
     }; });
     const back = () => backToResults('#wl-chapters');
     $('#wl-toresults').onclick = back;

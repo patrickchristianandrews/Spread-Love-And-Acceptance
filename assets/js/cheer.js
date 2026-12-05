@@ -202,7 +202,7 @@
   // ---------- talking with them (site-chat.js, answers only from this site) ----------
   function openChat(o, topic) {
     var opts = { name: o.name, svg: buddy(o.who, o.c, o.dz), color: o.c[0], topic: topic || '',
-      greeting: 'Hi, I’m ' + o.name + (o.dz ? ', ' + DISGUISES[o.dz].title : '') + '! Ask me anything about the program, and I’ll answer from the pages on this site.' + (topic ? ' Shall we start with ' + topic + '?' : '') };
+      greeting: 'Hi, I’m ' + o.name + (o.dz ? ', ' + DISGUISES[o.dz].title : '') + '! Ask me anything about the program, and I’ll answer from the pages on this site.' + (topic ? ' Want to start with ' + topic + '?' : '') };
     if (window.TOLChat) return window.TOLChat.open(opts);
     var sc = document.createElement('script'); sc.src = '/assets/js/site-chat.js';
     sc.onload = function () { if (window.TOLChat) window.TOLChat.open(opts); };

@@ -89,7 +89,7 @@
       how: 'Ask what it has been like for them, then listen to all of it without defending. Their context is the other half of the picture.',
       say: 'Try asking', lines: {
         self: 'Ask someone who knows you well: what have you noticed in me lately that I might not see?',
-        partner: 'What’s it been like for you lately? I want to hear it properly.',
+        partner: 'What’s it been like for you lately? I want to really hear it.',
         us: 'Take turns asking “What’s it been like for you lately?” The other one just listens, all the way through.',
         relative: 'How have things really been for you? I’d like to hear more than the short version.',
         young: 'What’s been going on for you lately? You can tell me as little or as much as you like.',

@@ -156,7 +156,7 @@ const SAFE_RE = new RegExp("\\b(?:(?:left|leave|leaving|forgot to (?:turn off|lo
 const SAFE_HABIT_RE = /\b(?:every time|each time|every night|every morning|before (?:bed|you leave|we leave|leaving)|going forward|from now on|next time|a (?:note|reminder|checklist|timer|sign)|could we (?:find|set|put|make)|can we (?:find|set|put|make))\b/i;
 const WHY_RE = /\b(?:because|since (?:i|we|you|it|the|my|our)|so (?:that|we|i|you|it)|the reason|as (?:i|we)'m|as (?:i|we) (?:have|need|want)|which (?:means|helps)|that way|it (?:helps|would help) (?:me|us)|it matters (?:to me )?because|it means a lot)\b/i;
 
-/* Hurt said by pulling back ("Fine. I won't bother coming round then.", "I suppose I'm not wanted anymore.",
+/* Hurt said by pulling back ("Fine. I won't bother coming over then.", "I suppose I'm not wanted anymore.",
    "I was only trying to help"), and "in my day" comparisons: the feeling is real, and it may still land as guilt */
 const WITHDRAW_RE = /\bi (?:won't|wont|will not|shan't) bother\b(?! (?:you|them|him|her|anyone|anybody|y'all|everyone|with (?:that|it|the details))\b)(?: (?:coming|calling|asking|helping|visiting|trying|texting|offering|popping|dropping|again|then|anymore|any more)\b[^.!?]{0,30})?|\bi (?:know|can tell|can see|get it) when i(?:'m| am) not wanted\b|\bi(?:'m| am) not (?:wanted|welcome)(?: (?:anymore|any more|here|around|now|then))?\b|\bi(?:'m| am) not needed (?:anymore|any more|here|around)\b|\b(?:nobody|no one|no-one) (?:wants|needs) me\b|\byou (?:clearly |obviously )?(?:don't|do not) (?:want|need) me (?:around|there|here|anymore|any more)\b|\bi (?:was|am|'m) (?:only|just) trying to help\b|\bi only (?:wanted|meant|tried) to help\b|\bsorry (?:for caring|for trying|for offering|i (?:bothered|cared|offered))\b|\bsorry i (?:asked|said anything)(?=\s*[.!…]|\s*$)|\bforget i (?:said|asked|offered) anything\b|\bi won't (?:ask|offer|say anything|bring it up) again\b|\bi'll (?:just )?(?:stay away|keep (?:out of it|out of your way|my (?:opinions|thoughts|mouth shut|nose out)(?: to myself)?))(?: then| from now on)?\b|\bi'll be (?:fine|ok|okay) (?:on my own|by myself|alone)\b|\b(?:i'm|i am) (?:just |clearly |obviously )?not (?:a |your )?priority(?: (?:for|to) you)?\b|\b(?:it's fine,? )?i'm used to it\b|\bi guess i'll (?:just )?(?:eat|sit|stay|be|go) (?:alone|on my own|by myself)\b/i;
 const OLDDAYS_RE = /\b(?:back )?in (?:my|our) (?:day|days|time|generation)\b|\bwhen i was your age\b|\bin my young(?:er)? days\b/i;
@@ -335,7 +335,7 @@ const F = [
    re:/^\s*(?:(?:k|kk|ok|okay)[,\s]+(?:thx|thanks|ty|thank you)|fine|k|kk|ok|okay|sure|whatever|noted|cool|great|i'm fine|it's fine|nothing|nvm|never ?mind|if you say so|yep|yeah|mhm|good|right|wow|alright|all right)\s*[.!]*\s*$/gi,
    what:"A one-word reply can mean \"yes, all good\" or \"I'm upset and done talking.\" The word is the same. The listener has to guess which.",
    fix:"Add the half that's missing: whether it's really fine, or whether you need a minute."},
-  {id:"period", name:"Full stop on a short text", kind:"static", chOnly:["text"], re:null,
+  {id:"period", name:"Period on a short text", kind:"static", chOnly:["text"], re:null,
    what:"On a short text, a final period can read as clipped or cold to some readers.",
    fix:"On short texts, drop the final period, or add a warm word. Periods on one-word texts read as less sincere."},
   {id:"ellipsis", name:"Trailing dots", kind:"static", re:/\.{3,}|…/g,
@@ -471,7 +471,7 @@ const F = [
    fix:"Keep it."},
   {id:"standing", name:"A standing request (\"going forward\")", kind:"good",
    re:/\b(?:going forward|moving forward|from now on|in (?:the )?future|next time|from here on)\b/gi,
-   what:"\"Going forward\" says this is a new habit, not a one-off job with a deadline, so it doesn't need a time. A short reason helps it stick.",
+   what:"\"Going forward\" says this is a new habit, not a one-time job with a deadline, so it doesn't need a time. A short reason helps it stick.",
    fix:"Keep it."},
   {id:"appreciation", name:"Appreciation", kind:"good",
    re:/\b(?:thank you|thanks(?! a lot| for nothing)|i appreciate|i'm grateful|i love (?:that|how|it when|you)|it means a lot|that helped|you're great at|i noticed you (?:did|took|made|cleaned))\b/gi,
@@ -656,7 +656,7 @@ const NT = {
    joke:{w:1,h:"Was that a joke?",y:"The tone cue carrying the joke may not register.",ch:["person","phone"]},
    long:{w:2,h:"Lost after the first part.",y:"Long, complicated sentences are hard to process (NHS).",ch:["person","phone"]},
    multi:{w:2,h:"Got one of the steps.",y:"Spoken multi-step directions are a known difficulty (ASHA).",ch:["person","phone"]},
-   already:[2,"Blamed for something I couldn't hear properly.","It was said, but it may not have arrived intact."],
+   already:[2,"Blamed for something I couldn't hear clearly.","It was said, but it may not have arrived intact."],
    idiom:{w:1,h:"Misheard or confusing.",y:"Similar-sounding phrases can blur.",ch:["person","phone"]},
    questions:{w:1,h:"Which question?",y:"Rapid questions pile up in noise.",ch:["person","phone"]},
    shout:{w:1,h:"Louder, but no clearer.",y:"Volume doesn't fix processing. Rephrasing does.",ch:["person","phone"]},
@@ -1584,7 +1584,7 @@ function analyze(textIn, opts){
   { const bm = low.match(BLUNT_RE); if(bm){ const st = bm.index + (bm[0].length - bm[0].replace(/^\s+/,"").length), en = bm.index+bm[0].replace(/[\s.!]+$/,"").length; push("blunt", st, en); drop("critic", h=>inside(h,"blunt")); } }
   // "We'll decide about it ourselves": fair, and it can sound like a closed door
   { const cm = low.match(CLOSER_RE); if(cm && !hits.some(h=>["hostile","contempt","swear"].includes(h.id) && h.s<cm.index+cm[0].length && cm.index<h.e)) push("closer", cm.index, cm.index+cm[0].length); }
-  // "Fine. I won't bother coming round then.", "I suppose I'm not wanted anymore.": hurt said by pulling back.
+  // "Fine. I won't bother coming over then.", "I suppose I'm not wanted anymore.": hurt said by pulling back.
   // "In my day we just popped round": a comparison with how it used to be, and the "just" makes it sound easy
   if(!["menace","control"].some(has)){
     const wm = low.match(WITHDRAW_RE);
@@ -2217,7 +2217,7 @@ function looksLikeGibberish(t){
 }
 
 /* At work (a team lead, a coworker, a group channel), a correction is rewritten as fact, impact and request:
-   "The shift handover was missed on [days], and [what that affected]. Could we agree one owner for it by [a day]?"
+   "The shift handoff was missed on [days], and [what that affected]. Could we agree one owner for it by [a day]?"
    "Guys" goes, the count of misses goes ("third time", "again", "every time": the notes say why), and a vague
    "sort it out" becomes one owner by one day. */
 const ORD = "(?:second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|umpteenth|hundredth|millionth|nth|\\d+(?:st|nd|rd|th))";
@@ -3685,9 +3685,9 @@ const DIG_READ = {
      menace:[3,"I'm not safe.","A threat goes straight to fear."],
      jab:[3,"I've failed them, and they resent me.","A dig leaves an anxious listener replaying it, and looking for proof."],
      motive:[2,"They think I'm a bad person.","Being accused of meaning harm is hard to put down."],
-     blunt:[2,"I've got it wrong, and now they're annoyed.","A blunt correction can feel like a judgment."],
+     blunt:[2,"I got it wrong, and now they're annoyed.","A blunt correction can feel like a judgment."],
      closer:[2,"They don't want me involved anymore.","A closed door is filled in with the worst case."]},
- adhd:{withdraw:[2,"I've messed up again, and now they're hurt.","Guilt lands on old shame, fast."], olddays:[2,"Nothing I do is the right way.","A comparison echoes years of being told to do it properly."],
+ adhd:{withdraw:[2,"I've messed up again, and now they're hurt.","Guilt lands on old shame, fast."], olddays:[2,"Nothing I do is the right way.","A comparison echoes years of being told to do it right."],
      menace:[3,"This is out of control.","A threat lands fast and loud."],
      jab:[2,"Nothing I do is ever enough.","A scorecard echoes years of being told they didn't try hard enough."],
      motive:[3,"I didn't mean it. Why do they think I did?","Being accused of intent hurts when the miss was forgetting, not malice."],
@@ -4441,7 +4441,7 @@ function receive(an, opts){
   };
   const extra = [];
   if(F.goal && GOAL_REPLY[F.goal]) extra.push(GOAL_REPLY[F.goal]);
-  if(F.recurring) extra.push({label:"Suggest a calm time", text:"This keeps coming up, and I'd like to sort it properly. Can we talk at [a calm time], not over text?"});
+  if(F.recurring) extra.push({label:"Suggest a calm time", text:"This keeps coming up, and I'd like to settle it for good. Can we talk at [a calm time], not over text?"});
   if(extra.length) rv.replies = extra.concat(rv.replies.filter(x=>!extra.some(e=>e.text===x.text))).slice(0,4);
   return unsureNet(rv, an, opts);
 }
@@ -4560,7 +4560,7 @@ function rewrite(an, opts){
   else if(F.goal==="plan") gtext = endDot(base)+(an.missing.when || !an.asks.length ? " What time works for you?" : "");
   else if(F.goal==="understood") gtext = endDot(base)+" Could you tell me what you heard, so I know it came across the way I mean it?";
   if(F.goal && GOAL_LABEL[F.goal]) rw.goal = {id:F.goal, label:GOAL_LABEL[F.goal], why:GOAL_WHY[F.goal], text:gtext};
-  if(F.recurring){ rw.calmTime = "This keeps coming up, and I'd like to sort it properly. Can we talk about it at [a calm time], not over text?"; rw.variants.splice(1, 0, {id:"calmtime", label:"Suggest a calm time to talk", why:"This topic keeps coming back. A text rarely settles it. A calm talk at a good time can.", text: rw.calmTime}); }
+  if(F.recurring){ rw.calmTime = "This keeps coming up, and I'd like to settle it for good. Can we talk about it at [a calm time], not over text?"; rw.variants.splice(1, 0, {id:"calmtime", label:"Suggest a calm time to talk", why:"This topic keeps coming back. A text rarely settles it. A calm talk at a good time can.", text: rw.calmTime}); }
   if(F.parentLimit && !F.goal && (an.parentLimit || an.care || an.found.oblig || an.found.impera)){
     gtext = endDot(base)+(/\b(?:because|so that|since)\b/i.test(base) ? "" : " That's because [the reason].")+" [When it ends, or what would change it.]";
     rw.goal = {id:"parentlimit", label:"The limit, with the reason", why:"A limit lands better with the reason, and when it ends or what would change it. It stays a limit, said with care.", text:gtext};

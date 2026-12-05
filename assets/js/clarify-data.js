@@ -24,7 +24,7 @@
      t(words)                    -> the words as plain text
 
    LEVELS
-     0  "Sounds like an ordinary rough patch, or a one-off"  -> everyday tips
+     0  "Sounds like an ordinary rough patch, or a one-time thing"  -> everyday tips
      1  "Worth a calm talk"                                    -> one tool and words to start
      2  "A pattern worth working on together"                  -> a plan: tools, worksheets, the six-week program
      3  "A heavier pattern, worth a slower look"               -> a neutral note, worded as an option
@@ -133,7 +133,7 @@
   }
   function qOften(textEn) {
     return Q('often', 'How often', textEn || 'How often does it happen?', [
-      A('once', 'It was a one-off', -2, ['oneoff']),
+      A('once', 'It was a one-time thing', -2, ['oneoff']),
       A('sometimes', 'Now and then', 0),
       A('most', 'Most of the time', 2, ['often'])
     ]);
@@ -281,7 +281,7 @@
         qHowLong('How long has this topic been coming back?'),
         Q('happens', 'When it comes up', 'When it comes up, what usually happens?', [
           A('eases', 'We talk, and it eases for a while', -1, ['improving']),
-          A('circle', 'We go round the same circle', 1),
+          A('circle', 'We go around in the same circle', 1),
           A('row', 'It turns into a row', 2)
         ]),
         Q('changed', 'Anything changed', 'Has anything changed since you first talked about it?', [
@@ -417,7 +417,7 @@
   /* ---------- the read ---------- */
   var LEVEL_KEYS = ['l0', 'l1', 'l2', 'l3', 'safety'];
   var LEVEL_TITLES = [
-    'Sounds like an ordinary rough patch, or a one-off',
+    'Sounds like an ordinary rough patch, or a one-time thing',
     'Worth a calm talk',
     'A pattern worth working on together',
     'A heavier pattern, worth a slower look',
@@ -430,7 +430,7 @@
     improving: 'You’ve talked, and it’s getting better.',
     content: 'You both seem fine with it.',
     care: 'The limit comes from care or respect for the relationship.',
-    oneoff: 'It was a one-off.',
+    oneoff: 'It was a one-time thing.',
     context: 'Outside pressure seems to be part of it.',
     repairs: 'It usually gets made right afterward.',
     often: 'It happens most of the time.',
@@ -578,8 +578,8 @@
     recurring: {
       l0: { body: 'Some topics come back in every home, and that’s normal. Catching them early, on a calm day, keeps them small.',
         links: [L('A kind weekly check-in', '/check-ins.html')] },
-      l1: { body: 'Set a calm time to look at it properly, not in the moment it comes up.',
-        say: 'This one keeps coming back. Can we set a calm time this week to look at it properly?',
+      l1: { body: 'Set a calm time to look at it carefully, not in the moment it comes up.',
+        say: 'This one keeps coming back. Can we set a calm time this week to look at it carefully?',
         links: [L('What keeps coming back? (WP-04)', '/workpapers/fill/wp-04.html')] },
       l2: { body: 'Look back once a month at what keeps coming back, sort out the cause (the setup, capacity, or outside pressure), and fix one thing at a time.',
         links: [L('What keeps coming back? (WP-04)', '/workpapers/fill/wp-04.html'), L('Is it us, or everything else? (WP-14)', '/workpapers/fill/wp-14.html'), L('The six-week program', '/prog-01.html')] }

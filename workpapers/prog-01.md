@@ -103,7 +103,7 @@ About 3 minutes a day, plus 20 minutes at the weekly closing.
 
 ### End-of-week checkpoint
 
-1. Does each person have five to seven daily Battery scores?
+1. Does each person have between five and seven daily Battery scores?
 2. Looking at the two weeks side by side: does either person's score move with something predictable — a day of the week, a work cycle, a recurring obligation?
 
 You're not acting on the pattern yet. You're just noticing whether one exists.

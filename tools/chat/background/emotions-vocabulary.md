@@ -278,7 +278,7 @@ aka: relieved; weight off my shoulders
 see: Mixed feelings; Contentment
 go: /workpapers/wp-13-daily-check-in.html | WP-13: The 90-second daily check-in
 evidence: Relief is widely described in emotion research as the feeling after a threat or burden passes.
-try: “I’m so relieved we sorted out the schedule. Thank you.”
+try: “I’m so relieved we worked out the schedule. Thank you.”
 
 Relief is the release when a worry passes or a burden is lifted. It’s worth saying out loud, because it tells the other person their effort mattered.
 

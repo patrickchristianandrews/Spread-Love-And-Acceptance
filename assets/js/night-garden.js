@@ -1822,7 +1822,7 @@
     candle: ['The Candle', 'A small light is still a light.'],
     feather: ['The Feather', 'Hold your worries lightly tonight.'],
     snail: ['The Snail', 'Slow is still moving.'],
-    sun: ['The Sun', 'Morning always comes back round.'],
+    sun: ['The Sun', 'Morning always comes back around.'],
     rainbow: ['The Rainbow', 'Something bright often follows the rain.'],
     raindrop: ['The Raindrop', 'Small things add up to a whole river.'],
     mushroom: ['The Mushroom', 'Quiet growth happens where nobody is looking.'],
@@ -2618,7 +2618,7 @@
   (function () {
     var eb = document.querySelector('[data-enter="breathe"] small'); if (!eb || AMBIENT) return;
     var bp = chooseBreath();
-    eb.textContent = ('The easiest. Breathe with a glowing light. This visit: ' + bName(bp) + ' (' + breathDesc(bp) + '), with a little star going round ' + breathShape(bp) + '. Other visits bring other calm patterns. A flower blooms with every round.');
+    eb.textContent = ('The easiest. Breathe with a glowing light. This visit: ' + bName(bp) + ' (' + breathDesc(bp) + '), with a little star going around ' + breathShape(bp) + '. Other visits bring other calm patterns. A flower blooms with every round.');
   })();
   // the welcome sits in the page (the garden grows to fit it), so it scrolls with the page like anything else
   if (welcome && !welcome.hidden) { stage.classList.add('is-welcome'); resize(); }

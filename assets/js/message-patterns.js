@@ -74,7 +74,7 @@
     { id: 'flat', name: 'Very short reply', group: 'door', heat: 1, whole: true,
       re: /^\s*(?:(?:k|kk|ok|okay|fine|sure|noted|cool|yep|yup|mhm|nvm|whatever|nothing|it'?s fine|its fine|i'?m fine|im fine|all good|forget it)[\s.,!]+){0,3}(?:k|kk|ok|okay|fine|sure|noted|cool|yep|yup|mhm|nvm|whatever|if you say so|got it|nothing|it'?s fine|its fine|i'?m fine|im fine|all good|go (?:to )?sleep|go to bed|go sleep|forget it)\s*[.!]*\s*$/,
       what: 'A one-word reply can mean “got it, busy” or “I’m upset.” The word is the same, so the reader has to guess, usually from their own mood.',
-      fix: 'Add the missing half: “Ok, sounds good!” or “Ok. I need a minute, I’ll reply properly tonight.”',
+      fix: 'Add the missing half: “Ok, sounds good!” or “Ok. I need a minute, I’ll write a real reply tonight.”',
       ex: ['k', 'fine.', 'ok.'] },
     { id: 'swear', name: 'Swearing', group: 'edge', heat: 2.5,
       re: /(?:\bf+[*\-_.@#]*u+[*\-_.@#]*c+[*\-_.@#]*k+\w*|\bf\*+\w*|\bf[*\-_.]?ck\w*|\bfu?k+(?:in[g']?|ing|n|ed|er|ers|s)?\b|\bfkn\b|\bf[*]?kin[g']?\b|\bfreakin[g']?\b|\bfrickin[g']?\b|\beff(?:ing|in)\b|\bsh[i1!*]+t+\w*|\bbull ?sh[i1!*]t\w*|\bb[i1*]+tch\w*|\ba[s$*]{2}(?:hole|holes|hat)?\b|\barse(?:hole)?\b|\bgod ?damn\w*|\bdamn(?:ed|it)?\b|\bdammit\b|\bcrap(?:py)?\b|\bpiss(?:ed|ing)?(?: off)?\b|\bdick(?:head)?s?\b|\bbastards?\b|\bc[u*]nts?\b|\bprick\b|\bdouche\w*|\bmother ?f\w*|\bwtf\b|\bstfu\b|\bffs\b|\bomfg\b|\bjfc\b|\bthe hell\b|\bhell no\b|\bhell(?=\s*(?:[,.!?]|$))|\bgo to hell\b|\bscrew (?:you|this|that|off|it|him|her|them)\b|[@#$%&*]{3,})/g,

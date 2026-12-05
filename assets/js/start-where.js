@@ -8,8 +8,8 @@
       picks:[
         ['/pursue-withdraw.html','One wants to talk now, one needs space','If one of you pushes to sort it now and the other walks away, start here: both sides, and a pause plan.'],
         ['/workpapers/wp-03-one-owner-per-job.html','One owner per job','Most repeat fights live in jobs nobody formally owns.'],
-        ['/workpapers/wp-04-what-keeps-coming-back.html','What keeps coming back?','Sorts what keeps going wrong into a gap in the setup, too little time or energy, or a one-off.'],
-        ['/check-ins.html','Check-ins','How to raise it once, properly, instead of ten times badly.']
+        ['/workpapers/wp-04-what-keeps-coming-back.html','What keeps coming back?','Sorts what keeps going wrong into a gap in the setup, too little time or energy, or a one-time thing.'],
+        ['/check-ins.html','Check-ins','How to raise it once, and well, instead of ten times badly.']
       ]},
     { id:'empty', ico:'\uD83E\uDEAB', label:'I am running on empty',
       say:'That deserves attention before anything else does. Nothing in the program works well from an empty tank, and you are allowed to start by looking after yourself.',
@@ -62,7 +62,7 @@
     { id:'coming-home', ico:'\uD83E\uDDF3', label:'Someone just came home after months away',
       say:'After a deployment, a long stretch of work away or a hospital stay, both of you have changed how things run. That is nobody\u2019s fault. Handing jobs back one at a time, with patience on both sides, helps everyone find their place again.',
       picks:[
-        ['/coming-home.html','Coming home after time apart','A handover week and finding your place.'],
+        ['/coming-home.html','Coming home after time apart','A handoff week and finding your place.'],
         ['/workpapers/wp-03-one-owner-per-job.html','One owner per job','Decide together who owns what now.'],
         ['/check-ins.html','Check-ins','A calm, regular time to talk about how it\u2019s going.']
       ]},
@@ -129,7 +129,7 @@
     { id:'widowed', ico:'\uD83D\uDD6F', label:'I\u2019ve lost my husband, wife or partner',
       say:'I\u2019m sorry. Grief after losing a partner has no timeline, and there is no right way to do it. Go gently. Nothing here has to be done today, and you don\u2019t have to do it alone.',
       picks:[
-        ['/grief.html#grief','Grief has no timetable','What grief can feel like, and what helps a little.'],
+        ['/grief.html#grief','Grief has no timeline','What grief can feel like, and what helps a little.'],
         ['/grief.html#new-chapter','A new chapter on your own','Running a home alone, and finding your feet, slowly.'],
         ['/grief.html#hard-evening-h','For a hard evening','A few small things to do when the evening is long.']
       ]},
@@ -159,7 +159,7 @@
       say:'Sharing a room is close quarters, and small things like lights, noise and guests add up fast. A short room agreement, made early and checked again later, saves a lot of awkward moments.',
       picks:[
         ['/sharing-a-room.html','Sharing a room','Sleep, noise, guests and tidiness, with a room agreement to fill in.'],
-        ['/share-the-load.html#roommates','Roommates and housemates','Chores, bills and a house meeting.'],
+        ['/share-the-load.html#roommates','Roommates','Chores, bills and a house meeting.'],
         ['/signal-translator.html','Check a message first','Raise it kindly before it builds up.']
       ]},
     { id:'coming-out', ico:'\uD83C\uDF08', label:'Coming out, or telling family who I love',

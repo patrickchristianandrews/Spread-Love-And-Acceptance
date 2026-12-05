@@ -112,9 +112,9 @@
   var NOT_EG = ['I’m not saying you don’t care.', 'I’m not saying it’s all your fault.', 'I’m not angry with you as a person.', 'I’m not asking you to drop everything.', 'I’m not trying to win this. I want us to sort it out.'];
   var ASK_EG = {
     partner: ['Could we agree who does the school drop-off on Wednesdays?', 'Could you tell me when plans change, before the day?', 'Can we talk about this on the weekend, when we’re both rested?'],
-    coparent: ['Could we confirm the handover time by text the day before?', 'Can we agree on bedtimes for school nights at both homes?', 'Could you let me know about school events within a day of hearing?'],
+    coparent: ['Could we confirm the handoff time by text the day before?', 'Can we agree on bedtimes for school nights at both homes?', 'Could you let me know about school events within a day of hearing?'],
     family: ['Could you text before you come over?', 'Can we agree who hosts this year, and next year?', 'Could we keep advice about the kids for when I ask?'],
-    friend: ['Could you let me know if you can’t make it, before the day?', 'Can we split the costs evenly from now on?', 'Could we find a time to talk about it properly?'],
+    friend: ['Could you let me know if you can’t make it, before the day?', 'Can we split the costs evenly from now on?', 'Could we find a time to talk it through?'],
     housemate: ['Could we each wash up our own things by bedtime?', 'Can we agree on quiet hours after eleven on weeknights?', 'Could we set up a schedule for the trash?'],
     coworker: ['Could we agree one owner for the weekly report?', 'Can we set a time each week to hand over?', 'Could you copy me in when the plan changes?'],
     group: ['Could we each say which job we’ll own by Friday?', 'Can we find one evening to talk about this together?', 'Could we agree how we split shared costs?'],
@@ -139,7 +139,7 @@
       note: '“Not yet” keeps the door open. Suggest something they can say yes to.' },
     differ: { label: 'I see it differently', write: 'Give your side', fact: ['My side', 'facts only, one thing'], factHint: 'What you saw or knew, without a verdict on them. For example: “I thought we’d agreed I’d pay on the 8th.”', feel: 'How it landed for me', feelVerb: 'I felt', ask: ['What I’m asking for', 'one clear ask'], askHint: 'For example: “Could we write the date down this time, so we both know?”', by: 'When I’d like a reply',
       note: 'Two people can remember the same thing differently. Give your side once, calmly, and ask for one thing.' },
-    needtime: { label: 'I need until…', write: 'Ask for time', fact: null, feel: 'How I am right now', feelVerb: 'I feel', feelOptional: true, ask: ['Anything else?', 'optional'], askHint: 'For example: “I want to answer properly, not quickly.”', askOptional: true, by: 'I need until', pauseBy: true, not: true,
+    needtime: { label: 'I need until…', write: 'Ask for time', fact: null, feel: 'How I am right now', feelVerb: 'I feel', feelOptional: true, ask: ['Anything else?', 'optional'], askHint: 'For example: “I want to answer well, not quickly.”', askOptional: true, by: 'I need until', pauseBy: true, not: true,
       note: 'Taking time is not ignoring someone. Say when, then answer by then.' }
   };
   var BY_WORDS = { today: 'Today', tomorrow: 'Tomorrow', weekend: 'By the weekend', norush: 'No rush' };

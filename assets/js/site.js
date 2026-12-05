@@ -149,7 +149,7 @@
       { href: '/on-my-own.html', code: 'New', title: 'On my own after a breakup or divorce', note: 'Building a life again, and part-time parenting when the kids are with you some days' },
       { href: '/gaming-and-time-together.html', code: 'New', title: 'Gaming, phones and time together', note: 'A calm talk with no blame, and a small time-together deal to fill in' },
       { href: '/different-hours.html', code: 'New', title: 'Different hours', note: 'Night shifts, shift work, or one of you works from home and seems always available' },
-      { href: '/coming-home.html', code: 'New', title: 'Coming home after time apart', note: 'After deployment, work away or a hospital stay: a handover week and finding your place again' },
+      { href: '/coming-home.html', code: 'New', title: 'Coming home after time apart', note: 'After deployment, work away or a hospital stay: a handoff week and finding your place again' },
       { href: '/two-faiths.html', code: 'New', title: 'Two faiths, one family', note: 'Two faiths or cultures under one roof: holidays, naming the baby and family expectations' },
       { href: '/more-than-two.html', code: 'New', title: 'More than two partners', note: 'Polyamorous homes and triads: sharing the load, and joining a home without feeling like a guest' },
       { href: '/empty-nest.html', code: 'New', title: 'When the kids have left home', note: 'An empty nest and a quiet house: finding each other again' },
@@ -273,7 +273,7 @@
       { href: '/gaming-and-time-together.html', code: 'New', title: 'Gaming, phones and time together', note: 'A calm talk with no blame, and a small time-together deal to fill in' },
       { href: '/money-together.html', code: 'New', title: 'Money together', note: 'Saver and spender, moving in, wedding costs, family expectations, and normal limits versus control' },
       { href: '/when-one-is-ill.html', code: 'New', title: 'When one of you is ill', note: 'Chronic illness or disability: sharing the load without anyone feeling a burden' },
-      { href: '/coming-home.html', code: 'New', title: 'Coming home after time apart', note: 'After deployment, work away or a hospital stay: a handover week and finding your place again' },
+      { href: '/coming-home.html', code: 'New', title: 'Coming home after time apart', note: 'After deployment, work away or a hospital stay: a handoff week and finding your place again' },
       { href: '/different-hours.html', code: 'New', title: 'Different hours', note: 'Night shifts, shift work, or one of you works from home and seems always available' },
       { href: '/two-faiths.html', code: 'New', title: 'Two faiths, one family', note: 'Two faiths or cultures under one roof: holidays, naming the baby and family expectations' },
       { href: '/foster-and-kinship.html', code: 'New', title: 'Raising a grandchild, foster or adopted child', note: 'Grandparents and relatives raising a child (kinship care), foster and adoptive families' },
@@ -2445,7 +2445,7 @@
   // search doesn't show one tool twice under two names (tools/seo/build_seo.py has the same titles for the next build)
   var RETITLE = { '/lemonade-stand.html': ['Who does what? Chores and bills at home (the Lemonade Stand)', 'Tap who does each job and who pays for what, for one person or a whole home, then compare without blame.'],
     '/quick-checks.html': ['My weather today: a daily mood and stress check', 'How you are today in four quick taps, or a one-minute forecast, with a calm next step that fits.'],
-    '/check-ins.html': ['Check-ins: for couples, families and roommates', 'A calm, regular time to talk: a weekly check-in or a house meeting, for couples, families and roommates. How to raise a thing once, properly.'] };
+    '/check-ins.html': ['Check-ins: for couples, families and roommates', 'A calm, regular time to talk: a weekly check-in or a house meeting, for couples, families and roommates. How to raise a thing once, and do it well.'] };
   // pages that are newly written: if the search index was built before a page existed, its result still shows
   var FRESH = {
     '/new-relationship.html': ['Early days: dating and new relationships', 'Dating at any age: texting and pace, telling a difference from a real concern, the big questions, meeting family, moving in, and ending it kindly.'],
@@ -2462,7 +2462,7 @@
     '/foster-and-kinship.html': ['Raising a grandchild, foster or adopted child', 'For foster caregivers, adoptive parents and grandparents raising grandchildren: sharing the load, the social worker, and the children’s own story.'],
     '/adhd-kids.html': ['When a child has ADHD', 'For parents and grandparents: routines that help, what to say when they can’t sit still or forget everything, and looking after yourselves.'],
     '/grown-up-children.html': ['Grown-up children and parents', 'Boundaries with a parent you love: visits, drop-ins, unsolicited advice and the new baby, with words you could use.'],
-    '/coming-home.html': ['Coming home after time apart', 'After deployment, work away or a hospital stay: a handover week and finding your place again.'],
+    '/coming-home.html': ['Coming home after time apart', 'After deployment, work away or a hospital stay: a handoff week and finding your place again.'],
     '/different-hours.html': ['Different hours', 'Night shifts, shift work and opposite schedules, or one of you works from home and seems always available.'],
     '/two-faiths.html': ['Two faiths, one family', 'Two faiths or cultures under one roof: holidays, naming and blessing a baby, family expectations, and what to tell the children.'],
     '/coming-out.html': ['Coming out as an adult', 'Coming out to family, at work or with a partner: going at your pace, and words you could use.'],
@@ -3389,7 +3389,7 @@
     ['Start with what’s going well.', 'Before a hard conversation, say one thing you appreciate. It helps the other person hear the rest.'],
     ['Try “Can you help me with…?”', 'It lands much more softly than “You never…,” and it asks for something they can actually do.'],
     ['The two-minute rule.', 'If a job takes less than two minutes, do it now. Small things stop piling up.'],
-    ['Phone in another room.', 'For the first ten minutes after you get home, leave your phone somewhere else and say hello properly.'],
+    ['Phone in another room.', 'For the first ten minutes after you get home, leave your phone somewhere else and say a real hello.'],
     ['Ask about good news.', 'When someone shares something good, ask one question about it. It’s one of the simplest ways to feel closer.'],
     ['Drop your shoulders.', 'Right now: let your shoulders fall away from your ears and unclench your jaw. Check again in an hour.'],
     ['A ten-minute walk.', 'A short walk, even around the block, can lift your mood and clear your head.'],
@@ -3467,7 +3467,7 @@
     var d = new Date(), seed = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
     for (var i = 0; i < current.length; i++) seed = (seed * 31 + current.charCodeAt(i)) % 100003;
     var sec = body.getAttribute('data-sec'), topics = TIP_TOPICS[sec] || null;
-    // the guides about one situation get tips that fit it (no "check on a neighbour" on a page about gaming)
+    // the guides about one situation get tips that fit it (no "check on a neighbor" on a page about gaming)
     for (var pt = 0; pt < PAGE_TIPS.length; pt++) if (PAGE_TIPS[pt][0].test(current)) { topics = PAGE_TIPS[pt][1]; break; }
     var card = el('aside', { class: 'tol-tip', 'aria-label': 'A little tip for today' },
       '<img src="/assets/img/mascots/bubble-buddy.svg" alt="" width="52" height="52">' +
@@ -3908,7 +3908,7 @@
     ['Pssst. Stuck on a word?', 'I read every page of this site (twice, with my glasses on). Let’s chat about “{t}.”'],
     ['Want a little splash of help?', 'Ask me anything about “{t},” in your own words.'],
     ['Thinking about this one?', 'Me too! I’m positively drip-ping with answers about “{t}.”'],
-    ['Would a chat help it sink in?', 'I’ll answer from the pages themselves, with a link to read more. Shall we talk about “{t}”?'],
+    ['Would a chat help it sink in?', 'I’ll answer from the pages themselves, with a link to read more. Want to talk about “{t}”?'],
     ['Office hours are open!', 'The Professor is in, and it’s always a good time to chat about “{t}.”']
   ];
   function buildPuddlesCards(body) {

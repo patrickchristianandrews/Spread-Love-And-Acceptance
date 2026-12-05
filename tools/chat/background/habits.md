@@ -83,9 +83,9 @@ aka: habit tracker; streaks; tracking habits; don’t break the chain
 see: Never miss twice; Tiny habits
 go: /workpapers/report-01.html | REPORT-01: Your progress, week by week
 evidence: Self-monitoring is linked with behavior change in many studies. Streaks can motivate, but some research suggests breaking a streak can be discouraging.
-try: A simple calendar on the fridge with a tick for each day you did the daily check-in.
+try: A simple calendar on the fridge with a checkmark for each day you did the daily check-in.
 
-Tracking a habit (a tick on a calendar, a note in your phone) makes progress visible, which can be motivating. Many people like seeing a streak grow.
+Tracking a habit (a checkmark on a calendar, a note in your phone) makes progress visible, which can be motivating. Many people like seeing a streak grow.
 
 The danger is all-or-nothing thinking: one missed day and the whole thing feels ruined. Treat the tracker as information, not a scorecard.
 
@@ -150,7 +150,7 @@ go: /library/motivation.html#small-wins | Small wins (Library)
 evidence: BJ Fogg recommends an immediate small celebration to help habits stick. Research on small wins (Teresa Amabile and Steven Kramer) links noticing progress with motivation.
 try: After finishing the laundry: a fist pump, a “nice!” or a cup of tea.
 
-A small moment of celebration right after doing a new habit (a smile, a “yes!” a tick on the chart) helps connect the action with a good feeling.
+A small moment of celebration right after doing a new habit (a smile, a “yes!” a checkmark on the chart) helps connect the action with a good feeling.
 
 For households and teams, celebrating together (“we did the check-in every day this week!”) builds shared pride.
 

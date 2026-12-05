@@ -162,7 +162,10 @@ body { font-size: 11pt; line-height: 1.55; }
 
 /* Free on the website: a two-page spread, left then right (white pages, colour in the cards' edges) */
 .pe-verso-pad { display: none; }
-.pe-verso-pad.is-on { display: block; page: pe-blank; break-before: page; height: 2mm; }
+.pe-verso-pad.is-on { display: block; page: sb-jot; break-before: page; }
+/* review (Dec 2026): the page that puts "On the website" on a left-hand page is a ruled notes page, not a blank one,
+   and the last notes page at the end drops out, so the page count stays the same */
+.pe-verso-pad.is-on ~ .ps-jot-more:last-child { display: none; }
 .ps-showcase { break-before: page; page: pe-full; }
 .ps-sc-k { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 7.2pt; letter-spacing: .16em; text-transform: uppercase; color: var(--pc); margin: 0 0 1.6mm; }
 .ps-sc-h { font-family: "Fraunces", serif; font-weight: 600; font-size: 22pt; line-height: 1.05; margin: 0 0 2.4mm; color: var(--ink); }

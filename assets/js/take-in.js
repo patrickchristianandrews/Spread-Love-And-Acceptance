@@ -50,7 +50,7 @@
     { id: 'senses', group: 'more', name: 'Calm for the senses', note: 'A still page, site sounds off, and no bubbles or shapes behind the words.' },
     { id: 'reassure', group: 'more', name: 'Reassurance', note: 'A short line at the top of each page: nothing here is graded, there’s no rush, and you can stop at any point. Progress counts are hidden.' },
     { id: 'expect', group: 'more', name: 'Know what’s coming', note: 'Reading pages say how long they take (minutes and words) and list their parts before you start.' },
-    { id: 'checklist', group: 'more', name: 'Tick off steps', note: 'Numbered steps get tick boxes, remembered on this device, so you can see what you’ve done.' },
+    { id: 'checklist', group: 'more', name: 'Check off steps', note: 'Numbered steps get checkboxes, remembered on this device, so you can see what you’ve done.' },
     { id: 'targets', group: 'more', name: 'Bigger buttons', note: 'Buttons, form boxes and links in lists get larger and roomier, so they’re easier to tap.' },
     { id: 'contrast', group: 'more', name: 'Largest text and high contrast', note: 'The largest text size, with black on white (white on black in dark mode).' },
     { id: 'simple', group: 'more', name: 'Simpler English', note: 'On the Ask page, a tip shows how to get Professor Puddles to answer in short, everyday words.' }

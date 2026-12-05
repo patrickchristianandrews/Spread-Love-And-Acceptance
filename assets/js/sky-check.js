@@ -83,7 +83,7 @@
     empty: {
       name: 'Running on empty', sky: 'Fogged in',
       what: 'You feel tired and flat, and words are harder to find. Replies get slower and shorter, which the other person may read as not caring. Here it just means ordinary, everyday tiredness.',
-      helps: ['Look after the basics first: water, something to eat, warmth, or a lie-down.', 'Do one small, finishable thing, or nothing at all for a while.', 'Tell someone a time rather than a reason: “Can we pick this up tomorrow?”'],
+      helps: ['Look after the basics first: water, something to eat, warmth, or lying down for a bit.', 'Do one small, finishable thing, or nothing at all for a while.', 'Tell someone a time rather than a reason: “Can we pick this up tomorrow?”'],
       pause: 'I’m running low right now. It’s not about you. Can we talk after I’ve rested?',
       when: 'Another time is kinder: after rest or food, often tomorrow. Name when, so the other person isn’t left guessing.',
       short: 'Rest first. Talk another time, and say when.'
@@ -101,7 +101,7 @@
       when: 'Settle for about twenty minutes before anything big. Leave big decisions, money and sharp replies for another day.',
       short: 'Settle first, for about twenty minutes.' },
     empty: { what: 'You feel tired and flat, and words are harder to find. Here it just means ordinary, everyday tiredness.',
-      helps: ['Look after the basics first: water, something to eat, warmth, or a lie-down.', 'Do one small, finishable thing, or nothing at all for a while.', 'Meant to see or call someone? A short message is enough: “Low on words today. Can we do tomorrow?”'],
+      helps: ['Look after the basics first: water, something to eat, warmth, or lying down for a bit.', 'Do one small, finishable thing, or nothing at all for a while.', 'Meant to see or call someone? A short message is enough: “Low on words today. Can we do tomorrow?”'],
       pause: 'I’m running low today, so I’m keeping things small. I’ll get back to you tomorrow.',
       when: 'Keep today small. Anything big can wait until after rest or food, often tomorrow.',
       short: 'Rest first. Keep today small.' }

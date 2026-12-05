@@ -1028,13 +1028,13 @@
     } });
 
   add({ id: 'lemonade', name: 'Lemonade stand', kind: 'sweet', time: 'day', dur: 8800,
-    cap: 'Tidbit and Sugarfoot open a lemonade stand', punch: [6400, 'Last glasses of the day: one for each other. Cheers!'],
+    cap: 'Tidbit and Sugarfoot open a lemonade stand', punch: [6400, 'Last glasses of the day: one for each other. To friendship!'],
     at: function (A) { return [A.cx - 22, A.cx + 22]; },
     run: function (A, T, S) {
       T.x = A.cx - 22; S.x = A.cx + 22; T.face = S.face = 1; T.z = S.z = 0;
       [1400, 3000, 4600].forEach(function (t0) { rear(A, S, t0 - 300, t0 + 200, 0.3); rear(A, T, t0 + 100, t0 + 500, 0.2); });
       A.say(T, 'Thank you!', 1500, 2300); A.say(T, 'Next!', 3100, 3800);
-      if (A.t > 6000) { T.face = 1; S.face = -1; rear(A, T, 6400, 7000, 0.3); rear(A, S, 6400, 7000, 0.3); A.say(S, 'Cheers!', 6500, 7400); if (A.once(6700)) A.burst(A.cx, A.G - 70, 6, 'spark'); }
+      if (A.t > 6000) { T.face = 1; S.face = -1; rear(A, T, 6400, 7000, 0.3); rear(A, S, 6400, 7000, 0.3); A.say(S, 'To us!', 6500, 7400); if (A.once(6700)) A.burst(A.cx, A.G - 70, 6, 'spark'); }
       hearts(A, A.cx, A.G - 90, 7200);
     },
     front: function (g, A) {

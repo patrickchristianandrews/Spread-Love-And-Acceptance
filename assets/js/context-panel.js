@@ -552,9 +552,9 @@
     var lv = res.key === 'safety' ? 4 : res.level;
     return lv >= 4 ? 'From your answers, safety comes first. The card below has free, private support, as an option.'
       : lv === 3 ? 'From your answers, this may be bigger than one message. Talking it through with someone outside the two of you could help.'
-      : lv === 2 ? 'From your answers, this looks like a pattern worth working on together, more than a one-off.'
+      : lv === 2 ? 'From your answers, this looks like a pattern worth working on together, more than a one-time thing.'
       : lv === 1 ? 'From your answers, this is worth a calm talk, not a big alarm.'
-      : 'From your answers, this sounds like an ordinary rough patch or a one-off. Read the notes above lightly.';
+      : 'From your answers, this sounds like an ordinary rough patch or a one-time thing. Read the notes above lightly.';
   }
 
   var api = { read: read, norm: norm, clarifyType: clarifyType, offerClarify: offerClarify, clarifyLine: clarifyLine, isEmpty: isEmpty, count: count, forClarify: forClarify, usedHTML: usedHTML, mount: mount, clarify: clarify,

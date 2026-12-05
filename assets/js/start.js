@@ -114,7 +114,7 @@
     box.addEventListener('change', function (e) { if (e.target && e.target.type === 'radio') draw(true); });
     box.addEventListener('click', function (e) {
       var ask = e.target.closest && e.target.closest('[data-st-ask]'); if (!ask) return;
-      var text = 'Shall we each try this on our own, then compare? Who does what at home, in 2 minutes. Free, and nothing we type leaves our phones.';
+      var text = 'Want to each try this on our own, then compare? Who does what at home, in 2 minutes. Free, and nothing we type leaves our phones.';
       var url = location.origin + location.pathname + ('');   // the page's own address: no campaign tags passed on
       if (W.TOLShare && W.TOLShare.share) { try { W.TOLShare.share({ title: 'Who does what at home?', text: text, url: url }); return; } catch (er) {} }
       if (navigator.share) { navigator.share({ title: 'Who does what at home?', text: text, url: url }).catch(function () {}); return; }

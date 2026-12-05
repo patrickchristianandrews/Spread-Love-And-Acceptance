@@ -167,7 +167,7 @@ try: For one week, mark each activity with a plus (gave energy) or a minus (drai
 
 An energy audit is a simple look at what fills your battery and what drains it. Some tasks are draining for everyone. Others drain some people and energize others.
 
-Seeing your own pattern helps you plan: put draining tasks when you’re fresher, protect recovery time, and swap jobs with people who mind them less.
+Seeing your own pattern helps you plan: put draining tasks when you’re more rested, protect recovery time, and swap jobs with people who mind them less.
 
 Program: Today’s Weather keeps a private almanac so you can spot your own patterns. WP-03 is where you might swap draining jobs.
 

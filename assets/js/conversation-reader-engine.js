@@ -260,7 +260,7 @@
                 instead: 'Name a time: “by Thursday evening.”' },
     short:    { label: 'Very short reply', heat: 1, tone: 'note',
                 hear: 'A one-word reply (“ok,” “k,” “fine.”) can mean “got it, I’m busy” or “I’m upset.” The word is the same, so the reader guesses, usually from their own mood. After a long message it can land as “I don’t care,” even when it means “I’m overwhelmed.”',
-                instead: 'Add the missing half: “Ok, sounds good!” or “Ok. I need a minute, I’ll reply properly tonight.”' },
+                instead: 'Add the missing half: “Ok, sounds good!” or “Ok. I need a minute, I’ll write a real reply tonight.”' },
     repair:   { label: 'Repair attempt', heat: -2, tone: 'good',
                 hear: 'This is an offer to cool things down: an apology, agreeing with part of it, or asking to pause. Repair attempts are one of the most important parts of a hard conversation.',
                 instead: 'Take it when it’s offered, even if the rest isn’t settled.' },
@@ -792,7 +792,7 @@
     if (lastTheirs && has(lastTheirs, 'repair') && lastTheirs === last && r.peak >= 2.5) {
       moves.push({ key: 'take', title: 'They reached out. Take it.',
         say: 'Their last message is a repair attempt. Taking it matters more than winning the point. (If the same hurt keeps happening, with an apology after it each time, you don’t have to accept the apology.)',
-        script: 'Thank you for saying that. I want to sort this out too. Can we talk about ' + topic + ' properly at [time]?',
+        script: 'Thank you for saying that. I want to sort this out too. Can we really talk about ' + topic + ' at [time]?',
         dig: ['/check-ins-in-depth.html#leverage', 'Turning a hard moment into a better setup'] });
     }
     var missedMine = r.missedRepairs.filter(function (x) { return !r.turns[x.at].mine; });

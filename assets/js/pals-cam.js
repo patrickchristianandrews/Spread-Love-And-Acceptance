@@ -150,7 +150,7 @@
     if (m === 12 || m <= 2) ev = { season: 'winter', name: 'First snow', ambient: 'snow' };
     else if (m <= 5) ev = { season: 'spring', name: 'Spring blossoms', ambient: 'petal' };
     else if (m <= 8) ev = { season: 'summer', name: 'Summer days', ambient: null };
-    else ev = { season: 'autumn', name: 'Autumn leaves', ambient: 'leaf' };
+    else ev = { season: 'autumn', name: 'Fall leaves', ambient: 'leaf' };
     if (m === 6 && day >= 20 && day <= 22) { ev.special = 'longday'; ev.name = 'The longest day'; }
     if (m === 12 && day >= 20 && day <= 22) { ev.special = 'longnight'; ev.name = 'The longest night'; }
     return ev;

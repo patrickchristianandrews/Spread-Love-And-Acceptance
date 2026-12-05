@@ -123,14 +123,14 @@ Program: Pillar IV, Tune how you send and receive, works at work too. A Wiring C
 aka: handoff notes; handover notes; shift handover; project handoff
 see: Written recaps after a talk; Team working agreements
 go: /workpapers/wp-03-one-owner-per-job.html | WP-03: One owner per job
-evidence: Structured handoffs are widely used in healthcare, aviation and other fields to reduce errors. Their principles apply to any work handover.
+evidence: Structured handoffs are widely used in healthcare, aviation and other fields to reduce errors. Their principles apply to any work handoff.
 try: “Done: X. In progress: Y (next step Z). Watch out for: the client prefers phone calls.”
 
 When work passes from one person to another (a shift change, a vacation, a new owner), a short written handoff note prevents things falling through the cracks.
 
 Good notes cover what’s done, what’s in progress, the next step and anything tricky.
 
-Program: This is the same logic as clear handoffs in WP-03 and in co-parenting: clear owners and a clean handover.
+Program: This is the same logic as clear handoffs in WP-03 and in co-parenting: clear owners and a clean handoff.
 
 ## Disagree and commit
 aka: disagree and commit; commit after disagreeing

@@ -31,7 +31,7 @@
     senses: { name: 'Aromatherapy and the senses', r: { state: 'light, noise and scent shift what you can take in', signal: 'a busy room adds static to any conversation', capacity: 'too much input fills you up fast' } },
     laughter: { name: 'Laughter therapy', r: { state: 'a shared laugh lets the body stand down', loops: 'an in-joke is a small ritual that keeps closeness going', balance: 'play refills what effort spends', signal: 'laughing with someone opens a talk, laughing at them closes it' } },
     music: { name: 'Music and sound', r: { signal: 'a clear note through the static', loops: 'rhythm: a pattern that repeats and keeps everyone together', state: 'a song can change the feel of a room', balance: 'harmony: parts that fit instead of competing' } },
-    nature: { name: 'Nature and ecology', r: { balance: 'a pond, a forest or a field stays healthy when what’s taken is given back', loops: 'seasons and cycles that come round again', capacity: 'land can only carry so much', ownership: 'a hive gives every job to someone' } }
+    nature: { name: 'Nature and ecology', r: { balance: 'a pond, a forest or a field stays healthy when what’s taken is given back', loops: 'seasons and cycles that come around again', capacity: 'land can only carry so much', ownership: 'a hive gives every job to someone' } }
   };
   var ORDER = ['audit', 'psychology', 'philosophy', 'debate', 'politics', 'behavioral', 'neuro', 'economics', 'business', 'finance', 'holistic', 'laughter', 'senses', 'music', 'nature'];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

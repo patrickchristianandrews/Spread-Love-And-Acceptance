@@ -389,7 +389,7 @@ def jot_html(p, S):
         return ''
     s = ('<section class="pk-back pk-jot" id="jot">%s<h1>Your notes</h1><p class="pk-lede">Reactions you want to understand, words that worked, and steps to try.</p>'
          '<div class="pk-lines">%s</div></section>') % (S.mark('jot'), '<div></div>' * 17)
-    s += ''.join('<section class="pk-back pk-jot pk-jot-more"><div class="pk-lines">%s</div></section>' % ('<div></div>' * 21) for _ in range(n - 1))
+    s += ''.join('<section class="pk-back pk-jot pk-jot-more"><div class="pk-lines">%s</div></section>' % ('<div></div>' * 19) for _ in range(n - 1))
     return s
 
 

@@ -195,13 +195,13 @@
       does: 'Pick a template, fill it in alone or together, and send it back and forth as a link if you like.',
       gets: 'An agreement or plan to copy, print or send, that either of you can change.',
       mins: 10, time: 'About 10 minutes', who: ['solo', 'two'], benefit: 'Settle it once, kindly, and both keep it: holidays, family days, screen time, rooms, shifts',
-      kw: 'plan agreement template holidays interfaith christmas eid diwali hanukkah festivals in-laws family rift estranged wedding funeral event gaming phone screen time deal roommate dorm flatmate quiet hours guests shift work night shift schedule rota different hours co-parent handover bag checklist two homes make a plan together' },
+      kw: 'plan agreement template holidays interfaith christmas eid diwali hanukkah festivals in-laws family rift estranged wedding funeral event gaming phone screen time deal roommate dorm flatmate quiet hours guests shift work night shift schedule rota different hours co-parent handoff bag checklist two homes make a plan together' },
 
     // ---------- Work and teams
     // consol12: 'team-owner', 'team-checkin' -> 'team' (both on /work.html; the check-in reads the list's names)
     { id: 'team', name: 'Team job list', brand: '', href: '/work.html#team-tools', type: 'work', also: ['load', 'talk'],
       modes: [['Owners and backups', '/work.html#owner-list', '', 'Job list', '📋'], ['The 10-minute weekly round', '/work.html#check-in', '', 'Weekly round', '🔄']],
-      does: 'List the jobs that keep coming round, each with an owner and a backup. Then, once a week, go around once.',
+      does: 'List the jobs that keep coming around, each with an owner and a backup. Then, once a week, go around once.',
       gets: 'A team list and a weekly round to print or share as one link, with a tally of who owns what.',
       mins: 15, time: 'About 15 minutes. The check-in 10 a week', who: ['group'], benefit: 'No job lands on whoever notices first: owners, backups and a 10-minute weekly round',
       kw: 'team workload business partner co-founder raci responsibilities team meeting standup weekly workload owner backup team tools: a job list and a weekly check-in team job list: one owner and a backup 10-minute team check-in' },
@@ -322,7 +322,7 @@
       sample: 'Trash: Sam, backup Jo. Done means: out by 7 on Tuesday night.' },
     calmkit: { o: 'calm self plan', p: 'partner', best: 'knowing your early signs before the next heated moment', ex: 'ex-wp11-nell' },
     weather: { o: 'self calm', p: '', best: 'deciding whether now is a good time to talk', ex: 'ex-weather-joel' },
-    suite: { o: 'plan load learn', p: 'partner family housemates work', best: 'doing the whole program properly, in order' },
+    suite: { o: 'plan load learn', p: 'partner family housemates work', best: 'doing the whole program fully, in order' },
     sixweeks: { o: 'plan learn', p: 'partner family housemates', best: 'a guided start, one small step a week' },
     progress: { o: 'plan', p: 'partner family housemates', best: 'seeing whether things are actually getting better' },
     ask: { o: 'learn talk self other', p: 'partner family friends work housemates', best: 'a situation that doesn’t fit a box',
@@ -334,7 +334,7 @@
     split: { o: 'load plan', p: 'partner housemates family', best: 'checking whether your split can last, and whether last month’s changes stuck', ex: 'ex-setup-rosemary-ken' },
     calm: { o: 'calm talk', p: 'partner family', best: 'a fight that’s getting worse, now or next time',
       sample: 'Pause line: “I’m getting too heated. I’m taking 20 minutes and I’ll come back at 8:15.”' },
-    plans: { o: 'plan', p: 'partner family housemates', best: 'settling one thing once, kindly: holidays, a family event, gaming time, a shared room, shifts or a handover bag',
+    plans: { o: 'plan', p: 'partner family housemates', best: 'settling one thing once, kindly: holidays, a family event, gaming time, a shared room, shifts or a handoff bag',
       sample: 'Room agreement: quiet after 11 on weeknights. Guests: a heads-up by the afternoon. Borrowing: ask first, every time.' },
     team: { o: 'load talk plan', p: 'work', best: 'a team or small business where jobs land on whoever notices first',
       sample: 'Payroll: Ade, backup Ben, monthly. Check-in: Ben’s week 80% full. Slipped: the website update, new owner Ade.' },

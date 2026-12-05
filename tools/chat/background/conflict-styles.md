@@ -33,9 +33,9 @@ aka: pick your battles; let it go; is it worth it
 see: Conflict avoidance costs; One topic at a time
 go: /workpapers/wp-02-how-much-are-you-carrying.html | WP-02: How full is your battery?
 evidence: Common advice, and consistent with research suggesting relationships do better when small irritations are sometimes let go. It shouldn’t mean ignoring things that matter.
-try: Ask: “Will this matter in a month? Is it a pattern or a one-off? Am I just tired?”
+try: Ask: “Will this matter in a month? Is it a pattern or a one-time thing? Am I just tired?”
 
-Not every irritation needs a conversation. Letting small things go, especially one-offs, can keep a relationship light.
+Not every irritation needs a conversation. Letting small things go, especially one-time things, can keep a relationship light.
 
 The key questions: is it a pattern, does it really matter to me, and am I reacting to this or to my battery? Patterns and things that matter deserve a calm conversation.
 
