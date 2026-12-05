@@ -20,7 +20,7 @@
    "Fraunces-Bold",
    "Fraunces-ExtraBold"
   ],
-  "bytes": 41216536,
+  "bytes": 41216588,
   "cover": {
    "size_in": [
     17.347,
@@ -35,7 +35,8 @@
    "spine_formula": "40 pages x 0.002347 in (premium paper)",
    "fonts_embedded": true,
    "pages": 1
-  }
+  },
+  "british_ok": true
  },
  "chapter-book": {
   "pages": 92,
@@ -60,7 +61,7 @@
    "Lora-Regular",
    "Lora-SemiBold"
   ],
-  "bytes": 6225773,
+  "bytes": 6226023,
   "gray_only": true,
   "cover": {
    "size_in": [
@@ -76,7 +77,8 @@
    "spine_formula": "92 pages x 0.002252 in (white paper)",
    "fonts_embedded": true,
    "pages": 1
-  }
+  },
+  "british_ok": true
  },
  "coloring-younger": {
   "pages": 68,
@@ -98,7 +100,7 @@
    "Andika-Italic",
    "Fraunces-ExtraBold"
   ],
-  "bytes": 3159815,
+  "bytes": 3588090,
   "gray_only": true,
   "cover": {
    "size_in": [
@@ -114,7 +116,8 @@
    "spine_formula": "68 pages x 0.002252 in (white paper)",
    "fonts_embedded": true,
    "pages": 1
-  }
+  },
+  "british_ok": true
  },
  "coloring-older": {
   "pages": 68,
@@ -137,7 +140,7 @@
    "Fraunces-ExtraBold",
    "Lora-Italic"
   ],
-  "bytes": 8919964,
+  "bytes": 9525457,
   "gray_only": true,
   "cover": {
    "size_in": [
@@ -153,6 +156,7 @@
    "spine_formula": "68 pages x 0.002252 in (white paper)",
    "fonts_embedded": true,
    "pages": 1
-  }
+  },
+  "british_ok": true
  }
 }

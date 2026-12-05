@@ -63,7 +63,7 @@ There was no rain sound. No tiny creak of Theo's bed. No small breaths. She lay 
 
 She picked up her phone. It was 8:12, which meant technically it was already in the wrong place. She took it to the hall drawer and put it in. Then she climbed the stairs in the dark and stood outside the closed door of Theo's room.
 
-*Rough day,* she had typed to the group chat earlier. *Not about you. Need an hour.* And Imani had written back: *ok (worried fine, but also fine fine). want cobbler after?* And Wren had laughed so hard she'd had to sit down on the stairs.
+*Rough day,* she had typed to the group chat earlier. *Not about you. Need an hour.* And Imani had written back: *fine. (not worried fine. fine fine.) want cobbler after?* And Wren had laughed so hard she'd had to sit down on the stairs.
 
 She raised her hand to Theo's door. Then she knocked. Three times. And waited.
 

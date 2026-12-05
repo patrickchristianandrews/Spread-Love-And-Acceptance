@@ -21,9 +21,9 @@ PAL = ['#F4C7A5', '#E9907A', '#F2C45E', '#8DB596', '#8EC3D8', '#B7A3D6', '#F29FB
 
 
 def front_art():
-    """the colored mandala, centred low on the front"""
+    """the colored mandala, centered low on the front, clear of the author line"""
     pg = A.Pg(palette=PAL)
-    pg.raw('<g transform="translate(425 742) scale(0.9) translate(-430 -550)">')
+    pg.raw('<g transform="translate(425 728) scale(0.85) translate(-430 -550)">')
     pg.pi = 0
     M.m_lotus(pg, corners=False)
     pg.raw('</g>')

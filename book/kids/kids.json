@@ -17,12 +17,12 @@
     "picture-book": {
      "pdf": "picture-book.pdf",
      "pages": 40,
-     "bytes": 41216536
+     "bytes": 41216588
     },
     "picture-book-screen": {
      "pdf": "picture-book-screen.pdf",
      "pages": 40,
-     "bytes": 1543828
+     "bytes": 9717149
     }
    },
    "pages_printed": 40
@@ -39,7 +39,7 @@
     "chapter-book": {
      "pdf": "chapter-book.pdf",
      "pages": 92,
-     "bytes": 6225773
+     "bytes": 6226023
     }
    },
    "pages_printed": 92,
@@ -62,7 +62,7 @@
     "coloring-younger": {
      "pdf": "coloring-younger.pdf",
      "pages": 68,
-     "bytes": 3159815
+     "bytes": 3588090
     }
    },
    "pages_printed": 68,
@@ -85,7 +85,7 @@
     "coloring-older": {
      "pdf": "coloring-older.pdf",
      "pages": 68,
-     "bytes": 8919964
+     "bytes": 9525457
     }
    },
    "pages_printed": 68,

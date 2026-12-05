@@ -234,7 +234,7 @@ P = [
     # food and things
     (r'\bChinese takeaway\b', 'Chinese takeout'), (r'\ba takeaway menu\b', 'a takeout menu'), (r'\bover a takeaway\b', 'over takeout'), (r'\bwith a takeaway\b', 'with takeout'),
     (r'\bthe takeaway\b', 'the takeout'), (r'\ba takeaway\b', 'takeout'), (r'\bjacket potato\b', 'baked potato'), (r'\bsweets\b', 'candy'), (r'\bcandyfloss\b', 'cotton candy'),
-    (r'\bfizzy drinks?\b', 'soda'), (r'\bchips and\b', 'fries and'), (r'\bSunday roast\b', 'Sunday dinner'), (r'\bdid a trifle\b', 'made a pie'), (r'\bthe trifle\b', 'the pie'),
+    (r'\bfizzy drinks?\b', 'soda'), (r'(?<!bag of )(?<!bags of )(?<!of )\bchips and\b(?! salsa| dip| guac)', 'fries and'), (r'\bSunday roast\b', 'Sunday dinner'), (r'\bdid a trifle\b', 'made a pie'), (r'\bthe trifle\b', 'the pie'),
     (r'\bcling film\b', 'plastic wrap'), (r'\bsolicitor\b', 'lawyer'), (r'\bestate agent\b', 'real estate agent'), (r'\boff-licence\b', 'liquor store'),
     (r'\bthe toilets\b', 'the restroom'), (r'\btoilets\b', 'restrooms'), (r'\bmobile phone\b', 'cell phone'), (r'\bmobile\b(?! (app|apps|version|screen|device))', 'phone'),
     (r'\bthe torch\b', 'the flashlight'), (r'\ba torch\b', 'a flashlight'), (r'\btorch\b', 'flashlight'), (r'\bthe timetable\b', 'the schedule'), (r'\btimetable\b', 'schedule'),
