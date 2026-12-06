@@ -26,17 +26,24 @@ def img(who, pose, mode='color', eyes='open', key=None, wear=None, face=None):
     pose = {'stand': 'sit', 'walk': 'run', 'run': 'run', 'jump': 'run', 'sit': 'sit', 'lie': 'lie', 'sleep': 'lie', 'wiggle': 'run', 'front': 'front'}.get(pose, 'sit')
     wear = wear or outfit(who, key)
     name = '%s-%s-%s-%s' % (who, pose, wear, 'shut' if eyes == 'shut' else 'open')
-    # face: Sugarfoot's face for how she feels (faces.py: soft, sleepy, sad); the coloring line art keeps the painting's
+    # face: the pup's face for how she feels (faces.py for the paintings; lineart_v.py draws the same in the line art)
     src = name
     if face and mode != 'line':
         import faces
         src = faces.face_png(name, face)[0]
+    elif face and mode == 'line':
+        import lineart_v
+        if face in lineart_v.FACES:
+            src = '%s-%s' % (name, face)
+            sp = os.path.join(D, 'line', src + '.svg')
+            if not os.path.exists(sp) or os.path.getmtime(sp) < os.path.getmtime(lineart_v.__file__):
+                lineart_v.lineart(os.path.join(D, 'png', name + '.png'), face)
     ck = (src, mode)
     if ck not in _cache:
         info = dict(IDX[name])
         if mode == 'line':   # vector line art (lineart_v.py): drawn into the page itself, crisp at any size
             import re
-            svg = open(os.path.join(D, 'line', name + '.svg')).read()
+            svg = open(os.path.join(D, 'line', src + '.svg')).read()
             info['svg'] = svg[svg.index('<g class="pupline">'):svg.rindex('</svg>')]
             _cache[ck] = info
             return info

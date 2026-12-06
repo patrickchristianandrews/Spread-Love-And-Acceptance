@@ -35,7 +35,11 @@ const SWAPS = [
   ['The back of every picture is blank',
    'Print on one side of the paper'],
   [', so markers will not soak through to the next one.',
-   ', so markers will not soak through to the next picture.']
+   ', so markers will not soak through to the next picture.'],
+  ['Every picture has a blank page behind it, so markers stay put.',
+   'Print the pages on one side of the paper, so markers stay put.'],
+  ['with find-it games and a blank page behind each one',
+   'with find-it games']
 ];
 
 function pageCount(f) { const m = /Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [f]).toString()); return m ? +m[1] : 0; }

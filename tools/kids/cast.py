@@ -751,14 +751,23 @@ def _ink_fig(ink, who, x, y, s, left, pose, expr='happy'):
 WEAR = {}   # who -> outfit item, set by a page that needs one (build_coloring.py's covers)
 
 
-def _pt_fig(ink, who, x, y, s, left, pose, expr='happy', peek=None, hat=None):
+# each pup's face for how she feels (owner, Dec 2026), drawn into the line art (painted/lineart_v.py): calm, a closed
+# gentle smile; asleep, the same with her eyes closed (no tongue out); a round "oh!" mouth where a page asks for one
+PT_FACE = {'calm': 'soft', 'sleep': 'soft', 'sleepy': 'sleepy', 'sad': 'sad', 'worried': 'sad', 'cross': 'cross'}
+
+
+def _pt_face(expr, mouth=None):
+    return 'o' if mouth == 'o' else PT_FACE.get(expr)
+
+
+def _pt_fig(ink, who, x, y, s, left, pose, expr='happy', peek=None, hat=None, mouth=None):
     """one painted pup with its paws at (x, y) (peek: only the top part, cut at y), facing left if left. hat: the scene's hat
     (a crown, a wizard hat...), drawn on her head; then her color item goes at her neck instead (as on the site)"""
     _cute.PAIR['mark'] = True
     wear = WEAR.get(who)   # a page can ask for a particular item (a cover: nothing over the eyes)
     if hat:
         wear = 'bandana' if _pi.outfit(who, ('c', _scene(ink))) in ('hat', 'bandana', 'bow') else 'necklace'   # Sugarfoot: a pink bandana under a hat
-    info = _pi.img(who, pose, 'color' if ink.color else 'line', _eyes(expr), key=('c', _scene(ink)), wear=wear)
+    info = _pi.img(who, pose, 'color' if ink.color else 'line', _eyes(expr), key=('c', _scene(ink)), wear=wear, face=_pt_face(expr, mouth))
     k = PK * s * 12.0 / info['unit']   # PK was set for renders at 12 px a pup unit; the renders are bigger now, the pup is not
     W, H, px, py = info['w'], info['h'], info['paw'][0], info['paw'][1]
     top = -py * k if peek is None else -H * peek * k   # the image's top, relative to the paws (or to the ledge)
@@ -828,15 +837,15 @@ def _pt_fig(ink, who, x, y, s, left, pose, expr='happy', peek=None, hat=None):
 
 def pt_front(ink, who, x, y, s=1.0, expr='happy', flip=False, tilt=0.0, lvl=0, mouth=None, look=(0, 0), tail=True, arms='down', wag=0.0, hs=None, hat=None, scarf=False, coat=False):
     # the painted pups look three-quarter to one side: always toward the middle of the page (toward a friend)
-    return _pt_fig(ink, who, x, y, s, _left(x), 'sit', expr, hat=hat)
+    return _pt_fig(ink, who, x, y, s, _left(x), 'sit', expr, hat=hat, mouth=mouth)
 
 
 def pt_side(ink, who, x, y, s=1.0, pose='walk', expr='happy', flip=False, lvl=0, tilt=None, mouth=None, look=(0, 0), ph=0.0, hs=None, ear_rot=None, tail_up=1.0, turn=0.7, hat=None, scarf=False, lower=0.0):
-    return _pt_fig(ink, who, x, y, s, bool(flip), pose, expr, hat=hat)
+    return _pt_fig(ink, who, x, y, s, bool(flip), pose, expr, hat=hat, mouth=mouth)
 
 
 def pt_peek(ink, who, x, y, s=1.0, expr='happy', lvl=0, tilt=0.0, paws=True, look=(0, 0), mouth=None, hat=None, ears=True):
-    return _pt_fig(ink, who, x, y, s * 1.15, _left(x), 'sit', expr, peek=0.5, hat=hat)
+    return _pt_fig(ink, who, x, y, s * 1.15, _left(x), 'sit', expr, peek=0.5, hat=hat, mouth=mouth)
 
 
 def pt_dance(ink, who, x, y, s=1.0, expr='joy', flip=False, tilt=6.0, lvl=0, kick=1, hat=None, scarf=False, mouth=None):

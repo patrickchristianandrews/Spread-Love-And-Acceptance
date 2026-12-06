@@ -419,11 +419,31 @@ def _pup_side_organic(P, who, x, y, s, pose, expr, ph, flip, tilt, carry, mouth_
 
 
 SUGAR_FACE = {'calm': 'soft', 'kind': 'soft', 'content': 'soft', 'sleepy': 'sleepy', 'tired': 'sad', 'sad': 'sad', 'worried': 'sad'}
+# Tidbit's too (owner, Dec 2026: "do the same face work for Tidbit"): cross is a frown under eyelids drawn in toward her
+# nose, yelling the same with her mouth open; surprised or blowing out a candle, a round mouth
+TIDBIT_FACE = dict(SUGAR_FACE, cross='cross', surprised='o')
+
+
+def _face(who, expr, mouth_, shut):
+    """which painted face a pup wears (faces.py), or None for the painting's own happy grin"""
+    if who == 'sugarfoot':
+        face = SUGAR_FACE.get(expr)
+        return 'soft' if shut and expr != 'happy-closed' else face
+    face = TIDBIT_FACE.get(expr)
+    if mouth_ in ('o', 'blow'):
+        face = 'o'
+    elif mouth_ == 'yell':
+        face = 'shout' if expr == 'cross' else 'oh'
+    elif mouth_ == 'frown':
+        face = 'cross' if expr == 'cross' else 'sad'
+    if shut and expr != 'happy-closed' and face not in ('sad', 'o'):
+        face = 'soft'   # asleep or resting with her eyes closed: mouth closed, no tongue out
+    return face
 PAINTED = True   # owner, Nov 17 2026: the painted Tidbit and Sugarfoot everywhere, the books too (tools/kids/painted)
 _PSCN = {}
 
 
-def _pup_side_painted(P, who, x, y, s, pose, expr, flip, carry):
+def _pup_side_painted(P, who, x, y, s, pose, expr, flip, carry, mouth_=None):
     """the painted pup (assets/js/pups.js, painted large by tools/kids/painted/render.js): paws at (x, y), about 55 units
     tall, facing right (flip: left). Color pages get the painting, line pages its coloring line art, one-ink pages it
     in grays. Each page gives each pup a different outfit item (Tidbit's purple, Sugarfoot's pink)."""
@@ -432,12 +452,8 @@ def _pup_side_painted(P, who, x, y, s, pose, expr, flip, carry):
     import pimg
     eyes = 'shut' if pose == 'sleep' or expr in ('sleep', 'happy-closed', 'calm-closed') else 'open'
     asleep = pose == 'sleep'
-    # Sugarfoot's face follows how she feels (owner, Dec 2026); the painting's own grin is for happy
-    face = None
-    if who == 'sugarfoot':
-        face = SUGAR_FACE.get(expr)
-        if eyes == 'shut' and expr != 'happy-closed':
-            face = 'soft'   # asleep or resting with her eyes closed: mouth closed, no tongue out
+    # each pup's face follows how she feels (owner, Dec 2026); the painting's own grin is for happy
+    face = _face(who, expr, mouth_, eyes == 'shut')
     if asleep:   # asleep: face on, eyes closed (the painted pups have no lying-down drawing)
         pose = 'front'
     info = pimg.img(who, pose, P.mode if P.mode in ('color', 'line', 'ink') else 'color', eyes, key=('p', _PSCN.setdefault(id(P), len(_PSCN))), face=face)
@@ -461,7 +477,7 @@ def pup_side(P, who, x, y, s, pose='stand', expr='happy', ph=0.0, wag=0.0, flip=
     """pups.js drawPup as SVG. Origin at the paws, facing right (flip faces left). pose: 'stand', 'run', 'walk',
     'sit', 'lie', 'sleep'. About 55 units tall standing. carry: a function(P) drawn at the mouth."""
     if PAINTED:
-        return _pup_side_painted(P, who, x, y, s, pose, expr, flip, carry)
+        return _pup_side_painted(P, who, x, y, s, pose, expr, flip, carry, mouth_)
     if ORGANIC:
         return _pup_side_organic(P, who, x, y, s, pose, expr, ph, flip, tilt, carry, mouth_)
     L = LOOKS[who]

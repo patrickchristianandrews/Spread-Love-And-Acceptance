@@ -143,8 +143,15 @@ def catmull(pts, closed=False, n=10):
     return out
 
 
-def lineart(path):
+# faces for how a pup feels (owner, Dec 2026), as in faces.py: the mouth (None: the happy grin and tongue; smile: closed;
+# sad: turned down; o: a small round mouth; open: a big one) and the eyelids (None, half, sad, cross)
+FACES = {'soft': ('smile', None), 'sleepy': ('smile', 'half'), 'sad': ('sad', 'sad'), 'cross': ('sad', 'cross'),
+         'shout': ('open', 'cross'), 'o': ('o', None), 'oh': ('open', None)}
+
+
+def lineart(path, face=None):
     name = os.path.basename(path)[:-4]; who, pose, wear, eyes = name.split('-')
+    shape, lids = FACES.get(face, (None, None))
     info = IDX[name]
     # the pup's own shape, without its outfit item (the item is drawn on top, exactly): the same pose and eyes, no outfit
     bare = os.path.join(os.path.dirname(path), '%s-%s-none-%s.png' % (who, pose, eyes))
@@ -183,20 +190,45 @@ def lineart(path):
             inner.append(curve([(tx + dx, ty - 3.2), (tx + dx * 1.05, ty - 1.6), (tx + dx * 1.1, ty)], w=LW_IN * 0.85))
     for (sx_, sy_, rx, ry) in Hd['spots']:
         cx, cy = P((sx_, sy_)); inner.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="none" stroke="#111" stroke-width="%.1f"/>' % (cx, cy, rx * k, ry * k, LW_IN))
-    # the mouth: a happy curve and the tongue
-    feat.append(curve(Hd['smile'], w=LW_F))
-    tg = [P(q) for q in Hd['tongue']]
-    feat.append('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" fill="#fff" stroke="#111" stroke-width="%.1f" stroke-linejoin="round"/>' % (tg[0][0], tg[0][1], tg[1][0], tg[1][1] + (tg[1][1] - tg[0][1]) * 0.5, tg[2][0], tg[2][1], LW_F))
-    feat.append(curve([((Hd['tongue'][0][0] + Hd['tongue'][2][0]) / 2, Hd['tongue'][0][1] + 0.8), ((Hd['tongue'][0][0] + Hd['tongue'][2][0]) / 2, Hd['tongue'][1][1] - 2.5)], w=LW_F * 0.6))
+    # the mouth: a happy curve and the tongue (or the face for how she feels)
+    sm = Hd['smile']
+    if shape == 'smile':      # closed, a gentle smile
+        feat.append(curve(sm, w=LW_F))
+    elif shape == 'sad':      # closed, the corners turned down
+        feat.append(curve([(sm[0][0], sm[0][1] + 3.5), (sm[1][0], sm[1][1] - 4.5), (sm[2][0], sm[2][1] - 0.5)], w=LW_F))
+    elif shape in ('o', 'open'):   # a round open mouth with a little tongue in it
+        t0, t2 = Hd['tongue'][0], Hd['tongue'][2]
+        rx, ry = (2.6, 3.2) if shape == 'o' else (3.8, 4.8)
+        ox, oy = P(((t0[0] + t2[0]) / 2 - 1.5, t0[1] + ry * 0.45))
+        feat.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#fff" stroke="#111" stroke-width="%.1f"/>' % (ox, oy, rx * k, ry * k, LW_F))
+        feat.append('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" fill="none" stroke="#111" stroke-width="%.1f" stroke-linecap="round"/>' % (
+            ox - rx * k * 0.62, oy + ry * k * 0.5, ox, oy - ry * k * 0.05, ox + rx * k * 0.62, oy + ry * k * 0.5, LW_F * 0.7))
+    else:
+        feat.append(curve(sm, w=LW_F))
+        tg = [P(q) for q in Hd['tongue']]
+        feat.append('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" fill="#fff" stroke="#111" stroke-width="%.1f" stroke-linejoin="round"/>' % (tg[0][0], tg[0][1], tg[1][0], tg[1][1] + (tg[1][1] - tg[0][1]) * 0.5, tg[2][0], tg[2][1], LW_F))
+        feat.append(curve([((Hd['tongue'][0][0] + Hd['tongue'][2][0]) / 2, Hd['tongue'][0][1] + 0.8), ((Hd['tongue'][0][0] + Hd['tongue'][2][0]) / 2, Hd['tongue'][1][1] - 2.5)], w=LW_F * 0.6))
     nx, ny, nrx, nry = Hd['nose']; cx, cy = P((nx, ny))
     feat.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#111"/>' % (cx, cy, nrx * k, nry * k))
     feat.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#fff"/>' % (cx - nrx * k * 0.35, cy - nry * k * 0.4, nrx * k * 0.28, nry * k * 0.2))
-    for (ex, ey, er) in _E[(dog, ang)]:
+    EE = _E[(dog, ang)]
+    mid = sum(e[0] for e in EE) / len(EE)
+    for (ex, ey, er) in EE:
         cx, cy = P((ex, ey)); r = er * k * 0.8
         if eyes == 'open':
             feat.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#111"/>' % (cx, cy, r, r * 1.08))
             feat.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>' % (cx - r * 0.32, cy - r * 0.38, r * 0.32))
             feat.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>' % (cx + r * 0.3, cy + r * 0.35, r * 0.14))
+            if lids:   # an eyelid over the top of the eye: half closed; sad, lower at the outer corner; cross, at the inner
+                outer = (1 if ex > mid else -1) if len(EE) > 1 else -1
+                frac, tilt = {'sad': (0.46, 0.3), 'cross': (0.42, -0.38)}.get(lids, (0.5, 0.0))
+                lid = lambda x: cy - r * 1.08 + 2 * r * 1.08 * frac + tilt * outer * (x - cx)
+                R = r * 1.14
+                pts = [(cx + R * math.cos(t), min(cy + R * 1.08 * math.sin(t), lid(cx + R * math.cos(t)))) for t in np.linspace(0, 2 * math.pi, 48)]
+                feat.append('<path d="M%sZ" fill="#fff"/>' % ' L'.join('%.1f %.1f' % q for q in pts))
+                x0, x1 = cx - r * 1.12, cx + r * 1.12
+                feat.append('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" fill="none" stroke="#111" stroke-width="%.1f" stroke-linecap="round"/>' % (
+                    x0, lid(x0), cx, lid(cx) + r * 0.18, x1, lid(x1), LW_F * 1.1))
         else:
             feat.append('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" fill="none" stroke="#111" stroke-width="%.1f" stroke-linecap="round"/>' % (cx - r, cy - r * 0.1, cx, cy + r * 0.75, cx + r, cy - r * 0.1, LW_F * 1.1))
     outline = trace(sil, 1.0, turd=120, alpha=1.3)
@@ -209,7 +241,7 @@ def lineart(path):
            '<path d="%s" fill="none" stroke="#111" stroke-width="%.1f" stroke-linejoin="round"/>'
            '%s'
            '</g>') % (cid, outline, outline, cid, ''.join(inner), ''.join(feat), outline, LW_OUT, outfit_svg(wear, info, pose, LW_F))
-    open(os.path.join(OUT, name + '.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d">%s</svg>' % (W, H, W, H, svg))
+    open(os.path.join(OUT, name + ('-' + face if face in FACES else '') + '.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d">%s</svg>' % (W, H, W, H, svg))
 
 
 if __name__ == '__main__':

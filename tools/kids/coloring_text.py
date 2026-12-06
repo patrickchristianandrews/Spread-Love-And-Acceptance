@@ -25,7 +25,7 @@ YOUNGER = dict(
         test_note='Try your crayons and markers here.',
     ),
     belongs='This book belongs to',
-    cert=dict(head='Great job!', line1='This certificate goes to', line2='for coloring with Tidbit and Sugarfoot.', date='Date', sign='Signed by Tidbit and Sugarfoot'),
+    cert=dict(head='Great job!', line1='This certificate goes to', line2='for coloring with Tidbit and Sugarfoot.', fav='My favorite page was', date='Date', sign='Signed by', tidbit='Tidbit', sugarfoot='Sugarfoot'),
 )
 
 OLDER = dict(
@@ -51,7 +51,7 @@ OLDER = dict(
         test_note='Try your pens and markers here.',
     ),
     belongs='This book belongs to',
-    cert=dict(head='Great job!', line1='This certificate goes to', line2='for taking time to color with Tidbit and Sugarfoot.', date='Date', sign='Signed by Tidbit and Sugarfoot'),
+    cert=dict(head='Great job!', line1='This certificate goes to', line2='for taking time to color with Tidbit and Sugarfoot.', fav='My favorite page was', date='Date', sign='Signed by', tidbit='Tidbit', sugarfoot='Sugarfoot'),
 )
 
 COPYRIGHT = ('<p><em>{series}</em>, Book {n}: <em>{name}</em>.<br>By {author}. Independently published.</p>'

@@ -274,37 +274,78 @@ def meet_page(kind):
     return page(h, ink, 'Tidbit and Sugarfoot, with a row of circles to test your colors')
 
 
+def _rosette(g, cx, cy, r, n=18):
+    """an award medal: a scalloped rim round a plain ring"""
+    p = Path()
+    for i in range(n + 1):
+        a0 = 2 * math.pi * i / n - math.pi / 2
+        x, y = cx + r * math.cos(a0), cy + r * math.sin(a0)
+        if i == 0:
+            p.M(x, y)
+        else:
+            am = a0 - math.pi / n
+            p.Q(cx + r * 1.2 * math.cos(am), cy + r * 1.2 * math.sin(am), x, y)
+    g.part(p.Z())
+    g.part(circ(cx, cy, r * 0.8))
+    g.part(circ(cx, cy, r * 0.64))
+
+
+def _paw(g, cx, cy, s):
+    """a paw print, a pup's own signature"""
+    g.part(blob([(cx - 22 * s, cy + 6 * s), (cx - 12 * s, cy - 6 * s), (cx, cy - 9 * s), (cx + 12 * s, cy - 6 * s), (cx + 22 * s, cy + 6 * s),
+                 (cx + 20 * s, cy + 20 * s), (cx + 8 * s, cy + 24 * s), (cx, cy + 20 * s), (cx - 8 * s, cy + 24 * s), (cx - 20 * s, cy + 20 * s)]))
+    for (dx, dy, rot) in ((-25, -16, -25), (-9, -29, -8), (9, -29, 8), (25, -16, 25)):
+        g.part(ell(cx + dx * s, cy + dy * s, 7.5 * s, 9.5 * s, rot))
+
+
 def cert_page(kind):
+    """the certificate at the end (owner, Dec 2026: the old one was plain): the title on a ribbon banner, the child's name,
+    their favorite page, an award medal to color between the two pups cheering, and each pup's paw print as a signature"""
     younger = kind == 'younger'
     X = T.YOUNGER if younger else T.OLDER
     c = X['cert']
     if younger:
         ink = CY.new_ink(92)
         CY.frame_begin(ink)
-        pr.rainbow(ink, 425, 860, 300, 4, 34)
-        CY.hills(ink, 800, 870)
-        Q.fit(ink, lambda i, x, y, s: cast.pup_front(i, 'tidbit', x, y, s, 'joy', arms='both_up'), (80, 560, 380, 910), 'bottom')
-        Q.fit(ink, lambda i, x, y, s: cast.pup_front(i, 'sugarfoot', x, y, s, 'joy', arms='both_up'), (470, 560, 770, 910), 'bottom')
-        pr.star5(ink, 425, 720, 56, 0)
-        for (x, y, r) in ((130, 520, 16), (720, 500, 18), (425, 600, 12)):
-            pr.star5(ink, x, y, r, 8)
-        CY.frame_end(ink)
     else:
         ink = CO.o_ink(92)
         CO.begin(ink, ['star', 'dot'])
-        pat.mandala(ink, 425, 715, 185, 4, 14)   # review (Dec 2026): clear of the bottom border
-        CO.sh(ink, circ(425, 715, 110), '#fff')
-        Q.fit(ink, lambda i, x, y, s: cast.pup_hug(i, x, y, s, 'happy', 'happy', 1), (330, 630, 520, 785), 'bottom')
+    with ink.fig(0, 0) as g:
+        for sg in (-1, 1):   # the banner's two tails, folded behind it
+            x0 = 425 + sg * 255
+            g.part(Path().M(x0 - sg * 20, 128).L(x0 + sg * 72, 132).L(x0 + sg * 46, 175).L(x0 + sg * 72, 218).L(x0 - sg * 20, 222).Z())
+        g.part(Path().M(150, 100).Q(425, 70, 700, 100).L(700, 200).Q(425, 170, 150, 200).Z())
+        for (x, y) in ((122, 270), (728, 270)):
+            pr.star5(ink, x, y, 16, 8) if not younger else pr.heart(ink, x, y, 16, 8)
+    with ink.fig(0, 0) as g:   # the medal's ribbon tails, then the medal, a heart in its middle
+        for sg in (-1, 1):
+            x0 = 425 + sg * 34
+            g.part(Path().M(x0 - 24, 660).L(x0 + 24, 660).L(x0 + sg * 34 + 22, 785).L(x0 + sg * 34, 768).L(x0 + sg * 34 - 22, 792).Z())
+        _rosette(g, 425, 612, 95)
+        g.part(heart_path(425, 614, 44))
+    Q.fit(ink, lambda i, x, y, s: cast.pup_front(i, 'tidbit', x, y, s, 'joy', arms='both_up'), (80, 460, 320, 800), 'bottom')
+    Q.fit(ink, lambda i, x, y, s: cast.pup_front(i, 'sugarfoot', x, y, s, 'joy', arms='both_up'), (530, 460, 770, 800), 'bottom')
+    with ink.fig(0, 0) as g:
+        _paw(g, 300, 852, 0.95)
+        _paw(g, 430, 852, 0.95)
+    if younger:
+        CY.frame_end(ink)
+    else:
         CO.end(ink)
     with ink.fig(0, 0, outline=False) as g:
-        g.line(Path().M(150, 335).L(700, 335), w=ink.ow * 0.8)
-        g.line(Path().M(150, 480).L(470, 480).M(520, 480).L(700, 480), w=ink.ow * 0.8)
-    h = ('<div class="t" style="top:.95in"><h1 class="outline" style="font-size:56pt">%s</h1></div>'
-         '<div class="t" style="top:2.55in;font-size:15pt;font-weight:700">%s</div>'
+        g.line(Path().M(150, 330).L(700, 330), w=ink.ow * 0.8)
+        g.line(Path().M(430, 448).L(700, 448), w=ink.ow * 0.8)
+        g.line(Path().M(530, 872).L(730, 872), w=ink.ow * 0.8)
+    h = ('<div class="t" style="top:.98in"><h1 class="outline" style="font-size:52pt;margin:0">%s</h1></div>'
+         '<div class="t" style="top:2.28in;font-size:15pt;font-weight:700">%s</div>'
          '<div class="t" style="top:3.5in;font-size:15pt;font-weight:700">%s</div>'
-         '<div class="t" style="left:1.5in;width:3.4in;text-align:left;top:4.9in;font-size:12pt;font-weight:700">%s</div>'
-         '<div class="t" style="left:5.2in;width:1.8in;text-align:left;top:4.9in;font-size:12pt;font-weight:700">%s</div>') % (
-        bounce(c['head'], 4), esc(c['line1']), esc(c['line2']), esc(c['sign']), esc(c['date']))
+         '<div class="t" style="left:1.5in;width:2.7in;right:auto;text-align:left;top:4.18in;font-size:13pt;font-weight:700">%s</div>'
+         '<div class="t" style="left:1.1in;width:1.3in;right:auto;text-align:left;top:8.38in;font-size:12pt;font-weight:700">%s</div>'
+         '<div class="t" style="left:2.4in;width:1.2in;right:auto;top:8.86in;font-size:12pt;font-weight:700">%s</div>'
+         '<div class="t" style="left:3.7in;width:1.2in;right:auto;top:8.86in;font-size:12pt;font-weight:700">%s</div>'
+         '<div class="t" style="left:5.3in;width:2.0in;right:auto;top:8.86in;font-size:12pt;font-weight:700">%s</div>') % (
+        bounce(c['head'], 4), esc(c['line1']), esc(c['line2']), esc(c['fav']), esc(c['sign']), esc(c['tidbit']),
+        esc(c['sugarfoot']), esc(c['date']))
     return page(h, ink, 'A certificate for coloring with Tidbit and Sugarfoot')
 
 
