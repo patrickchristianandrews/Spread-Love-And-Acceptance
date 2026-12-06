@@ -236,7 +236,7 @@ def ill_call(P):
     P.rect(222, 44, 70, 40, '#fff', r=10); txt(P, 257, 71, 'fine.', 20, w=800)
     P.rect(302, 34, 106, 38, '#fff', r=10); txt(P, 355, 58, 'worried fine', 14, w=700)
     P.rect(60, 70, 44, 36, '#fff', r=10); A.heart(P, 82, 80, 0.38)
-    A.pup_side(P, 'sugarfoot', 140, 207, 1.6, 'sit', 'happy')
+    A.pup_side(P, 'sugarfoot', 140, 207, 1.6, 'sit', 'worried')   # a "worried fine" on the phone
     P.rect(40, 200, 360, 10, '#ddd', r=3)
 
 

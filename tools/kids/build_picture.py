@@ -144,7 +144,7 @@ def s_zoom(P):
     A.speed_lines(P, 275, 590, 4, 150, 22, 1.2)
     A.dust(P, 190, 700, 2.0); A.dust(P, 120, 715, 1.5)
     A.pup_side(P, 'tidbit', 430, 730, 5.4, 'run', 'happy', ph=0.9, wag=0.3)
-    A.sugarfoot_front(P, 1120, 740, 4.6, 'happy-closed', 'o', view='front')
+    A.sugarfoot_front(P, 1120, 740, 4.6, 'sleepy', 'o', view='front')   # waking up slow, slow, slow
     A.sparkle(P, 640, 470, 2.4); A.sparkle(P, 700, 410, 1.6)
 
 def s_plan(P):
@@ -165,7 +165,7 @@ def s_plan(P):
     P.raw('<path d="M1510 300 V490 M1380 395 H1640" stroke="#B98A57" stroke-width="8"/>')
     A.basket(P, 960, 735, 2.6, full=False)
     A.tidbit_front(P, 420, 740, 5.4, 'happy', 'w', view='front')
-    A.sugarfoot_front(P, 1210, 745, 4.6, 'happy', 'smile', heart_=False)
+    A.sugarfoot_front(P, 1210, 745, 4.6, 'kind', 'smile', heart_=False)   # "Everything is a lot," said kindly
     A.sparkle(P, 1030, 560, 2)
 
 
@@ -217,7 +217,7 @@ def s_room(P):
     A.bush(P, 120, 720, 3.2, '#6FA36A')
     # a gentle ring of room around Sugarfoot
     P.raw('<ellipse cx="560" cy="690" rx="250" ry="62" fill="none" stroke="#9AA7C9" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>')
-    A.pup_side(P, 'sugarfoot', 520, 735, 5.2, 'lie', 'calm-closed', mouth_='flat', flip=True)   # quiet: eyes closed
+    A.pup_side(P, 'sugarfoot', 520, 735, 5.2, 'lie', 'sad', mouth_='flat', flip=True)   # heavy paws, droopy ears, very quiet
     label(P, 560, 768, 'room', 28)
     A.tidbit_front(P, 1330, 745, 4.8, 'calm', 'smile', view='front')
     A.heart(P, 1010, 520, 1.4, '#F08DA8', '#D2668A')
@@ -305,7 +305,7 @@ def s_sorry(P):
     sky(P, '#CFE6FA', '#FFF1D8')
     rolling(P, 590, [('#BFE6A0', -10, 30), ('#A9DB84', 55, 26)])
     A.tidbit_front(P, 265, 750, 4.85, 'calm-closed', 'frown')   # her tail well inside the trim   # face to face, with room between them (they never overlap)
-    A.pup_side(P, 'sugarfoot', 680, 745, 4.6, 'stand', 'happy', flip=True, mouth_='smile')   # clear of the gutter
+    A.pup_side(P, 'sugarfoot', 680, 745, 4.6, 'stand', 'kind', flip=True, mouth_='smile')   # listening to the sorry   # clear of the gutter
     A.heart(P, 470, 420, 1.5, '#F08DA8', '#D2668A')
     A.blanket(P, 1250, 745, 520, 110, 1.0, '#E0554E')
     A.hopper(P, 1040, 745, 3.4, expr='happy')
@@ -344,7 +344,7 @@ def s_night(P):
     for (x, y) in ((1100, 520), (1230, 600), (1320, 520), (990, 600)):
         A.firefly(P, x, y, 2.2)
     A.pup_side(P, 'tidbit', 215, 770, 4.8, 'walk', 'calm', ph=0.4, mouth_='smile')   # a step behind Sugarfoot, not on her tail
-    A.pup_side(P, 'sugarfoot', 640, 775, 4.8, 'walk', 'calm', ph=0.9, mouth_='smile')   # (clear of the gutter)
+    A.pup_side(P, 'sugarfoot', 640, 775, 4.8, 'walk', 'sleepy', ph=0.9, mouth_='smile')   # "My legs want a slow walk"   # (clear of the gutter)
 
 
 SPREADS = [s_zoom, s_plan, s_pack, s_static, s_puddles, s_room, s_calm, s_ask, s_jobs, s_oops, s_sorry, s_clouds, s_night]

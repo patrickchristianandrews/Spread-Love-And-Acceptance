@@ -418,6 +418,7 @@ def _pup_side_organic(P, who, x, y, s, pose, expr, ph, flip, tilt, carry, mouth_
     P.close()
 
 
+SUGAR_FACE = {'calm': 'soft', 'kind': 'soft', 'content': 'soft', 'sleepy': 'sleepy', 'tired': 'sad', 'sad': 'sad', 'worried': 'sad'}
 PAINTED = True   # owner, Nov 17 2026: the painted Tidbit and Sugarfoot everywhere, the books too (tools/kids/painted)
 _PSCN = {}
 
@@ -431,9 +432,15 @@ def _pup_side_painted(P, who, x, y, s, pose, expr, flip, carry):
     import pimg
     eyes = 'shut' if pose == 'sleep' or expr in ('sleep', 'happy-closed', 'calm-closed') else 'open'
     asleep = pose == 'sleep'
+    # Sugarfoot's face follows how she feels (owner, Dec 2026); the painting's own grin is for happy
+    face = None
+    if who == 'sugarfoot':
+        face = SUGAR_FACE.get(expr)
+        if eyes == 'shut' and expr != 'happy-closed':
+            face = 'soft'   # asleep or resting with her eyes closed: mouth closed, no tongue out
     if asleep:   # asleep: face on, eyes closed (the painted pups have no lying-down drawing)
         pose = 'front'
-    info = pimg.img(who, pose, P.mode if P.mode in ('color', 'line', 'ink') else 'color', eyes, key=('p', _PSCN.setdefault(id(P), len(_PSCN))))
+    info = pimg.img(who, pose, P.mode if P.mode in ('color', 'line', 'ink') else 'color', eyes, key=('p', _PSCN.setdefault(id(P), len(_PSCN))), face=face)
     k = 1.0 / info['unit'] * 1.1
     P.at(x, y, s, flip)
     P.raw(pimg.svg_image(info, k))

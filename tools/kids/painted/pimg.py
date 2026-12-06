@@ -22,11 +22,16 @@ def outfit(who, key):
     return SIGNATURE.get(who) or OUTFITS[zlib.crc32(('%s|%s' % (key, who)).encode()) % len(OUTFITS)]
 
 
-def img(who, pose, mode='color', eyes='open', key=None, wear=None):
+def img(who, pose, mode='color', eyes='open', key=None, wear=None, face=None):
     pose = {'stand': 'sit', 'walk': 'run', 'run': 'run', 'jump': 'run', 'sit': 'sit', 'lie': 'lie', 'sleep': 'lie', 'wiggle': 'run', 'front': 'front'}.get(pose, 'sit')
     wear = wear or outfit(who, key)
     name = '%s-%s-%s-%s' % (who, pose, wear, 'shut' if eyes == 'shut' else 'open')
-    ck = (name, mode)
+    # face: Sugarfoot's face for how she feels (faces.py: soft, sleepy, sad); the coloring line art keeps the painting's
+    src = name
+    if face and mode != 'line':
+        import faces
+        src = faces.face_png(name, face)[0]
+    ck = (src, mode)
     if ck not in _cache:
         info = dict(IDX[name])
         if mode == 'line':   # vector line art (lineart_v.py): drawn into the page itself, crisp at any size
@@ -36,14 +41,14 @@ def img(who, pose, mode='color', eyes='open', key=None, wear=None):
             _cache[ck] = info
             return info
         else:
-            data = open(os.path.join(D, 'png', name + '.png'), 'rb').read()
+            data = open(os.path.join(D, 'png', src + '.png'), 'rb').read()
             if mode == 'ink':
                 from PIL import Image
                 im = Image.open(io.BytesIO(data)).convert('LA'); b = io.BytesIO(); im.save(b, 'PNG'); data = b.getvalue()
         # one shared file per picture, next to the book sources (the books are printed from the local site, so a site path
         # works for every book; a picture used on many pages is stored once)
         os.makedirs(PUB, exist_ok=True)
-        fn = '%s-%s.png' % (name, mode)
+        fn = '%s-%s.png' % (src, mode)
         dst = os.path.join(PUB, fn)
         if not os.path.exists(dst) or open(dst, 'rb').read() != data:
             open(dst, 'wb').write(data)
