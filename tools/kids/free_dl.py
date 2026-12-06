@@ -44,7 +44,7 @@ def qr_svg(u):
 
 
 def sentence(what='This book'):
-    return '<strong>Free to download.</strong> %s is free to download and print, with no account, at %s. Scan the code to go straight to it. The print book is optional.' % (what, ADDR)
+    return '<strong>Free to download.</strong> %s is free to download and print (the site asks for an email address once) at %s. Scan the code to go straight to it. The print book is optional.' % (what, ADDR)
 
 
 def block(key, what='This book', size_in=0.85, font_pt=None):

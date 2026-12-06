@@ -492,7 +492,7 @@
      ]
     },
     {
-     "problem": "Conflict at work, with a colleague or in a team.",
+     "problem": "Conflict at work, with a colleague or on a team.",
      "refs": [
       {
        "ch": "understanding-4-communication",
@@ -834,7 +834,7 @@
         "worry-time",
         "low-mood"
        ],
-       "label": "Worry time; low mood"
+       "label": "Worry time; sadness"
       }
      ],
      "tool": [

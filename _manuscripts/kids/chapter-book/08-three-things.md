@@ -47,7 +47,7 @@ At four-thirty, the living room filled with the sound of the Frequency Buddies t
 
 At five, the show ended. At 5:30, Theo fed the dogs. He put a small card on the bag. At 5:35 exactly, he walked up to Wren in the hallway and said, "Ready."
 
-They went to the porch. It was getting dark and the air smelled like leaves. They sat on the top step, with Sugarfoot between them and Tidbit lying on the lawn, her chin on her paws, watching with enormous interest.
+They went to the porch. The sun was going down and the air smelled like leaves. They sat on the top step, with Sugarfoot stretched out at Theo's end and Tidbit lying on the lawn, her chin on her paws, watching with enormous interest.
 
 Wren had practiced. She'd practiced in the shower, and in the bathroom mirror, and in her head during the dishes. She opened her mouth, and her practiced words flew off like startled birds. So she just said what was true.
 
@@ -103,7 +103,7 @@ She did not hug him. She wanted to, very much. Instead, she said, "Would you lik
 
 Theo thought. "Stay," he said. "But a little over. Tidbit gets the middle."
 
-So she scooted over, and Tidbit scrambled up and wedged herself into the gap between them, and the three of them sat there in the dusk, with Sugarfoot on the far side, a long row of two kids and two dogs on a step. Wren put her hand on Tidbit's back. After a minute, Theo put his hand next to hers. Not on it. Beside it. That was exactly right.
+So she scooted over, and Tidbit scrambled up and wedged herself into the gap between them, and the four of them sat there in the dusk, with Sugarfoot on the far side, a long row of two kids and two dogs on a step. Wren put her hand on Tidbit's back. After a minute, Theo put his hand next to hers. Not on it. Beside it. That was exactly right.
 
 ---
 

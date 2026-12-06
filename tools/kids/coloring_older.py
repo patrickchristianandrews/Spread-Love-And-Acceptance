@@ -304,7 +304,7 @@ def s_town(ink):
 
 
 # 8 -------------------------------------------------------------------------------------------
-@scene('Notice three bright colors. Color those first.', alt='Tidbit and Sugarfoot at a carnival with a Ferris wheel')
+@scene('Pick three bright colors. Color with those first.', alt='Tidbit and Sugarfoot at a carnival with a Ferris wheel')
 def s_carnival(ink):
     begin(ink, ['diamond', 'dot'])
     pr.bunting(ink, [(92, 150), (260, 215), (425, 170), (590, 215), (758, 150)], 9, 50)
@@ -330,7 +330,7 @@ def s_carnival(ink):
 
 
 # 9 -------------------------------------------------------------------------------------------
-@scene('Warm hands, warm tea, slow breath.', alt='Tidbit and Sugarfoot by a fireplace in a cozy cabin')
+@scene('Warm hands, warm cocoa, slow breath.', alt='Tidbit and Sugarfoot by a fireplace in a cozy cabin')
 def s_cabin(ink):
     begin(ink, ['leaf', 'dot'])
     # the back wall with a window and shelf
@@ -771,7 +771,7 @@ def s_greenhouse(ink):
 
 
 # 25 ------------------------------------------------------------------------------------------
-@scene('From up here, small things look small.', alt='Tidbit and Sugarfoot on a rooftop above a sleepy city')
+@scene('From up here, big worries look small.', alt='Tidbit and Sugarfoot on a rooftop above a sleepy city')
 def s_roof(ink):
     begin(ink, ['star', 'dot'])
     po.stars_z(ink, 25, 18, (110, 110, 740, 420), avoid=[], size=(8, 15))

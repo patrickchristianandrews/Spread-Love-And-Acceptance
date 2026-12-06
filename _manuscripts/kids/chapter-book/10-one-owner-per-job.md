@@ -93,7 +93,7 @@ She saw Imani's face go soft. She saw Josie smile. She saw Mateo look at his mod
 
 There was a short silence. Then Mrs. Okafor stood up and took off her glasses.
 
-"Do you know what impressed me most?" she said. "The science was good. The model was good. But what I noticed was that each of you knew exactly what your job was, and each of you knew who was behind you. That's rarer than good clay." She nodded. "Well done. All four."
+"Do you know what impressed me most?" she said. "The science was good. The model was good. But what I noticed was that each of you knew exactly what your job was, and each of you knew who was behind you. That's rarer than good clay." She nodded. "Great job. All four."
 
 At their desks afterward, Mateo whispered, "Did she say we were rarer than good clay?"
 

@@ -505,7 +505,7 @@ def pg_copyright():
     p = [
         '<em>%s</em>, Book %d: <em>%s</em>.<br>By %s. Independently published.' % (C.esc(BOOK['series']), BOOK['series_no'], C.esc(BOOK['title']), C.esc(C.AUTHOR)),
         'Copyright © 2026 %s. Text and pictures by %s. First print edition, %s. Printed on demand.' % (C.esc(C.AUTHOR), C.esc(C.AUTHOR), C.UPDATED),
-        FD.block('picture-book', size_in=0.8) + 'Tidbit, Sugarfoot and their friends have games, videos and more at %s. You may copy pages of this book for personal use and for non-commercial teaching, with credit to “%s.”' % (C.SITE, C.SITE),
+        FD.block('picture-book', size_in=0.8) + 'Tidbit, Sugarfoot and their friends have games, videos and more at %s. You may copy pages of this book for personal use and for non-commercial teaching, with credit to “%s.” All other rights reserved.' % (C.SITE, C.SITE),
         'The characters and the story are original to this book.',
         'This is a story for sharing. It is general education about feelings and getting along, not a diagnosis or treatment, and it cannot know your child.',
         'Set in Andika, Fraunces and Lora (SIL Open Font License).',

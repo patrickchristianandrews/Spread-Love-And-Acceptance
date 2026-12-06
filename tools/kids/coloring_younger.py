@@ -597,7 +597,7 @@ def s_treehouse(ink):
     frame_end(ink)
 
 # 26 ------------------------------------------------------------------------------------------
-@scene('Grow, flowers, grow! No pressure.', alt='Sugarfoot watering sunflowers')
+@scene('Grow, flowers, grow! Take your time.', alt='Sugarfoot watering sunflowers')
 def s_garden(ink):
     frame_begin(ink)
     pr.sun(ink, 150, 170, 50)

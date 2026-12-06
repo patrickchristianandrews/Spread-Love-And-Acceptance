@@ -107,7 +107,7 @@ SEC_INTRO = {
     'plans': 'A plan does more than fix a time. For a lot of people it’s a map of the day, already walked through in their head, and when it changes at short notice the map has to be redrawn on the spot. These pages are about what that costs, and about the friendly plans that were never really meant to happen at all. An economist would say the plan already spent some of the day’s budget; changing it spends more.',
     'energy': 'Noise, crowds, hunger and a long week all draw on the same supply. When it runs low, people leave early, or put their headphones in, or snap at a small question. These pages follow a battery running down, and what helps before it hits empty. Neurobiology’s phrase for it is that your state sets the volume, so start with the body: food, rest and a quieter spot.',
     'talk': 'The same words can carry a plain meaning and a hidden one. Some people say exactly what they mean and hear exactly what’s said. Others hint, soften and tease, and expect the hidden meaning to be picked up. Both are systems. Either can be learned. Or you can just ask. Psychology’s short answer is that intent isn’t impact.',
-    'social': 'Small talk, white lies and “How are you?” can look pointless from outside. Each one does a quiet job, like showing goodwill or sparing a feeling. These pages set out those jobs plainly, along with what it costs to keep up appearances all day. The art of debating would add: separate the claim from the person.',
+    'social': 'Small talk, white lies and “How are you?” can look pointless from the outside. Each one does a quiet job, like showing goodwill or sparing a feeling. These pages set out those jobs plainly, along with what it costs to keep up appearances all day. The art of debating would add: separate the claim from the person.',
     'work': 'Deadlines, meetings and feedback come with unwritten rules, and people bring different ones into the same room. These pages are about asking for things in writing, starting late, agreeing in the meeting and disagreeing by the elevators, and wrapping criticism in praise. Business and politics agree that every job needs an owner and every group a fair way to decide.',
     'family': 'Close to home, a reaction lands harder, because it comes from someone who matters. Going quiet, asking again, giving advice nobody asked for. Each has a logic, and each has another side. Finance has a picture for it: a repair adds to a reserve of goodwill.',
     'feelings': 'Big feelings can come out as a meltdown, a shutdown, a blank face or a fight about a mug. None of these is chosen in the moment. These pages are about what’s going on inside, and what helps afterward. Music explains a lot of it, because tone and tempo carry more than words, and a shared laugh can reset a heavy room (the research on laughter is modest).',
@@ -145,7 +145,7 @@ LENS = [
         'The last section, “Different rulebooks,” is about habits learned in a particular place, family or generation. Two people can each be polite by their own rules and still upset each other.',
     ]),
     ('lens-care', 'Logic explains. It doesn’t excuse.', [
-        'Knowing why a reaction happened doesn’t make its effects disappear. If a reaction hurts someone, the kind and logical next step is to say so, put it right and find a better step for next time.',
+        'Knowing why a reaction happened doesn’t make its effects disappear. If a reaction hurts someone, the kind and logical next step is to say so, make it right and find a better step for next time.',
         'Some pages have a line marked “With care.” It appears where a reaction can land hard on someone else, and it says what keeps things fair.',
         'Seeing the other side doesn’t mean agreeing to everything the other person wants. A “no” or a limit given with care is part of looking after a relationship.',
         'If you’re reading a page with someone, start with the part about their side. People listen more easily once they feel understood.',
@@ -211,7 +211,7 @@ POCKET_BLURB = {
     'plans': 'Last-minute changes, running late, and what “sometime” and “maybe” mean.',
     'energy': 'Leaving early, headphones, hunger and tiredness, canceled plans and time alone.',
     'talk': 'Blunt words, “I’m fine,” hints, teasing and looking away while listening.',
-    'social': 'Small talk, white lies, “How are you?”, long goodbyes and falling apart at home.',
+    'social': 'Small talk, white lies, “How are you?” long goodbyes and falling apart at home.',
     'work': 'Written instructions, last-minute work, meetings and feedback.',
     'family': 'Love shown in deeds, going quiet, reassurance, “you’d know” and advice.',
     'feelings': 'Meltdowns, shutdowns, not knowing how you feel, and the last straw.',
@@ -231,7 +231,7 @@ def sec_html(k, c, its, S, nums):
 
 
 def puzzle_svg(color='currentColor', w=None):
-    """two jigsaw pieces about to fit together, in line art"""
+    """two puzzle pieces about to fit together, in line art"""
     st = 'fill="none" stroke="%s" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' % color
     return ('<svg class="pk-puzzle" viewBox="0 0 60 34"%s xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
             '<path d="M4 6H28V13C32 12 36 14 36 17S32 22 28 21V28H4Z" %s/>'
@@ -337,7 +337,7 @@ def online_html(p, S, epub=False):
           '<li><strong>Build your own.</strong> Fill in the six parts and get a card to save or share.</li>'
           '<li><strong>The full guide.</strong> How the lens works, the research behind it, and when logic isn’t an excuse.</li>'
           '<li><strong>This guide, free.</strong> Download it as a PDF or ebook at spreadloveandacceptance.com/book/download.</li></ul>'
-          '<p class="pk-small">Everything is free, with no account. What you type stays on your own device.</p></section>')
+          '<p class="pk-small">The website is free, with no account. What you type stays on your own device.</p></section>')
     return s
 
 

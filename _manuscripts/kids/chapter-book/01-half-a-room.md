@@ -91,7 +91,7 @@ He opened the door and stayed in the doorway, one foot on the hall carpet and on
 
 "Grumble. From the Static." He held out the paper. It was a drawing, done in careful gray pencil: a cloud with a frown and two angry eyebrows and little zigzags around it. Underneath, in his small square handwriting, he had written: GRUMBLE. WHAT HE WANTS: TO BE HEARD. WHAT HELPS: A MINUTE.
 
-Wren looked at it for a long time. Theo's whole shelf was full of the Frequency Buddies, the cartoon he watched every day at exactly four-thirty. Tidbit and Sugarfoot were named after the two pups in it, and so were half the stuffed animals in his bed. The rest were Ollie the owl, Dot the snail, Hopper the frog, Nutmeg the squirrel, Lumi the red panda and Beep the robot, lined up on his shelf by height, with three yellow ducklings at the end because they were the shortest. In the cartoon, the clouds of Static were what floated in when feelings got too loud. There was Grumble, who was gray and grumpy, and Fuzz, who was purple and prickly, and Mumble, who was shy and peach-colored and hid in corners, and Drift, who was green and wandered off whenever things got hard.
+Wren looked at it for a long time. Theo's whole shelf was full of the Frequency Buddies, the cartoon he watched every day at exactly four-thirty. Tidbit and Sugarfoot were named after the two pups in it, and so were half the stuffed animals on his shelf. The rest were Ollie the owl, Dot the snail, Hopper the frog, Nutmeg the squirrel, Lumi the red panda and Beep the robot, lined up on his shelf by height, with three yellow ducklings at the end because they were the shortest. In the cartoon, the clouds of Static were what floated in when feelings got too loud. There was Grumble, who was gray and grumpy, and Fuzz, who was purple and prickly, and Mumble, who was shy and peach-colored and hid in corners, and Drift, who was green and wandered off whenever things got hard.
 
 "I don't look like that," Wren said.
 
@@ -123,7 +123,7 @@ She tacked Theo's drawing to her corkboard. Grumble frowned down at her, gray an
 
 "Okay," she said to the drawing. "You can stay."
 
-She did not say it to her parents. Not yet. She was still too revved up for that, and she knew it, a little. She just did not yet have a word for what her body was doing, or the first idea what to do about it.
+She did not say it to her parents. Not yet. She was still too revved up for that, and she knew it, a little. She just had not yet stopped to name what her body was doing, or had the first idea what to do about it.
 
 That part would come later. The first thing that came, on the very next day, was a text.
 

@@ -20,7 +20,7 @@ House rules: American English, no dashes as punctuation, no semicolons.
 SERIES_DIFFERENT = [
     'Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.',
     'It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.',
-    'Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill in.',
+    'Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.',
     'Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.',
     'Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.',
 ]
@@ -50,11 +50,11 @@ SERIES = {
     'book-2-heal-and-steady': {
         'hook': 'Some days are heavy. This book helps you get your balance back, calmly and without blame.',
         'body': [
-            'Pressure piles up until a missing shoe sets off an argument. Anger flares hot and fast. Worry keeps you awake, low mood drains the color from things, or a loss changes everything. Heal and Steady explains what is going on inside you in plain words, and gives you small, practical things to try in the moment and over time.',
-            'It covers what stress does to the body and why it adds up, what anger is for and what helps in the hot minutes, and how worry, low mood and trauma work. It walks with you through grief in its many forms, including the losses nobody sees, through repair and apologies that land, and through the slow work of change. It ends with what matters most to you, and what a good life can mean.',
+            'Pressure piles up until a missing shoe sets off an argument. Anger flares hot and fast. Worry keeps you awake, sadness drains the color from things, or a loss changes everything. Heal and Steady explains what is going on inside you in plain words, and gives you small, practical things to try in the moment and over time.',
+            'It covers what stress does to the body and why it adds up, what anger is for and what helps in the hot minutes, and how worry, sadness and trauma work. It walks with you through grief in its many forms, including the losses nobody sees, through repair and apologies that land, and through the slow work of change. It ends with what matters most to you, and what a good life can mean.',
         ],
-        'inside': ['Stress, the ladder from calm to flooded, and rest that helps', 'Anger: what it is for, and what helps in the hot minutes', 'Worry, low mood and trauma, and what helps',
-                   'Grief in waves, and the losses nobody sees', 'Repair, the six parts of an apology, and what forgiveness does and does not mean',
+        'inside': ['Stress, the ladder from calm to flooded, and rest that helps', 'Anger: what it is for, and what helps in the hot minutes', 'Worry, sadness and trauma, and what helps',
+                   'Grief in waves, and the losses nobody sees', 'Repair, the three parts of a real apology (name it, own it, mend it), and what forgiveness does and does not mean',
                    'Habits and change, one small step at a time', 'Values, meaning and a good life', 'A closing spread of every free tool and workpaper, grouped by website page, with a code for each page'],
         'different': ['It gives you two kinds of help for every hard feeling: a short step you can use while you are upset, and the bigger picture for when you are calm again.',
                       'It treats grief broadly: a death, a breakup, a move, a friendship that faded, or a future that did not happen.'],
@@ -84,7 +84,7 @@ SERIES = {
     'book-4-share-the-load': {
         'hook': 'Every shared home runs on work that nobody sees.',
         'body': [
-            'Noticing the shoes are too small. Booking the dentist. Remembering trash day, the birthday card, the permission slip. When this invisible work goes uncounted, one person ends up carrying far more than anyone realizes, and resentment grows quietly on both sides.',
+            'Noticing the shoes are too small. Scheduling the dentist. Remembering trash day, the birthday card, the permission slip. When this invisible work goes uncounted, one person ends up carrying far more than anyone realizes, and resentment grows quietly on both sides.',
             'Share the Load helps you see the whole load together, kindly and without keeping score. It gives you a simple way to check whether the way you split the work can last, shows how much of a blowup is really leftover stress, helps you agree on what fair means to each of you, and sets up a short monthly look-back that catches what weekly chats miss.',
         ],
         'inside': ['The mental load, made visible: the noticing, planning and remembering', 'Is the split working? A simple setup score you fill in together', 'Full stress tanks, and seven angles on the same moment',
@@ -214,7 +214,7 @@ KIDS = {
             '</ul>'
             '<p>70 pages, 8.5 x 11 inches, black-and-white line art. For ages 8 to 12, grades 3 to 7.</p>'
             '<p><b>Part of The Frequency Buddies Books.</b></p>'),
-        'kw': ['mindfulness coloring book for tweens', 'anxiety relief relaxation activity kids 8 to 12', 'mandalas and tangle doodle art for kids',
+        'kw': ['mindfulness coloring book for tweens', 'calm down relaxation activity kids 8 to 12', 'mandalas and tangle doodle art for kids',
                'dog and puppy coloring for older kids', 'hidden pictures search and seek activity', 'unplugged stress relief gift for girls and boys',
                'cozy lighthouse treehouse night garden art'],
     },
@@ -224,7 +224,7 @@ KIDS = {
 ADULT = {
     'html': (
         '<p><b>Forty original designs to color at your own pace, with no timer, no rules and no wrong colors.</b></p>'
-        '<p>Color and Breathe is for anyone who wants a quiet, screen-free way to slow down at the end of the day. Choose a mandala built from layered rings of petals and paisleys, a wreath of ferns, a rainy window with a mug of tea, a lighthouse at dusk, a night sky of constellations, or a single quiet word to fill in. Some pages are intricate and some are simple, so you can pick the one that matches your energy tonight.</p>'
+        '<p>Color and Breathe is for anyone who wants a quiet, screen-free way to slow down at the end of the day. Choose a mandala built from layered rings of petals and paisleys, a wreath of ferns, a rainy window with a mug of tea, a lighthouse at dusk, a night sky of constellations, or a single quiet word to fill out. Some pages are intricate and some are simple, so you can pick the one that matches your energy tonight.</p>'
         '<p><b>What is inside</b></p>'
         '<ul>'
         '<li>%(mandala)d mandalas, each built from layered rings</li>'

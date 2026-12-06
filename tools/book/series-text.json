@@ -7,7 +7,7 @@
     "who": "It is for anyone who wants to understand themselves a little better, at their own pace. You don’t need a partner, a problem or a diagnosis to read it, and nothing in it is a test."
    },
    "2": {
-    "what": "This book is for the heavy days. It covers stress, sleep and rest, anger, worry, low mood and trauma, grief, repair after hurt, the slow work of change, and what matters to you.",
+    "what": "This book is for the heavy days. It covers stress, sleep and rest, anger, worry, sadness and trauma, grief, repair after hurt, the slow work of change, and what matters to you.",
     "who": "It is for anyone going through a hard stretch, and for anyone standing beside someone who is."
    },
    "3": {
@@ -94,7 +94,7 @@
   ],
   "2": [
    [
-    "I lost my temper and said something I regret. Is it too late to put it right?",
+    "I lost my temper and said something I regret. Is it too late to make it right?",
     "<p>It rarely is. A short apology that names what you did, without a “but,” and a plan for next time go a long way, even days later. <a href=\"/book/understanding-11-healing.html\">Healing after hurt</a> shows how a repair goes, and <a href=\"/book/understanding-13-anger.html\">Anger</a> has a pause plan for the next time the heat rises.</p>"
    ],
    [
@@ -112,7 +112,7 @@
   ],
   "3": [
    [
-    "We care about each other but keep falling out. Where do we start?",
+    "We care about each other but keep clashing. Where do we start?",
     "<p>Start with pace. Two people who both care can still run at different speeds, talk things through at different times and feel urgency about different things. <a href=\"/book/chapter-1.html\">Why we get out of tune</a> helps you spot which one is catching you, and the workpaper <a href=\"/workpapers/wp-12-same-moment-different-speeds.html\">Same moment, different speeds</a> lets you compare your answers side by side.</p>"
    ],
    [
@@ -154,7 +154,7 @@
     "<p>Pick a calm time, never the moment something has been left undone. Check how full each of your stress tanks is first, because a full tank makes every word land harder. <a href=\"/book/chapter-3.html\">Full tanks and different angles</a> shows how, and <a href=\"/book/chapter-5.html\">The monthly look-back</a> gives you a short, regular time to talk so that nothing has to wait for an argument.</p>"
    ],
    [
-    "Does this work at work, in a team?",
+    "Does this work at work, on a team?",
     "<p>Yes. The same quiet jobs exist at work, such as booking the room, following up on the late reply and noticing that the printer is out of paper, and a named owner and a real thank-you help there too. Most of the pages in this book work for a team with the word “home” swapped for “work.”</p>"
    ]
   ]
@@ -184,7 +184,7 @@
     ]
    ],
    [
-    "Money and admin",
+    "Money and paperwork",
     [
      "Paying bills",
      "Budget and checking accounts",
@@ -200,7 +200,7 @@
     "Children",
     [
      "Getting the kids up and ready",
-     "School or daycare runs",
+     "School or daycare drop-offs and pickups",
      "Homework help",
      "Bath time",
      "Bedtime",
@@ -214,10 +214,10 @@
    [
     "Care and health",
     [
-     "Booking appointments",
+     "Scheduling appointments",
      "Medicines and refills",
      "Health appointments and calls",
-     "Being on call for someone who is unwell",
+     "Being on call for someone who is sick",
      "Personal care (bathing, dressing)"
     ]
    ],
@@ -310,7 +310,7 @@
      ]
     ],
     [
-     "To put it right",
+     "To make it right",
      [
       "“That came out wrong. Can I try again?”",
       "“I think we both meant well, and it still went sideways.”",

@@ -83,13 +83,13 @@ L = {
         'hook': 'Some days are heavy. This book helps you find your footing again, gently and without blame.',
         'body': [
             'Stress piles up, anger flares, worry keeps you awake, or a loss changes everything. This book explains what is going on inside you, in plain words, and gives you small, practical things to try.',
-            'It explains what stress does to the body and why it adds up, what anger is for and what helps in the hot minutes, and how worry, low mood and trauma work. It walks with you through grief in its many forms, through repair and apologies that land, and through the slow work of change. It ends with what matters to you, and what a good life can mean.',
+            'It explains what stress does to the body and why it adds up, what anger is for and what helps in the hot minutes, and how worry, sadness and trauma work. It walks with you through grief in its many forms, through repair and apologies that land, and through the slow work of change. It ends with what matters to you, and what a good life can mean.',
         ],
-        'inside': ['Stress, the ladder, flooding and rest that helps', 'Anger: what it is for, and the hot minutes', 'Worry, low mood and trauma, and what helps', 'Grief in waves, and losses nobody sees',
+        'inside': ['Stress, the ladder, flooding and rest that helps', 'Anger: what it is for, and the hot minutes', 'Worry, sadness and trauma, and what helps', 'Grief in waves, and losses nobody sees',
                    'Repair, apologies that land and forgiveness', 'Habits and change, one small step at a time', 'Values, meaning and a good life', 'A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each'],
         'cats': ['Books › Self-Help › Stress Management', 'Books › Self-Help › Anger Management', 'Books › Self-Help › Death & Grief › Grief & Bereavement'],
         'alt': ['Books › Self-Help › Anxieties & Phobias', 'Books › Self-Help › Emotions', 'Books › Health, Fitness & Dieting › Mental Health › Post-traumatic Stress Disorder'],
-        'kw': ['coping with burnout and feeling overwhelmed', 'managing temper and irritability', 'anxiety and low mood self help', 'grief after a death breakup or divorce',
+        'kw': ['coping with burnout and feeling overwhelmed', 'managing temper and irritability', 'anxiety and depression self help', 'grief after a death breakup or divorce',
                'how to apologize and forgive', 'trauma informed self care', 'small habits for lasting change'],
     },
     'book-3-understanding-each-other': {
@@ -139,7 +139,7 @@ L[WB_BW['id']] = dict(L['workbook'], inside=[x for x in L['workbook']['inside'] 
 
 # logicbook14: the pocket guide and the box set's listing words
 L[POCKET['id']] = {
-    'hook': 'Why did they react like that? Most reactions that look odd, rude or over the top from outside make sense once you can see the logic.',
+    'hook': 'Why did they react like that? Most reactions that look odd, rude or over the top from the outside make sense once you can see the logic.',
     'body': [
         'A friend leaves the party without a goodbye. A colleague’s feedback lands like a slap. Someone says “I’m fine” when they plainly aren’t. This pocket guide takes thirty-eight everyday reactions like these and lays out the reasoning behind each one, step by step, on a single page.',
         'It runs both ways. Some pages explain neurodivergent logic for people who don’t share it, such as headphones at dinner or a long talk about one interest. Some explain common social habits in plain logic for anyone who finds them baffling, such as small talk, white lies, hints and “Let’s get coffee sometime.” Many cover things anyone does, like snapping when hungry or going quiet in an argument. A short section on “different rulebooks” looks at habits learned in a particular family, place or generation.',
@@ -157,7 +157,7 @@ L[BOXSET['id']] = {
     'hook': 'The whole series in one Kindle edition: four books and a pocket guide.',
     'body': [
         'Book 1, Know Yourself Kindly, starts with you: where your way of seeing things came from, your wiring, your feelings, your worth and how minds work differently. Book 2, Heal and Steady, is for the heavy days of stress, anger, worry, grief and repair. Book 3, Understanding Each Other, looks at how we hear, see and belong to each other, at home and in every group.',
-        'Book 4, Share the Load, makes the unseen work at home visible and offers a fair, kind way to share it. The Logic Behind It, a pocket guide, lays out the reasoning behind thirty-eight everyday reactions that can look odd or rude from outside, with the other person’s side and one small step.',
+        'Book 4, Share the Load, makes the unseen work at home visible and offers a fair, kind way to share it. The Logic Behind It, a pocket guide, lays out the reasoning behind thirty-eight everyday reactions that can look odd or rude from the outside, with the other person’s side and one small step.',
     ],
     'inside': ['Book 1: Know Yourself Kindly (7 chapters)', 'Book 2: Heal and Steady (7 chapters)', 'Book 3: Understanding Each Other (7 chapters)',
                'Book 4: Share the Load (5 chapters and an afterword)', 'The Logic Behind It: a pocket guide to 38 everyday reactions', 'One contents page for all five, and every book’s own contents, notes and research list'],
@@ -276,10 +276,10 @@ def kindle_net(price, mb):
     return 0.35 * price, 35
 
 
-SELECT_NO = ('**No.** Select needs the ebook to be exclusive to Amazon in digital form, and Chapter 1 of each book is free in full on your website, which is more than the sample Select allows. Pros you give up: '
+SELECT_NO = ('**No.** Select needs the ebook to be exclusive to Amazon in digital form, and your website offers a Chapter 1 sample of each book, which is more than Select allows. Pros you give up: '
              'Kindle Unlimited page reads, 5 free-promotion days or Countdown Deals per 90 days. Cons you avoid: 90-day auto-renewing exclusivity, and having to take '
              'Chapter 1 down from the website.')
-DRM_NO = ('**No DRM.** Chapter 1 and the tools are free online, and DRM only gets in readers\' way. KDP\'s help page on DRM (kdp.amazon.com/help/topic/GDDXGH9VR22ACM8U, '
+DRM_NO = ('**No DRM.** The tools and workpapers are free online, and DRM only gets in readers\' way. KDP\'s help page on DRM (kdp.amazon.com/help/topic/GDDXGH9VR22ACM8U, '
           'checked October 2026 via search) now says you can change the setting at any time, and that a book without DRM lets verified buyers download an EPUB and PDF copy (from January 20, 2026). [OWNER]')
 
 

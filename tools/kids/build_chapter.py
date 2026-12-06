@@ -433,9 +433,9 @@ def front_html():
             '<p><b>Mom and Dad</b> (Dana and Sam). Mom has a new shift. Dad has a lot of cereal.</p>'
             '<p><b>Grandpa Lou</b>, Dad’s father. He has a bad knee and opinions about weather.</p>'
             '<p><b>Tidbit and Sugarfoot</b>, the family dogs. Tidbit zooms. Sugarfoot strolls.</p>'
-            '<p><b>Imani, Mateo and Josie</b>, Wren’s friends. Together they are the Four Corners.</p>'
+            '<p><b>Imani, Mateo and Josie</b>, Wren’s friends. With Wren, they are the Four Corners.</p>'
             '<p><b>Mrs. Okafor and Ms. Park</b>, a teacher who loves weather and a librarian who loves stickers.</p>'
-            '<p><b>Professor Puddles</b>, a raindrop with glasses. He turns up after every chapter.</p>'
+            '<p><b>Professor Puddles</b>, a raindrop with glasses. He shows up after every chapter.</p>'
             '</div><div style="margin-top:.25in">%s</div></section>') % (spot('ladder').replace('class="spot"', 'class="spot" style="width:4in"'))
     title = ('<section class="front title-pg rt"><h1>%s</h1><p class="sub">%s</p><p class="by">by %s</p>'
              '<p class="pub">%s, Book %d<br>Independently published<br>%s</p></section>') % (
@@ -443,7 +443,7 @@ def front_html():
     copy = ('<section class="front copy"><p><em>%s</em>, Book %d: <em>%s</em>.<br>By %s. Independently published.</p>'
             '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s. Printed on demand, with a black-and-white interior.</p>'
             '%s'
-            '<p>The characters in this book have games, videos and more at %s. You may copy pages of this book for personal use and for non-commercial teaching, with credit to “%s.”</p>'
+            '<p>The characters in this book have games, videos and more at %s. You may copy pages of this book for personal use and for non-commercial teaching, with credit to “%s.” All other rights reserved.</p>'
             '<p><strong>Made up.</strong> Wren, Theo and their family and friends are made up. Nobody in this book is a real person. The story and characters are original to this book.</p>'
             '<p>This is a story. It is general education about feelings and getting along, not a diagnosis or treatment, and it cannot know your family.</p>'
             '<p>Set in Lora, Fraunces and Andika (SIL Open Font License).</p></section>') % (

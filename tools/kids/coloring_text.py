@@ -51,12 +51,12 @@ OLDER = dict(
         test_note='Try your pens and markers here.',
     ),
     belongs='This book belongs to',
-    cert=dict(head='Well done', line1='This certificate goes to', line2='for taking time to color with Tidbit and Sugarfoot.', date='Date', sign='Signed by Tidbit and Sugarfoot'),
+    cert=dict(head='Great job!', line1='This certificate goes to', line2='for taking time to color with Tidbit and Sugarfoot.', date='Date', sign='Signed by Tidbit and Sugarfoot'),
 )
 
 COPYRIGHT = ('<p><em>{series}</em>, Book {n}: <em>{name}</em>.<br>By {author}. Independently published.</p>'
              '<p>Copyright © 2026 {author}. Pictures by the author. First print edition, {updated}. Printed on demand, with a black-and-white interior.</p>'
              '<p><strong>The back of every picture is blank</strong>, so markers will not soak through to the next one. Slide a sheet of paper under the page you are coloring.</p>'
-             '{dl}<p>Tidbit and Sugarfoot have games, videos and more at {site}. You may copy pages for personal use and for non-commercial teaching, with credit to “{site}.”</p>'
+             '{dl}<p>Tidbit and Sugarfoot have games, videos and more at {site}. You may copy pages for personal use and for non-commercial teaching, with credit to “{site}.” All other rights reserved.</p>'
              '<p><strong>Original.</strong> The characters and the pictures are original to this book.</p>'
              '<p>Set in Fraunces, Andika and Lora (SIL Open Font License).</p>')

@@ -16,7 +16,7 @@ But her chest still felt like a sock drawer somebody had dumped out on the floor
 ::: chat
 Wren: maybe. things are weird at home
 Imani: weird how??
-Wren: fine. my grandpa is moving in and i lose my room
+Wren: ugh. my grandpa is moving in and i lose my room
 Mateo: lol you get to live with Theo. free alarm clock
 Josie: haha
 :::
@@ -118,7 +118,7 @@ Mom looked up. She did not say anything. She just looked, the way she did when s
 
 On the fridge, held up by a magnet shaped like a pickle, was Theo's chart. He had made it two years ago, and the family had been using it ever since, with only a little grumbling. It was a ladder, drawn with a ruler. At the top rung, in green marker: CALM AND CONNECTED. In the middle, in orange: REVVED UP. At the bottom, in gray: RUNNING ON EMPTY. Next to each rung was a list of what it felt like, in Theo's neat capitals. REVVED UP: HOT EARS. FAST HEART. TOO MANY WORDS. RUNNING ON EMPTY: HEAVY. FLAT. WANT TO HIDE.
 
-There were four magnets at the side, one for each of them, and a pickle-shaped extra one for company. Mom's was on the green rung. Dad's, which he'd put there that morning before work, was on the green rung too, with a tiny sticky note: *Big news day, nervous.* Theo's was on orange. His note said: *Too many unknowns.*
+There were four magnets at the side, one for each of them, and a pickle-shaped extra one for company. Mom's was on the green rung. Dad's, which he'd put there that morning before work, was on the orange rung, with a tiny sticky note: *Big week, nervous.* Theo's was on orange too. His note said: *Too many unknowns.*
 
 Wren's magnet was lying on the counter. She picked it up.
 

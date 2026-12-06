@@ -3,7 +3,7 @@ ill: call
 
 Wren talked to Imani on the back steps, with Sugarfoot beside her and her breath making small clouds in the cold.
 
-She had practiced this one too. She had written a list on the back of her hand in pen: *1. Say I'm sorry for going quiet. 2. Ask about the K. 3. Listen.* The ink had smudged a bit, but the numbers were still there.
+She had practiced this one too. She had written a list on the back of her hand in pen: *1. Say I'm sorry for going quiet. 2. Ask about the fine. 3. Listen.* The ink had smudged a bit, but the numbers were still there.
 
 Imani answered right away.
 
@@ -41,9 +41,9 @@ Wren stared at the dog. "That's... not what it looked like at all."
 
 "I know that now. I never thought about how it would look." Imani sounded stunned. "It wasn't even a cold fine. It was a *worried* fine."
 
-"A worried fine," said Wren, and the first laugh she'd had all week came out.
+"A worried fine," said Wren, and the first real laugh she'd had in days came out.
 
-"I should have sent more. I could have said 'I'm worried about you.' I knew I'd be thinking it, but you couldn't see that."
+"I should have sent more. I could have said 'I'm worried about you.' I was thinking it, but you couldn't see that."
 
 "No, it's not your fault. I read it in a mean voice. I heard it as cold. If somebody had asked me, 'Wren, how do you hear a one-word message?' I would have said it sounded like a slap."
 
@@ -93,7 +93,7 @@ Wren's stomach tightened, then loosened. "Can I tell you about the alarm clock t
 
 There was a long quiet.
 
-"I didn't think about it that way," Mateo said. "I make jokes when somebody's sad. Not because I think it's funny. Because I don't know what to say, and the quiet makes me nervous. It's... I think it's my version of a k."
+"I didn't think about it that way," Mateo said. "I make jokes when somebody's sad. Not because I think it's funny. Because I don't know what to say, and the quiet makes me nervous. It's... I think it's my version of a worried fine."
 
 "A worried joke," said Imani, in the background.
 

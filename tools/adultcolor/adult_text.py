@@ -7,7 +7,7 @@ SUBTITLE = 'An Adult Coloring Book of Mandalas, Gardens and Quiet Scenes for Cal
 SERIES = 'Spread Love & Acceptance'
 AUTHOR = 'Patrick Christian Andrews'   # owner, Nov 17 2026: the full name inside the book; Dec 2026: and on the cover
 SITE = 'spreadloveandacceptance.com'
-UPDATED = 'November 2026'
+UPDATED = 'December 2026'
 PAGE_TARGET = '/pause-and-play'          # the Calm games page (pause-and-play.html), the QR code on the last page
 PAGE_TARGET_NAME = 'Calm games and a place to relax'
 
@@ -38,13 +38,13 @@ THANKS_QR_LABEL = 'Calm games and a place to relax'
 COPYRIGHT = ('<p><em>{series}</em>: <em>{name}</em>. A companion to the series.<br>By {author}. Independently published.</p>'
              '<p>Copyright © 2026 {author}. Pictures by the author. First print edition, {updated}. Printed on demand, with a black-and-white interior.</p>'
              '<p><strong>The back of every picture is blank</strong>, so markers will not soak through to the next one. Slide a sheet of paper under the page you are coloring.</p>'
-             '{dl}<p>The website has calm games, tools and more at {site}. You may copy pages for personal use and for non-commercial teaching, with credit to “{site}.”</p>'
+             '{dl}<p>The website has calm games, tools and more at {site}. You may copy pages for personal use and for non-commercial teaching, with credit to “{site}.” All other rights reserved.</p>'
              '<p><strong>Original.</strong> The pictures, and the two pups who appear in a few of them, are original to this book.</p>'
              '<p>Set in Fraunces, Andika and Lora (SIL Open Font License).</p>')
 
 BACK_HEAD = 'Take a quiet hour.'
 BACK = [
-    'Forty designs to color at your own pace: mandalas with exact, layered rings, gardens and wreaths, patterned fields, a lighthouse at dusk, a rainy window, a tea table, a night sky, and a few words to color in.',
+    'Forty designs to color at your own pace: mandalas with precise, layered rings, gardens and wreaths, patterned fields, a lighthouse at dusk, a rainy window, a tea table, a night sky, and a few words to color in.',
     'Clean, fine lines with plenty of open areas, made for colored pencils, gel pens and fine markers. Some pages are intricate, some are simple, so you can pick the one that matches your mood.',
     'Every design is printed on its own page with a blank page behind it, so markers will not bleed through. Two pups, Tidbit and Sugarfoot, hide in a few of the pictures.',
 ]

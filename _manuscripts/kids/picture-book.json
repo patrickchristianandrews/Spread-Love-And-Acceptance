@@ -54,13 +54,13 @@
     },
     {
       "id": "jobs",
-      "left": "One job each. That is how it goes.\nBeep took the blanket. Hopper took the apples.\nNutmeg took the cheese. Ollie took the pie.\nThe ducklings took the cups, one each.\nSugarfoot took the pickles. Lumi lit the lantern path.\nTidbit carried the basket.",
+      "left": "One job each. That is how it goes.\nBeep took the blanket. Hopper took the cheese.\nNutmeg took the cake. The ducklings took the cups.\nSugarfoot took the pickles. Ollie took the lantern,\nand Lumi lit the path.\nTidbit carried the basket,\nwith the apples, the pie and the sandwiches.",
       "right": "The basket was light as a dandelion.\nDot had the slowest job, the bag of crackers,\nand nobody hurried her.\nSlow is a speed too."
     },
     {
       "id": "oops",
       "left": "Then Tidbit saw a butterfly.\nZOOM! She forgot where her feet were.\nShe forgot where the basket was.\nCRASH! BOOM! SPLAT!",
-      "right": "Apples rolled. The pie went flying.\nThe sandwiches squished flat as flat.\nEverybody went quiet.\nFuzz, a fuzzy little cloud of Static, giggled.\nTidbit's tummy dropped.\n\"That was me,\" she whispered."
+      "right": "Apples rolled. The pie went flying.\nThe sandwiches squished flat as pancakes.\nEverybody went quiet.\nFuzz, a fuzzy little cloud of Static, giggled.\nTidbit's tummy dropped.\n\"That was me,\" she whispered."
     },
     {
       "id": "sorry",
@@ -69,13 +69,13 @@
     },
     {
       "id": "clouds",
-      "left": "The clouds of Static drifted over to see.\nGrumble grumbled a little less.\nFuzz grabbed a cracker and zipped away.\nMumble and Drift peeked out to see.",
+      "left": "The clouds of Static drifted over to see.\nGrumble grumbled a little less.\nFuzz grabbed a cracker and zipped away.\nMumble and Drift peeked out from behind the tree.",
       "right": "\"Static is just loud feelings looking for a friend,\"\nsaid Professor Puddles.\nFuzz tiptoed back and put the cracker in the middle\nas if nothing had happened.\nEverybody laughed, even Grumble."
     },
     {
       "id": "night",
       "left": "When the sun got low and the sky turned pink,\nTidbit gave a great big yawn.\n\"Can we walk home slow?\" she asked.\n\"My legs want a slow walk.\"",
-      "right": "\"Yes,\" said Sugarfoot. \"Slow it is.\"\nFast and slow, side by side,\nthey walked home under the Moon.\n\"Goodnight, Tidbit. Goodnight, Sugarfoot.\"\n\"Goodnight, Moon. Goodnight, everyone.\nGoodnight, Static.\""
+      "right": "\"Yes,\" said Sugarfoot. \"Slow it is.\"\nFast and slow, side by side,\nthey walked home under the Moon.\n\"Goodnight, Tidbit. Goodnight, Sugarfoot.\"\n\"Goodnight, sky. Goodnight, everyone.\nGoodnight, Static.\""
     }
   ],
   "calm_title": "Smell the flower, blow the candle",

@@ -586,7 +586,7 @@ def meet_page(book, found=()):
     s += '<p class="ps-meet-h">Three friends who give hints</p><ul class="bh-friends ps-friends">'
     s += '<li><span class="bh-badge" aria-hidden="true">%s</span><span><strong>Professor Puddles</strong>, a raindrop in a mortarboard, gives most of the hints, and answers questions on the website.</span></li>' % hints.SVG_PUDDLES
     s += '<li><span class="bh-badge" aria-hidden="true">%s</span><span><strong>Tidbit</strong>, the quick, curious pup, points you at something to try.</span></li>' % hints.SVG_TIDBIT
-    s += '<li><span class="bh-badge" aria-hidden="true">%s</span><span><strong>Sugarfoot</strong>, the slower, steadier pup, turns up when a page needs a calmer pace.</span></li>' % hints.SVG_SUGARFOOT
+    s += '<li><span class="bh-badge" aria-hidden="true">%s</span><span><strong>Sugarfoot</strong>, the slower, steadier pup, shows up when a page needs a calmer pace.</span></li>' % hints.SVG_SUGARFOOT
     s += '</ul><p class="ps-meet-note">They keep to the lighter pages.</p>'
     # voice17: the maker's own words, quoted exactly from /about.html (nothing here is written for him)
     s += ('<div class="ps-maker"><p class="ps-meet-h">From the person who made this</p>'
@@ -623,6 +623,37 @@ def printed_mentions(articles):
             if k and slug not in out.setdefault(k, []):
                 out[k].append(slug)
     return out
+
+
+_GO_CACHE = {}
+
+
+def go_key(g):
+    """re-audit (Dec 2026): a margin code opens /go/<page>#<anchor>; the workpaper or tool it means is the first link
+    under that anchor on the go page"""
+    g = re.sub(r'^https://spreadloveandacceptance\.com', '', html_unescape(g))
+    g = g if g.startswith('/') else '/' + g
+    k = hints._match(g)
+    if k or '#' not in g:
+        return k
+    page, anc = g.split('#', 1)
+    m = re.match(r'wp-?(\d\d)$', anc)
+    if m:
+        k = hints._match('/workpapers/fill/wp-%s.html' % m.group(1))
+        if k:
+            return k
+    f = os.path.join(ROOT, page.strip('/') + ('' if page.endswith('.html') else '.html'))
+    if f not in _GO_CACHE:
+        _GO_CACHE[f] = open(f, encoding='utf-8').read() if os.path.exists(f) else ''
+    h = _GO_CACHE[f]
+    i = h.find('id="%s"' % anc)
+    if i < 0:
+        return None
+    for href in re.findall(r'href="([^"]+)"', h[i:i + 3000]):
+        k = hints._match(href)
+        if k:
+            return k
+    return None
 
 
 def html_unescape(x):
@@ -691,6 +722,9 @@ def research_short(book, here):
     for slug, rid in (('understanding-2-stress', 'porges-1995'), ('understanding-16-worry', 'oettingen-2014')):
         if slug in book['chapters'] and rid in R:
             notes.setdefault(slug, {}).setdefault(rid, R[rid])
+    # owner rule (Dec 2026): no crisis help in the books, so the study behind the old crisis lines is not in the notes
+    for v in notes.values():
+        v.pop('dazzi-2014', None)
     n = sum(len(v) for v in notes.values())
     n_diff = len(set((r.get('title') or '').strip().lower() for v in notes.values() for r in v.values()))
     s = '<section class="pe-back ps-notes no-bubble no-cheer no-dive" data-no-bubble id="notes" style="--pc:%s;--pt:%s">%s<h1 class="pe-back-h">Research notes</h1>' % (
@@ -742,7 +776,7 @@ def logic_free_page(book, epub=False):
     """logicbook14: one short page near the end of each book: the free situations online, and the pocket guide"""
     n = len(POCKET['items'])
     words = ('<p class="pe-back-lede">The “Two ways to read this” boxes in this book use the same six-part lens as a free page on the website. It has more than seventy everyday '
-             'reactions that can look odd or over the top from outside, each laid out in the same six parts, with the other person’s side and one small step.</p>'
+             'reactions that can look odd or over the top from the outside, each laid out in the same six parts, with the other person’s side and one small step.</p>'
              '<p>You can type what happened in your own words and see the closest situations, pick another picture when the first doesn’t click, and build a card of '
              'your own. It is free, with no account, and what you type stays on your device.</p>'
              '<p>The pocket guide in this series, <em>%s</em>, collects %d of them, one to a page. It is free to download as a PDF or ebook at %s.</p>') % (esc(POCKET['title']), n, DL_ADDR)
@@ -788,10 +822,10 @@ def ideas_map(book, chs, epub=False, pocket_sections=None):
                     for f in IDEAS['fields'] if not (pocket_sections and f['key'] == 'AR'))   # review fix: no aromatherapy card in the pocket guide
     roots = ''.join('<li><b>%s</b> %s%s</li>' % (esc(r['name']), esc(r['line']), (' <span class="ps-ideas-ch">%s</span>' % esc(', '.join(where_r[r['key']]))) if where_r.get(r['key']) else '')
                     for r in IDEAS['roots'])
-    lede = ('Many fields of study turn up in %s, from music to economics, and underneath them the same seven roots keep showing through. Learn a root once and you '
+    lede = ('Many fields of study show up in %s, from music to economics, and underneath them the same seven roots keep showing through. Learn a root once and you '
             'can carry it from one field to the next: if a budget needs a safety margin, so does a tired person.') % ('this book')
     if pocket_sections:  # book28: one short paragraph, so the whole map and its closing line fit on one pocket page
-        lede = 'Many fields of study turn up in this guide, from music to economics, and the same seven roots run underneath them.'
+        lede = 'Many fields of study show up in this guide, from music to economics, and the same seven roots run underneath them.'
     note = 'Holistic therapies, laughter and aromatherapy appear only in their plain, everyday parts. The research on them is modest or still growing.'
     if pocket_sections:
         note = 'Holistic therapies and laughter appear only in their plain, everyday parts. The research on them is modest.'
@@ -952,7 +986,7 @@ def faq_page(book, namer, epub=False):
 
 
 # book20 (owner, 24 Oct): plain suicide guidance, one plain line per book. book30: the FAQ line is Book 1 only; Book 2 p60 and Book 3 p118 carry their own line in the chapter
-CARE_LINE = '<p class="ps-care-line">If you’re having thoughts of hurting yourself or not wanting to be here, please tell someone you trust today.</p>'
+CARE_LINE = ''  # owner rule (Dec 2026): no crisis lines anywhere
 
 
 def month_page(book, namer, epub=False):
@@ -1152,6 +1186,7 @@ def build_book(book, where):
     if hn_html:
         toc.append(B.toc_row('help-now', '', esc(hn_toc), 'is-front'))
     body, arts = [], []
+    margin_codes = {}
     for i, slug in enumerate(chs):
         e = B.entry(slug)
         num, lab = chapter_label(slug, book)
@@ -1163,11 +1198,18 @@ def build_book(book, where):
         art, coded = MC.margin_pass(art, unstub, free_form)
         QRS.extend(SITE + g for g in coded)
         SCAN_COUNT[(book['id'], slug)] = len(coded)
+        margin_codes[slug] = list(coded)
         arts.append((slug, art))
         body.append(art)
     # the back of the book: built before finish_package, so their page references get markers
     extra = []
     found = printed_mentions(arts)
+    # re-audit (Dec 2026): the codes in the outside margin send readers to workpapers and tools too, so they count
+    for slug_, codes_ in margin_codes.items():
+        for g_ in codes_:
+            k_ = go_key(g_)
+            if k_ and slug_ not in found.setdefault(k_, []):
+                found[k_].append(slug_)
     for k_, v_ in found.items():
         ALL_FOUND.setdefault(k_, [])
         ALL_FOUND[k_] += [x for x in v_ if x not in ALL_FOUND[k_]]
@@ -1275,10 +1317,10 @@ WB_EXPLAINED = {
     'wp12': ('Book 3, Chapter 1 (Why we get out of tune), and in full at spreadloveandacceptance.com/go/worksheets',
              'Look at Part B first. A gap of two or more steps on the same moment is where most friction starts, so that’s the moment for Part C. '
              'A gap in speed is about pace. It says nothing about how much either of you cares. If your answers barely differ, the friction is probably coming '
-             'from somewhere else, tiredness or pressure from outside.'),
+             'from somewhere else, tiredness or pressure from the outside.'),
     'wp14': ('Built on the stress tank in Book 4, Chapter 3 (Full tanks and different angles). Full instructions are free online at spreadloveandacceptance.com/go/worksheets',
-             'In Part B, count the tense moments that fell on heavy days. If most did, outside pressure is doing a lot of the damage, and a plan for '
-             'the pressure (Part D) will help more than talking about each other. If most came on light days, the friction really does start between you, '
+             'In Part B, count the tense moments that fell on days you marked “A lot.” If most did, outside pressure is doing a lot of the damage, and a plan for '
+             'the pressure (Part D) will help more than talking about each other. If most came on “None” or “A little” days, the friction really does start between you, '
              'and Say it so it lands or the monthly look-back is the next thing to try.'),
 }
 # voice18: a short note before each workpaper's blank copies, in the books' voice (the people in them are made up)
@@ -1288,7 +1330,7 @@ WB_NOTE = {
     'wp09': 'For one thing that actually stung, not a list of grievances. It’s a check on your side of the conversation. Most people find the first draft of their reply is about twice as long as it needs to be.',
     'wp13': 'Ninety seconds, once a day, both of you. It’s meant to be almost too small to bother with, which is exactly why it keeps going. If you miss a day, write nothing and pick it up tomorrow.',
     'wp12': 'Fill in your own rows first, before you look at theirs. Often one moment stands out, bedtime, say, or the first ten minutes after someone gets home.',
-    'wp14': 'A line each evening, about your own day. At the end of the week, the question is simple. Was it us, or was it everything else? Quite often it was everything else.',
+    'wp14': 'A line each evening, about your own day. At the end of the week, the question is simple. Was it us, or was it everything else? Often it was everything else.',
     'wp01': 'One ordinary week. Write only what you did or saw yourself, including the thinking jobs, the remembering and the booking. Nobody fills in anybody else’s side, however sure they are.',
     'wp03': 'A name next to every regular job, and a second name if you like for someone who notices when it slips. Leave the jobs nobody owns on the list, because they are the reason you’re doing this. A made-up example of how it tends to go: when Sian and Huw did theirs at the kitchen table, nineteen jobs went on the list and fourteen had a name within five minutes. The other five, which included the car registration and Huw’s mom’s birthday, took the rest of the evening, and the car registration turned out to be two weeks overdue.',
     'setup': 'The math from Book 4, done with a pencil. You’ll need a week of Who did what, your job list, and each person’s own tank score. If anyone’s tank is 0.60 or more, start there, whatever the total says.',
@@ -1335,8 +1377,8 @@ SETUP_SHEET = ('<section class="pe-ws-sheet"><div class="pe-ws-head"><h2>Is the 
                'and each person’s How much are you carrying? score from the same day. Each person scores only their own tank.</p>'
                '<div class="pe-ws-meta"><span>Date</span><span>Who is filling this in</span></div>'
                '<h3>Part A: Balance (how the hours split)</h3>'
-               '<div class="pe-ws-meta"><span>Hours, person A ____</span><span>Hours, person B ____</span><span>Total ____</span></div>'
-               '<div class="pe-ws-meta"><span>A’s share: hours ÷ total × 100 = ____ %</span><span>B’s share = ____ %</span></div>'
+               '<div class="pe-ws-meta"><span>Time, person A ____</span><span>Time, person B ____</span><span>Total ____</span></div>'
+               '<div class="pe-ws-meta"><span>A’s share: A’s time ÷ total × 100 = ____ %</span><span>B’s share = ____ %</span></div>'
                '<div class="pe-ws-meta"><span>Balance = 1 − (the gap between the two shares) ÷ 100 = ____</span></div>'
                '<p class="pe-ws-opts">Three or more of you, or an uneven split you agreed on purpose: see “How the numbers work.”</p>'
                '<h3>Part B: Ownership (does each job have a name?)</h3>'
@@ -1436,7 +1478,7 @@ def build_workbook(where, bw=False):
     front += '<nav class="pe-toc ps-toc pe-only" aria-label="Contents">%s<h1>Contents</h1><ol class="pe-toc-list">%s</ol></nav>' % (mark('contents'), ''.join(toc))
     front += ('<section class="wb-how pe-only" id="wb-how">%s<h1>How to use this workbook</h1>'
               '<p class="wb-lede">Every workpaper from the books, on big pages with room to write. Pencil is fine. Crossing out is fine. There are no right answers, '
-              'and nothing here is marked.</p><ul class="wb-how-list">'
+              'and nothing here is graded.</p><ul class="wb-how-list">'
               '<li><strong>One sheet, one sitting.</strong> Each workpaper opens with a short page that says when to use it, how long it takes, who fills it in and which book '
               'explains it. The blank copies follow, one after another.</li>'
               '<li><strong>On your own, or together.</strong> Some sheets are only about you, so fill those in for yourself and never for anyone else. On shared sheets, '
@@ -1454,7 +1496,7 @@ def build_workbook(where, bw=False):
              ('Week 4', 'Talk about it kindly.', 'WP-09 Before you reply: say it so it lands · WP-11 Calm-down plan'),
              ('Week 5', 'Get back in step.', 'WP-13 90-second daily check-in'),
              ('Week 6', 'Make it last.', 'WP-01 again · WP-04 What keeps coming back? (optional)')]
-    front += ('<section class="wb-six pe-only" id="wb-six">%s<h1>Your six weeks: a planner</h1><p class="wb-lede">One small step a week. Miss one and you just carry on '
+    front += ('<section class="wb-six pe-only" id="wb-six">%s<h1>Your six weeks: a planner</h1><p class="wb-lede">One small step a week. Miss one and you just keep going '
               'where you left off. The full program is free at spreadloveandacceptance.com/go/worksheets.</p>'
               '<table class="wb-six-t"><thead><tr><th>Week</th><th>The step</th><th>Workpapers</th><th>Start date</th><th>Done</th></tr></thead><tbody>%s</tbody></table>'
               '<p class="wb-more">When you want more after the six weeks: WP-12 Same moment, different speeds, WP-14 Is it us, or is it everything else? and WP-15 Keep your little rituals alive.</p>'
@@ -1548,7 +1590,7 @@ def cover_html(item, trim, pages_hint=0, workbook=False, pocket=False, boxset=Fa
     title = item.get('short_title') or item['title']
     hook, rest = (item['hook'], item.get('blurb', '')) if item.get('hook') else back_hook(item.get('blurb', ''))
     free_url, free_t, free_l = ('%s%s' % (SITE, LOGIC_PAGE), 'Every situation, free online', 'All 38 and more, free at<br>spreadloveandacceptance.com<br>/the-logic-behind-it') if pocket else (
-        ('%s/workpapers/fill/' % SITE, 'Fill them in online, free', 'Every workpaper, ready to fill in on screen, at spreadloveandacceptance.com') if workbook else
+        ('%s/workpapers/fill/' % SITE, 'Fill them out online, free', 'Every workpaper, ready to fill out on screen, at spreadloveandacceptance.com') if workbook else
         (SITE + '/', 'Learn more about the program', 'spreadloveandacceptance.com'))   # owner: Books 1 to 4 point to the home page only
     extra_css = ('.cv-text { top: .92in; left: .64in; right: .38in; } .cv-sub { font-size: 10.6pt; max-width: 3.9in; } .cv-art { left: .64in; right: .38in; } '
                  '.cv-foot { left: .64in; right: .38in; bottom: .42in; } .cv-line { font-size: 8.6pt; } .cv-by { font-size: 13pt; } .cv-back-in { left: .42in; right: .45in; top: .5in; } '
