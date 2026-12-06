@@ -1,7 +1,7 @@
 // node tools/kids/painted/render.js: renders the painted Tidbit and Sugarfoot (assets/js/pups.js, the site's own painted
 // pups) large, on a clear background, for the books: every pose, every outfit item (Tidbit's purple, Sugarfoot's pink),
 // eyes open and closed. Writes tools/kids/painted/png/<who>-<pose>-<outfit>-<eyes>.png and index.json (the paw point and
-// the head point of each, in pixels). Needs the local server (python3 -m http.server 8697 --bind 127.0.0.1).
+// the head point of each, in pixels). Needs the local server (python3 -m http.server 8697 --bind 127.0.0.1). Then run despeck.py (it clears stray specks from the sprite sheet).
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const OUT = path.join(__dirname, 'png'); fs.mkdirSync(OUT, { recursive: true });
 const SC = 26;   // pixels per pup unit: a standing pup is about 50 units, so about 1300 px tall (300 ppi at the picture book's biggest pups)
