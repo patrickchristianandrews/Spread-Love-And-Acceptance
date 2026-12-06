@@ -24,6 +24,7 @@ contextBridge.exposeInMainWorld('qs', {
   onEngine: on('engines:progress'),
   onBench: on('bench:status'),
   onQuality: on('quality:status'),
+  onGauntlet: on('quality:gauntlet-status'),
   onSpace: on('hfspace:status'),
   onDeepLink: on('app:deeplink'),
   onApp: on('app:event'), // voice set-up, phone sync, updates

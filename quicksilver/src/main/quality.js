@@ -154,4 +154,68 @@ async function run({ single, target, sets, n, onProgress }) {
   return out;
 }
 
-module.exports = { SETS, fetchRows, sample, promptFor, grade, gradeGsm, gradeIfeval, gradeHuman, python, lastNumber, run, collect };
+// ---------------- 15-task gauntlet (increasing difficulty) ----------------
+// A fixed set of 15 built-in tasks, easy -> hard, each with a VERIFIABLE accuracy check
+// and a separate 0-100 quality score for how well-formed the answer is (format, length,
+// no refusal/boilerplate). Accuracy = did it get the right answer; quality = how good the
+// response looks regardless of correctness. No internet needed — prompts and answers are local.
+function firstLine(s) { return String(s).split('\n').map((x) => x.trim()).filter(Boolean)[0] || ''; }
+function lastLine(s) { const a = String(s).split('\n').map((x) => x.trim()).filter(Boolean); return a[a.length - 1] || ''; }
+function numOf(s) { const n = lastNumber(s); return n == null ? null : Number(n); }
+function jsonOf(s) { const m = String(s).match(/\{[\s\S]*\}/); return m ? m[0] : String(s); }
+
+const GAUNTLET = [
+  { d: 1, cat: 'Arithmetic', short: true, prompt: 'What is 8 + 5? Reply with just the number.', grade: (o) => numOf(o) === 13 },
+  { d: 2, cat: 'General knowledge', short: true, prompt: 'What is the capital city of Japan? Reply with just the city name.', grade: (o) => /\btokyo\b/i.test(o) },
+  { d: 3, cat: 'Following instructions', short: true, prompt: 'Reply with the word orange in all capital letters, and nothing else.', grade: (o) => /^[^a-z]*ORANGE[^a-z]*$/.test(String(o).trim()) },
+  { d: 4, cat: 'Word count', prompt: 'Write a sentence that is exactly five words long.', grade: (o) => WORDS(firstLine(o)).length === 5 },
+  { d: 5, cat: 'Simple reasoning', short: true, prompt: 'A car drives at 60 km/h for 3 hours. How far does it travel in km? Reply with just the number.', grade: (o) => numOf(o) === 180 },
+  { d: 6, cat: 'Lists', prompt: 'List the three primary colours of light, separated by commas.', grade: (o) => ['red', 'green', 'blue'].every((c) => new RegExp(`\\b${c}\\b`, 'i').test(o)) },
+  { d: 7, cat: 'Money maths', short: true, prompt: 'A pen costs $3. You buy 4 pens and pay with a $20 note. How much change do you get, in dollars? Reply with just the number.', grade: (o) => numOf(o) === 8 },
+  { d: 8, cat: 'Logic', short: true, prompt: 'All birds have feathers. A robin is a bird. Does a robin have feathers? Answer Yes or No.', grade: (o) => /\byes\b/i.test(lastLine(o) || o) },
+  { d: 9, cat: 'JSON format', short: true, json: true, prompt: 'Reply with only this JSON object and nothing else: {"answer": 42}', grade: (o) => { try { return JSON.parse(jsonOf(o)).answer === 42; } catch { return false; } } },
+  { d: 10, cat: 'Code', code: true, prompt: 'Write a Python function called square that takes a number n and returns n times n. Reply with only the code.', grade: (o) => /def\s+square\s*\(\s*n\s*\)/.test(o) && /return\s+n\s*(\*\s*n|\*\*\s*2)/.test(o) },
+  { d: 11, cat: 'Word problem', short: true, prompt: 'Sarah has 5 boxes with 12 apples in each. She gives away 18 apples. How many apples does she have left? Reply with just the number.', grade: (o) => numOf(o) === 42 },
+  { d: 12, cat: 'Ordering', short: true, prompt: 'Tom is taller than Sam. Sam is taller than Uma. Who is the shortest? Reply with just the name.', grade: (o) => /\buma\b/i.test(o) && !/\b(tom|sam)\b/i.test(lastLine(o)) },
+  { d: 13, cat: 'Constraint writing', prompt: 'Write one sentence about the ocean that does not contain the letter "e" anywhere.', grade: (o) => { const s = firstLine(o); return WORDS(s).length >= 4 && !/e/i.test(s); } },
+  { d: 14, cat: 'Harder code', code: true, prompt: 'Write a Python function is_even(n) that returns True if n is even and False otherwise. Reply with only the code.', grade: (o) => /def\s+is_even\s*\(\s*n\s*\)/.test(o) && /n\s*%\s*2/.test(o) },
+  { d: 15, cat: 'Hard reasoning', short: true, prompt: 'A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost, in cents? Reply with just the number of cents.', grade: (o) => numOf(o) === 5 },
+];
+
+// 0-100, independent of whether the answer was correct: rewards a clean, well-formed reply
+// and penalizes emptiness, refusals/boilerplate, rambling, or the wrong shape (no code / bad JSON).
+function gauntletQuality(task, out) {
+  const t = String(out || '').trim();
+  if (!t) return 0;
+  let q = 100;
+  if (/\b(i can'?t|i cannot|as an ai|i'?m unable|i am unable|i do not have|i'?m sorry)\b/i.test(t.slice(0, 200))) q -= 50;
+  const wc = WORDS(t).length;
+  if (task.short) { if (wc > 60) q -= 45; else if (wc > 25) q -= 25; else if (wc > 12) q -= 10; }
+  else { if (wc < 3) q -= 40; if (wc > 400) q -= 20; }
+  if (task.code && !/def\s+\w+\s*\(/.test(t)) q -= 40;
+  if (task.json) { try { JSON.parse(jsonOf(t)); } catch { q -= 30; } }
+  return Math.max(0, Math.min(100, q));
+}
+
+// { single, target, onProgress } -> { items[], correct, of, accuracyPct, qualityAvg }
+async function gauntlet({ single, target, onProgress }) {
+  const items = [];
+  let correct = 0, qsum = 0;
+  for (let i = 0; i < GAUNTLET.length; i++) {
+    const task = GAUNTLET[i];
+    if (onProgress) onProgress({ done: i, total: GAUNTLET.length, cat: task.cat, difficulty: task.d });
+    let ans = '', err = null;
+    try { ans = await collect(single, target, task.prompt, task.code ? 400 : 300); }
+    catch (e) { err = (e && e.message) || String(e); }
+    let acc = false;
+    try { acc = !err && !!task.grade(ans || ''); } catch { acc = false; }
+    const quality = err ? 0 : gauntletQuality(task, ans);
+    if (acc) correct++;
+    qsum += quality;
+    items.push({ n: i + 1, difficulty: task.d, cat: task.cat, prompt: task.prompt, answer: String(ans || '').trim().slice(0, 600), accurate: acc, quality, error: err });
+  }
+  if (onProgress) onProgress({ done: GAUNTLET.length, total: GAUNTLET.length });
+  return { items, correct, of: GAUNTLET.length, accuracyPct: Math.round((correct / GAUNTLET.length) * 100), qualityAvg: Math.round(qsum / GAUNTLET.length) };
+}
+
+module.exports = { SETS, fetchRows, sample, promptFor, grade, gradeGsm, gradeIfeval, gradeHuman, python, lastNumber, run, collect, GAUNTLET, gauntlet, gauntletQuality };

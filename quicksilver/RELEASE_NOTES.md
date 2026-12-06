@@ -1,12 +1,19 @@
 ### Download
 
-**Quicksilver-Web-Setup-2.24.4.exe** (below, about 200 MB, with a matching `.sha256`) is the installer. It's small and quick to download. The first time Quicksilver opens, its setup screen downloads the whole Liquid Edition before the app starts — the three abliterated chat models (Qwen3.5 4B Brain, Gemma 3 12B Closer, Mistral Nemo 12B Muse), Lustify for pictures, Wan 2.2 for video, and the search models: about 38 GB in all — and the app opens once it's done. Keep about 45 GB free on the drive you install to. If the download stops, close and reopen Quicksilver and it picks up where it left off.
+**Quicksilver-Web-Setup-2.24.5.exe** (below, about 200 MB, with a matching `.sha256`) is the installer. It's small and quick to download. The first time Quicksilver opens, its setup screen downloads the whole Liquid Edition before the app starts — the three abliterated chat models (Qwen3.5 4B Brain, Gemma 3 12B Closer, Mistral Nemo 12B Muse), Lustify for pictures, Wan 2.2 for video, and the search models: about 38 GB in all — and the app opens once it's done. Keep about 45 GB free on the drive you install to. If the download stops, close and reopen Quicksilver and it picks up where it left off.
 
 (A full offline package — the installer with all ~38 GB of models already beside it, so it needs no internet from the first minute — is built for tagged releases and lives as the **Quicksilver-Windows-installer** build artifact on those build runs, for anyone who wants to install with no download.)
 
 Updating from 2.19 or 2.20: nothing extra to download; your chats, settings and models are kept.
 
 Updating from 2.18: the Liquid Edition now includes its Closer and its picture and video makers, and Quicksilver does not open until all of them are installed. After the update the setup screen downloads what is missing (about 38 GB) before the app starts. Your chats, settings and the models you already have are kept.
+
+### New in 2.24.5
+
+- **Stops crashing the newest NVIDIA cards (RTX 50-series / Blackwell).** On these brand-new cards the general-purpose (Vulkan) engine Quicksilver ships could crash the graphics driver hard enough to reboot the whole PC — and it also made pictures fail with "prompt encoding failed" and videos fail with "diffusion output shape does not match input". Quicksilver now recognises a 50-series card and **will not use that engine on it**: chat runs on the processor (safe) until the proper NVIDIA (CUDA) engine is installed, and pictures/videos either use a processor engine if you have one or stop with a clear message instead of risking a crash. The CUDA engine is downloaded automatically for these cards (and now retries on a later launch if the first attempt was interrupted, instead of giving up forever). Once CUDA is in place your card is used at full speed.
+- **Your graphics card is detected even when `nvidia-smi` isn't on the PATH.** On a fresh Windows install the tool Quicksilver used to read your card's memory often isn't on the system PATH yet, so Quicksilver saw "no graphics card", ran everything on the processor, and even suggested you buy a GPU. It now looks for that tool in its known install locations and, as a last resort, recognises the card by name (RTX 50/40/30-series, Radeon RX, Intel Arc) so your real graphics memory is used — no more "buy a graphics card" when you already have a good one.
+- **Benchmark → a 15-task gauntlet.** The Benchmark page has a new one-press run of 15 built-in tasks, easy to hard (arithmetic, facts, following instructions, reasoning, JSON, code), scoring each for **accuracy** (right or wrong) and **quality** (how clean and well-formed the answer is), with an overall accuracy % and average quality. Works offline, no internet needed.
+- **When you build a fusion, Quicksilver tells you what to add to make it complete** — a checklist of what the team can and can't do yet (sees photos, strong reasoning, writes code, checks its own work, a second maker to catch mistakes, a big-model lead) with a one-line "how to add it" for each gap.
 
 ### New in 2.24.4
 

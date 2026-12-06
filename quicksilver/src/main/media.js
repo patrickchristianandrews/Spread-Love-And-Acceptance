@@ -400,6 +400,9 @@ function looksBlank(file) {
 }
 
 const MEMORY_RX = /out of (device |host )?memory|outofdevicememory|outofhostmemory|memory allocation|failed to allocate|alloc(ation)? (of|failed)|cuda error: out|not enough memory|bad_alloc|insufficient memory/i;
+// Signs the graphics engine itself could not run on this card (common with the general-purpose
+// Vulkan build on the newest NVIDIA cards, e.g. RTX 50-series) — as opposed to a bad prompt.
+const GPU_ENGINE_RX = /prompt encoding failed|encode (the )?(first|prompt|text) stage|cond(itioner)? .*fail|vk_error|vulkan|device lost|ggml_vulkan|no (usable )?(vulkan )?device|failed to (create|init|initialize|find) (a |the )?(vulkan|physical |)?(device|compute|gpu)|shader|SPIR-V|main\.cpp:\d+/i;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Frees graphics memory for the job when a loaded chat model holds what it needs.
@@ -493,12 +496,24 @@ function runEngine(jobId, { engine, args, out, isVideo, onProgress, onStatus }) 
 
 async function generateNow(jobId, req, { onProgress, onStatus } = {}) {
   let hw = await hardware.detect({ fresh: true });
-  const engine = engines.resolve('sd', hw);
+  let engine = engines.resolve('sd', hw);
   if (!engine) throw new Error('The image engine is missing. Download one in Settings → Engines.');
   const installed = models.get(req.modelId);
   const spec = catalog.MEDIA_MODELS.find((m) => m.id === (installed?.catalogId || req.modelId));
   if (!installed || !spec) throw new Error('Download this model in Models → Images & video first.');
   if (req.image && !fs.existsSync(req.image)) throw new Error('The photo to start from is no longer there.');
+  // Safety for the newest NVIDIA cards (RTX 50-series / Blackwell): the built-in Vulkan picture/video
+  // engine can fail to encode, produce wrong output, or crash the graphics driver and reboot the PC on
+  // these cards. Prefer a processor engine if one is installed; otherwise download the NVIDIA (CUDA)
+  // engine in the background and stop rather than risk a crash.
+  if (hw.blackwell && !/cuda/i.test(engine.variant || '')) {
+    const cpuEng = engines.installed('sd').find((e) => e.variant === 'cpu');
+    if (cpuEng) { engine = cpuEng; onStatus?.('Using the processor for this one — the built-in graphics engine is not safe on the newest NVIDIA cards yet.'); }
+    else {
+      try { const flags = store.config().engineAuto || {}; if (flags['cuda-sd']) { delete flags['cuda-sd']; store.saveConfig({ engineAuto: flags }); } engines.autoInstallBest(hw, (d) => onStatus?.(d.text)).catch(() => {}); } catch {}
+      throw new Error(`${spec.name} can't run safely on your graphics card yet. The newest NVIDIA cards (RTX 50-series) need the NVIDIA (CUDA) engine — the built-in one can crash this kind of card — so Quicksilver is downloading it in the background now. Try again once it finishes, install it now in Settings → Engines, or make this ${spec.kind === 'video' ? 'video' : 'picture'} with a connected cloud AI for full speed right away.`);
+    }
+  }
   const help = await sdHelp(engine.bin);
   const has = (flag) => help.includes(flag);
   const isVideo = spec.kind === 'video';
@@ -538,6 +553,18 @@ async function generateNow(jobId, req, { onProgress, onStatus } = {}) {
     if (last.memory && !hw.vramGB) throw new Error(`Not enough memory for ${spec.name} on this PC, even with the chat models closed and the low-memory settings. Close other big programs, try a smaller shape${isVideo ? ' or a shorter clip' : ''}, or a lighter picture model.`);
     if (last.memory) throw new Error(`Not enough graphics memory for ${spec.name}, even with the chat model closed and the low-memory settings. Try a smaller shape${isVideo ? ' or a shorter clip' : ''}, or a lighter model.`);
     if (last.blank) throw new Error(`${spec.name} made a blank ${word} twice on this PC. Try a different shape or another ${word} model.`);
+    // The engine itself couldn't run on this graphics card. On the newest NVIDIA cards (RTX 50-series)
+    // the general-purpose Vulkan picture engine often can't encode the prompt; the NVIDIA (CUDA)
+    // engine fixes it. Kick off that download in the background and tell the user plainly.
+    const usedCuda = /cuda/i.test(engine.variant || '');
+    if (!usedCuda && hw.nvidia && GPU_ENGINE_RX.test(last.log || last.message || '')) {
+      try {
+        const flags = store.config().engineAuto || {};
+        if (flags['cuda-sd']) { delete flags['cuda-sd']; store.saveConfig({ engineAuto: flags }); } // allow a fresh attempt
+        engines.autoInstallBest(hw, (d) => onStatus?.(d.text)).catch(() => {});
+      } catch {}
+      throw new Error(`${spec.name} couldn't run on your graphics card with the built-in (Vulkan) picture engine — this is common on the newest NVIDIA cards like the RTX 50-series. Quicksilver is now downloading the faster NVIDIA (CUDA) picture engine in the background; try again once it finishes. You can also install it now, or switch this model to the processor, in Settings → Engines.`);
+    }
     throw new Error(`${spec.name} stopped before the ${word} was finished: ${String(last.message).slice(0, 300)}`);
   }
   const d = spec.defaults;

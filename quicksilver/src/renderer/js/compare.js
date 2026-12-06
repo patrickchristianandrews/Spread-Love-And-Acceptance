@@ -325,13 +325,41 @@ function fusionAdviceHTML(members, { apply = false } = {}) {
   return `<div class="fz-overall"><span class="grow"><b>Overall on this PC</b><span class="small muted">${esc(fzVerdict(o))}</span></span>${typeof tenStarsHTML === 'function' ? tenStarsHTML(tenOf(o)) : `<b>${tenText(o)}</b>`}</div>
     <div class="fz-advice"><b class="small">💡 Recommended changes</b>${fusionAdvice(members).map((a, i) => `<div class="fz-tip"><span>${a.icon}</span><span class="grow"><b>${esc(a.text)}</b><span class="small muted">${esc(a.why)}</span></span>${a.after != null && a.after > o ? `<span class="badge b-mint" title="Overall rating after this change">→ ${tenText(a.after)}</span>` : ''}${apply && a.next ? `<button class="btn small" data-fz-apply="${i}">Apply</button>` : ''}</div>`).join('')}</div>`;
 }
+// A plain checklist of what a well-rounded AI can do, and how to add anything this one is missing.
+// Shown while building a custom AI so people see, in capability terms (not PC-tuning), what to add
+// to round it out. fusionAdvice tunes it for this PC; this says what makes it complete.
+function fusionCompleteness(members) {
+  const t = teamStats(members);
+  if (!t) return [];
+  const instOf = (x) => S.installed.find((m) => `local:${m.id}` === x);
+  const makerOf = (x) => (x.startsWith('api:') ? x.split(':')[1] : catModel(instOf(x)?.catalogId)?.maker || x);
+  const makers = new Set(t.all.map(makerOf));
+  const clouds = t.all.filter((x) => x.startsWith('api:'));
+  const crossCheck = ['debate', 'vote', 'redteam', 'consensus', 'panel'].includes(members.mode);
+  return [
+    { ok: t.caps[1][1], label: 'Sees photos & screenshots', how: 'Add a model marked 👁 (vision), like Qwen3.5 9B.' },
+    { ok: t.stars('reasoning') >= 4, label: 'Strong step-by-step reasoning', how: 'Add a reasoning model, or a free cloud AI as the lead.' },
+    { ok: t.stars('coding') >= 3.5, label: 'Writes & fixes code', how: 'Add a coding model, such as a Qwen Coder or LiquidCode.' },
+    { ok: crossCheck && t.all.length >= 2, label: 'Checks its own work', how: 'Use the Red team or Debate way of working, with at least two AIs.' },
+    { ok: makers.size >= 2, label: 'A second maker to catch mistakes', how: 'Add a model from a different maker — they make different mistakes.' },
+    { ok: clouds.length > 0, label: 'A big-model lead for the hardest questions', how: 'Connect a free cloud AI (Gemini, Groq or Cerebras) and set it as the lead.' },
+  ];
+}
+function fusionCompletenessHTML(members) {
+  const items = fusionCompleteness(members);
+  if (!items.length) return '';
+  const missing = items.filter((i) => !i.ok);
+  return `<div class="fz-advice"><b class="small">✅ To make it a complete AI${missing.length ? '' : ' — it covers everything'}</b>
+    ${missing.length ? `<div class="small muted" style="margin:2px 0 4px">Covers ${items.length - missing.length} of ${items.length}. Add these to round it out:</div>` : ''}
+    ${items.map((i) => `<div class="fz-tip"><span>${i.ok ? '✅' : '➕'}</span><span class="grow"><b>${esc(i.label)}</b>${i.ok ? '' : `<span class="small muted">${esc(i.how)}</span>`}</span><span class="badge ${i.ok ? 'b-mint' : 'b-lav'}">${i.ok ? 'has it' : 'add'}</span></div>`).join('')}</div>`;
+}
 // The full rating of a saved custom AI on this PC, with its recommended changes (each can be applied).
 function fusionRateModal(id) {
   const s = S.stacks.find((x) => x.id === id);
   if (!s) return;
   const b = openModal(`<h2>${esc(s.emoji || '⚗️')} ${esc(s.name)}: rating on this PC</h2>
     <p class="small muted">How well this custom AI runs on ${S.est?.hardware ? `this PC (${hwText(S.est.hardware)})` : 'this PC'}, and what would make it better.</p>
-    ${fusionRatingsHTML(s.members)}${fusionAdviceHTML(s.members, { apply: true })}${boostsHTML([...(s.members.drafters || []), s.members.judge].filter(Boolean), { fusion: true })}${teamPreviewHTML(s.members, { title: 'How it works on this PC' })}
+    ${fusionRatingsHTML(s.members)}${fusionCompletenessHTML(s.members)}${fusionAdviceHTML(s.members, { apply: true })}${boostsHTML([...(s.members.drafters || []), s.members.judge].filter(Boolean), { fusion: true })}${teamPreviewHTML(s.members, { title: 'How it works on this PC' })}
     <div class="modal-actions"><button class="btn" data-close>Close</button></div>`, { wide: true });
   const tips = fusionAdvice(s.members);
   b.querySelectorAll('[data-fz-apply]').forEach((btn) => btn.addEventListener('click', async () => {

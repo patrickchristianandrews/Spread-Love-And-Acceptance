@@ -284,11 +284,15 @@ async function autoInstallBest(hw, onEvent) {
       if (installed(kind).some((e) => e.variant === 'cuda' && e.source === 'downloaded')) continue; // already have it
       const flags = store.config().engineAuto || {};
       const flagKey = `cuda-${kind}`;
-      if (flags[flagKey]) continue; // tried once already: don't re-download every launch
+      // Retry on a later launch if a previous attempt failed (don't let one network blip strand an
+      // NVIDIA card on the processor forever); once the CUDA engine is installed the check above skips.
+      if (Date.now() - (flags[flagKey] || 0) < 6 * 3600 * 1000) continue;
       store.saveConfig({ engineAuto: { ...flags, [flagKey]: Date.now() } });
       const what = kind === 'llama' ? 'text & vision' : 'image & video';
       onEvent?.({ kind: 'engine', text: `Setting up the NVIDIA ${what} engine for your graphics card…` });
       await install(kind, 'cuda', (p) => onEvent?.({ kind: 'engine', text: `Downloading the NVIDIA ${what} engine… ${p.total ? Math.round((p.downloaded / p.total) * 100) : 0}%` }));
+      // Clear the timestamp on success so it is never re-attempted (the installed-check handles it).
+      { const f2 = store.config().engineAuto || {}; delete f2[flagKey]; store.saveConfig({ engineAuto: f2 }); }
       onEvent?.({ kind: 'engine', text: `NVIDIA ${what} engine ready — your graphics card will be used from now on.` });
     } catch { /* keep the included engine; nothing is broken */ }
   }

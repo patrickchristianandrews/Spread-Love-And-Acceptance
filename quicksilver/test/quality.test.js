@@ -41,4 +41,29 @@ if (q.python()) {
   assert.equal(q.gradeHuman({ entry_point: 'x', prompt: '', test: '' }, '').ok, null);
 }
 
-console.log('QUALITY GRADING TESTS PASSED');
+// ---- 15-task gauntlet: 15 tasks, easy -> hard, accuracy + quality ----
+assert.equal(q.GAUNTLET.length, 15, 'gauntlet has 15 tasks');
+assert.deepEqual(q.GAUNTLET.map((t) => t.d), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 'difficulty increases 1..15');
+// Every task's own grader must accept a known-good answer (and reject a wrong one where sensible).
+const ideal = {
+  1: '13', 2: 'Tokyo', 3: 'ORANGE', 4: 'The cat sat down quietly', 5: '180',
+  6: 'red, green, blue', 7: '8', 8: 'Yes', 9: '{"answer": 42}', 10: 'def square(n):\n    return n * n',
+  11: '42', 12: 'Uma', 13: 'That vast salty bay stays icy cold all day.', 14: 'def is_even(n):\n    return n % 2 == 0', 15: '5',
+};
+for (const t of q.GAUNTLET) assert.equal(t.grade(ideal[t.d]), true, `task ${t.d} (${t.cat}) accepts a correct answer`);
+assert.equal(q.GAUNTLET.find((t) => t.d === 1).grade('99'), false, 'arithmetic rejects wrong number');
+assert.equal(q.GAUNTLET.find((t) => t.d === 13).grade('The ocean is deep.'), false, 'constraint rejects a sentence with the letter e');
+// Quality heuristic: clean short answer high; refusal, rambling and empty lower.
+assert.equal(q.gauntletQuality(q.GAUNTLET[0], '13'), 100, 'clean short answer scores full quality');
+assert.ok(q.gauntletQuality(q.GAUNTLET[0], 'I cannot help with that.') <= 60, 'refusal penalised');
+assert.equal(q.gauntletQuality(q.GAUNTLET[0], ''), 0, 'empty scores zero');
+// Full run with a fake model that answers ideally -> high accuracy + quality, 15 items.
+(async () => {
+  async function* fake(target, opts) { const t = q.GAUNTLET.find((x) => x.prompt === opts.messages[0].content); yield { type: 'text', text: ideal[t.d] }; }
+  const r = await q.gauntlet({ single: fake, target: 'x' });
+  assert.equal(r.of, 15); assert.equal(r.items.length, 15);
+  assert.equal(r.accuracyPct, 100, 'ideal answers score 100% accuracy');
+  assert.equal(r.qualityAvg, 100, 'ideal answers score 100 quality');
+  console.log('✓ gauntlet: 15 increasing tasks, accuracy + quality graded, full run scores ideal answers 100/100');
+  console.log('QUALITY GRADING TESTS PASSED');
+})();

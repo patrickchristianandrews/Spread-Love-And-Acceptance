@@ -406,7 +406,12 @@ async function ensureNow(model, { contextSize = 8192, limit, gpu = 'auto', onSta
   const want = roomyContext(contextSize, limit, headroomGB);
   const ctx = Math.min(want, info.contextLength || want);
   const otherVram = countedVram([...servers.values()], hw);
-  const ngl = gpuLayers(model, info, hw, gpu, otherVram);
+  let ngl = gpuLayers(model, info, hw, gpu, otherVram);
+  // Safety for the newest NVIDIA cards (RTX 50-series / Blackwell): the general-purpose Vulkan engine
+  // can crash the graphics driver — and the whole PC — or simply fail to load on these cards. Until
+  // the NVIDIA (CUDA) engine is installed, run on the processor instead of risking a crash. CUDA is
+  // downloaded automatically for these cards; once it is in place this no longer applies.
+  if (ngl > 0 && hw.blackwell && !/cuda/i.test(engine.variant || '') && gpu !== 'gpu') ngl = 0;
   // The model's working memory (KV cache) is stored at 8-bit: about half the memory, with no
   // noticeable change in answers. Engines that can't do it get a normal cache instead.
   let kvq = !kvPlain.has(model.file);

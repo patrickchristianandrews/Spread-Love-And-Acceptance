@@ -335,6 +335,18 @@ handle('quality:run', async ({ target, sets, n }) => {
 handle('quality:get', () => store.config().qbench || {});
 handle('quality:sets', () => Object.fromEntries(Object.entries(quality.SETS).map(([k, v]) => [k, { label: v.label, needsPython: v.needsPython, total: v.total, hasPython: !v.needsPython || Boolean(quality.python()) }])));
 
+// 15-task gauntlet: run a model on 15 built-in tasks of increasing difficulty, rating each
+// for accuracy (right/wrong) and quality (how well-formed the answer is).
+handle('quality:gauntlet', async ({ target }) => {
+  if (!target) throw new Error('Pick a model to test.');
+  const result = await quality.gauntlet({ single: complete.single, target, onProgress: (p) => emit('quality:gauntlet-status', p) });
+  const qg = { ...(store.config().qgauntlet || {}) };
+  qg[target] = { at: Date.now(), ...result };
+  store.saveConfig({ qgauntlet: qg });
+  return { target, ...result };
+});
+handle('quality:gauntlet-get', () => store.config().qgauntlet || {});
+
 // ---------- models ----------
 handle('models:list', () => ({ installed: models.list().map((m) => ({ ...m, inUse: models.inUse(m) })), downloading: models.active(), running: llama.status() }));
 // Models → "Models in use": tick a model to let Quicksilver use it by itself (see models.inUse).

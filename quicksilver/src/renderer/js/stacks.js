@@ -529,7 +529,7 @@ function infuseModal(onCreated, existing) {
     const all = [...drafters, judge, vision];
     const fc = pcForecast(all, { members: mem });
     const apis = buildApiHTML(all, { liquid: b.querySelector('#inf-unc').checked, hardSec: fc?.hardSec });
-    el.innerHTML = fusionRatingsHTML(mem) + pcForecastHTML(all, { members: mem, title: 'On this PC: how your custom AI will behave', noVerdict: true, extra: apis }) + fusionAdviceHTML(mem) + boostsHTML([...drafters, judge], { fusion: true }) + teamPreviewHTML(mem, { title: 'How your custom AI will work on this PC' });
+    el.innerHTML = fusionRatingsHTML(mem) + fusionCompletenessHTML(mem) + pcForecastHTML(all, { members: mem, title: 'On this PC: how your custom AI will behave', noVerdict: true, extra: apis }) + fusionAdviceHTML(mem) + boostsHTML([...drafters, judge], { fusion: true }) + teamPreviewHTML(mem, { title: 'How your custom AI will work on this PC' });
     // A suggested API you have connected is ticked in the list above; one you have not opens
     // its connect box, and this build comes back afterwards exactly as it was.
     el.querySelectorAll('[data-api-pick]').forEach((x) => x.addEventListener('click', () => {
