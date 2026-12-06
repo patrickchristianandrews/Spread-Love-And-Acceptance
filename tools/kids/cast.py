@@ -757,7 +757,7 @@ def _pt_fig(ink, who, x, y, s, left, pose, expr='happy', peek=None, hat=None):
     _cute.PAIR['mark'] = True
     wear = WEAR.get(who)   # a page can ask for a particular item (a cover: nothing over the eyes)
     if hat:
-        wear = 'bandana' if _pi.outfit(who, ('c', _scene(ink))) in ('hat', 'bandana', 'bow') else 'necklace'
+        wear = 'bandana' if _pi.outfit(who, ('c', _scene(ink))) in ('hat', 'bandana', 'bow') else 'necklace'   # Sugarfoot: a pink bandana under a hat
     info = _pi.img(who, pose, 'color' if ink.color else 'line', _eyes(expr), key=('c', _scene(ink)), wear=wear)
     k = PK * s * 12.0 / info['unit']   # PK was set for renders at 12 px a pup unit; the renders are bigger now, the pup is not
     W, H, px, py = info['w'], info['h'], info['paw'][0], info['paw'][1]
@@ -773,6 +773,10 @@ def _pt_fig(ink, who, x, y, s, left, pose, expr='happy', peek=None, hat=None):
         import re as _re
         f_ = max(0.35, getattr(ink, 'ow', 6.0) / 4.5)
         info = dict(info, svg=_re.sub(r'stroke-width="([\d.]+)"', lambda m: 'stroke-width="%.2f"' % (float(m.group(1)) * f_), info['svg']))
+    if 'svg' in info and getattr(ink, 'ow', 6.0) >= 6.0:   # review (Dec 2026): the youngest book's lines all at least 2.5 pt (3.5 page units)
+        import re as _re
+        mn = 3.5 / k
+        info = dict(info, svg=_re.sub(r'stroke-width="([\d.]+)"', lambda m: 'stroke-width="%.2f"' % max(float(m.group(1)), mn), info['svg']))
     img = _pi.svg_image(info, k, left)
     if 'svg' in info:   # line art: a solid white body under the lines, so nothing behind her (a hedge, a pattern) shows through
         ci = _pi.img(who, pose, 'color', _eyes(expr), key=('c', _scene(ink)), wear=wear)
@@ -790,7 +794,8 @@ def _pt_fig(ink, who, x, y, s, left, pose, expr='happy', peek=None, hat=None):
                                                   # bold books (ow 4 and up): an inked edge round the white body. Fine-line books: the
                                                   # white body alone, set a little inside the drawing, so no second outline shows
                                                   max(0.8, ow * 0.55) if ow >= 4 else max(2.0, ow * 1.4),
-                                                  '<feMergeNode in="edge"/>' if ow >= 4 else '', fid, _pi.svg_image(ci, PK * s * 12.0 / ci['unit'], left), img)
+                                                  # review (Dec 2026): no second, rougher edge beside the drawn outline
+                                                  '', fid, _pi.svg_image(ci, PK * s * 12.0 / ci['unit'], left), img)
     if peek is None:
         mk = '<g transform="translate(%.2f %.2f)">%s</g>' % (x, y, img)
     else:

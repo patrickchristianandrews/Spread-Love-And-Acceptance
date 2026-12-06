@@ -75,8 +75,8 @@ def blank():
 def title_page():
     pg = A.Pg()
     import ac_words as W
-    # a framed lotus mandala under the title
-    pg.page(lambda p: (W.lotus_small(p, A.CX, 720, 236), W.sprig_arc(p, A.CX, 720, 262, A.PI * 0.0, A.PI * 2, 26, 36, 11)))
+    # a small lotus under the title: a decoration, not a page to color (the copyright page is behind it; review, Dec 2026)
+    pg.page(lambda p: (W.lotus_small(p, A.CX, 640, 100), W.sprig_arc(p, A.CX, 640, 116, A.PI * 0.0, A.PI * 2, 16, 18, 6)))
     h = ('<div class="t" style="top:.82in"><div class="kicker">%s &middot; a companion</div>'
          '<h1 style="font-size:54pt;line-height:1.02;margin:.14in 0 .14in">%s</h1>'
          '<div class="sub" style="width:5.8in;margin:0 auto">%s</div></div>'
@@ -88,11 +88,11 @@ def belongs_page():
     pg = A.Pg()
     import ac_mandala as M
     def art(p):
-        M.circ_ring(p, A.CX, 300, 150, A.W1)
-        M.band_scallop(p, A.CX, 300, 118, 150, 24, 0)
-        M.band_petals(p, A.CX, 300, 74, 118, 16, 0)
-        M.band_round(p, A.CX, 300, 24, 74, 12, A.PI / 12)
-        p.circle(A.CX, 300, 24, A.W2)
+        # small: a decoration, since "How to use this book" is printed behind it (review, Dec 2026)
+        M.circ_ring(p, A.CX, 330, 95, A.W1)
+        M.band_scallop(p, A.CX, 330, 75, 95, 18, 0)
+        M.band_petals(p, A.CX, 330, 45, 75, 12, 0)
+        p.circle(A.CX, 330, 45, A.W2)
     pg.page(art)
     h = ('<div class="t" style="top:4.55in"><h2 style="font-size:30pt">%s</h2></div>'
          '<div class="t" style="top:5.9in"><span class="line" style="width:4.4in"></span></div>'

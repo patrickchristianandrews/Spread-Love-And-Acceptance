@@ -216,8 +216,8 @@ def s_dig(ink):
     pr.puff(ink, 190, 190, 1.0, n=4)
     pr.puff(ink, 520, 150, 0.8, n=3)
     hills(ink, 600, 700, '#E8D5B0', '#D9BF8C')
-    p3.hole(ink, 425, 870, 270, 62)
-    F(ink, lambda i, x, y, s: cast.pup_peek(i, 'tidbit', x, y, s, 'joy', paws=True), (150, 290, 700, 830), 'bottom', maxs=2.45)
+    p3.hole(ink, 425, 870, 300, 66)
+    F(ink, lambda i, x, y, s: cast.pup_peek(i, 'tidbit', x, y, s, 'joy', paws=True), (190, 290, 660, 830), 'bottom', maxs=2.3)
     for (x, y, r) in ((130, 520, 30), (230, 420, 22), (80, 380, 16), (720, 480, 28), (620, 390, 20), (770, 400, 14), (110, 660, 18), (775, 610, 16), (330, 300, 14), (520, 290, 12)):
         p3.dirt_clump(ink, x, y, r)
     p3.shovel(ink, 740, 930, 1.3, 14)
@@ -227,7 +227,7 @@ def s_dig(ink):
 
 
 # 7 -------------------------------------------------------------------------------------------
-@scene('Next stop: the Moon! Wave to the stars.', game='Find 4 stars!', alt='Tidbit and Sugarfoot looking out of the windows of a rocket')
+@scene('Next stop: the stars! Wave bye to the Moon.', game='Find 4 stars!', alt='Tidbit and Sugarfoot looking out of the windows of a rocket')
 def s_rocket(ink):
     frame_begin(ink)
     p2.sprinkles(ink, 7, 14, (90, 100, 760, 800), avoid=[(200, 100, 650, 800)], kinds=('dot',), size=(12, 24), minsep=80)   # dots only: the four stars are the only stars
@@ -245,15 +245,13 @@ def s_rocket(ink):
         g.part(blob([(0, -300, 'c'), (110, -200), (160, 0), (156, 200), (120, 340, 'c'), (-120, 340, 'c'), (-156, 200), (-160, 0), (-110, -200)], k=1.0), c='#F4F0EA')
         g.part(blob([(0, -300, 'c'), (110, -200), (132, -150), (-132, -150), (-110, -200)], k=0.8), c='#F2877E', under=False, w=ink.dw)
         g.part(rrect(-130, 262, 260, 34, 10), c='#F2877E', under=False, w=ink.dw)
-        for (a, b) in ((-80, 206), (0, 208), (80, 206)):
-            g.part(circ(a, b, 12), c='#F7D56A', under=False, w=ink.dw * 0.9)
-    for (wx, wy, who) in ((425 - 70, 480 - 70, 'sugarfoot'), (425 + 70, 480 - 70, 'tidbit')):
-        ink.clip_begin(circ(wx, wy, 62))
-        with ink.fig(wx, wy + 22, 0.9, outline=False) as t:
+    for (wx, wy, who) in ((425, 410, 'sugarfoot'), (425, 610, 'tidbit')):
+        ink.clip_begin(circ(wx, wy, 90))
+        with ink.fig(wx, wy + 32, 1.3, outline=False) as t:
             cast.pup_head(t, who, 'wow', 0, 0, (0, -3))
         ink.clip_end()
         with ink.fig(0, 0, outline=False) as g:
-            g.line(circ(wx, wy, 62), w=ink.ow * 1.0)
+            g.line(circ(wx, wy, 90), w=ink.ow * 1.0)
     hide(ink, 'star', [(120, 520), (730, 260), (140, 780), (640, 740)], 1.0)
     frame_end(ink)
 
@@ -288,6 +286,7 @@ def s_bed(ink):
         g.line(Path().M(0, -166).L(0, 140).M(-128, 20).L(128, 20), w=ink.dw)
     p2.crescent(ink, 380, 290, 46, -20)
     hills(ink, 810, 0, '#E8D5B0')
+    p3.lamp(ink, 110, 810, 1.0)
     with ink.fig(425, 760) as g:
         g.part(blob([(-330, 130, 'c'), (-330, -100), (-300, -150), (-250, -160), (250, -160), (300, -150), (330, -100), (330, 130, 'c')], k=0.4), c='#B07C4D')
     p2.pillow(ink, 425, 640, 1.0, 420, 190, '#FFFFFF', 0)
@@ -295,7 +294,6 @@ def s_bed(ink):
     with ink.fig(425, 800) as g:
         g.part(blob([(-350, 0, 'c'), (-340, -70), (-200, -110), (0, -118), (200, -110), (340, -70), (350, 0, 'c'), (350, 130, 'c'), (-350, 130, 'c')], k=0.7), c='#F2877E')
         p2.quilt_patch(g, -320, -70, 320, 90, 8, 3)
-    p3.lamp(ink, 110, 810, 1.0)
     hide(ink, 'star', [(130, 330), (730, 380), (230, 920)], 1.0)
     p2.sprinkles(ink, 9, 4, (100, 130, 760, 300), avoid=[(250, 140, 600, 480)], kinds=('dot',), size=(12, 18), minsep=80)   # dots only: the three stars are the only stars
     frame_end(ink)
@@ -626,7 +624,7 @@ def s_sand(ink):
     pr.puff(ink, 660, 260, 0.8, n=3)
     sky_bits(ink, birds=((250, 100), (560, 120), (330, 300), (600, 380)))
     p3.waves(ink, 380, 14, 2, 56, '#BFE0F7')
-    p3.sailboat(ink, 600, 430, 0.5, 300)
+    p3.sailboat(ink, 250, 430, 0.5, 300)
     with ink.fig(0, 0) as g:
         g.part(blob([(30, 600, 'c'), (200, 560), (425, 600), (640, 550), (840, 600, 'c'), (840, 1000, 'c'), (30, 1000, 'c')], k=0.8), c='#F7E8C4')
     p3.palm(ink, 740, 620, 0.8, -1)

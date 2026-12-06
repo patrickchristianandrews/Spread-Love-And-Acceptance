@@ -194,7 +194,7 @@ KIDS = {
             '<li>A meet-the-friends page and a color-test page at the start, and a Great Job certificate to sign at the end.</li>'
             '<li>The same pups star in a read-aloud story about big feelings, so coloring can lead into talking.</li>'
             '</ul>'
-            '<p>68 pages, 8.5 x 11 inches, black-and-white line art. For ages 3 to 7, preschool through second grade.</p>'
+            '<p>70 pages, 8.5 x 11 inches, black-and-white line art. For ages 3 to 7, preschool through second grade.</p>'
             '<p><b>Part of The Frequency Buddies Books.</b></p>'),
         'kw': ['coloring book for toddlers and preschoolers', 'puppy dog coloring book kids ages 3 to 7', 'easy thick lines crayons kindergarten',
                'single sided coloring sheets no bleed through', 'hidden objects search activity for kids', 'cute animals best friends gift for girls boys',
@@ -212,7 +212,7 @@ KIDS = {
             '<li>A meet-the-friends page, a color-test page, a note before you begin and a certificate at the end.</li>'
             '<li>A companion to <i>Turn Down the Static</i>, a chapter book for ages 9 to 12.</li>'
             '</ul>'
-            '<p>68 pages, 8.5 x 11 inches, black-and-white line art. For ages 8 to 12, grades 3 to 7.</p>'
+            '<p>70 pages, 8.5 x 11 inches, black-and-white line art. For ages 8 to 12, grades 3 to 7.</p>'
             '<p><b>Part of The Frequency Buddies Books.</b></p>'),
         'kw': ['mindfulness coloring book for tweens', 'anxiety relief relaxation activity kids 8 to 12', 'mandalas and tangle doodle art for kids',
                'dog and puppy coloring for older kids', 'hidden pictures search and seek activity', 'unplugged stress relief gift for girls and boys',
@@ -231,7 +231,7 @@ ADULT = {
         '<li>%(botanical)d botanical pages: a wreath, ferns, wildflowers, a garden gate, herbs, a bouquet, a butterfly garden and lavender</li>'
         '<li>%(scene)d cozy scenes: a reading nook, a tea table, a kitchen shelf, a porch at dusk, a greenhouse, a stone bridge and more</li>'
         '<li>%(pattern)d pattern pages to fill with woven fields and tiles</li>'
-        '<li>%(word)d calm word pages: Breathe, Enough, Soft, Begin again and Room for everyone</li>'
+        '<li>%(word)d calm word pages: Breathe, You are enough, Soft, Begin again and Room for everyone</li>'
         '</ul>'
         '<p><b>What makes it different</b></p>'
         '<ul>'

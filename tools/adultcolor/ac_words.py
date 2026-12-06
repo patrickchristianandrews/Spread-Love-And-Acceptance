@@ -153,11 +153,13 @@ def w_enough(pg):
     band_petals(pg, cx, cy, 256, 305, 36, PI / 36, vein=True)
     pg.shape(circ(cx, cy, 256), W2)
     dots(pg, cx, cy, 238, 64, 0, 1.7)
-    draw_word(pg, 'Enough', 640, cx, cy + 66, ['leaves', None, 'waves', None, 'circles', None], gap=15, track=0)
-    for (x, y, r) in ((cx, cy - 160, 20), (cx - 110, cy - 136, 11), (cx + 110, cy - 136, 11)):
+    # review (Dec 2026): "Enough" alone could read as "stop"; the page says "You are enough"
+    draw_word(pg, 'You are', 300, cx, cy - 72, [None], track=2, inline=6)
+    draw_word(pg, 'Enough', 560, cx, cy + 92, ['leaves', None, 'waves', None, 'circles', None], gap=15, track=0)
+    for (x, y, r) in ((cx, cy - 205, 18), (cx - 128, cy - 178, 11), (cx + 128, cy - 178, 11)):
         sparkle(pg, x, y, r)
     for k in range(7):
-        pg.shape(m_diamond_s(cx - 90 + k * 30, cy + 150, 8, 12), W3)
+        pg.shape(m_diamond_s(cx - 90 + k * 30, cy + 178, 8, 12), W3)
     for (x, y, a) in ((130, 960, -50), (730, 960, -130)):
         draw_leaf(pg, x, y, a, 120, 30, 0.2, 3)
         draw_leaf(pg, x, y, a - 40, 100, 24, -0.2, 3)

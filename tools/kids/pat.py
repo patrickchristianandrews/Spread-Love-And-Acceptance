@@ -20,6 +20,7 @@ def _bbox(path):
 
 def fill(ink, region, kind='dots', gap=18.0, w=None, ang=0.0, seed=0, box=None):
     """draw a pattern inside region (a closed Path in page coordinates); box limits where the pattern runs"""
+    gap = max(gap, getattr(ink, 'min_gap', 0))   # review (Dec 2026): the older book's cells at least 1/4 inch (25 units)
     x0, y0, x1, y1 = _bbox(region)
     if box:
         x0, y0, x1, y1 = max(x0, box[0]), max(y0, box[1]), min(x1, box[2]), min(y1, box[3])

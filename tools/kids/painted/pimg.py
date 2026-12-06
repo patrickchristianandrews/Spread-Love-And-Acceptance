@@ -15,8 +15,11 @@ _cache = {}
 PUB = os.path.join(D, '..', '..', '..', 'book', 'kids', 'src', 'pups')
 
 
+SIGNATURE = {'tidbit': 'necklace', 'sugarfoot': 'bow'}   # review (Dec 2026): Tidbit always wears her purple heart-bead collar, Sugarfoot her pink bow
+
+
 def outfit(who, key):
-    return OUTFITS[zlib.crc32(('%s|%s' % (key, who)).encode()) % len(OUTFITS)]
+    return SIGNATURE.get(who) or OUTFITS[zlib.crc32(('%s|%s' % (key, who)).encode()) % len(OUTFITS)]
 
 
 def img(who, pose, mode='color', eyes='open', key=None, wear=None):

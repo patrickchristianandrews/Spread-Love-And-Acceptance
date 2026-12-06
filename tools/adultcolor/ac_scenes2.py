@@ -321,7 +321,7 @@ def s_bridge(pg):
     # far hills and trees
     pg.shape(Path().M(FX, 560).C(160, 440, 280, 430, 380, 500).C(480, 420, 620, 430, FX + FW, 540).L(FX + FW, 640).L(FX, 640).Z(), W2)
     for (x, b, h, w) in ((150, 560, 220, 150), (310, 540, 160, 110), (570, 540, 190, 130), (700, 570, 230, 160)):
-        round_tree(pg, x, b, h, w, W2, leaf=True)
+        round_tree(pg, x, b, h, w, W2, leaf=False)   # review (Dec 2026): the leaf marks read as faces
     # water
     water = Path().M(FX, 700).L(FX + FW, 700).L(FX + FW, FY + FH).L(FX, FY + FH).Z()
     pg.shape(water, W2)

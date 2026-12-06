@@ -146,8 +146,11 @@ class Pg:
             self.o.append('<circle cx="%s" cy="%s" r="%s" fill="#fff"/>' % (f(x), f(y), f(max(0.5, r - W2 / 2))))
         if below is not None:
             self.endclip()
-            xs0 = min(x - r for (x, y, r) in cs)
-            xs1 = max(x + r for (x, y, r) in cs)
+            # review (Dec 2026): the base ends exactly where the outline meets it (no little tails past the sides)
+            import math as _m
+            hits = [(x - _m.sqrt(max(0.0, r * r - (below - y) ** 2)), x + _m.sqrt(max(0.0, r * r - (below - y) ** 2))) for (x, y, r) in cs if abs(below - y) < r]
+            xs0 = min(a for a, _b in hits) if hits else min(x - r for (x, y, r) in cs)
+            xs1 = max(b for _a, b in hits) if hits else max(x + r for (x, y, r) in cs)
             self.line(Path().M(xs0, below).L(xs1, below), W2)
 
     def shape(self, P, w=W2, fill='#fff'):

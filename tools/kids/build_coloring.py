@@ -6,10 +6,11 @@
 Younger (ages 3 to 7): 32 big, bright pictures, each in a rounded frame with a short joke from the pups on a banner, and a find-it
 game on some pages. Older (ages 8 to 12): 32 detailed, calming scenes in ornamental borders with patterns, tiny hidden hearts and
 paw prints, and a short calm prompt in the margin.
-Page plan (68 pages, every picture on a right-hand page with a blank page behind it so markers cannot bleed through):
-    1 title (with "This book belongs to")      2 Meet Tidbit and Sugarfoot, a note for grown-ups, a color test
-    3, 5 ... 65  the 32 pictures, each followed by its blank back
-    67 the certificate                        68 the copyright page
+Page plan (70 pages; nothing is printed behind a page made to color, so markers cannot bleed through; review, Dec 2026):
+    1 title (with "This book belongs to")      2 blank
+    3 Meet Tidbit and Sugarfoot, a note for grown-ups, a color test      4 the copyright page
+    5, 7 ... 67  the 32 pictures, each followed by its blank back
+    69 the certificate                        70 blank
 Pages are 8.5 x 11 in, black ink, no bleed (every line stays 0.5 in inside the edge). The drawings come from cute.py (the engine),
 cast.py (the two pups), props*.py (scenery) and pat.py (patterns and borders): all hand-built vector art.
 """
@@ -291,9 +292,9 @@ def cert_page(kind):
     else:
         ink = CO.o_ink(92)
         CO.begin(ink, ['star', 'dot'])
-        pat.mandala(ink, 425, 730, 210, 4, 14)
-        CO.sh(ink, circ(425, 730, 120), '#fff')
-        Q.fit(ink, lambda i, x, y, s: cast.pup_hug(i, x, y, s, 'happy', 'happy', 1), (325, 640, 525, 800), 'bottom')
+        pat.mandala(ink, 425, 715, 185, 4, 14)   # review (Dec 2026): clear of the bottom border
+        CO.sh(ink, circ(425, 715, 110), '#fff')
+        Q.fit(ink, lambda i, x, y, s: cast.pup_hug(i, x, y, s, 'happy', 'happy', 1), (330, 630, 520, 785), 'bottom')
         CO.end(ink)
     with ink.fig(0, 0, outline=False) as g:
         g.line(Path().M(150, 335).L(700, 335), w=ink.ow * 0.8)
@@ -337,12 +338,12 @@ def paired(new_ink, fn):
 # ---------------------------------------------------------------- the books
 def build_book(kind):
     younger = kind == 'younger'
-    pages = [title_page(kind), meet_page(kind)]
+    pages = [title_page(kind), blank(), meet_page(kind), copyright_page(kind)]
     scenes = CY if younger else CO
     for i, (fn, meta) in enumerate(zip(scenes.SCENES, scenes.META)):
         pages.append((younger_scene_page if younger else older_scene_page)(i, fn, meta))
         pages.append(blank())
-    pages += [cert_page(kind), copyright_page(kind)]
+    pages += [cert_page(kind), blank()]
     ident = 'coloring-%s' % kind
     X = T.YOUNGER if younger else T.OLDER
     C.write(os.path.join(C.SRC, ident + '.html'), C.doc(ident, CSS, '\n'.join(pages)))

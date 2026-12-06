@@ -13,7 +13,9 @@ FL, FT, FRt, FB = 92, 88, 758, 912          # the inner art area (inside the orn
 
 
 def o_ink(seed=1):
-    return Ink(ow=1.9, iw=1.2, dw=1.0, wob=0.22, wob_lo=0.55, step=3.2, seed=seed)
+    ink = Ink(ow=1.9, iw=1.2, dw=1.0, wob=0.22, wob_lo=0.55, step=3.2, seed=seed)
+    ink.min_gap = 25.0   # review (Dec 2026): pattern cells big enough for markers and crayons (1/4 inch)
+    return ink
 
 
 def begin(ink, style='leaf', rr=14, rect=None):

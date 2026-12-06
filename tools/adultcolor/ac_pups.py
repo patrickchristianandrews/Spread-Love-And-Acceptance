@@ -99,3 +99,58 @@ def b_peek(pg):
     grass(pg, FX + 12, FX + FW - 12, gy + 6, 24, 70, 15, 2.0)
     butterfly(pg, 600, 120, 58, 14)
     bee(pg, 240, 130, 36, -12)
+
+
+def b_willow(pg):
+    """Tidbit and Sugarfoot resting under a weeping willow beside a lily pond (review, Dec 2026: replaces "Peeking Out",
+    which was too close to the Wildflower Meadow page)"""
+    gy = 1030
+    # sky: two clouds and a few birds, high and clear of the tree
+    cloud(pg, 170, 120, 170, 64)
+    cloud(pg, 690, 150, 200, 72)
+    for (x, y) in ((560, 100), (600, 125), (520, 130)):
+        pg.line(Path().M(x - 14, y).C(x - 8, y - 9, x - 3, y - 9, x, y).C(x + 3, y - 9, x + 8, y - 9, x + 14, y), W3)
+    # far hills
+    pg.shape(Path().M(FX, 700).C(200, 640, 330, 660, 450, 690).C(570, 650, 700, 640, FX + FW, 690).L(FX + FW, gy).L(FX, gy).Z(), W2)
+    # the ground
+    pg.shape(Path().M(FX, 820).C(220, 790, 420, 800, 560, 815).C(660, 800, 760, 795, FX + FW, 810).L(FX + FW, gy).L(FX, gy).Z(), W2)
+    # the willow: a trunk that forks, a rounded crown, long strands hanging from it
+    tx = 300
+    pg.shape(Path().M(tx - 46, 850).C(tx - 30, 740, tx - 20, 600, tx - 60, 470).L(tx - 34, 462).C(tx - 4, 560, tx + 6, 520, tx + 18, 470)
+             .L(tx + 44, 476).C(tx + 30, 560, tx + 30, 700, tx + 44, 850).Z(), W2)
+    for (yy, x0, x1) in ((560, tx - 20, tx + 20), (680, tx - 24, tx + 22), (780, tx - 30, tx + 30)):
+        pg.line(Path().M(x0, yy).C(x0 + 10, yy - 8, x1 - 10, yy + 8, x1, yy), W3)
+    crown = [(tx - 150, 330, 92), (tx - 40, 270, 112), (tx + 90, 290, 104), (tx + 190, 350, 80), (tx - 210, 400, 64), (tx + 20, 380, 100)]
+    pg.union_circles(crown, W2)
+    # the strands: each a gentle curve with small leaves along it, ending well above the pups' heads
+    for i, (sx, sy, ey, sway) in enumerate(((tx - 250, 410, 640, -10), (tx - 205, 440, 700, 6), (tx - 150, 450, 600, -6), (tx - 95, 460, 560, 8),
+                                            (tx + 105, 450, 560, -8), (tx + 160, 440, 610, 6), (tx + 215, 420, 680, -6), (tx + 255, 390, 620, 10))):
+        pts = [(sx, sy), (sx + sway, (sy + ey) / 2), (sx + sway * 0.4, ey)]
+        pg.line(curve(pts), W3)
+        n = int((ey - sy) / 34)
+        for k in range(1, n + 1):
+            t = k / (n + 1)
+            x = sx + sway * (1 - abs(2 * t - 1)) * 0.9
+            y = sy + (ey - sy) * t
+            draw_leaf(pg, x, y, 100 if k % 2 else 80, 30, 9, 0.2 if k % 2 else -0.2, 0)
+    # the pond, with lily pads and one flower
+    pg.shape(ell(640, 905, 170, 52), W2)
+    pg.line(Path().M(520, 905).C(580, 895, 660, 895, 740, 905), W3)
+    for (x, y, r, a) in ((560, 915, 26, 20), (690, 892, 30, -30), (740, 925, 20, 60)):
+        pg.shape(Path().M(x, y).L(*polar(r, math.radians(a), x, y)).A(r, r, 0, 1, 1, *polar(r, math.radians(a + 40), x, y)).Z() if hasattr(Path(), 'A')
+                 else at(Path().M(0, 0).L(r, 0).C(r, r * 0.6, r * 0.6, r, 0, r).C(-r * 0.6, r, -r, r * 0.6, -r, 0).C(-r, -r * 0.6, -r * 0.6, -r, 0, -r).C(r * 0.4, -r, r * 0.8, -r * 0.7, r * 0.95, -r * 0.3).Z(), x, y, a, 1.0, sy=0.45), W3)
+    daisy(pg, 640, 880, 20, 0.2, 10)
+    # reeds by the pond
+    for (x, h) in ((470, 120), (488, 150), (800 - 20, 130)):
+        pg.line(curve([(x, 900), (x + 4, 900 - h / 2), (x - 2, 900 - h)]), W2)
+        pg.shape(rrect(x - 7, 900 - h - 4, 14, 44, 7), W3)
+    # the pups, sitting under the tree in its shade
+    draw_pup(pg, cast.pup_front, 'tidbit', 190, 900, 0.95, 'happy', lvl=1)
+    draw_pup(pg, cast.pup_front, 'sugarfoot', 400, 905, 0.95, 'calm', lvl=1)
+    # flowers in the grass, clear of the pups and the pond
+    for (x, y, R) in ((95, 985, 22), (300, 1000, 20), (520, 990, 22), (780, 1000, 22)):
+        stem(pg, [(x, gy), (x + 3, gy - 14), (x - 3, y + 24), (x, y)], 6, 4)
+        daisy(pg, x, y, R, 0.3, 10)
+    grass(pg, FX + 12, FX + FW - 12, gy + 6, 24, 60, 15, 3.0)
+    butterfly(pg, 720, 520, 56, 12)
+    bee(pg, 590, 470, 40, -10)

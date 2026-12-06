@@ -81,7 +81,7 @@
   "british_ok": true
  },
  "coloring-younger": {
-  "pages": 68,
+  "pages": 70,
   "even": true,
   "in_range": true,
   "size_in": [
@@ -100,7 +100,7 @@
    "Andika-Italic",
    "Fraunces-ExtraBold"
   ],
-  "bytes": 3588090,
+  "bytes": 3447251,
   "gray_only": true,
   "cover": {
    "size_in": [
@@ -108,19 +108,19 @@
     11.25
    ],
    "expected_in": [
-    17.403,
+    17.408,
     11.25
    ],
    "size_ok": true,
-   "spine_in": 0.1531,
-   "spine_formula": "68 pages x 0.002252 in (white paper)",
+   "spine_in": 0.1576,
+   "spine_formula": "70 pages x 0.002252 in (white paper)",
    "fonts_embedded": true,
    "pages": 1
   },
   "british_ok": true
  },
  "coloring-older": {
-  "pages": 68,
+  "pages": 70,
   "even": true,
   "in_range": true,
   "size_in": [
@@ -140,7 +140,7 @@
    "Fraunces-ExtraBold",
    "Lora-Italic"
   ],
-  "bytes": 9525457,
+  "bytes": 8191478,
   "gray_only": true,
   "cover": {
    "size_in": [
@@ -148,12 +148,12 @@
     11.25
    ],
    "expected_in": [
-    17.403,
+    17.408,
     11.25
    ],
    "size_ok": true,
-   "spine_in": 0.1531,
-   "spine_formula": "68 pages x 0.002252 in (white paper)",
+   "spine_in": 0.1576,
+   "spine_formula": "70 pages x 0.002252 in (white paper)",
    "fonts_embedded": true,
    "pages": 1
   },

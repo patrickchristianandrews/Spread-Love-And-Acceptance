@@ -107,7 +107,7 @@ def s_lighthouse(ink):
         g.part(rrect(624, 262, 52, 48, 6), w=ink.iw)
     # light rays
     with ink.fig(650, 286, outline=False) as g:
-        for a in (-170, -150, -130, 130, 150, 170):
+        for a in ():   # review (Dec 2026): the rays crossed the cloud and a butterfly; the lit window says it
             g.line(Path().M(math.cos(math.radians(a)) * 50, math.sin(math.radians(a)) * 50).L(math.cos(math.radians(a)) * 110, math.sin(math.radians(a)) * 110), w=ink.dw)
     with ink.fig(0, 0) as g:
         g.part(blob([(626, 640, 'c'), (630, 560), (650, 520)], k=1.0)) if False else None
@@ -416,7 +416,7 @@ def s_winter(ink):
 
 
 # 12 ------------------------------------------------------------------------------------------
-@scene('Smell the flower. Breathe in for four. Breathe out for four.', alt='Tidbit and Sugarfoot among big flowers in a spring meadow')
+@scene('Smell the flower. Breathe in for four. Breathe out for six.', alt='Tidbit and Sugarfoot among big flowers in a spring meadow')
 def s_meadow(ink):
     begin(ink, ['petal', 'dot'])
     po.sun_z(ink, 640, 230, 60)
@@ -472,10 +472,10 @@ def s_library(ink):
     with ink.fig(0, 0) as g:
         g.part(rrect(110, 400, 630, 18, 5))
     po.rug(ink, 425, 840, 300, 70, 'stars')
-    F(ink, lambda i, x, y, s: cast.pup_front(i, 'sugarfoot', x, y, s, 'happy', lvl=1, arms='chest', look=(0, 6)), (160, 440, 430, 780), 'bottom')
+    F(ink, lambda i, x, y, s: cast.pup_front(i, 'sugarfoot', x, y, s, 'happy', lvl=1, arms='chest', look=(0, 6)), (200, 440, 430, 780), 'bottom')
     p3.book(ink, 350, 800, 0.6, 320, 200)
     F(ink, lambda i, x, y, s: cast.pup_front(i, 'tidbit', x, y, s, 'wow', lvl=1, arms='up'), (430, 470, 690, 780), 'bottom')
-    p3.lamp(ink, 110, 880, 0.9)
+    p3.lamp(ink, 105, 880, 0.75)
     po.potted(ink, 700, 880, 0.8)
     with ink.fig(0, 0, outline=False) as g:
         pass

@@ -411,7 +411,7 @@ def b_gate(pg):
     from ac_props import cloud, round_tree
     cloud(pg, 220, 180, 220, 84)
     for (x, h, w) in ((150, 250, 170), (330, 200, 140), (560, 230, 160), (730, 280, 180)):
-        round_tree(pg, x, 600, h, w, W2, leaf=True)
+        round_tree(pg, x, 600, h, w, W2, leaf=False)   # review (Dec 2026): the leaf marks read as faces
     # the wall
     wall = rrect(FX + 9, 590, FW - 18, gy - 590 + 40, 0)
     fill_region(pg, wall, 'bricks', 44, 0, W2)
@@ -425,8 +425,6 @@ def b_gate(pg):
     pg.shape(opening, W1)
     pg.clip(opening)
     pg.shape(Path().M(ox0, 800).C(ox0 + 60, 740, ox0 + 160, 730, cx, 770).C(cx + 90, 730, ox1 - 40, 740, ox1, 800).L(ox1, gy).L(ox0, gy).Z(), W2)
-    round_tree(pg, 340, 800, 110, 80, W2, leaf=False)
-    round_tree(pg, 520, 800, 130, 90, W2, leaf=False)
     path = Path().M(cx - 14, 800).C(cx - 40, 850, cx + 40, 880, cx - 30, 930).L(cx - 90, gy).L(cx + 110, gy).C(cx + 30, 930, cx + 90, 880, cx + 20, 840).C(cx + 12, 826, cx + 12, 812, cx + 14, 800).Z()
     pg.shape(path, W2)
     pg.endclip()
