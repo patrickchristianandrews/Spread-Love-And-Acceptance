@@ -3439,8 +3439,8 @@
       "/book/understanding-12-helping-in-depth.html#crisis",
       "/book/understanding-16-worry-in-depth.html#helping"
     ],
-    "verified": true,
-    "note": "Re-checked 2026-10-11: a title search returned the PubMed record 24998511 and the Cambridge (Psychological Medicine) abstract. DOI not confirmed, so the PubMed record is the link.",
+    "verified": false,
+    "note": "Re-checked 2026-10-11: a title search returned the PubMed record 24998511 and the Cambridge (Psychological Medicine) abstract. DOI not confirmed, so the PubMed record is the link. Owner, Dec 2026: no crisis help on the site, so this study is not published.",
     "verified_by": "https://pubmed.ncbi.nlm.nih.gov/24998511/ (title, authors and abstract matched by search, 2026-10-11)"
   },
   {
