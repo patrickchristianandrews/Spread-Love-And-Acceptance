@@ -9,3 +9,4 @@ tools/word-games/build/
 /book/pdf/*.pdf
 # listing26: the HTML the four books are printed from is the whole book: built here, never published
 /book/print/src/book-[1-4]-*.html
+tools/kids/painted/line_ink/

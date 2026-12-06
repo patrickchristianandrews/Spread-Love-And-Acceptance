@@ -61,8 +61,9 @@ TIDBIT = {
 CONF = {'sugarfoot': SUGAR, 'tidbit': TIDBIT}
 FUR = {'tidbit': (210, 155, 75)}
 # each face: the mouth (smile, sad, o, open) and the eyelids (None, half, sad, cross)
-FACES = {'soft': ('smile', None), 'sleepy': ('smile', 'half'), 'sad': ('sad', 'sad'), 'cross': ('sad', 'cross'),
-         'shout': ('open', 'cross'), 'o': ('o', None), 'oh': ('open', None)}
+# owner, Dec 2026: the mouths stay as painted (the happy open mouth and tongue); only the eyelids show the feeling
+FACES = {'soft': (None, None), 'sleepy': (None, 'half'), 'sad': (None, 'sad'), 'cross': (None, 'cross'),
+         'shout': (None, 'cross'), 'o': (None, None), 'oh': (None, None)}
 INK = (58, 33, 24)
 
 
@@ -205,7 +206,7 @@ def _shrink(m, rx, ry):
 def face_png(name, face):
     """name: a render (who-pose-wear-eyes); face: soft, sleepy or sad. Returns (new name, its path)"""
     who, pose, wear, eyes = name.split('-')
-    if who not in CONF or pose not in CONF[who] or face not in FACES:
+    if who not in CONF or pose not in CONF[who] or face not in FACES or FACES[face] == (None, None) or (FACES[face][0] is None and eyes != 'open'):
         return name, os.path.join(D, 'png', name + '.png')
     new = '%s-%s' % (name, face)
     path = os.path.join(D, 'png', new + '.png')
@@ -217,7 +218,8 @@ def face_png(name, face):
     a = _load(name)
     if lids and eyes == 'open' and f['eyes']:
         a = _lids(a, _shut_on_open(name), f['eyes'], lids)
-    a = _close_mouth(a, f, shape, FUR.get(who))
+    if shape:
+        a = _close_mouth(a, f, shape, FUR.get(who))
     Image.fromarray(a, 'RGBA').save(path, optimize=True)
     return new, path
 

@@ -333,6 +333,8 @@ def s_carnival(ink):
 @scene('Warm hands, warm cocoa, slow breath.', alt='Tidbit and Sugarfoot by a fireplace in a cozy cabin')
 def s_cabin(ink):
     begin(ink, ['leaf', 'dot'])
+    if po.ORNATE:
+        return s_cabin_inked(ink)
     # the back wall with a window and shelf
     po.window_z(ink, 130, 150, 150, 200, arch=True)
     ink.clip_begin(rrect(130, 150, 150, 200, 20))
@@ -362,6 +364,52 @@ def s_cabin(ink):
     F(ink, lambda i, x, y, s: cast.pup_front(i, 'tidbit', x, y, s, 'happy', lvl=1, arms='chest', scarf=True), (440, 480, 700, 830), 'bottom')
     po.mug(ink, 430, 840, 0.7)
     tiny(ink, 'heart', [(150, 450), (700, 450), (425, 900)])
+    tiny(ink, 'paw', [(300, 890)])
+    end(ink)
+
+
+def s_cabin_inked(ink):
+    """the cabin, inked in full (owner, Dec 2026): a log wall, floorboards, a garland and stockings on the mantel"""
+    import detail as dt
+    dt.log_wall(ink, (FL, FT, FRt, 640), rows=12, seed=9)
+    po.window_z(ink, 120, 140, 130, 190, arch=True)
+    for (x, y, r) in ((150, 190, 6), (205, 170, 4), (190, 240, 5), (225, 280, 4), (160, 300, 5)):
+        pr.star5(ink, x, y, r * 1.6, 8)
+    po.window_z(ink, 600, 140, 130, 190, arch=True)
+    p2.crescent(ink, 670, 230, 32, -20)
+    po.stars_z(ink, 9, 4, (615, 170, 715, 320), size=(6, 9))
+    po.bookshelf(ink, 300, 170, 550, 300, 2, 3)
+    dt.picture_frame(ink, 130, 400, 100, 84, 'hills')
+    dt.picture_frame(ink, 625, 396, 90, 100, 'paw')
+    # the fireplace: stone, its dark mouth shaded, a fire on crossed logs
+    fp = blob([(260, 640, 'c'), (270, 430), (300, 360, 'c'), (550, 360, 'c'), (580, 430), (590, 640, 'c')], k=0.4)
+    sh(ink, fp, '#fff', 'bricks', 20)
+    arch = blob([(330, 640, 'c'), (335, 520), (425, 460), (515, 520), (520, 640, 'c')], k=0.8)
+    sh(ink, arch, '#fff')
+    dt.hatch(ink, [(340, 630), (338, 540), (360, 505), (425, 474), (490, 505), (512, 540), (510, 630)], ang=60, gap=8, ln=14, seed=3)
+    dt.flames(ink, 425, 618, 0.62)
+    dt.firewood(ink, 425, 636, 0.85)
+    sh(ink, rrect(232, 330, 386, 32, 6), '#fff')
+    with ink.fig(0, 0, outline=False) as g:
+        for k in range(5):
+            dt.grain(g, 250 + k * 70, 300 + k * 70, 346 + (k % 2) * 4, random.Random(k), ink.dw * 0.6)
+    dt.hatch(ink, [(300, 366), (550, 366)], ang=90, gap=7, ln=10, seed=4)
+    dt.candle(ink, 262, 330, 0.85)
+    dt.candle(ink, 588, 330, 0.85, h=38)
+    dt.garland(ink, 270, 580, 364, 22)
+    dt.stocking(ink, 300, 372, 0.8, 'stripes', heart=True)
+    dt.stocking(ink, 550, 372, 0.8, 'dots', flip=True)
+    # the floor and a round rug
+    with ink.fig(0, 0) as g:
+        g.part(Path().M(FL - 10, 640).L(FRt + 10, 640).L(FRt + 10, FB + 10).L(FL - 10, FB + 10).Z())
+    dt.floorboards(ink, (FL, 640, FRt, FB), 425, 300, 12)
+    po.rug(ink, 425, 800, 300, 90, 'diamonds')
+    po.potted(ink, 130, 700, 0.75)
+    dt.firewood(ink, 715, 690, 0.6, seed=7)
+    F(ink, lambda i, x, y, s: cast.pup_front(i, 'sugarfoot', x, y, s, 'calm', lvl=1, arms='chest', hat='beanie', scarf=True), (150, 480, 410, 830), 'bottom')
+    F(ink, lambda i, x, y, s: cast.pup_front(i, 'tidbit', x, y, s, 'happy', lvl=1, arms='chest', scarf=True), (440, 480, 700, 830), 'bottom')
+    po.mug(ink, 430, 840, 0.7)
+    tiny(ink, 'heart', [(250, 600), (690, 560), (425, 900)])
     tiny(ink, 'paw', [(300, 890)])
     end(ink)
 

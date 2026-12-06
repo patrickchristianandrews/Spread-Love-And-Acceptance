@@ -306,3 +306,124 @@ def mandala(ink, cx, cy, r, rings=4, petals=12, seed=0, lvl=1):
             a = i * TAU / 8
             g.part(ell(math.cos(a) * rad * 0.5, math.sin(a) * rad * 0.5, rad * 0.35, rad * 0.16, math.degrees(a)), w=ink.dw * 0.9)
         g.part(circ(0, 0, rad * 0.22), w=ink.dw * 0.9)
+
+
+# ---------------------------------------------------------------- the ornate frame (owner, Dec 2026: "the coloring books quality
+# needs to look more like this", a richly inked page in a bold frame with scrolled corners and medallions)
+def _spiral(x, y, ang, r0, turns=1.15, sgn=1, n=28):
+    """a scroll: a line that sweeps out from (x, y) along 'ang' and curls into a spiral of radius r0 (a Path, open)"""
+    P = Path()
+    pts = []
+    for i in range(n + 1):
+        t = i / n
+        a = ang + sgn * t * turns * math.tau
+        r = r0 * (1 - 0.82 * t)
+        cx, cy = x + math.cos(ang + sgn * math.pi / 2) * r0, y + math.sin(ang + sgn * math.pi / 2) * r0
+        pts.append((cx + math.cos(a - sgn * math.pi / 2) * r, cy + math.sin(a - sgn * math.pi / 2) * r))
+    P.M(*pts[0])
+    for i in range(1, len(pts) - 1, 2):
+        P.Q(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1])
+    return P
+
+
+def _paw_print(g, cx, cy, s, w):
+    g.part(Path().M(cx - 9 * s, cy + 6 * s).C(cx - 10 * s, cy - 4 * s, cx + 10 * s, cy - 4 * s, cx + 9 * s, cy + 6 * s)
+           .C(cx + 8 * s, cy + 12 * s, cx - 8 * s, cy + 12 * s, cx - 9 * s, cy + 6 * s).Z(), w=w)
+    for (a, b) in ((-11, -6), (-4, -13), (4, -13), (11, -6)):
+        g.part(ell(cx + a * s, cy + b * s, 3.4 * s, 4.4 * s), w=w)
+
+
+def ornate(ink, rect, band=30, r=16, crest='heart'):
+    """a bold, hand-inked frame: a heavy outer rule, a running vine with leaves in the band, scrolled corners with a paw-print
+    medallion, a crest at the top and a paw medallion at the foot, small scroll pairs half way down each side. Drawn last,
+    over the picture's edge. Returns the inner box."""
+    x, y, w, h = rect
+    x1, y1 = x + w, y + h
+    ow, dw = ink.ow, ink.dw
+    with ink.fig(0, 0, outline=False) as g:
+        g.line(rrect(x - 4, y - 4, w + 8, h + 8, r + 4), w=ow * 1.9)          # the heavy outer rule
+        g.line(rrect(x + 5, y + 5, w - 10, h - 10, r), w=dw * 0.9)
+        g.line(rrect(x + band, y + band, w - 2 * band, h - 2 * band, max(r - 8, 6)), w=ow * 1.1)
+    # the vine along the band, between the corner and middle ornaments
+    cy_band = band / 2 + 2.5
+    def vine(ax, ay, bx, by, seed):
+        L = math.hypot(bx - ax, by - ay); ux, uy = (bx - ax) / L, (by - ay) / L; nx, ny = -uy, ux
+        n = max(2, int(L / 46))
+        with ink.fig(0, 0, outline=False) as g:
+            P = Path().M(ax, ay)
+            for i in range(n):
+                s0, s1 = i / n, (i + 1) / n
+                sg = 1 if i % 2 == 0 else -1
+                c1 = (ax + ux * L * (s0 + 0.33 / n) + nx * 7 * sg, ay + uy * L * (s0 + 0.33 / n) + ny * 7 * sg)
+                c2 = (ax + ux * L * (s0 + 0.66 / n) + nx * 7 * sg, ay + uy * L * (s0 + 0.66 / n) + ny * 7 * sg)
+                P.C(c1[0], c1[1], c2[0], c2[1], ax + ux * L * s1, ay + uy * L * s1)
+            g.line(P, w=dw * 0.95)
+            for i in range(n):
+                sg = 1 if i % 2 == 0 else -1
+                t = (i + 0.5) / n
+                px, py = ax + ux * L * t + nx * 5.5 * sg, ay + uy * L * t + ny * 5.5 * sg
+                a = math.degrees(math.atan2(uy, ux)) + (-38 if sg > 0 else 38)
+                lf = g.view(px + nx * 3 * sg, py + ny * 3 * sg, 1.0, False, a + (0 if sg > 0 else 180) * 0)
+                lf.part(Path().M(0, 0).C(4, -5, 11, -5, 14, 0).C(11, 5, 4, 5, 0, 0).Z(), w=dw * 0.8)
+                lf.line(Path().M(1.5, 0).L(11, 0), w=dw * 0.6)
+                if i % 3 == 1:
+                    g.part(circ(ax + ux * L * (i + 1) / n, ay + uy * L * (i + 1) / n, 2.6), w=dw * 0.8)
+    m = 80   # room left for the corner medallions and their scrolls
+    mx, my = x + w / 2, y + h / 2
+    for (ax, ay, bx, by) in ((x + m, y + cy_band, mx - 58, y + cy_band), (mx + 58, y + cy_band, x1 - m, y + cy_band),
+                             (x + m, y1 - cy_band, mx - 58, y1 - cy_band), (mx + 58, y1 - cy_band, x1 - m, y1 - cy_band),
+                             (x + cy_band, y + m, x + cy_band, my - 44), (x + cy_band, my + 44, x + cy_band, y1 - m),
+                             (x1 - cy_band, y + m, x1 - cy_band, my - 44), (x1 - cy_band, my + 44, x1 - cy_band, y1 - m)):
+        vine(ax, ay, bx, by, 0)
+    # the corners: scrolls sweeping in along both edges, and a round medallion with a paw print
+    for (cx, cy, sx, sy) in ((x, y, 1, 1), (x1, y, -1, 1), (x, y1, 1, -1), (x1, y1, -1, -1)):
+        ox, oy = cx + sx * 20, cy + sy * 20
+        with ink.fig(0, 0) as g:
+            # scrolls in the band, sweeping out of the medallion along both edges
+            bx, by = x if sx > 0 else x1, y if sy > 0 else y1
+            for horiz in (True, False):
+                # a long lead out of the medallion, then a C-scroll curling back toward it, with a leaf in its crook
+                if horiz:
+                    p0 = (ox + sx * 26, by + sy * 21); p1 = (ox + sx * 66, by + sy * 7)
+                    ang = 0 if sx > 0 else math.pi; sg = sx * sy
+                else:
+                    p0 = (bx + sx * 21, oy + sy * 26); p1 = (bx + sx * 7, oy + sy * 66)
+                    ang = math.pi / 2 if sy > 0 else -math.pi / 2; sg = -sx * sy
+                g.line(Path().M(*p0).Q((p0[0] + p1[0]) / 2, p0[1] if horiz else (p0[1] + p1[1]) / 2, *p1) if False else
+                       Path().M(*p0).C(p0[0] + (p1[0] - p0[0]) * 0.5, p0[1], p1[0] - (p1[0] - p0[0]) * 0.3, p1[1], p1[0], p1[1]) if horiz else
+                       Path().M(*p0).C(p0[0], p0[1] + (p1[1] - p0[1]) * 0.5, p1[0], p1[1] - (p1[1] - p0[1]) * 0.3, p1[0], p1[1]), w=ow * 0.85)
+                g.line(_spiral(p1[0], p1[1], ang, 7.5, 1.6, sgn=sg, n=40), w=ow * 0.85)
+            g.part(circ(ox, oy, 27), w=ow * 1.15)
+            g.part(circ(ox, oy, 21), w=dw * 0.8)
+            _paw_print(g, ox, oy + 2, 0.92, dw * 0.85)
+    # the crest at the top: a heart in a scalloped shield with scroll wings; at the foot, a paw medallion with wings
+    for (cx, cy, up) in ((mx, y + band / 2, True), (mx, y1 - band / 2, False)):
+        sy = 1 if up else -1
+        with ink.fig(0, 0) as g:
+            for sx in (-1, 1):
+                g.line(_spiral(cx + sx * 34, cy + sy * 4, math.atan2(-0.25 * sy, sx), 9, 1.15, sgn=-sx * sy), w=ow * 0.95)
+                g.part(Path().M(cx + sx * 24, cy - 8).Q(cx + sx * 52, cy - 14 * sy * 0 - 2, cx + sx * 50, cy + 10).Q(cx + sx * 36, cy + 4, cx + sx * 24, cy + 8).Z(), w=dw * 0.85)
+            P = Path()
+            nsc = 12
+            for i in range(nsc):
+                a0, a1 = i * math.tau / nsc, (i + 1) * math.tau / nsc
+                am = (a0 + a1) / 2
+                if i == 0:
+                    P.M(cx + 30 * math.cos(a0), cy + 26 * math.sin(a0))
+                P.Q(cx + 36 * math.cos(am), cy + 31 * math.sin(am), cx + 30 * math.cos(a1), cy + 26 * math.sin(a1))
+            g.part(P.Z(), w=ow * 1.1)
+            g.part(ell(cx, cy, 22, 18), w=dw * 0.8)
+            if up and crest == 'heart':
+                g.part(heart_path(cx, cy + 1, 11), w=dw * 0.95)
+                g.part(heart_path(cx, cy + 1, 6), w=dw * 0.7)
+            else:
+                _paw_print(g, cx, cy + 2, 0.78, dw * 0.85)
+    # half way down each side: a diamond with two small scrolls
+    for (cx, sx) in ((x + band / 2, 1), (x1 - band / 2, -1)):
+        cy = my
+        with ink.fig(0, 0) as g:
+            for sy in (-1, 1):
+                g.line(_spiral(cx + 2 * sx, cy + sy * 24, math.atan2(sy, 0), 8, 1.1, sgn=sx * sy), w=dw * 1.0)
+            g.part(rpoly([(cx, cy - 22), (cx + 15, cy), (cx, cy + 22), (cx - 15, cy)], 3), w=ow * 1.0)
+            g.part(rpoly([(cx, cy - 12), (cx + 8, cy), (cx, cy + 12), (cx - 8, cy)], 2), w=dw * 0.8)
+    return (x + band, y + band, x1 - band, y1 - band)

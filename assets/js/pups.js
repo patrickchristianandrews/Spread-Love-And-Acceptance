@@ -275,7 +275,7 @@
   var META = {"poses":[{"r":0,"c":0,"x0":32,"x1":97,"y0":14,"y1":111,"hx":64.47295673076923,"hy":35.47716346153846,"ang":0,"dog":0},{"r":0,"c":1,"x0":18,"x1":99,"y0":14,"y1":110,"hx":74.31534309946029,"hy":34.88897455666924,"ang":1,"dog":0},{"r":0,"c":2,"x0":13,"x1":116,"y0":14,"y1":110,"hx":88.06999195494771,"hy":36.154465004022526,"ang":2,"dog":0},{"r":0,"c":3,"x0":31,"x1":111,"y0":14,"y1":112,"hx":86.22783825816485,"hy":35.77760497667185,"ang":3,"dog":0},{"r":1,"c":0,"x0":33,"x1":95,"y0":9,"y1":108,"hx":64.12722802704364,"hy":31.169022741241548,"ang":4,"dog":0},{"r":1,"c":1,"x0":20,"x1":99,"y0":9,"y1":108,"hx":44.3700543056633,"hy":30.541505042668735,"ang":5,"dog":0},{"r":1,"c":2,"x0":10,"x1":114,"y0":10,"y1":107,"hx":37.67769897557132,"hy":31.84475965327029,"ang":6,"dog":0},{"r":1,"c":3,"x0":20,"x1":107,"y0":10,"y1":108,"hx":46.35302593659942,"hy":31.67435158501441,"ang":7,"dog":0},{"r":2,"c":0,"x0":30,"x1":97,"y0":6,"y1":107,"hx":64.00492341356674,"hy":28.915754923413566,"ang":0,"dog":1},{"r":2,"c":1,"x0":14,"x1":100,"y0":7,"y1":107,"hx":73.84728734092431,"hy":28.716008037508374,"ang":1,"dog":1},{"r":2,"c":2,"x0":6,"x1":114,"y0":7,"y1":107,"hx":84.59847434119278,"hy":30.002080443828017,"ang":2,"dog":1},{"r":2,"c":3,"x0":25,"x1":110,"y0":6,"y1":107,"hx":82.73403456048084,"hy":28.89556724267468,"ang":3,"dog":1},{"r":3,"c":0,"x0":30,"x1":94,"y0":3,"y1":107,"hx":61.93784078516903,"hy":25.863140676117776,"ang":4,"dog":1},{"r":3,"c":1,"x0":13,"x1":102,"y0":4,"y1":106,"hx":40.836413415468854,"hy":26.279945242984258,"ang":5,"dog":1},{"r":3,"c":2,"x0":1,"x1":115,"y0":4,"y1":106,"hx":32.72020725388601,"hy":26.91062176165803,"ang":6,"dog":1},{"r":3,"c":3,"x0":17,"x1":111,"y0":3,"y1":107,"hx":45.365396627108055,"hy":25.96002498438476,"ang":7,"dog":1}],"walk":[{"r":0,"c":0,"x0":7,"x1":120,"y0":23,"y1":105,"hx":93.2337552742616,"hy":41.94514767932489,"dog":0},{"r":0,"c":1,"x0":15,"x1":120,"y0":23,"y1":106,"hx":93.19357495881384,"hy":42.522240527182866,"dog":0},{"r":0,"c":2,"x0":14,"x1":120,"y0":23,"y1":106,"hx":93.16105176663928,"hy":42.455217748562035,"dog":0},{"r":0,"c":3,"x0":15,"x1":120,"y0":24,"y1":106,"hx":93.3774385072095,"hy":42.78201865988126,"dog":0},{"r":1,"c":0,"x0":7,"x1":120,"y0":21,"y1":109,"hx":92.9360119047619,"hy":40.85565476190476,"dog":1},{"r":1,"c":1,"x0":13,"x1":120,"y0":21,"y1":110,"hx":92.8474331164136,"hy":41.33405639913232,"dog":1},{"r":1,"c":2,"x0":13,"x1":120,"y0":21,"y1":110,"hx":93.07350800582242,"hy":41.346433770014556,"dog":1},{"r":1,"c":3,"x0":13,"x1":120,"y0":21,"y1":110,"hx":93.07272727272728,"hy":41.35345454545455,"dog":1}],"fw":128,"fh":128,"wh":128}, BASE = '/assets/img/pups-sprites/';
 
   // the face each mood wears (the sheets made by tools/pups3/make_moods.py); happy, excited, proud and silly keep the grin
-  var FACE = { calm: 'soft', sleepy: 'sleepy', sad: 'sad', worried: 'sad', grumpy: 'cross', surprised: 'o' }, LIDS = { sleepy: 1, sad: 1, cross: 1 };
+  var FACE = { calm: 'soft', sleepy: 'sleepy', sad: 'sad', worried: 'sad', grumpy: 'cross' }, LIDS = { sleepy: 1, sad: 1, cross: 1 };
   var K = 0.52;          // pup units per sprite pixel: a standing pup is about 50 units tall, like the drawn ones
   var S = null;
   // their colors (owner, Nov 3 2026): Tidbit always wears something purple, Sugarfoot something pink, a different item
@@ -412,13 +412,20 @@
     ctx.scale(K, K * sy);
     // talking: the same drawing with its jaw dropped (made ahead of time by tools/pups3/make_talk.py), never drawn on top
     var lvl = tk < 0.18 ? 0 : tk < 0.42 ? 1 : tk < 0.68 ? 2 : 3, mouthy = fr.img === S.walk || f.ang === 1 || f.ang === 2;
+    // owner, Dec 2026: "their mouths should be moving like real pups and make expressions based on the context". When she is
+    // not talking: a happy pup pants softly (faster when excited), a surprised pup's jaw drops and stays open, and a calm,
+    // sleepy, sad, cross or sleeping pup closes her mouth (the mood sheets below)
+    var md = o && o.mood;
+    if (!lvl && mouthy && !(window.TOLPups || {}).reduced && !(md && FACE[md])) {
+      if (md === 'surprised') lvl = 2;
+      else { var pw = Math.sin(tt * (md === 'excited' ? 19 : 11) + dog * 2.3); lvl = pw > 0.25 ? (md === 'excited' && pw > 0.8 ? 2 : 1) : 0; }
+    }
     var tsheet = !lvl || !mouthy ? null : fr.img === S.walk ? S.walkTalk : S.posesTalk, soff = tsheet ? (lvl - 1) * fr.img.height : 0;
     // her face for how she feels (owner, Dec 2026): the same drawing with the face changed (tools/pups3/make_moods.py)
     var fk = o && o.mood && FACE[o.mood];
-    // asleep (lying with her eyes shut for more than a blink): her mouth closed, never her tongue out
     var sk = 'z' + dog, now = t || 0;
     if (fr.lie && blink) { if (S.shutAt[sk] == null || now < S.shutAt[sk]) S.shutAt[sk] = now; } else S.shutAt[sk] = null;
-    if (!fk && fr.lie && blink && now - S.shutAt[sk] > 400) fk = 'soft';
+    if (!fk && fr.lie && blink && now - S.shutAt[sk] > 400) fk = 'soft';   // asleep (eyes shut for more than a blink): her mouth closed
     var MS = fk && S.moods && S.moods[fk];
     var mimg = MS ? (fr.img === S.walk ? MS.walk : fr.img === S.poses ? MS.poses : fr.lie ? MS.lie : null) : null;
     var simg = tsheet || mimg || fr.img, top = Math.round(f.hy);   // top: the rows above her mouth (her eyes and brow)
@@ -503,7 +510,7 @@
   }
   P.ready = Promise.all([load('walk12.webp'), load('poses.webp'), load('poses-shut.webp').catch(function () { return null; }), load('walk12-talk.webp').catch(function () { return null; }), load('poses-talk.webp').catch(function () { return null; }), load('lie.webp').catch(function () { return null; })]).then(function (s) { install(s[0], s[1]); S.shut = s[2]; S.walkTalk = s[3]; S.posesTalk = s[4]; S.lie = s[5];
     // and the mood faces: until (or unless) they are in, every mood shows the painting's own face
-    var keys = ['soft', 'sleepy', 'sad', 'cross', 'o'], opt = function (n) { return load(n).catch(function () { return null; }); };
+    var keys = ['soft', 'sleepy', 'sad', 'cross'], opt = function (n) { return load(n).catch(function () { return null; }); };
     return Promise.all(keys.map(function (k) { return Promise.all([opt('poses-' + k + '.webp'), opt('walk12-' + k + '.webp'), opt('lie-' + k + '.webp')]); })).then(function (m) {
       S.moods = {}; keys.forEach(function (k, i) { if (m[i][0] && m[i][1]) S.moods[k] = { poses: m[i][0], walk: m[i][1], lie: m[i][2] }; });
     });

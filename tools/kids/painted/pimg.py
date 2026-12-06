@@ -12,6 +12,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 IDX = json.load(open(os.path.join(D, 'index.json')))
 OUTFITS = ['hat', 'cap', 'bow', 'bandana', 'necklace']
 _cache = {}
+INKED = os.environ.get('INKED') == '1'
 PUB = os.path.join(D, '..', '..', '..', 'book', 'kids', 'src', 'pups')
 
 
@@ -43,7 +44,15 @@ def img(who, pose, mode='color', eyes='open', key=None, wear=None, face=None):
         info = dict(IDX[name])
         if mode == 'line':   # vector line art (lineart_v.py): drawn into the page itself, crisp at any size
             import re
-            svg = open(os.path.join(D, 'line', src + '.svg')).read()
+            sp = os.path.join(D, 'line', src + '.svg')
+            if INKED:   # the coat inked in strokes (fur.py), kept apart until the look is approved
+                import lineart_v, fur
+                sp = os.path.join(D, 'line_ink', src + '.svg')
+                os.makedirs(os.path.dirname(sp), exist_ok=True)
+                newest = max(os.path.getmtime(lineart_v.__file__), os.path.getmtime(fur.__file__))
+                if not os.path.exists(sp) or os.path.getmtime(sp) < newest:
+                    lineart_v.lineart(os.path.join(D, 'png', name + '.png'), face if src != name else None, fur=True, out=sp)
+            svg = open(sp).read()
             info['svg'] = svg[svg.index('<g class="pupline">'):svg.rindex('</svg>')]
             _cache[ck] = info
             return info

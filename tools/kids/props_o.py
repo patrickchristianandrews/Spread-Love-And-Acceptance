@@ -12,6 +12,9 @@ import props3 as p3
 FL, FT, FRt, FB = 92, 88, 758, 912          # the inner art area (inside the ornamental border)
 
 
+ORNATE = __import__('os').environ.get('INKED') == '1'   # trial of the inked look (owner, Dec 2026), off until approved
+
+
 def o_ink(seed=1):
     ink = Ink(ow=1.9, iw=1.2, dw=1.0, wob=0.22, wob_lo=0.55, step=3.2, seed=seed)
     ink.min_gap = 25.0   # review (Dec 2026): pattern cells big enough for markers and crayons (1/4 inch)
@@ -22,7 +25,9 @@ def begin(ink, style='leaf', rr=14, rect=None):
     """draw the ornamental border and start clipping to the inner picture area"""
     ink.border_style = style
     x, y, w, h = rect or (62, 58, 726, 884)
-    pat.border(ink, style, rect=(x, y, w, h))
+    ink._frame = (x, y, w, h)
+    if not ORNATE:
+        pat.border(ink, style, rect=(x, y, w, h))
     ink._inner = (x + 30, y + 30, x + w - 30, y + h - 30)
     ink.clip_begin(rrect(x + 30, y + 30, w - 60, h - 60, rr))
 
@@ -30,6 +35,9 @@ def begin(ink, style='leaf', rr=14, rect=None):
 def end(ink):
     ink.clip_end()
     x0, y0, x1, y1 = ink._inner
+    if ORNATE:   # the bold scrolled frame, drawn over the picture's edge (owner, Dec 2026)
+        pat.ornate(ink, ink._frame)
+        return
     with ink.fig(0, 0, outline=False) as g:
         g.line(rrect(x0, y0, x1 - x0, y1 - y0, 14), w=ink.ow * 0.9)
 

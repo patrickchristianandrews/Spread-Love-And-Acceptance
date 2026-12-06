@@ -145,11 +145,14 @@ def catmull(pts, closed=False, n=10):
 
 # faces for how a pup feels (owner, Dec 2026), as in faces.py: the mouth (None: the happy grin and tongue; smile: closed;
 # sad: turned down; o: a small round mouth; open: a big one) and the eyelids (None, half, sad, cross)
-FACES = {'soft': ('smile', None), 'sleepy': ('smile', 'half'), 'sad': ('sad', 'sad'), 'cross': ('sad', 'cross'),
-         'shout': ('open', 'cross'), 'o': ('o', None), 'oh': ('open', None)}
+# owner, Dec 2026: the mouths stay as drawn (the happy grin and tongue); only the eyelids show the feeling
+FACES = {'soft': (None, None), 'sleepy': (None, 'half'), 'sad': (None, 'sad'), 'cross': (None, 'cross'),
+         'shout': (None, 'cross'), 'o': (None, None), 'oh': (None, None)}
 
 
-def lineart(path, face=None):
+def lineart(path, face=None, fur=None, out=None):
+    if fur is None:
+        fur = os.environ.get('INKED') == '1'
     name = os.path.basename(path)[:-4]; who, pose, wear, eyes = name.split('-')
     shape, lids = FACES.get(face, (None, None))
     info = IDX[name]
@@ -232,6 +235,19 @@ def lineart(path, face=None):
         else:
             feat.append('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" fill="none" stroke="#111" stroke-width="%.1f" stroke-linecap="round"/>' % (cx - r, cy - r * 0.1, cx, cy + r * 0.75, cx + r, cy - r * 0.1, LW_F * 1.1))
     outline = trace(sil, 1.0, turd=120, alpha=1.3)
+    if fur:   # the coat inked in strokes (fur.py), clear of the face
+        import fur as _fur
+        ko = []
+        for (ex, ey, er) in EE:
+            cx, cy = P((ex, ey)); ko.append((cx, cy, er * k * 1.7, er * k * 1.7))
+        cx, cy = P((nx, ny)); ko.append((cx, cy, nrx * k * 2.0, nry * k * 2.2))
+        mp = [P(q) for q in Hd['smile'] + Hd['tongue']]
+        mx0, mx1 = min(p[0] for p in mp), max(p[0] for p in mp); my0, my1 = min(p[1] for p in mp), max(p[1] for p in mp)
+        ko.append(((mx0 + mx1) / 2, (my0 + my1) / 2 + 0.6 * U, (mx1 - mx0) / 2 + 1.4 * U, (my1 - my0) / 2 + 1.6 * U))
+        fur_out, fur_in = _fur.coat(bgr, a, sil, info, ko)
+        inner.insert(0, fur_in)
+        outline = fur_out
+        LW_OUT = 0.62 * U
     cid = 'cl-' + name
     svg = ('<g class="pupline">'
            '<defs><clipPath id="%s"><path d="%s"/></clipPath></defs>'
@@ -241,7 +257,7 @@ def lineart(path, face=None):
            '<path d="%s" fill="none" stroke="#111" stroke-width="%.1f" stroke-linejoin="round"/>'
            '%s'
            '</g>') % (cid, outline, outline, cid, ''.join(inner), ''.join(feat), outline, LW_OUT, outfit_svg(wear, info, pose, LW_F))
-    open(os.path.join(OUT, name + ('-' + face if face in FACES else '') + '.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d">%s</svg>' % (W, H, W, H, svg))
+    open(out or os.path.join(OUT, name + ('-' + face if face in FACES else '') + '.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d">%s</svg>' % (W, H, W, H, svg))
 
 
 if __name__ == '__main__':

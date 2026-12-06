@@ -4,13 +4,12 @@ and the pal cams (owner, Dec 2026: the faces in the books "also included in all 
 
 The painted sheets have one face, a big open grin with the tongue out. For each mood this makes a copy of each sheet with
 the face changed, the same way as the books (tools/kids/painted/faces.py): the open mouth is filled in with the fur round
-it and a new mouth line is painted on; for some moods the top of each eye is covered by its eyelid (the eye filled in with
+it and her painted lower jaw lifted to close it; for some moods the top of each eye is covered by its eyelid (the eye filled in with
 the fur round it, as in make_shut.py), with a soft dark lash line along its edge.
-    soft    the mouth closed in a gentle smile                  (calm)
-    sleepy  the gentle smile, the eyes half closed               (sleepy)
-    sad     a mouth turned down, the lids drooping outward       (sad, worried)
-    cross   a mouth turned down, the lids coming in toward the nose (grumpy)
-    o       a small round open mouth                            (surprised)
+    soft    the mouth closed, her own jaw lifted                (calm, asleep)
+    sleepy  the mouth closed, the eyes half closed               (sleepy)
+    sad     the mouth closed, the lids drooping outward          (sad, worried)
+    cross   the mouth closed, the lids coming in toward the nose (grumpy)
 assets/js/pups.js shows the sheet for a pup's mood (opts.mood); while she talks, the talking sheets show her mouth and the
 mood sheet her eyes.
 
@@ -25,7 +24,7 @@ import sys
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 D = os.path.join(ROOT, 'assets', 'img', 'pups-sprites')
@@ -45,7 +44,11 @@ JAW = {
 # the eyes (x, y, radius), as EYES in pups.js; the walk drawings are the three-quarter view
 EYES = {'0:1': [(-2.5, -4, 3.1), (12, -6, 2.6)], '0:2': [(10, -5.5, 3.1)], '1:1': [(-3, -6, 3.3), (12, -7, 2.7)], '1:2': [(11, -7, 3.1)],
         '0:lie': [(12.9, 2.6, 2.8)], '1:lie': [(16.7, 1.3, 3.0)]}
-MOODS = {'soft': ('smile', None), 'sleepy': ('smile', 'half'), 'sad': ('sad', 'sad'), 'cross': ('sad', 'cross'), 'o': ('o', None)}
+# owner, Dec 2026 ("their mouths should be moving like real pups and make expressions based on the context"): a calm,
+# sleepy, sad or cross pup has her mouth closed, the way a real pup's is: the open mouth and tongue filled in from the fur
+# round them and her own painted lower jaw lifted to meet the top lip (no line drawn on); happy pups keep the painted open
+# mouth and pant (pups.js), a surprised pup's jaw drops (pups.js, from the talking sheets)
+MOODS = {'soft': ('closed', None), 'sleepy': ('closed', 'half'), 'sad': ('closed', 'sad'), 'cross': ('closed', 'cross')}
 Z = 4
 INK = (40, 22, 16)
 
@@ -61,6 +64,63 @@ def cells():
     for f in LIE:
         out.append(('lie', f['c'] * LW + f['hx'], f['r'] * LH + f['hy'], f['dog'], 'lie', '%d:lie' % f['dog'], f['eyes'] == 'shut'))
     return out
+
+
+def ss(v):
+    v = np.clip(v, 0, 1); return v * v * (3 - 2 * v)
+
+def jaw_warp(rgb, a, hx, hy, J, d):
+    """move the lower jaw by d sprite pixels (negative: up, closing the mouth); at Z scale"""
+    H, W = a.shape
+    gx, gy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    x, y = gx / Z - hx, gy / Z - hy
+    xs, ys = [p[0] for p in J], [p[1] for p in J]
+    x0, x1, chin = min(xs) - 4, max(xs) + 3, max(ys)
+    y1 = chin + 8
+    (ax, ay), (bx, by) = J[0], J[1]
+    u = np.clip((x - ax) / ((bx - ax) or 1), 0, 1)
+    top = ay + (by - ay) * u
+    wy = np.where(y <= top, 0, np.where(y <= chin, ss((y - top) / np.maximum(2, chin - top)), 1 - ss((y - chin) / (y1 - chin))))
+    wx = ss((x - x0) / 5) * ss((x1 - x) / 5)
+    dy = (d * Z * wy * wx).astype(np.float32)
+    pm = np.dstack([rgb.astype(np.float32) * a[..., None] / 255.0, a.astype(np.float32)])
+    o = cv2.remap(pm, gx, gy - dy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    o = np.clip(o, 0, 255); al = np.maximum(o[..., 3:4], 1e-3)
+    rgb2 = np.where(o[..., 3:4] > 0.5, o[..., :3] * 255.0 / al, 0)
+    return np.clip(rgb2, 0, 255).astype(np.uint8), o[..., 3].astype(np.uint8)
+
+def closed(rgb, a, hx, hy, J, d=-2.2, line=0.55):
+    H, W = a.shape
+    pts = np.array([[(hx + x) * Z, (hy + y) * Z] for x, y in J], np.int32)
+    m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [pts], 255)
+    xs, ys = pts[:, 0], pts[:, 1]
+    box = np.zeros((H, W), np.uint8)
+    box[max(0, ys.min()):min(H, ys.max() + 10 * Z), max(0, xs.min() - 2 * Z):min(W, xs.max() + 3 * Z)] = 255
+    t = rgb.astype(int)
+    pink = ((t[:, :, 2] - t[:, :, 1] > 40) & (t[:, :, 2] > 130) & (a > 40)).astype(np.uint8) * 255
+    dark = ((t.sum(axis=2) < 200) & (t[:, :, 2] > t[:, :, 1] + 12)).astype(np.uint8) * 255   # the red-dark inside of the mouth
+    hole = (m & (pink | dark)) | (pink & box)
+    hole = cv2.dilate(hole, np.ones((Z + 1, Z + 1), np.uint8))
+    ring = (cv2.dilate(hole, np.ones((5 * Z + 1, 5 * Z + 1), np.uint8)) > 0) & (hole == 0)
+    src = rgb.copy()
+    fur = ring & (a > 200)
+    if fur.any():
+        src[ring & (a <= 200)] = rgb[fur].mean(axis=0).astype(np.uint8)
+    rgb2 = cv2.inpaint(src, hole, 3 * Z, cv2.INPAINT_TELEA); a2 = cv2.inpaint(a, hole, 3 * Z, cv2.INPAINT_TELEA)
+    k = cv2.GaussianBlur(hole.astype(np.float32) / 255, (0, 0), Z * 0.5)
+    rgb = (rgb * (1 - k[:, :, None]) + rgb2 * k[:, :, None]).astype(np.uint8); a = (a * (1 - k) + a2 * k).astype(np.uint8)
+    rgb, a = jaw_warp(rgb, a, hx, hy, J, d)
+    if line:   # the lips meeting: a soft crease along the drawing's own mouth line, fading at each end
+        lay = Image.new('L', (W, H), 0); dr = ImageDraw.Draw(lay)
+        (cx, cy), (fx, fy) = J[0], J[1]
+        for i in range(24):
+            u0, u1 = i / 24, (i + 1) / 24
+            p = lambda u: ((hx + cx + (fx - cx) * u) * Z, (hy + cy + (fy - cy) * u + 0.7 * math.sin(math.pi * u)) * Z)
+            dr.line([p(u0), p(u1)], fill=int(255 * line * math.sin(math.pi * (u0 + u1) / 2) ** 0.6), width=int(0.9 * Z))
+        lay = lay.filter(ImageFilter.GaussianBlur(Z * 0.35))
+        L = np.array(lay).astype(np.float32)[..., None] / 255 * (a[..., None] / 255.0)
+        rgb = (rgb * (1 - L) + np.array(INK[::-1]) * L).astype(np.uint8)
+    return rgb, a
 
 
 def close_mouth(rgb, a, hx, hy, J, shape):
@@ -168,7 +228,10 @@ def make(sheet, mood):
     for (_, hx, hy, dog, jk, ek, shut) in cl:
         if lid and not shut:
             rgb = lids(rgb, a, sh, hx, hy, EYES[ek], lid)
-        rgb, a = close_mouth(rgb, a, hx, hy, JAW[dog][jk], shape)
+        if shape == 'closed':
+            rgb, a = closed(rgb, a, hx, hy, JAW[dog][jk])
+        elif shape:
+            rgb, a = close_mouth(rgb, a, hx, hy, JAW[dog][jk], shape)
     out = Image.fromarray(np.dstack([rgb[:, :, ::-1], a]), 'RGBA').resize(src.size, Image.LANCZOS)
     out.save(os.path.join(D, '%s-%s.webp' % (sheet, mood)), lossless=False, quality=92)
     return out
