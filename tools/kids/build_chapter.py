@@ -525,7 +525,7 @@ def make_cover(pages):
         ''.join('<p style="margin:0 0 .09in">%s</p>' % C.esc(x) for x in BOOK['back_cover']), C.esc(BOOK['ages']), C.SITE)
     spine = ''
     if pages > 79:   # KDP allows spine text above 79 pages; small enough to keep 1/16 in clear on each side of a thin spine
-        spine = '<p class="cv-spine-t" style="font-size:%spt">Turn Down the Static</p>' % ('5.9' if sp < 0.25 else '9')
+        spine = '<p class="cv-spine-t" style="font-size:%spt">Turn Down the Static<span style="font-family:Lora,serif;font-weight:400;font-style:italic;margin-left:.18in">%s</span></p>' % ('5.9' if sp < 0.25 else '9', C.esc(C.AUTHOR))   # owner, Dec 2026: the author on the spine
     html, info = C.cover_doc(BOOK['title'], TRIM, pages, 'white', bg, front, back, spine)
     C.write(os.path.join(C.SRC, 'cover-chapter-book.html'), html)
     meta = C.load_json(os.path.join(C.OUT, 'kids.json'), {}) or {}

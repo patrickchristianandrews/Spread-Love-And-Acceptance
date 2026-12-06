@@ -104,7 +104,7 @@
         { s: 'A noisy store', t: 'The freezer hum, the music, a squeaky cart and three conversations all arrive at the same volume. By aisle four you are spending most of your energy just staying put. Or the reverse: some sounds and touches barely register, and you notice you are very hungry or cold only when it is large.' },
         { s: 'A hard text', t: '“Fine.” could mean five things, and there is no tone of voice to check. You may read it ten times, or answer with exactly what you mean and not understand why it landed badly.' },
         { s: 'A long to-do list', t: 'Starting is the hard part, especially when you have to switch away from something you were absorbed in. Once you are in, hours can vanish. An interruption feels like losing your place in a book you were inside.' },
-        { s: 'Waking at 3 a.m.', t: 'The day’s conversations replay, and you check each sentence for what you might have gotten wrong. After a day of working to read faces and guess rules, you may need hours alone to feel like yourself again.' }
+        { s: 'Waking at 3am', t: 'The day’s conversations replay, and you check each sentence for what you might have gotten wrong. After a day of working to read faces and guess rules, you may need hours alone to feel like yourself again.' }
       ],
       outside: [
         { t: 'Looking away, or a flat voice, can read as cold or bored. Often the person is listening harder than it looks. In studies, people formed a worse first impression from a few seconds of video, and the effect vanished when they read a transcript.', c: ['sasson-2017'] },
@@ -116,7 +116,7 @@
         { t: 'Say what is coming: plans in writing, changes announced early. Not knowing what happens next is strongly tied to anxiety in autistic people, which is why many find this helps. That link is solid, but the help itself has not been tested much.', ev: 'early', c: ['jenkinson-2020-iu'] },
         { t: 'Plan recovery time after social effort, and treat it as needed, not as rude.', ev: 'early', c: ['raymaker-2020', 'hull-2017'] },
         { t: 'Time with other autistic people, where communication tends to go smoothly.', ev: 'moderate', c: ['crompton-2020'] },
-        { t: 'Support for anxiety and low mood when they show up, since both are common. About one in four autistic adults had an anxiety disorder at the time of study in one pooled analysis.', ev: 'moderate', c: ['hollocks-2019-autism-anxiety'] }
+        { t: 'Support for anxiety and sadness when they show up, since both are common. About one in four autistic adults had an anxiety disorder at the time of study in one pooled analysis.', ev: 'moderate', c: ['hollocks-2019-autism-anxiety'] }
       ],
       others: [
         { k: 'Say', t: 'Say what you mean, not what you hint. “Can you take the trash out before 6?” lands better than “This place is a mess.”' },
@@ -155,7 +155,7 @@
         { s: 'A noisy store', t: 'Everything pulls at once: the colors, the music, a kid, the next aisle. Your list leaves your head by the second shelf, and you leave with four things you did not come for.' },
         { s: 'A hard text', t: 'You read it, meant to answer, and three days later realize you never did. Or you answer fast, hit send, and wish you hadn’t.' },
         { s: 'A long to-do list', t: 'You can see every item. Starting does not happen until the deadline is close or something sparks your interest. Then you work for six hours and forget to eat.' },
-        { s: 'Waking at 3 a.m.', t: 'Your mind finally gets quiet enough to think at 1 a.m., which is also when you needed to be asleep. By 3 you are awake again, planning tomorrow in detail.' }
+        { s: 'Waking at 3am', t: 'Your mind finally gets quiet enough to think at 1am, which is also when you needed to be asleep. By 3 you are awake again, planning tomorrow in detail.' }
       ],
       outside: [
         { t: 'Late, forgetful, or “not trying,” even when the person is trying very hard. Effort looks uneven because interest, not importance, switches it on.' },
@@ -194,7 +194,7 @@
         { s: 'A noisy store', t: 'Your heart climbs and you scan for the exit and for who is looking at you. A dropped box makes you jump, and you feel it in your chest for ten minutes.' },
         { s: 'A hard text', t: 'You write five versions, picture three ways it goes wrong, and are still checking the screen an hour after you hit send.' },
         { s: 'A long to-do list', t: 'Each item comes with a “what if” attached. The list is not that long. The worrying is.' },
-        { s: 'Waking at 3 a.m.', t: 'The worries are lined up and ready before you are awake. Your body is in a hurry while you lie still.' }
+        { s: 'Waking at 3am', t: 'The worries are lined up and ready before you are awake. Your body is in a hurry while you lie still.' }
       ],
       outside: [
         { t: 'Needing reassurance can look like needing attention. Canceling plans can look like flaking.' },
@@ -246,7 +246,7 @@
         { s: 'A noisy store', t: 'Nothing scares you. Everything is flat and far away, and two minutes of noise wears you out.' },
         { s: 'A hard text', t: 'A short reply reads like proof you are a burden. Even a warm message does not land the way it should.' },
         { s: 'A long to-do list', t: 'The list is not long. Your body will not start. Brushing your teeth counts as an item, and the things that used to be fun have stopped pulling at you.' },
-        { s: 'Waking at 3 a.m.', t: 'Awake with a loop of what is wrong with you. Or asleep for ten hours and not rested.' }
+        { s: 'Waking at 3am', t: 'Awake with a loop of what is wrong with you. Or asleep for ten hours and not rested.' }
       ],
       outside: [
         { t: 'Looks like laziness, moodiness or not trying. Someone can seem fine at work and fall apart at home.' },
@@ -254,7 +254,7 @@
         { t: 'Some people joke their way through it, which hides how heavy it is.' }
       ],
       helps: [
-        { t: 'Talking therapies, including cognitive behavioral therapy, and antidepressants, chosen together with a clinician, are the standard options.', ev: 'strong', c: ['nice-2022-depression'] },
+        { t: 'Talk therapies, including cognitive behavioral therapy, and antidepressants, chosen together with a clinician, are the standard options.', ev: 'strong', c: ['nice-2022-depression'] },
         { t: 'Behavioral activation: plan small things that matter to you and do them, before the energy shows up.', ev: 'moderate', c: ['ekers-2014-ba'] },
         { t: 'Regular movement lowers symptoms of depression, with medium-sized effects across many trials.', ev: 'strong', c: ['singh-2023'] },
         { t: 'Mindfulness-based cognitive therapy cut the chance of relapse for people with repeated episodes.', ev: 'strong', c: ['kuyken-2016-mbct'] },
@@ -291,7 +291,7 @@
         { s: 'A noisy store', t: 'A loud bang, a hand on your shoulder from behind, a smell: your body is in the old moment before your mind can say, “It’s now, and I’m okay.”' },
         { s: 'A hard text', t: 'Short or sharp words can set off the same flood as the old situation, and you go from fine to shaking in seconds.' },
         { s: 'A long to-do list', t: 'Hard to start when your body is on guard. You scan the room, you cannot rest, and concentration is thin.' },
-        { s: 'Waking at 3 a.m.', t: 'Awake with your heart racing, checking the doors. You may be afraid to go back to sleep.' }
+        { s: 'Waking at 3am', t: 'Awake with your heart racing, checking the doors. You may be afraid to go back to sleep.' }
       ],
       outside: [
         { t: 'Looks jumpy, irritable or withdrawn. Or flat and numb. Reactions can seem out of proportion to the moment because they belong to an earlier one.' },
@@ -335,7 +335,7 @@
         { s: 'A noisy store', t: 'A cart handle sets off “contaminated.” Or “did I lock the car?” pulls you back across the lot, twice.' },
         { s: 'A hard text', t: 'A thought that you may have hurt someone replays. You need to reread, check, or confess to feel sure, and the sure feeling does not last.' },
         { s: 'A long to-do list', t: 'Each task has to be done “just right” or in an exact order. A four-minute job takes forty.' },
-        { s: 'Waking at 3 a.m.', t: 'A thought you hate walks in and will not leave. Arguing with it feeds it.' }
+        { s: 'Waking at 3am', t: 'A thought you hate walks in and will not leave. Arguing with it feeds it.' }
       ],
       outside: [
         { t: 'Looks like perfectionism, quirks or being controlling. Shame hides it, so people often do not know.' },
@@ -374,7 +374,7 @@
         { s: 'A noisy store', t: 'Reading every sign costs effort, so you shop by shape, color and memory, and you ask a clerk rather than decode the aisle label.' },
         { s: 'A hard text', t: 'You read it twice to be sure. Your reply is short on purpose, so you do not have to spell much. Voice notes feel easier.' },
         { s: 'A long to-do list', t: 'A written list is slow to take in, and an unfamiliar form or a long email becomes a wall. The same list read aloud is easy.' },
-        { s: 'Waking at 3 a.m.', t: 'Replaying the meeting where you were asked to read aloud, and dreading the next one.' }
+        { s: 'Waking at 3am', t: 'Replaying the meeting where you were asked to read aloud, and dreading the next one.' }
       ],
       outside: [
         { t: 'Looks like not trying, being careless, or being less bright. Spelling mistakes get taken as lack of care.' },
@@ -408,7 +408,7 @@
         { s: 'A noisy store', t: 'At the end of a bad week, with little sleep, even a no-label brain finds the store too much.' },
         { s: 'A hard text', t: 'When you are tired, an ordinary text reads sharper than it was meant.' },
         { s: 'A long to-do list', t: 'Some days it is a list. Other days, with something on your mind, it is a wall.' },
-        { s: 'Waking at 3 a.m.', t: 'Before a big day, almost everyone has a night like this one.' }
+        { s: 'Waking at 3am', t: 'Before a big day, almost everyone has a night like this one.' }
       ],
       outside: [
         { t: 'Looks like “being fine.” People with no label can still be struggling without anyone seeing it.' },
@@ -473,28 +473,28 @@
       sensory: { lo: 24, hi: 84, ev: 'early', c: [], t: 'No clear shift is established. Some people report noise and crowds hit harder when anxious.' },
       alarm: { lo: 52, hi: 98, ev: 'moderate', c: ['etkin-wager-2007-anxiety', 'shin-liberzon-2010-fear-circuits'], t: 'The alarm regions react more strongly to feared cues on average.' },
       attention: { lo: 12, hi: 72, ev: 'early', c: ['shin-liberzon-2010-fear-circuits'], t: 'Worry takes attention; front-of-brain results are mixed.' },
-      mood: { lo: 12, hi: 66, ev: 'early', c: [], t: 'Anxiety and low mood often travel together.' },
+      mood: { lo: 12, hi: 66, ev: 'early', c: [], t: 'Anxiety and sadness often travel together.' },
       patterns: { lo: 32, hi: 88, ev: 'early', c: [], t: 'Checking, planning and avoiding can draw people in, though this is not what defines anxiety.' }
     },
     depression: {
       sensory: { lo: 18, hi: 78, ev: 'early', c: [], t: 'No clear shift is established.' },
       alarm: { lo: 26, hi: 86, ev: 'moderate', c: ['hamilton-2012-depression-fmri'], t: 'The amygdala was more active to negative material in pooled studies.' },
       attention: { lo: 10, hi: 70, ev: 'moderate', c: ['kaiser-2015-depression-networks', 'hamilton-2012-depression-fmri'], t: 'Less connectivity in the control network, and trouble concentrating is a common symptom.' },
-      mood: { lo: 4, hi: 52, ev: 'strong', c: ['schmaal-2016-subcortical-mdd', 'schmaal-2017-cortical-mdd', 'nice-2022-depression'], t: 'Low mood and energy are what define depression. The brain differences are small, but the experience is not.' },
+      mood: { lo: 4, hi: 52, ev: 'strong', c: ['schmaal-2016-subcortical-mdd', 'schmaal-2017-cortical-mdd', 'nice-2022-depression'], t: 'Sadness and energy are what define depression. The brain differences are small, but the experience is not.' },
       patterns: { lo: 28, hi: 82, ev: 'strong', c: ['nolen-hoeksema-1991'], t: 'Rumination, the same thoughts going around, predicted longer depression in classic work.' }
     },
     trauma: {
       sensory: { lo: 30, hi: 92, ev: 'moderate', c: ['pole-2007-ptsd-physiology'], t: 'Startle and heart-rate responses were stronger on average in pooled studies.' },
       alarm: { lo: 56, hi: 99, ev: 'moderate', c: ['etkin-wager-2007-anxiety', 'hayes-2012-ptsd-meta', 'pole-2007-ptsd-physiology'], t: 'The amygdala and the insula are more active, and the heart beats faster, on average.' },
       attention: { lo: 10, hi: 68, ev: 'moderate', c: ['etkin-wager-2007-anxiety', 'hayes-2012-ptsd-meta'], t: 'Less activity in the front-of-brain regions that help settle the alarm. Staying on guard crowds out other attention.' },
-      mood: { lo: 10, hi: 62, ev: 'early', c: [], t: 'Low mood often follows trauma but varies a lot.' },
+      mood: { lo: 10, hi: 62, ev: 'early', c: [], t: 'Sadness often follows trauma but varies a lot.' },
       patterns: { lo: 34, hi: 90, ev: 'early', c: [], t: 'Avoiding reminders and re-living can be repeating patterns.' }
     },
     ocd: {
       sensory: { lo: 22, hi: 84, ev: 'early', c: [], t: 'No clear shift is established.' },
       alarm: { lo: 38, hi: 92, ev: 'early', c: ['milad-rauch-2012-ocd-circuits'], t: 'Circuits through the amygdala may matter; the picture is still being worked out.' },
       attention: { lo: 12, hi: 76, ev: 'early', c: ['menzies-2008-ocd-model'], t: 'Sticky thoughts can pull attention back; results are mixed.' },
-      mood: { lo: 14, hi: 70, ev: 'early', c: [], t: 'Low mood often travels with OCD.' },
+      mood: { lo: 14, hi: 70, ev: 'early', c: [], t: 'Sadness often travels with OCD.' },
       patterns: { lo: 62, hi: 99, ev: 'strong', c: ['milad-rauch-2012-ocd-circuits', 'boedhoe-2017-ocd-subcortical', 'olatunji-2013-ocd-cbt'], t: 'Repeating thoughts and rituals are what define OCD, and the habit loops differ on average.' }
     },
     dyslexia: {
@@ -531,7 +531,7 @@
     chipsHelp: 'You can pick more than one, because many people have more than one.',
     sliderNote: 'The bars are a sketch of direction and overlap, drawn from the research on each way of being wired. They are not measurements, and nobody can be placed on them by a label.',
     insideNote: 'This cutaway cuts a little to the side of the center, so the deep parts show together. It is a sketch, not to scale.',
-    outsideNote: 'The left side of the brain, seen from outside. The front is on the left.'
+    outsideNote: 'The left side of the brain, seen from the outside. The front is on the left.'
   };
 
   // ---------- every citation. These records are the same as the entries in /research.html (tools/research/refs-*.json).
@@ -574,9 +574,9 @@
     {"id": "nice-cg159-social-anxiety", "short": "NICE 2013", "authors": "National Institute for Health and Care Excellence (NICE)", "year": 2013, "title": "Social anxiety disorder: recognition, assessment and treatment (CG159)", "venue": "NICE guideline", "doi": "", "url": "https://www.nice.org.uk/guidance/cg159", "found": "Recommends individual CBT developed specifically for social anxiety for adults with social anxiety disorder.", "strength": "strong: a national guideline based on reviews of trials."},
     {"id": "craske-2014-exposure", "short": "Craske et al., 2014", "authors": "Craske, M. G., Treanor, M., Conway, C. C., Zbozinek, T., & Vervliet, B.", "year": 2014, "title": "Maximizing exposure therapy: An inhibitory learning approach", "venue": "Behaviour Research and Therapy, 58, 10–23", "doi": "10.1016/j.brat.2014.04.006", "url": "https://doi.org/10.1016/j.brat.2014.04.006", "found": "Describes exposure therapy for anxiety as building new learning that competes with old fear, and sets out ways to strengthen it, such as testing specific expectations, dropping safety behaviors and practicing in varied settings.", "strength": "moderate, theory-led clinical review drawing on lab and treatment research"},
     {"id": "singh-2023", "short": "Singh et al., 2023", "authors": "Singh, B., et al.", "year": 2023, "title": "Effectiveness of physical activity interventions for improving depression, anxiety and distress: an overview of systematic reviews", "venue": "British Journal of Sports Medicine", "doi": "10.1136/bjsports-2022-106195", "url": "https://doi.org/10.1136/bjsports-2022-106195", "found": "An overview of 97 reviews (1,039 trials, about 128,000 people) found physical activity reduced symptoms of depression, anxiety and distress compared with usual care, with medium-sized effects.", "strength": "strong: a very large body of trials. The trials vary a lot in quality and type of exercise."},
-    {"id": "freeman-2017-oasis", "short": "Freeman et al., 2017", "authors": "Freeman, D., Sheaves, B., et al.", "year": 2017, "title": "The effects of improving sleep on mental health (OASIS): A randomised controlled trial with mediation analysis", "venue": "The Lancet Psychiatry, 4(10), 749–758", "doi": "10.1016/S2215-0366(17)30328-0", "url": "https://doi.org/10.1016/S2215-0366(17)30328-0", "found": "In 3,755 university students with insomnia, an online CBT course for sleep greatly reduced insomnia and also reduced paranoid thoughts and hallucinatory experiences compared with usual care, with better sleep explaining much of the change.", "strength": "strong, very large randomized trial. Students only, so results may not apply to everyone"},
+    {"id": "freeman-2017-oasis", "short": "Freeman et al., 2017", "authors": "Freeman, D., Sheaves, B., et al.", "year": 2017, "title": "The effects of improving sleep on mental health (OASIS): A randomised controlled trial with mediation analysis", "venue": "The Lancet Psychiatry, 4(10), 749–758", "doi": "10.1016/S2215-0366(17)30328-0", "url": "https://doi.org/10.1016/S2215-0366(17)30328-0", "found": "In 3,755 college students with insomnia, an online CBT course for sleep greatly reduced insomnia and also reduced paranoid thoughts and hallucinatory experiences compared with usual care, with better sleep explaining much of the change.", "strength": "strong, very large randomized trial. Students only, so results may not apply to everyone"},
     {"id": "ekers-2014-ba", "short": "Ekers et al., 2014", "authors": "Ekers, D., Webster, L., Van Straten, A., Cuijpers, P., Richards, D., & Gilbody, S.", "year": 2014, "title": "Behavioural activation for depression; an update of meta-analysis of effectiveness and sub group analysis", "venue": "PLoS ONE, 9(6), e100100", "doi": "10.1371/journal.pone.0100100", "url": "https://doi.org/10.1371/journal.pone.0100100", "found": "Across 26 randomized trials (1,524 people), behavioral activation, planning and doing small valued activities, reduced depression more than control conditions, and at least as much as medication in the four trials that compared them.", "strength": "moderate, consistent effects, but most studies were small or low quality with short follow-up"},
-    {"id": "nice-2022-depression", "short": "NICE 2022", "authors": "National Institute for Health and Care Excellence (NICE)", "year": 2022, "title": "Depression in adults: treatment and management (NG222)", "venue": "NICE guideline NG222, London", "doi": "", "url": "https://www.nice.org.uk/guidance/ng222", "found": "The national health guideline for England on depression: recommends a choice of treatments made together with the person, including guided self-help, group or individual CBT and behavioral activation, group exercise, other talking therapies and antidepressants.", "strength": "strong, an official guideline based on systematic reviews. Some methods have been criticized"},
+    {"id": "nice-2022-depression", "short": "NICE 2022", "authors": "National Institute for Health and Care Excellence (NICE)", "year": 2022, "title": "Depression in adults: treatment and management (NG222)", "venue": "NICE guideline NG222, London", "doi": "", "url": "https://www.nice.org.uk/guidance/ng222", "found": "The national health guideline for England on depression: recommends a choice of treatments made together with the person, including guided self-help, group or individual CBT and behavioral activation, group exercise, other talk therapies and antidepressants.", "strength": "strong, an official guideline based on systematic reviews. Some methods have been criticized"},
     {"id": "kuyken-2016-mbct", "short": "Kuyken et al., 2016", "authors": "Kuyken, W., et al.", "year": 2016, "title": "Efficacy of mindfulness-based cognitive therapy in prevention of depressive relapse: an individual patient data meta-analysis from randomized trials", "venue": "JAMA Psychiatry, 73(6), 565–574", "doi": "10.1001/jamapsychiatry.2016.0076", "url": "https://doi.org/10.1001/jamapsychiatry.2016.0076", "found": "Across nine trials (1,258 people with recurrent depression), mindfulness-based cognitive therapy cut the risk of relapse over 60 weeks by about 31% (38% relapsed versus 49%).", "strength": "strong: an individual-patient meta-analysis of randomized trials."},
     {"id": "cruwys-2013-groups", "short": "Cruwys et al., 2013", "authors": "Cruwys, T., Dingle, G. A., Haslam, C., Haslam, S. A., Jetten, J., & Morton, T. A.", "year": 2013, "title": "Social group memberships protect against future depression, alleviate depression symptoms and prevent depression relapse", "venue": "Social Science & Medicine, 98, 179–186", "doi": "10.1016/j.socscimed.2013.09.013", "url": "https://doi.org/10.1016/j.socscimed.2013.09.013", "found": "In population data on adults aged 50 and over followed for two to four years, belonging to fewer groups predicted more depression later. Among people already depressed, joining one group was linked to a 24% lower risk of relapse and joining three to a 63% lower risk.", "strength": "moderate, large longitudinal samples, but observational, so links rather than proof"},
     {"id": "nice-ng116-ptsd", "short": "NICE 2018", "authors": "National Institute for Health and Care Excellence (NICE)", "year": 2018, "title": "Post-traumatic stress disorder (NG116)", "venue": "NICE guideline", "doi": "", "url": "https://www.nice.org.uk/guidance/ng116", "found": "Recommends trauma-focused CBT for adults with PTSD, and EMDR for adults with PTSD more than three months after a non-combat trauma.", "strength": "strong: a national guideline based on reviews of trials."},
@@ -585,7 +585,7 @@
     {"id": "sasson-2017", "short": "Sasson et al., 2017", "authors": "Sasson, N. J., Faso, D. J., Nugent, J., Lovell, S., Kennedy, D. P., & Grossman, R. B.", "year": 2017, "title": "Neurotypical peers are less willing to interact with those with autism based on thin slice judgments", "venue": "Scientific Reports, 7, 40700", "doi": "10.1038/srep40700", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5286449/", "found": "Across three studies, non-autistic observers formed less favorable first impressions of autistic children and adults from a few seconds of video, and were less willing to interact with them. The bias disappeared when they judged only transcripts of what was said.", "strength": "moderate: three studies with consistent results. Suggests style, not substance, drives the bias."},
     {"id": "hull-2017", "short": "Hull et al., 2017 (camouflaging)", "authors": "Hull, L., Petrides, K. V., Allison, C., Smith, P., Baron-Cohen, S., Lai, M.-C., & Mandy, W.", "year": 2017, "title": "\"Putting on my best normal\": Social camouflaging in adults with autism spectrum conditions", "venue": "Journal of Autism and Developmental Disorders, 47(8), 2519–2534", "doi": "10.1007/s10803-017-3166-5", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5509825/", "found": "Interviews with 92 autistic adults described camouflaging as motivated by wanting to fit in and connect, done through masking and compensating techniques, and often followed by exhaustion and threats to self-perception.", "strength": "moderate: a qualitative study that shaped later measurement work."},
     {"id": "raymaker-2020", "short": "Raymaker et al., 2020", "authors": "Raymaker, D. M., Teo, A. R., Steckler, N. A., et al.", "year": 2020, "title": "\"Having all of your internal resources exhausted beyond measure and being left with no clean-up crew\": Defining autistic burnout", "venue": "Autism in Adulthood, 2(2), 132–143", "doi": "10.1089/aut.2019.0079", "url": "https://pubmed.ncbi.nlm.nih.gov/32851204/", "found": "From 19 interviews and 19 public online accounts, analyzed with autistic co-researchers, autistic burnout was defined as long-term exhaustion, loss of function and reduced tolerance to stimulus, arising from chronic life stress and a mismatch between expectations and abilities without enough support.", "strength": "early: the first formal definition, from a qualitative community-based study. Distinct from occupational burnout and depression in participants' accounts."},
-    {"id": "grove-2018-special-interests", "short": "Grove et al., 2018", "authors": "Grove, R., Hoekstra, R. A., Wierda, M., & Begeer, S.", "year": 2018, "title": "Special interests and subjective wellbeing in autistic adults", "venue": "Autism Research, 11(5), 766–775", "doi": "", "url": "https://research.vu.nl/en/publications/special-interests-and-subjective-wellbeing-in-autistic-adults/", "found": "In a survey of autistic adults in the Netherlands Autism Register, about two-thirds reported a special interest. Greater motivation for the interest was linked to higher wellbeing, while very high intensity of engagement was linked to lower wellbeing.", "strength": "moderate, large survey, cross-sectional and self-report"},
+    {"id": "grove-2018-special-interests", "short": "Grove et al., 2018", "authors": "Grove, R., Hoekstra, R. A., Wierda, M., & Begeer, S.", "year": 2018, "title": "Special interests and subjective wellbeing in autistic adults", "venue": "Autism Research, 11(5), 766–775", "doi": "", "url": "https://research.vu.nl/en/publications/special-interests-and-subjective-wellbeing-in-autistic-adults/", "found": "In a survey of autistic adults in the Netherlands Autism Register, about two-thirds reported a special interest. Greater motivation for the interest was linked to higher well-being, while very high intensity of engagement was linked to lower well-being.", "strength": "moderate, large survey, cross-sectional and self-report"},
     {"id": "jenkinson-2020-iu", "short": "Jenkinson et al., 2020", "authors": "Jenkinson, R., Milne, E., & Thompson, A.", "year": 2020, "title": "The relationship between intolerance of uncertainty and anxiety in autism: A systematic literature review and meta-analysis", "venue": "Autism, 24(8), 1933–1944", "doi": "10.1177/1362361320932437", "url": "https://doi.org/10.1177/1362361320932437", "found": "Across 10 studies pooled in a meta-analysis (12 reviewed), finding uncertainty hard to bear was strongly linked with anxiety in autistic people (r = 0.62), a link of similar size to that found in non-autistic people.", "strength": "moderate: a meta-analysis, but of a small number of studies with methodological concerns. Correlational"},
     {"id": "hollocks-2019-autism-anxiety", "short": "Hollocks et al., 2019", "authors": "Hollocks, M. J., Lerh, J. W., Magiati, I., Meiser-Stedman, R., & Brugha, T. S.", "year": 2019, "title": "Anxiety and depression in adults with autism spectrum disorder: A systematic review and meta-analysis", "venue": "Psychological Medicine, 49(4), 559–572", "doi": "10.1017/S0033291718002283", "url": "https://ueaeprints.uea.ac.uk/id/eprint/68116/", "found": "Pooling 35 studies, estimated that about 27% of autistic adults had an anxiety disorder at the time (42% over their lifetime) and about 23% had depression (37% lifetime), with wide variation between studies.", "strength": "moderate, meta-analysis. Very varied methods and many clinical samples"},
     {"id": "demetriou-2018-ef", "short": "Demetriou et al., 2018", "authors": "Demetriou, E. A., Lampit, A., Quintana, D. S., et al.", "year": 2018, "title": "Autism spectrum disorders: A meta-analysis of executive function", "venue": "Molecular Psychiatry, 23, 1198–1204", "doi": "10.1038/mp.2017.75", "url": "https://doi.org/10.1038/mp.2017.75", "found": "Pooling 235 studies with over 14,000 participants, found that autistic people on average scored lower than non-autistic people across executive function tasks, with wide variation and mixed findings across ages.", "strength": "moderate, large meta-analysis of lab tasks, which capture only part of daily life"},
@@ -595,6 +595,6 @@
     {"id": "cerrillo-urbina-2015-exercise-adhd", "short": "Cerrillo-Urbina et al., 2015", "authors": "Cerrillo-Urbina, A. J., García-Hermoso, A., Sánchez-López, M., Pardo-Guijarro, M. J., Santos Gómez, J. L., & Martínez-Vizcaíno, V.", "year": 2015, "title": "The effects of physical exercise in children with attention deficit hyperactivity disorder: a systematic review and meta-analysis of randomized control trials", "venue": "Child: Care, Health and Development, 41(6), 779–788", "doi": "10.1111/cch.12255", "url": "https://doi.org/10.1111/cch.12255", "found": "Across eight small trials (249 children with ADHD), exercise, especially aerobic exercise, improved attention, hyperactivity and related symptoms compared with control groups.", "strength": "moderate: a meta-analysis of small randomized trials."},
     {"id": "yoo-walker-2007", "short": "Yoo et al., 2007", "authors": "Yoo, S.-S., Gujar, N., Hu, P., Jolesz, F. A., & Walker, M. P.", "year": 2007, "title": "The human emotional brain without sleep: a prefrontal amygdala disconnect", "venue": "Current Biology, 17(20), R877–R878", "doi": "10.1016/j.cub.2007.08.007", "url": "https://doi.org/10.1016/j.cub.2007.08.007", "found": "After a night without sleep, the amygdala reacted more strongly to negative pictures and was less connected to the prefrontal cortex.", "strength": "moderate: a small lab study, consistent with later sleep research."},
     {"id": "lieberman-2007", "short": "Lieberman et al., 2007", "authors": "Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., Tom, S. M., Pfeifer, J. H., & Way, B. M.", "year": 2007, "title": "Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli", "venue": "Psychological Science, 18(5), 421–428", "doi": "10.1111/j.1467-9280.2007.01916.x", "url": "https://doi.org/10.1111/j.1467-9280.2007.01916.x", "found": "In a brain-imaging study, labeling the emotion in a picture reduced amygdala and other limbic responses compared with other ways of processing the image.", "strength": "moderate: replicated lab finding. Effects are modest and mostly measured with pictures in the lab."},
-    {"id": "nolen-hoeksema-1991", "short": "Nolen-Hoeksema, 1991", "authors": "Nolen-Hoeksema, S.", "year": 1991, "title": "Responses to depression and their effects on the duration of depressive episodes", "venue": "Journal of Abnormal Psychology, 100(4), 569–582", "doi": "10.1037/0021-843X.100.4.569", "url": "https://doi.org/10.1037/0021-843X.100.4.569", "found": "Proposed the response styles theory: people who ruminate on their low mood tend to have longer depressions than people who distract themselves.", "strength": "strong: extensive, consistent later research."}
+    {"id": "nolen-hoeksema-1991", "short": "Nolen-Hoeksema, 1991", "authors": "Nolen-Hoeksema, S.", "year": 1991, "title": "Responses to depression and their effects on the duration of depressive episodes", "venue": "Journal of Abnormal Psychology, 100(4), 569–582", "doi": "10.1037/0021-843X.100.4.569", "url": "https://doi.org/10.1037/0021-843X.100.4.569", "found": "Proposed the response styles theory: people who ruminate on their sadness tend to have longer depressions than people who distract themselves.", "strength": "strong: extensive, consistent later research."}
   ];
 })();

@@ -113,7 +113,7 @@
       { id: 'chores', t: 'Home tasks or repairs piling up', f: 'home' }, { id: 'none', t: 'None of these', x: true }] },
     { id: 's_body2', stage: 'days', type: 'multi', q: 'How’s your body doing?', opts: [
       { id: 'sleep', t: 'Short or broken sleep', f: 'sleep' }, { id: 'energy', t: 'Low energy', f: 'energy' },
-      { id: 'hungry', t: 'Skipped meals, or running on empty', f: 'hunger', say: 'skipped meals' }, { id: 'pain', t: 'Pain or feeling unwell', f: 'pain' },
+      { id: 'hungry', t: 'Skipped meals, or running on empty', f: 'hunger', say: 'skipped meals' }, { id: 'pain', t: 'Pain or feeling sick', f: 'pain' },
       { id: 'overstim', t: 'Too much going on around me', f: 'sensory', say: 'too much going on around you' }, { id: 'temp', t: 'Too hot, cold, dark or bright', f: 'sensory' },
       { id: 'norest', t: 'No time to recover between things', f: 'recovery' }, { id: 'still', t: 'Less movement or time outside than usual', f: 'movement' },
       { id: 'health', t: 'A change in health, medicine or cycle', f: 'healthchange' }, { id: 'fine', t: 'My body feels mostly okay', g: 'bodyfine', x: true }] },
@@ -327,7 +327,7 @@
     hunger: { label: 'Running on empty: skipped meals or low fuel', kind: 'body', ctl: 'mine', art: 'ring',
       unsure: 'Hunger mostly makes feelings louder when we don’t notice it, so it’s easy to miss.',
       steps: [{ t: 'Eat before the next hard thing', d: 'Before the next hard task or talk, eat something with some protein in it, even small.', link: ['/quick-checks.html#today', 'My weather today'], sig: 'The next hard moment feels a little less sharp.' }] },
-    pain: { label: 'Pain or feeling unwell', kind: 'body', ctl: 'cant', art: 'ring',
+    pain: { label: 'Pain or feeling sick', kind: 'body', ctl: 'cant', art: 'ring',
       unsure: 'Pain and illness change how everything feels, and they come and go in ways a short session can’t track.',
       steps: [{ t: 'Plan today around how your body feels', d: 'Drop or shrink one thing today, and rest without counting it as a failure.', link: ['/nervous-system.html#interoception', 'Reading your body'], sig: 'You got through today with a little left over.' }] },
     recovery: { label: 'No time to recover between things', kind: 'body', ctl: 'mine', art: 'ring',

@@ -39,7 +39,7 @@
         { k: 'tool', id: 'weather', f: '/quick-checks.html?mode=sky#today', mins: 1, secs: 20, do: 'Take a four-tap reading of how you are, once a day.', leave: 'A reading a day on this device, so you can see the waves get smaller' },
         { k: 'read', t: 'A kinder inner voice', f: '/after-a-breakup.html#kind-voice', mins: 5, do: 'Find a kinder sentence for the hard moments.', leave: 'One sentence to say to yourself' },
         { k: 'read', t: 'Small wins: your done list', f: '/small-wins.html#done-list', mins: 2, do: 'Write down one small thing you did today. Do it again tomorrow.', leave: 'A done list that adds up' },
-        { k: 'read', t: 'Your self-discovery path', f: '/self-path.html', mins: 15, do: 'Work out what is yours: what you enjoy, and what you want next.', leave: 'A short “who I am now” list' },
+        { k: 'read', t: 'Your self-discovery path', f: '/self-path.html', mins: 15, do: 'Figure out what is yours: what you enjoy, and what you want next.', leave: 'A short “who I am now” list' },
         { k: 'read', t: 'Evenings and weekends that are yours', f: '/living-alone.html#weekends', mins: 10, do: 'On your own now, or back at a parent’s place: plan one or two anchors for the evenings and weekends.', leave: 'One regular thing that’s just yours' }
       ] },
     { id: 'know', who: 'solo', title: 'Know yourself in a week', len: 'One week, about 10 minutes a day',
@@ -84,7 +84,7 @@
         { k: 'read', t: 'Family rifts: how they tend to start', f: '/family-rifts.html#how', mins: 5, do: 'Read how family rifts tend to start, without anyone being the villain.', leave: 'Words for what is happening that blame no one' },
         { k: 'tool', id: 'terms', f: '/family-rifts.html#terms', mins: 10, do: 'Set your terms for the next family event: what you will do, and what you won’t.', leave: 'Your terms, ready to keep or share' },
         { k: 'tool', id: 'refusals', f: '/refusals.html#make', mins: 2, do: 'Find a kind, clear way to say no.', leave: 'Three copy-ready ways to say no' },
-        { k: 'tool', id: 'familyplan', f: '/check-ins.html?for=family#card', mins: 15, do: 'If others are willing: fill in a family plan together.', leave: 'A family plan card with a date to look at it again' },
+        { k: 'tool', id: 'familyplan', f: '/check-ins.html?for=family#card', mins: 15, do: 'If others are willing: fill out a family plan together.', leave: 'A family plan card with a date to look at it again' },
         { k: 'read', t: 'Grown-up children and parents', f: '/grown-up-children.html', mins: 5, do: 'Read about boundaries with a parent you love.', leave: 'Words for visits and advice' }
       ] },
     { id: 'agree', who: 'two', title: 'Same argument again → one agreement we both keep', len: 'About a week, with a look back after',
@@ -164,8 +164,8 @@
       steps: [
         { k: 'read', t: 'Long-distance: a rhythm you both agree', f: '/long-distance.html#rhythm', mins: 5, do: 'Read about a call rhythm that fits both your days.', leave: 'Ideas for a rhythm across time zones' },
         { k: 'read', t: 'Work on it together: what travels', f: '/together.html#what-travels', mins: 2, do: 'See how swapping a tool by link works: your answers travel in the link, not through us.', leave: 'Peace of mind about what you share' },
-        { k: 'tool', id: 'carecard', f: '/love-languages.html#ll-card-h', mins: 5, do: 'Each fill in your care card when it suits you, then swap by link.', leave: 'Two care cards side by side' },
-        { k: 'tool', id: 'checkincard', f: '/check-ins.html#card', mins: 10, do: 'Each fill in the weekly card in your own time zone, then send it back and forth.', leave: 'A weekly check-in that works across the miles' },
+        { k: 'tool', id: 'carecard', f: '/love-languages.html#ll-card-h', mins: 5, do: 'Each fill out your care card when it suits you, then swap by link.', leave: 'Two care cards side by side' },
+        { k: 'tool', id: 'checkincard', f: '/check-ins.html#card', mins: 10, do: 'Each fill out the weekly card in your own time zone, then send it back and forth.', leave: 'A weekly check-in that works across the miles' },
         { k: 'tool', id: 'touchstones', f: '/touchstones.html#ts-card-h', mins: 10, do: 'Start a shared list of your words and rituals, passed by link.', leave: 'Your shared rituals, across the distance' },
         { k: 'tool', id: 'weather', f: '/quick-checks.html#today', mins: 1, do: 'On hard days: each take a reading, and share it only if you both choose to.', leave: 'Each other’s day, side by side' }
       ] },
@@ -200,7 +200,7 @@
     { id: 'life', label: 'Our life has changed', choose: [
       ['Retired, and both home now', '/retired-together.html', 'Routines, handing over whole jobs, and time apart'],
       ['The kids have left home', '/empty-nest.html', 'Finding each other again in a quieter house'],
-      ['One of us is ill', '/when-one-is-ill.html', 'Sharing the load when one of you has less energy'],
+      ['One of us is sick', '/when-one-is-ill.html', 'Sharing the load when one of you has less energy'],
       ['Caring for someone we love', '/caregivers.html', 'When they can’t share the load back, after a stroke, with dementia, or in a nursing home'],
       ['We’ve lost someone', '/grief.html', 'Grief, and a new chapter']] },
     // flow17: two more short "which is closest?" lists for the home page's "With someone" choices
@@ -212,7 +212,7 @@
       ['A parent or in-law lives with us', '/family-obligations.html#visits', 'Visits, long stays and an elder at home, planned together'],
       ['Caring for a parent at home', '/caregivers.html', 'When they can’t share the load back'],
       ['Fighting with my parents (I’m under 18)', '/teens.html#curfew-phone', 'Curfew, your phone, and getting heard'],
-      ['Roommate or roommate trouble', '/sharing-a-room.html#bring-it-up', 'Bring it up without a row, and a house agreement'],
+      ['Roommate or roommate trouble', '/sharing-a-room.html#bring-it-up', 'Bring it up without a fight, and a house agreement'],
       ['Raising a child who isn’t mine', '/foster-and-kinship.html#kinship', 'A grandchild, a foster child or a relative’s child']] }
   ];
 

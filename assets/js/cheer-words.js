@@ -52,7 +52,7 @@ window.TOL_CHEER = {
     'Steady as a sweet little turtle.', 'Such smooth reading. Butter would be jealous.', 'Page by page, you’re doing it.',
     'You’re a natural. Like honey on toast.', 'Holy guacamole, what focus!', 'This is going swimmingly. Blub blub.',
     'You’re owl-some at this. Hoo knew?', 'Bee-lieve in your pace. It’s a good one.', 'Keep calm and read on.',
-    'Your brain is doing lovely stretches right now.', 'New ideas sprouting. Tiny green ones.', 'You’re one smart cookie. Chocolate chip, probably.',
+    'Your brain is doing wonderful stretches right now.', 'New ideas sprouting. Tiny green ones.', 'You’re one smart cookie. Chocolate chip, probably.',
     'You’re doing grape!', 'Looking sharp! Sharp as a new crayon.', 'Snack break? Snack breaks are valid.',
     'Shoulders down, jaw soft. Nice.', 'Steady wins the day.', 'You’re in the groove. Groovy.', 'Onward, brave reader!',
     'Reading is slow-motion listening. You’re good at it.', 'You make this look easy.', 'Whee! Another idea down the slide.',
@@ -69,7 +69,7 @@ window.TOL_CHEER = {
     'Curiosity: ten out of ten.', 'Your future self says thanks for reading.', 'Reading this is a little love note to your people.',
     'Some ideas take a second read. That’s normal.', 'Confused for a sec? That means you’re learning.', 'Questions are welcome here. Bring them all.',
     'You’re reading like a ray of sunshine.', 'Bubbling right along. Pop pop!', 'A sip of water would love to meet you.',
-    'You and this page are getting along nicely.', 'Blink, stretch, carry on.', 'Good thinking looks a lot like this.',
+    'You and this page are getting along nicely.', 'Blink, stretch, keep going.', 'Good thinking looks a lot like this.',
     'Every scroll is a little step forward.', 'I’m cheering quietly. Mostly.', 'Your pace, your rules.',
     'You’re turning pages and turning toward your people.', 'Plenty of room here for your own thoughts.',
 
@@ -117,7 +117,7 @@ window.TOL_CHEER = {
     'Nobody’s keeping score here. We’re just looking together.', 'A clear “I’ll do it” is a gift to everyone.', 'Good setups make kindness easy.',
     'Good habits help good intentions stick.', 'Your mood shapes your words. Check in first.', 'Calm first, then talk. Works like a charm.',
     'Five pillars, one big idea: understanding.', 'Know yourself, then share yourself.', 'What’s easy for you might be hard for them, and that’s okay.',
-    'A shared list beats a shared grumble.', 'Clear beats clever when it comes to plans.', 'Fair and kind make a lovely pair.',
+    'A shared list beats a shared grumble.', 'Clear beats smart when it comes to plans.', 'Fair and kind make a wonderful pair.',
     'Out of sight shouldn’t mean out of mind. Name the quiet jobs.', 'Blame less, plan more.',
 
     ['Feeling stretched thin? Check how full your stress tank is first.', '/workpapers/wp-02-how-much-are-you-carrying.html', 'How much are you carrying? (WP-02)'],
@@ -164,8 +164,8 @@ window.TOL_CHEER = {
     'Halfway there!', 'Half done. Lovely pace.', 'Halfway! Stretch, sip some water, keep going.', 'Look at you, halfway through already.',
     'Halfway! High five, halfway style.', 'The middle! Best seat in the house.', 'Halfway point! Stretch those arms.',
     'Half the ideas are already in your pocket.', 'Midway magic!', 'You’re right in the heart of it.', 'The middle is where the good stuff lives.',
-    'Halfway there, and the view is lovely.', 'Halftime snack? I won’t tell.', 'Halfway! Wiggle break, anyone?', 'Smack in the middle. Nice!',
-    'Middle of the page, top of the class.', 'Halfway is a lovely place to pause.', 'Look at that, the middle already!',
+    'Halfway there, and the view is great.', 'Halftime snack? I won’t tell.', 'Halfway! Wiggle break, anyone?', 'Smack in the middle. Nice!',
+    'Middle of the page, top of the class.', 'Halfway is a wonderful place to pause.', 'Look at that, the middle already!',
     'Halfway! The rest will wait while you sip some water.', 'Right in the middle, like the cream in a cookie.', 'Halfway point! You’re doing sweetly.',
     'Half-baked? Nope, half-read. Big difference.', 'Mid-page check: shoulders down? Lovely.', 'Halfway! Keep your comfy pace.',
     'Midpoint! Every idea so far is yours to keep.', 'The halfway hug. Squeeze!', 'Halfway! A fine spot for a little rest, if you like.',
@@ -185,11 +185,11 @@ window.TOL_CHEER = {
     'Finished! Your brain earned a cozy break.', 'That’s it! Thanks for bringing your heart to this.', 'The end! Maybe share one idea with someone you love.',
     'You got to the end. Tiny parade in your honor!', 'Hooray, the end! Rest those eyes a bit.', 'Last stop! Hope you found something to keep.',
     'Finished! You’re a certified page-turner.', 'The end! Now go do one small kind thing.', 'All read! Future you says thank you.',
-    'That’s the whole page. Great job sticking with it.', 'The end. Keep the bits that felt like you.', 'Done! Time for a big, happy stretch.',
+    'That’s the whole page. Great job sticking with it.', 'The end. Keep the parts that felt like you.', 'Done! Time for a big, happy stretch.',
     'The end! A little learning, a lot of heart.', 'Page finished! Gold star for you.', 'You did it! Now let it settle.',
     'End reached! You bring such good energy.', 'And scene! Bravo, bravo.', 'The end! Talk it over with someone, if you like.',
     'That’s the bottom! Nothing left but good vibes.', 'The end! Go hug someone who likes hugs.', 'You read it all. That’s a gift to your people.',
-    'The end! Small steps, big hearts.', 'All finished! Treat yourself to something cozy.', 'End of the road! What a lovely walk.',
+    'The end! Small steps, big hearts.', 'All finished! Treat yourself to something cozy.', 'End of the road! What a wonderful walk.',
     'Thanks for reading! You’re one of the good ones.', 'Last stop on the kindness train. Choo choo!', 'That’s a wrap on this one. Well read!',
     'The end! Sleep on it, chat about it, or just smile.', 'You got here! Hope this page felt like a friend.',
     ['Ready for the next step? Try one workpaper.', '/workpapers/fill/suite.html', 'Your worksheets, in order'],
@@ -222,19 +222,19 @@ window.TOL_CHEER = {
       ['Want more to read after this?', '/library.html', 'The Professor’s Library']
     ],
     workpapers: [
-      'Fill it in about yourself, never about the other person.', 'There are no wrong answers here, only honest ones.',
+      'Fill it out about yourself, never about the other person.', 'There are no wrong answers here, only honest ones.',
       'A worksheet is a conversation starter, not a scorecard.',
       'Fill in what’s true today. It can change tomorrow.', 'Pencil it in. You can always erase.', 'Messy handwriting still counts.',
-      'Guesses are fine. Rough numbers work great.', 'You each fill in your own, then share. Easy.', 'Read them together with curiosity, not a gavel.',
+      'Guesses are fine. Rough numbers work great.', 'You each fill out your own, then share. Easy.', 'Read them together with curiosity, not a gavel.',
       'The goal is a clear picture, not a winner.', 'Blank spots are okay. Come back to them later.', 'Snack plus worksheet equals a good evening.',
       'Write it down so nobody has to carry it in their head.', 'On paper, big things can feel lighter to talk about.',
       'Worksheets are just questions in nice outfits.', 'One box at a time. You’ve got this.', 'Honest and kind can live in the same box.',
       'Paper is patient. Take your time.', 'Surprised by an answer? That’s the good stuff.', 'Numbers can start kind talks, not end them.',
-      ['Fill it in on your phone, or print it.', '/workpapers/fill/suite.html', 'Your worksheets, in order'],
+      ['Fill it out on your phone, or print it.', '/workpapers/fill/suite.html', 'Your worksheets, in order'],
       ['Is the setup working for everyone? The calculator can help.', '/workpapers/calculators/is-the-setup-working-quick.html', 'Is the setup working for everyone? (CALC-01)'],
       ['Short on time?', '/workpapers/wp-13-daily-check-in.html', 'Try the 90-second daily check-in (WP-13)'],
       ['Start by listing the quiet jobs.', '/workpapers/wp-01.html', 'Who did what (WP-01)'],
-      ['Check how full your stress tank is before you fill it in.', '/workpapers/wp-02-how-much-are-you-carrying.html', 'How much are you carrying? (WP-02)'],
+      ['Check how full your stress tank is before you fill it out.', '/workpapers/wp-02-how-much-are-you-carrying.html', 'How much are you carrying? (WP-02)'],
       ['See every workpaper in order.', '/suite-index.html', 'The Suite Index']
     ],
     relationships: [
@@ -257,7 +257,7 @@ window.TOL_CHEER = {
     ],
     self: [
       'Understanding yourself is the first kindness.', 'Your needs are real, and it’s okay to say them.',
-      'Getting to know you is a lovely project.', 'You’re worth understanding.', 'Your feelings are good info, not bad news.',
+      'Getting to know you is a wonderful project.', 'You’re worth understanding.', 'Your feelings are good info, not bad news.',
       'Notice, don’t judge. Just notice.', 'What do you need right now? Great question.', 'Your quirks are part of your charm.',
       'Know your wiring, love your wiring.', 'Rest is productive too.', 'You get to be a beginner at being you.',
       'Being curious about yourself is brave and fun.', 'Be your own best friend today.', 'You’re the only you. Pretty special.',
@@ -304,7 +304,7 @@ window.TOL_CHEER = {
       ['Not sure it fits? There’s a quick way to tell.', '/is-this-for-you.html', 'Is this right for you?']
     ],
     play: [
-      'Play is a lovely way to settle.', 'No timers, no losing. Just fun.', 'A calm game can reset a busy brain.',
+      'Play is a wonderful way to settle.', 'No timers, no losing. Just fun.', 'A calm game can reset a busy brain.',
       'Play first, talk later. Great plan.', 'Every level is a little breather.', 'Games are more fun with a buddy.',
       ['Find a few quiet words, just for fun.', '/quiet-words.html', 'Quiet Words'],
       ['A little arcade game with Tidbit and Sugarfoot.', '/frequency-journey.html', 'Tidbit and Sugarfoot’s Arcade']

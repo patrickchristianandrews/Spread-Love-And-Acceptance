@@ -179,7 +179,7 @@ window.TOLLearnPlayData = {
               ['Nothing at all', false, 'Not quite. The relationship changes how the same words land.']] },
         { at: 'setting matters', k: 'quiz', q: 'One of you needs closeness and the other needs space. What helps?',
           o: [['Say you’re not leaving, name a clock time, and come back', true, 'Yes! Both needs get cared for.'],
-              ['Sort it out now, in the group chat', false, 'Not quite. A group chat or a 1 a.m. text can’t hold a hard talk.'],
+              ['Sort it out now, in the group chat', false, 'Not quite. A group chat or a 1am text can’t hold a hard talk.'],
               ['Whoever needs space just goes', false, 'Not quite. Going without a time can feel like a door closing. Name when you’ll be back.']] },
         { at: 'how you’re built', k: 'gap', q: 'Fill the gap with the page’s own words.',
           s: 'Swap cards on ___, not in the middle of an argument.', o: ['an ordinary day', 'your worst day', 'a group chat'], a: 0,
@@ -194,7 +194,7 @@ window.TOLLearnPlayData = {
         { at: 'crossed wires', k: 'quiz', q: 'Two radios tuned close to, but not exactly on, the same station make…',
           o: [['Static', true, 'Yes! Two people each saying something reasonable, at their own pace, can make the same noise.'],
               ['Silence', false, 'Not quite. Nearly matched stations make static, not silence.'],
-              ['A lovely duet', false, 'Not quite. Nearly matched stations crackle.']] },
+              ['A wonderful duet', false, 'Not quite. Nearly matched stations crackle.']] },
         { at: 'five rhythms', k: 'match', q: 'Match each rhythm to what it’s about.',
           pairs: [['Money', 'When bills and pay land'], ['Rest', 'How long you need to settle after stress'], ['Decisions', 'Minutes or weeks'],
                   ['Talking', 'How often you need to check in'], ['Values', 'How often you ask if you’re headed the same way']] },
@@ -217,7 +217,7 @@ window.TOLLearnPlayData = {
               ['Bring it in while you’re at it', false, 'Not quite. Two topics at once turns into a tangle.'],
               ['Drop the first topic', false, 'Not quite. Stay with the one you agreed on, and jot the new one down.']] },
         { at: 'good moment', k: 'sort', q: 'Good moment, or pick another time?', bins: ['Good moment', 'Pick another time'],
-          items: [['A time you both agreed on, phones down', 0], ['10:50 p.m., both running on empty', 1], ['Private, and nobody is hungry', 0], ['Right in the middle of a stressful moment', 1]] },
+          items: [['A time you both agreed on, phones down', 0], ['10:50pm, both running on empty', 1], ['Private, and nobody is hungry', 0], ['Right in the middle of a stressful moment', 1]] },
         { at: 'Hear it back', k: 'gap', q: 'Fill the gap with the page’s own words.',
           s: 'The other person says back what they heard and asks, “___”', o: ['Did I get that?', 'Are you done?', 'Why would you do that?'], a: 0,
           say: 'Yes! Then you swap. Clearing things up waits until you’ve both been heard.' },
@@ -277,7 +277,7 @@ window.TOLLearnPlayData = {
       ],
       e: [
         { f: 'A bid is any small reach for attention', s: 'A bid is any little way someone reaches out, hoping you’ll notice.', x: 'Your roommate says “guess what happened today.” That’s a bid.' },
-        { f: 'Specific thanks lands far better', s: 'A thank-you that names the exact thing shows you really noticed.', x: '“Thanks for the ride to the airport at 5 a.m.” beats “thanks for everything.”' },
+        { f: 'Specific thanks lands far better', s: 'A thank-you that names the exact thing shows you really noticed.', x: '“Thanks for the ride to the airport at 5am” beats “thanks for everything.”' },
         { f: 'Gottman calls it a', s: 'A “love map” just means knowing what’s going on in someone’s world right now.', x: 'You know your friend is nervous about Thursday, so on Friday you ask how it went.' },
         { f: 'Stress from outside that nobody talks about', s: 'Stress from work or family that never gets talked about tends to come out as grumpiness at home.', x: 'Ten minutes of “that sounds exhausting” about a boss can save an evening of snapping.' }
       ]
@@ -427,13 +427,13 @@ window.TOLLearnPlayData = {
           o: [['A pattern', true, 'Yes! And you only see it when you look at the whole month.'],
               ['A fluke', false, 'Not quite. One miss looks like a fluke. Four in a row is a pattern.'],
               ['Someone’s fault', false, 'Not quite. It’s a pattern in the setup, not a verdict on anyone.']] },
-        { at: 'Tick each week', k: 'slider', q: 'How many weeks did one job slip this month?', label: 'Weeks it slipped',
+        { at: 'Check each week', k: 'slider', q: 'How many weeks did one job slip this month?', label: 'Weeks it slipped',
           min: 0, max: 4, step: 1, start: 0, fmt: 'int',
           zones: [[1, 'Everyday life', 'A miss here and there happens to everyone.', '✔️'],
                   [2, 'Worth a look', 'Twice in a month is worth a glance at the job list.', '👀'],
                   [4, 'A real pattern', 'Three or four checkmarks in a month is a real pattern, not a fluke.', '🔁']] },
         { at: 'Sort each repeat', k: 'sort', q: 'Which kind of repeat is it?', bins: ['No clear owner', 'Owner can’t keep up', 'Short-term cause'],
-          items: [['Everyone thought someone else was taking the recycling down', 0], ['The owner is swamped this term', 1],
+          items: [['Everyone thought someone else was taking the recycling down', 0], ['The owner is swamped this semester', 1],
                   ['It slipped while one of you was traveling', 2], ['Nobody ever agreed who would call the landlord', 0]] },
         { at: 'Count the gaps', k: 'gap', q: 'Fill the gap with the book’s own word.',
           s: 'Write down how many jobs had no clear owner. If that number ___ month by month, the setup is working.', o: ['falls', 'rises', 'doubles'], a: 0,
@@ -594,7 +594,7 @@ window.TOLLearnPlayData = {
         { at: 'Why a monthly look', k: 'flip', q: 'Three rhythms keep things running. Tap each one.',
           cards: [['Daily', 'The 90-second daily check-in (WP-13).', 'Tonight, one sentence each.'],
                   ['Weekly', 'The weekly closing: tally the week and glance at the job list.', 'Pick a five-minute slot on Sunday.'],
-                  ['Monthly', 'The look-back: which gaps kept reopening?', 'Put twenty minutes in the calendar.']] },
+                  ['Monthly', 'The look-back: which gaps kept reopening?', 'Put twenty minutes on the calendar.']] },
         { at: 'What a gap looks like', k: 'quiz', q: '“The trash has quietly become nobody’s job for three months.” That’s…',
           o: [['A deficit: a job that keeps producing the same miss', true, 'Yes! That’s where unbilled debt grows fastest.'],
               ['An event', false, 'Not quite. One missed Tuesday is an event. A deficit keeps coming back.'],
@@ -603,7 +603,7 @@ window.TOLLearnPlayData = {
           pairs: [['Structural gap', 'Update the job list together'], ['Capacity issue', 'Book an honest, kind conversation'], ['One-time thing', 'Note it and move on']] },
         { at: 'How to talk about a pattern', k: 'wyr', q: 'Would you rather say…',
           o: [['“You never take out the trash.”', 'A pattern said as a verdict gets argued with.'],
-              ['“The trash has slipped four weeks running. What’s getting in the way on Tuesdays?”', 'A pattern said as a repeated fact can get an owner.']] },
+              ['“The trash has slipped four weeks in a row. What’s getting in the way on Tuesdays?”', 'A pattern said as a repeated fact can get an owner.']] },
         { at: 'What the look-back is for', k: 'quiz', q: 'Does the look-back add up hours that were “owed”?',
           o: [['No. It only fixes the setup going forward', true, 'Yes! Billing for old hours just turns a look-back into a grievance.'],
               ['Yes, to settle up fairly', false, 'Not quite. Those hours are gone. The question is where the setup failed.']] }
@@ -646,7 +646,7 @@ window.TOLLearnPlayData = {
               ['A way to score the other person', false, 'Not quite. Each of you scores only yourself.']] },
         { at: 'Score five things', k: 'flip', q: 'The five things you score, 0 to 4. Tap each one.',
           cards: [['Sleep', 'Less rested than usual?', '0 means not at all, 4 means very true.'], ['Workload elsewhere', 'Work, study or caring for someone.', 'Think about the last day or two.'],
-                  ['Unresolved conflict', 'From any part of life.', 'A small one still counts.'], ['How your body feels', 'Hungry, unwell or in pain?', 'Eating first can help.'],
+                  ['Unresolved conflict', 'From any part of life.', 'A small one still counts.'], ['How your body feels', 'Hungry, sick or in pain?', 'Eating first can help.'],
                   ['Time pressure', 'Today in particular.', 'Rushed days count.']] },
         { at: 'divide by 20', k: 'slider', q: 'Drag the score and see what it suggests.', label: 'Stress tank score',
           min: 0, max: 1, step: 0.05, start: 0.15, fmt: 'dec2',
@@ -778,7 +778,7 @@ window.TOLLearnPlayData = {
       m: [
         { at: 'Your life situation', k: 'sort', q: 'Which of the three things is this?', bins: ['Your life situation', 'Your wiring', 'What you discover'],
           items: [['A move, a new baby and a job change in one season', 0], ['You need hours of quiet to reset after a busy day', 1],
-                  ['Written down for a few weeks: you get short-tempered around 5 p.m.', 2], ['Caring for a parent while working full time', 0],
+                  ['Written down for a few weeks: you get short-tempered around 5pm', 2], ['Caring for a parent while working full time', 0],
                   ['You think out loud, and your roommate needs quiet to think', 1]] },
         { at: 'Plain first', k: 'flip', q: 'Tap each card to see the plain version.',
           cards: [['Leftover stress', 'Stress left over from earlier in the day makes you react faster to the next thing.', 'On a running-on-empty day, say “it’s the day, not you.”'],
@@ -843,7 +843,7 @@ window.TOLLearnPlayData = {
               ['Say “Can we put that on Thursday’s check-in?”', 'That’s the exchange-day script: short, logistical, and the same every time.']] },
         { at: 'Three or more people', k: 'quiz', q: 'Three roommates, and the bills feel uneven. What comes first?',
           o: [['Agree on the rule for rent and bills, and write it down', true, 'Yes! Deciding how “fair” will be judged comes before arguing about whether something was.'],
-              ['Work out who has been late the most', false, 'Not quite. Start with the numbers, not with who is late. Talk about the setup, not the person.'],
+              ['Figure out who has been late the most', false, 'Not quite. Start with the numbers, not with who is late. Talk about the setup, not the person.'],
               ['Sort it out late at night in the group chat', false, 'Not quite. Raise it at a house meeting, not late at night in the group chat.']] },
         { at: 'Caregivers', k: 'flip', q: 'Caring for your partner for a while? Tap each card.',
           cards: [['What to notice', 'The jobs moved to you without either of you choosing it.', 'Name it together as a setup that changed for a while, not a debt.'],
@@ -879,7 +879,7 @@ window.TOLLearnPlayData = {
       m: [
         { at: 'The problem runs in both directions', k: 'quiz', q: 'A message goes wrong between two different wirings. What does the page suggest?',
           o: [['Assume two decoders, both partly accurate, and compare notes', true, 'Yes! The breakdown in understanding runs both ways, so nobody opens a case against anyone.'],
-              ['Work out which person has trouble communicating', false, 'Not quite. The double empathy idea says the misunderstanding is mutual, not inside one person.'],
+              ['Figure out which person has trouble communicating', false, 'Not quite. The double empathy idea says the misunderstanding is mutual, not inside one person.'],
               ['Stop talking about anything important', false, 'Not quite. Compare notes instead. Mixed pairs can pass facts along fine.']] },
         { at: 'Three channels', k: 'match', q: 'Match each channel to what it carries.',
           pairs: [['Pace', 'Speed and timing'], ['Register', 'The tone underneath the words'], ['Urgency', 'How soon something matters']] },
@@ -1006,7 +1006,7 @@ window.TOLLearnPlayData = {
       t: 'Conflict and how to resolve it', g: 'p4', n: '/library/connection.html',
       m: [
         { at: 'Interests versus positions', k: 'sort', q: 'Position or interest?', bins: ['Position (what I want)', 'Interest (why I want it)'],
-          items: [['“I want the window open.”', 0], ['Fresh air', 1], ['“The dishes need doing straight after dinner.”', 0], ['Not waking up to a messy kitchen', 1], ['Needing to rest after a long day', 1]] },
+          items: [['“I want the window open.”', 0], ['Fresh air', 1], ['“The dishes need doing right after dinner.”', 0], ['Not waking up to a messy kitchen', 1], ['Needing to rest after a long day', 1]] },
         { at: 'One topic at a time', k: 'quiz', q: 'Mid-talk about the school drop-off, “and last month you…” comes up. What helps?',
           o: [['Park it on a list for its own time', true, 'Yes! Parking isn’t dismissing. It says that matters too, and deserves its own time.'],
               ['Deal with everything now, while you’re at it', false, 'Not quite. That’s kitchen-sinking. Each extra item widens the argument until nothing can be settled.'],
@@ -1015,7 +1015,7 @@ window.TOLLearnPlayData = {
           o: [['“I didn’t mean it that way.”', 'Leading with intent tends to sound like a defense, and the hurt can feel denied.'],
               ['“I can see that came across as dismissive, and I’m sorry it hurt.”', 'Impact first, then intent if needed. Both can be true.']] },
         { at: 'What makes an apology work', k: 'sort', q: 'Does this help an apology, or undo it?', bins: ['Helps', 'Undoes it'],
-          items: [['Owning what you did', 0], ['Offering to put it right', 0], ['“I’m sorry if you were offended.”', 1, 'That focuses on their reaction, not on what you did.'], ['“I’m sorry, but…”', 1], ['Listening first, then apologizing', 0]] }
+          items: [['Owning what you did', 0], ['Offering to make it right', 0], ['“I’m sorry if you were offended.”', 1, 'That focuses on their reaction, not on what you did.'], ['“I’m sorry, but…”', 1], ['Listening first, then apologizing', 0]] }
       ]
     },
 

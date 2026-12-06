@@ -70,10 +70,10 @@ WORDS = {
     'flatmate': 'roommate', 'flatmates': 'roommates', 'trainers': 'sneakers', 'jumper': 'sweater', 'jumpers': 'sweaters',
     'nappy': 'diaper', 'nappies': 'diapers', 'pram': 'stroller', 'prams': 'strollers', 'pushchair': 'stroller', 'buggy': 'stroller', 'buggies': 'strollers',
     'crisps': 'chips', 'biro': 'pen', 'biros': 'pens', 'secateurs': 'pruning shears', 'launderette': 'laundromat', 'porridge': 'oatmeal',
-    'pudding': 'dessert', 'takeaway': 'takeout', 'takeaways': 'takeouts', 'teatime': 'dinnertime', 'rota': 'schedule', 'rotas': 'schedules',
+    'pudding': 'dessert', 'teatime': 'dinnertime', 'rota': 'schedule', 'rotas': 'schedules',
     'cuppa': 'cup of coffee', 'skint': 'broke', 'knackered': 'exhausted', 'chuffed': 'thrilled', 'whinge': 'whine', 'whingeing': 'whining',
     'brolly': 'umbrella', 'bloke': 'guy', 'blokes': 'guys', 'quid': 'dollars', 'fiver': 'five dollars', 'tenner': 'ten dollars',
-    'poorly': 'sick', 'advert': 'ad', 'adverts': 'ads', 'petrol': 'gas', 'motorway': 'highway', 'motorways': 'highways', 'roadworks': 'road work',
+    'advert': 'ad', 'adverts': 'ads', 'petrol': 'gas', 'motorway': 'highway', 'motorways': 'highways', 'roadworks': 'road work',
     'courgette': 'zucchini', 'courgettes': 'zucchini', 'aubergine': 'eggplant', 'aubergines': 'eggplants', 'coriander': 'cilantro',
     'sellotape': 'tape', 'hoover': 'vacuum', 'hoovered': 'vacuumed', 'hoovering': 'vacuuming', 'wellies': 'rain boots', 'waistcoat': 'vest',
     'lorry': 'truck', 'lorries': 'trucks', 'pavement': 'sidewalk', 'pavements': 'sidewalks', 'solicitor': 'lawyer', 'solicitors': 'lawyers',
@@ -108,6 +108,8 @@ _WORDS = re.compile(r'\b(%s)\b' % '|'.join(sorted(map(re.escape, WORDS), key=len
 def _words(m):
     w = m.group(0)
     r = WORDS[w.lower()]
+    if w == 'Nan' and m.string[m.end():m.end() + 7] == ' Silver':
+        return w  # Nan Silver, co-author of Gottman's books
     if w == 'Nan' or w == 'Nana':
         return 'Grandma'
     if w.lower() in ('nan',) and w.islower():
@@ -131,7 +133,7 @@ P = [
     (r'\bsince Year 2\b', 'since first grade'), (r'\btaught Year 4\b', 'taught third grade'), (r'\bYear (\d|1[0-3])\b', lambda m: _grade(int(m.group(1)))),
     (r'\bprimary school\b', 'elementary school'), (r'\bsecondary school\b', 'high school'), (r'\bsixth form\b', 'senior year'),
     (r'\bhead ?teacher\b', 'principal'), (r'\bdeputy head\b', 'assistant principal'), (r'\bgovernors’ meeting\b', 'school board meeting'),
-    (r'\bform tutor\b', 'homeroom teacher'), (r'\bin halls\b', 'in the dorms'), (r'\bat university\b', 'in college'), (r'\buni\b', 'college'),
+    (r'\bform tutor\b', 'homeroom teacher'), (r'\bin halls\b', 'in the dorms'), (r'\bat university\b', 'in college'), (r'(?<![.\w-])uni\b(?!-|\.\w)', 'college'),
     (r'\bA[- ]levels?\b', 'finals'), (r'\bGCSEs?\b', 'exams'), (r'\bhalf[- ]term\b', 'school break'), (r'\bHalf[- ]term\b', 'School break'),
     (r'\bthe first term\b', 'the first semester'), (r'\blast term\b', 'last semester'), (r'\bthis term\b', 'this semester'), (r'\bnext term\b', 'next semester'),
     (r'\bschool run\b', 'school drop-off'), (r'\bschool-run\b', 'school drop-off'), (r'\bpacked lunch(es)?\b', r'lunch\1 from home'), (r'\bfrom PE\b', 'from gym class'),
@@ -152,7 +154,7 @@ P = [
     (r'\ba flat\b(?= (above|in|with|of|on|near|where))', 'an apartment'), (r'\bnew flat\b', 'new apartment'), (r'\bfirst flat\b', 'first apartment'),
     (r'\bwashing-up\b', 'dishes'), (r'\bwashing up\b', 'doing the dishes'), (r'\bThe washing\b', 'The laundry'), (r'\bthe washing\b(?! machine)', 'the laundry'),
     (r'\bwash basket\b', 'laundry basket'), (r'\bkitchen roll\b', 'paper towels'), (r'\bthe hob\b', 'the stove'), (r'\bhob\b', 'stove'),
-    (r'\bcooker\b', 'stove'), (r'\bthe boiler\b', 'the water heater'), (r'\bThe boiler\b', 'The water heater'), (r'\bbread bin\b', 'bread box'),
+    (r'(?<!pressure )\bcooker\b', 'stove'), (r'\bthe boiler\b', 'the water heater'), (r'\bThe boiler\b', 'The water heater'), (r'\bbread bin\b', 'bread box'),
     (r'\bbiscuit tin\b', 'cookie jar'), (r'\bbiscuits\b', 'cookies'), (r'\b(?<![A-Z])biscuit\b', 'cookie'), (r'\btins\b(?= of)', 'cans'), (r'\ba tin of\b', 'a can of'),
     (r'\btins\b', 'cans'), (r'\boff the side\b', 'off the counter'), (r'\bon the side\b(?= in the kitchen)', 'on the counter'),
     (r'\bthe garden\b', 'the yard'), (r'\bThe garden\b', 'The yard'), (r'\bgarden\b(?= (shed|wall|fence|path))', 'yard'), (r'\bback garden\b', 'backyard'),
@@ -171,11 +173,11 @@ P = [
     # out and about
     (r'\bstaff car park\b', 'staff parking lot'), (r'\btest centre car park\b', 'DMV parking lot'), (r'\bcar parks?\b', 'parking lot'), (r'\bcar park charges\b', 'parking charges'),
     (r'\bcar boot\b', 'trunk'), (r'\bsat nav\b', 'navigation app'), (r'\bhigh street\b', 'main street'), (r'\bring road\b', 'beltway'),
-    (r'\bat the roundabout\b', 'at the intersection'), (r'\bon a wet roundabout\b', 'at a wet intersection'), (r'\broundabouts?\b', 'traffic circle'),
+    (r'\bat the roundabout\b', 'at the intersection'), (r'\bon a wet roundabout\b', 'at a wet intersection'), (r'\broundabouts?\b(?! (answer|way|route|question|manner|reply|fashion|language))', 'traffic circle'),
     (r'\bzebra crossing\b', 'crosswalk'), (r'\bdual carriageway\b', 'highway'), (r'\bthe railway\b', 'the train tracks'), (r'\breturn ticket\b', 'round-trip ticket'),
     (r'\bthe queue\b', 'the line'), (r'\bThe queue\b', 'The line'), (r'\ba queue\b', 'a line'), (r'\bqueue\b', 'line'), (r'\bqueuing\b', 'waiting in line'),
     (r'\bthe shops\b', 'the store'), (r'\bshop assistant\b', 'store clerk'), (r'\btrolley\b', 'cart'), (r'\bthe lift\b(?! (it|of|in|that|this))', 'the elevator'),
-    (r'\ba lift on\b', 'a ride on'), (r'\ba lift to\b', 'a ride to'), (r'\ba lift\b(?! (in|of|to your|from))', 'a ride'), (r'\bthe post office\b', 'the mailroom'), (r'\bThe post,\b', 'The mail,'),
+    (r'\ba lift on\b', 'a ride on'), (r'\ba lift to\b', 'a ride to'), (r'\ba lift\b(?! (in|of|to your|from|that raises|that lifts))', 'a ride'), (r'\bthe post office\b', 'the mailroom'), (r'\bThe post,\b', 'The mail,'),
     (r'\bthe post\b', 'the mail'), (r'\bin the post\b', 'in the mail'), (r'\bthe village pub\b', 'the local bar'), (r'\bpub quiz team\b', 'bar trivia team'),
     (r'\bin the pub\b', 'at the bar'), (r'\bat the pub\b', 'at the bar'), (r'\bthe pub\b', 'the bar'), (r'\bpubs\b', 'bars'), (r'\bpub\b', 'bar'), (r'\bleaving do\b', 'going-away party'),
     (r'\bsoft-play centre\b', 'indoor play place'), (r'\bcommunity centre\b', 'community center'), (r'\bassessment centre\b', 'assessment center'),
@@ -216,7 +218,7 @@ P = [
     (r'\btelling-off\b', 'scolding'), (r'\btelling off\b', 'scolding'),
     (r'\bstraight away\b', 'right away'), (r'\bStraight away\b', 'Right away'), (r'\bin future\b', 'in the future'), (r'\bdifferent to\b', 'different from'),
     (r'\bhave a go\b', 'give it a try'), (r'\bgive it a go\b', 'give it a try'), (r'\bfill (it|this|them|the form|the sheet) in\b', r'fill \1 out'),
-    (r'\bfill in\b(?= (the|a|your|this|their|each))', 'fill out'),
+    (r'\bfill in\b(?= (the|a|your|this|their|each))(?! (the|a) (gaps?|blanks?|worse|story|picture))', 'fill out'),
     (r'\bwent round the houses\b', 'went around in circles'), (r'\bgot round to\b', 'got around to'), (r'\bget round to\b', 'get around to'),
     (r'\bhave friends round\b', 'have friends over'), (r'\bcome round\b', 'come over'), (r'\bcame round\b', 'came over'),
     (r'\bturns this round\b', 'turns this around'), (r'\bturn it round\b', 'turn it around'), (r'\bturned round\b', 'turned around'),
@@ -233,7 +235,7 @@ P = [
     (r'\bThe row\b(?! (of|for|above|below))', 'The fight'), (r'\bMid-row\b', 'Mid-fight'), (r'\bmid-row\b', 'mid-fight'),
     # food and things
     (r'\bChinese takeaway\b', 'Chinese takeout'), (r'\ba takeaway menu\b', 'a takeout menu'), (r'\bover a takeaway\b', 'over takeout'), (r'\bwith a takeaway\b', 'with takeout'),
-    (r'\bthe takeaway\b', 'the takeout'), (r'\ba takeaway\b', 'takeout'), (r'\bjacket potato\b', 'baked potato'), (r'\bsweets\b', 'candy'), (r'\bcandyfloss\b', 'cotton candy'),
+    (r'\bthe takeaway\b(?= (menu|place|food|order|came|arrived|was cold|bag))', 'the takeout'), (r'\ba takeaway\b(?= (on|for|and|tonight|at|in front))', 'takeout'), (r'\bjacket potato\b', 'baked potato'), (r'\bsweets\b', 'candy'), (r'\bcandyfloss\b', 'cotton candy'),
     (r'\bfizzy drinks?\b', 'soda'), (r'(?<!bag of )(?<!bags of )(?<!of )\bchips and\b(?! salsa| dip| guac)', 'fries and'), (r'\bSunday roast\b', 'Sunday dinner'), (r'\bdid a trifle\b', 'made a pie'), (r'\bthe trifle\b', 'the pie'),
     (r'\bcling film\b', 'plastic wrap'), (r'\bsolicitor\b', 'lawyer'), (r'\bestate agent\b', 'real estate agent'), (r'\boff-licence\b', 'liquor store'),
     (r'\bthe toilets\b', 'the restroom'), (r'\btoilets\b', 'restrooms'), (r'\bmobile phone\b', 'cell phone'), (r'\bmobile\b(?! (app|apps|version|screen|device))', 'phone'),
@@ -329,7 +331,7 @@ P = [
     (r'\bAfter tea, at\b', 'After dinner, at'), (r'\bFriday tea together\b', 'Friday dinner together'), (r'\bTick the ones\b', 'Check the ones'), (r'\bThe cross goes next to\b', 'The ✗ goes next to'),
     (r'\bwith the sums laid out\b', 'with the math laid out'),
     (r'\bTick a job\b', 'Check off a job'), (r'\beach ticked job\b', 'each checked job'), (r'\bif you tick\b', 'if you check'), (r'\bcan tick off\b', 'can check off'), (r'\btick off\b', 'check off'),
-    (r'\b([Tt])ick\b(?= (the|a|each|every|one|it|them|this|that|your|any|whichever|what|which|yes|no|“))', lambda m: ('C' if m.group(1) == 'T' else 'c') + 'heck'), (r'\bticked\b', 'checked'),
+    (r'\b([Tt])ick\b(?= (the|a|each|every|one|it|them|this|that|your|any|whichever|what|which|yes|no|“))', lambda m: ('C' if m.group(1) == 'T' else 'c') + 'heck'), (r'\bunticked\b', 'unchecked'), (r'\buntick\b', 'uncheck'), (r'\bticked\b', 'checked'),
     (r'\bgoes round and round\b', 'goes around and around'), (r'\bround and round\b', 'around and around'), (r'\band round again\b', 'and around again'), (r'^round again\b', 'around again'), (r'\bslightly better tea\b', 'slightly better dinner'),
     # book28 (proofreader): British words, customs and formats found in the final read. Context-free where a word has no US use.
     (r'\bCV\b', 'resume'), (r'\bhalf-three\b', '3:30'), (r'\bparents’ evenings?\b', 'parent-teacher conferences'), (r'\bterraces? (with|house)\b', 'row house \\1'),
@@ -354,7 +356,7 @@ P = [
     (r'\banxiety and low mood self help\b', 'anxiety and depression self help'), (r'\blow mood\b', 'sadness'), (r'\bLow mood\b', 'Sadness'),
     (r'\bput proper shoes on\b', 'put real shoes on'), (r'\bproper\b(?= (shoes|meal|dinner|job|bed|coat|conversation|chat|talk|break))', 'real'),
     (r'\bthe spare kit\b', 'the spare set'), (r'\b([Ww])eek beginning\b', r'\1eek of'), (r'\bWEEK BEGINNING\b', 'WEEK OF'),
-    (r'\bIn pain or unwell\b', 'Sick or in pain'), (r'\bin pain or unwell\b', 'sick or in pain'), (r'\bunwell\b', 'sick'), (r'\bUnwell\b', 'Sick'),
+    (r'\b(feel|feeling|felt|was|is|been) poorly\b(?! \w)', r'\1 sick'), (r'\bIn pain or unwell\b', 'Sick or in pain'), (r'\bin pain or unwell\b', 'sick or in pain'), (r'\bunwell\b', 'sick'), (r'\bUnwell\b', 'Sick'),
     (r'(’s|\bis|\bwas|\bwere|\bbe|\bare|\bbeen|\bfeel|\bfeels|\bfelt|\bvery|\bfall|\bfell|\bgot|\boff) ill\b(?!-)', r'\1 sick'),
     (r'\bonly the bit that\b', 'only the part that'), (r'\bwhich bit that was\b', 'which part that was'), (r'\bthe hard bit\b', 'the hard part'),
     (r'\bThat’s the bit\b', 'That’s the part'), (r'\bis the bit that\b', 'is the part that'), (r'\bthe bit at the bottom of\b', 'the line at the bottom of'),
@@ -365,7 +367,7 @@ P = [
     (r', quite (mildly|happily|casually|carefully|cheerfully),', r', \1,'), (r'\bquite (mildly|happily|casually|carefully|cheerfully)\b', r'\1'),
     (r'\bwhich it isn’t, quite\.', 'which it isn’t, not really.'), (r'\brather more say\b', 'a lot more say'), (r'\brather like\b', 'a lot like'),
     (r'\bwhich is rather the point\b', 'which is the point'), (r'\bso naughty\b', 'so bad'), (r'\ba naughty thing\b', 'a bad thing'), (r'\bnaughty\b', 'bad'),
-    (r'\bthe crumble\b', 'the apple crisp'), (r'\bcrumble\b(?= (for|after|and|with|is|was))', 'apple crisp'), (r'\bat every junction\b', 'at every intersection'), (r'\bjunctions?\b', 'intersection'),
+    (r'\bthe crumble\b', 'the apple crisp'), (r'\bcrumble\b(?= (for|after|and|with|is|was))', 'apple crisp'), (r'\bat every junction\b', 'at every intersection'), (r'\ba junction\b', 'an intersection'), (r'\bjunctions?\b', 'intersection'),
     (r'\bbe at football\b(?! practice)', 'be at football practice'), (r'\bhow (.{1,40}?) (is|are|was|were) getting on\b', r'how \1 \2 doing'),
     (r'\b([Bb])ooking the (dentist|vet|doctor)\b', lambda m: ('S' if m.group(1) == 'B' else 's') + 'cheduling the ' + m.group(2)),
     (r'\bBooking appointments\b', 'Scheduling appointments'), (r'\bbooking appointments\b', 'scheduling appointments'),
@@ -377,9 +379,9 @@ P = [
     (r'\bthe ankle he went over on\b', 'the ankle he rolled'), (r'\band has done since\b', 'and has since'),
     (r'\b(stop|stops|stopped) (the (?:\w+ ){0,2}?\w+) (getting|going|coming|turning|being)\b', lambda m: {'stop': 'keep', 'stops': 'keeps', 'stopped': 'kept'}[m.group(1)] + ' ' + m.group(2) + ' from ' + m.group(3)),
     (r'\btwo house moves\b', 'two moves'), (r'\bthe Friday cover\b', 'the Friday coverage'), (r'\b([Ss])traight after\b', lambda m: ('R' if m.group(1) == 'S' else 'r') + 'ight after'),
-    (r'\b(go|goes|went|going|gone) off at\b', r'\1 off on'), (r'\bFind where a talk went off\b', 'Find where a talk went wrong'),
+    (r'\b(go|goes|went|going|gone) off at\b(?! (full|top|\d))', r'\1 off on'), (r'\bFind where a talk went off\b', 'Find where a talk went wrong'),
     (r'\bdescaled the kettle\b', 'cleaned out the coffee maker'), (r'\blike the kettle or\b', 'like the morning coffee or'), (r'\bher kettle click off\b', 'her TV go quiet'),
-    (r'\bfilling the kettle\b', 'filling the coffee pot'), (r'\bthe kettle\b', 'the coffee maker'),
+    (r'\bfilling the kettle\b', 'filling the coffee pot'), (r'\bthe kettle boils\b', 'the water boils'), (r'\bthe kettle\b', 'the coffee maker'),
     (r'\bparking lot charges\b', 'parking fees'), (r'\bhad a better journey\b', 'had a better commute'), (r'\bthe rest of the journey\b', 'the rest of the drive'),
     (r'\bschoolbag\b', 'backpack'), (r'\bthe restructure\b', 'the restructuring'), (r'\ba (?:quiet|private) word\b', 'a private talk'), (r'\bA (?:quiet|private) word\b', 'A private talk'),
     (r'\bfrom next (week|month|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b', r'starting next \1'),
@@ -423,7 +425,7 @@ P = [
     (r'\b([Ww])ork(s|ed|ing)? out(,? eventually,)? (that|why|which|what|where|whether|who|how|one thing|your own)\b', lambda m: ('F' if m.group(1) == 'W' else 'f') + 'igur' + {None: 'e', 's': 'es', 'ed': 'ed', 'ing': 'ing'}[m.group(2)] + ' out' + (m.group(3) or '') + ' ' + m.group(4)),
     (r'\bsaw (it )?before it went\b', r'saw \1before it was gone'), (r'\bpeelings\b', 'peels'), (r'\bclimbing wall\b', 'climbing gym'),
     (r'\bFrom outside\b(?! the| of| a | an | your| my| their| his| her| our| its| this| that)', 'From the outside'), (r'\bLow Mood\b', 'Sadness'),
-    (r'\bfrom outside\b(?! the| of| a | an | your| my| their| his| her| our| its| this| that)', 'from the outside'),
+    (r'\bfrom outside\b(?! (the|of|a|an|your|my|their|his|her|our|its|this|that|you|us|them|him|me|stress|help|pressure|sources?|forces?|influences?|the home)\b)', 'from the outside'),
 ]
 
 
@@ -592,6 +594,7 @@ def _us_text_nodes(h):
     # a second pass over the joined text catches quote punctuation split by a closing tag (”</strong>.)
     parts = [p if p.startswith('<') else us(p) for p in parts]
     s = ''.join(parts)
+    s = re.sub(r'([?!])”((?:</(?:strong|em|b|i|a|span)>)+)\.', r'\1”\2', s)  # a question already ends the sentence
     s = re.sub(r'”((?:</(?:strong|em|b|i|a|span)>)+)([.,])', r'\2”\1', s)
     return s
 

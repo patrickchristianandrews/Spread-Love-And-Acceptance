@@ -35,7 +35,7 @@
   var LOAD = { light: 'light', building: 'building', heavy: 'heavy' };
   var PEOPLE = { none: 'barely any', some: 'a normal amount', lots: 'a lot', nonstop: 'nonstop' };
   var REL = { partner: 'a partner', family: 'family', coparent: 'a co-parent', roommates: 'roommates', coworkers: 'coworkers', care: 'someone I care for', friends: 'friends', solo: 'mostly on my own' };
-  var BODY = { hungry: 'hungry', thirsty: 'thirsty', pain: 'in pain or unwell', still: 'still all day', noise: 'too much noise or light', caffeine: 'running on caffeine', screens: 'screens since waking' };
+  var BODY = { hungry: 'hungry', thirsty: 'thirsty', pain: 'sick or in pain', still: 'still all day', noise: 'too much noise or light', caffeine: 'running on caffeine', screens: 'screens since waking' };
   var FRONT = { work: 'Work', money: 'Money', kids: 'Kids or caring', health: 'Health', family: 'Family', home: 'The house', convo: 'One conversation', unnamed: 'Something you couldn’t name' };
   var NEED = { space: 'space', food: 'food or water', sleep: 'rest', move: 'to move', heard: 'to be heard', plan: 'a plan', company: 'company', quiet: 'quiet', help: 'someone to take something off you' };
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

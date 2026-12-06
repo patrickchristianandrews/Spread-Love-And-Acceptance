@@ -317,7 +317,7 @@
     ['solobaby', 'baby', 'Looking after the baby on my own (while the other is at work)', 'Solo baby care (while the other is at work)'],
     ['meds', 'care', 'Medicines & refills', 'Medicines and refills'],
     ['healthcalls', 'care', 'Health appointments & calls for them', 'Health appointments and calls'],
-    ['oncallill', 'care', 'Being on call for a partner who is unwell'],
+    ['oncallill', 'care', 'Being on call for a partner who is sick'],
     ['personal', 'care', 'Personal care (washing, dressing)'],
     // flow17: an elderly parent or in-law who lives with you, as one named block of work
     ['eldermeals', 'elder', null, 'Meals and sitting with them', { cat: 'care', m: 60, f: 'day' }],
@@ -831,7 +831,7 @@
   function lhWho() { return q.people.map(function (_, i) { return i; }).filter(function (i) { return !!lhOf(i); }); }
   function lhLine(i) {
     var v = lhOf(i), n = typed(i) || nm(i), me = i === q.me && !typed(i);
-    if (v === 'hi') return me ? 'You work long hours and are unwell' : (n + ' works long hours and is unwell');
+    if (v === 'hi') return me ? 'You work long hours and are sick' : (n + ' works long hours and is sick');
     if (v === 'i') return me ? 'You are ill or recovering' : (n + ' is ill or recovering');
     return me ? 'You work long hours' : (n + ' works long hours');
   }

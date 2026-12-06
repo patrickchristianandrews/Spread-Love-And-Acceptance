@@ -24,7 +24,7 @@ window.TOL_TIPS = {
     ['calm', 'Sip something warm slowly.', 'Make a warm drink and give it your full attention for a few sips. Notice the warmth and the taste.'],
 
     // Body
-    ['body', 'Stretch while the kettle boils.', 'Reach your arms up, roll your shoulders and gently turn your neck while you wait. A minute of movement adds up.'],
+    ['body', 'Stretch while the water boils.', 'Reach your arms up, roll your shoulders and gently turn your neck while you wait. A minute of movement adds up.'],
     ['body', 'Stand up every hour.', 'If you sit a lot, try standing and moving for a minute or two each hour. A gentle reminder can help.'],
     ['body', 'Keep water nearby.', 'Having a glass or bottle within reach makes it easier to sip through the day without thinking about it.'],
     ['body', 'Take the stairs once.', 'If it feels comfortable, use the stairs for one trip today. Small bits of movement all count.'],
@@ -103,7 +103,7 @@ window.TOL_TIPS = {
     ['selftalk', 'Rewrite one harsh sentence.', 'Catch a harsh thought and rewrite it as if a kind, fair coach were speaking.'],
     ['selftalk', 'Remember past coping.', 'Think of a hard time you got through before. You found a way then, and that strength is still yours.'],
     ['selftalk', 'Accept a compliment.', 'Next time someone praises you, try simply saying “thank you” instead of brushing it off.'],
-    ['selftalk', 'Use “and,” not “but.”', '“I did well, but…” cancels the good bit. Try “I did well, and I’m still learning.”'],
+    ['selftalk', 'Use “and,” not “but.”', '“I did well, but…” cancels the good part. Try “I did well, and I’m still learning.”'],
     ['selftalk', 'Give yourself permission.', 'Say “It’s okay to rest” or “It’s okay to ask for help” and see how it lands.'],
     ['selftalk', 'Name three strengths.', 'List three things you like about yourself or do well. If it feels hard, ask what a friend would say.'],
 
@@ -122,7 +122,7 @@ window.TOL_TIPS = {
     ['kindness', 'Let someone in.', 'In traffic or in line, letting someone go ahead can ease a bit of everyone’s day.'],
     ['kindness', 'Check on a neighbor.', 'A quick knock or note to see if a neighbor needs anything can mean more than you’d guess.'],
     ['kindness', 'Be kind in comments.', 'If you comment online today, make it encouraging. Kind words travel further than you think.'],
-    ['kindness', 'Share what you know.', 'Teach someone a small skill or shortcut you’re good at. Sharing what you know is a lovely gift.'],
+    ['kindness', 'Share what you know.', 'Teach someone a small skill or shortcut you’re good at. Sharing what you know is a wonderful gift.'],
     ['kindness', 'Smile at a stranger.', 'A warm smile or nod can be a small moment of connection for someone who feels unseen.'],
     ['kindness', 'Hide a little note.', 'Pop a kind note in someone’s bag, on the fridge or in a book for them to find later.'],
     ['kindness', 'Be patient with staff.', 'People serving you may be having a long day. A patient word can make a real difference.'],
@@ -131,7 +131,7 @@ window.TOL_TIPS = {
     // Connection
     ['connection', 'Send a “thinking of you.”', 'A short message saying you thought of someone can mean a lot, and it asks nothing of them.'],
     ['connection', 'Put the phone face down.', 'When you’re with someone, turning your phone over shows them they have your attention.'],
-    ['connection', 'Ask a better question.', 'Swap “How was your day?” for “What was the best bit of your day?” and see where it goes.'],
+    ['connection', 'Ask a better question.', 'Swap “How was your day?” for “What was the best part of your day?” and see where it goes.'],
     ['connection', 'Ask something you don’t know.', 'Ask one question you don’t already know the answer to, then listen to the whole reply. People keep changing, even the ones we know best.'],
     ['connection', 'Check what you’ve stopped checking.', 'Things that have been fine for a long time are the ones nobody looks at. Pick one, and take a quick, kind look.'],
     ['connection', 'Share a happy memory.', 'Remind someone of a good time you shared. It can warm you both up.'],
@@ -145,7 +145,7 @@ window.TOL_TIPS = {
     ['connection', 'Join something small.', 'A class, club or community group can be a gentle way to meet people with shared interests.'],
     ['connection', 'Send a voice note.', 'A short voice message can feel warmer than text and takes less time than a call.'],
     ['connection', 'Greet a neighbor.', 'A quick hello over the fence or in the hallway builds a sense of belonging over time.'],
-    ['connection', 'Laugh together.', 'Share something funny with someone today. Laughing together is a lovely way to connect.'],
+    ['connection', 'Laugh together.', 'Share something funny with someone today. Laughing together is a wonderful way to connect.'],
     ['connection', 'Ask for a recommendation.', 'Asking someone for their favorite book, song or recipe invites them to share what they love.'],
     ['connection', 'Hug if it’s welcome.', 'If someone enjoys hugs, a warm one can say a lot. Check first and respect a “no thanks.”'],
     ['connection', 'Be the one who listens.', 'In your next chat, try to listen more than you talk. Let the other person finish their thought.'],
@@ -207,7 +207,7 @@ window.TOL_TIPS = {
     ['friends', 'Try something together.', 'Pick a new activity with a friend, like a class or a new café. Shared firsts create memories.'],
     ['friends', 'Let friends be different.', 'Your friends don’t need to share every view. Curiosity about differences can bring you closer.'],
     ['friends', 'Say what the friendship means.', 'Tell a friend why you’re glad they’re in your life. People often don’t hear it enough.'],
-    ['friends', 'Introduce two friends.', 'If two people you know would get on, introduce them. Connecting others is a lovely kind of friendship.'],
+    ['friends', 'Introduce two friends.', 'If two people you know would get on, introduce them. Connecting others is a wonderful kind of friendship.'],
     ['friends', 'Mind the balance.', 'Notice whether you do most of the talking or most of the listening, and gently even it out.'],
     ['friends', 'Swap a playlist.', 'Share a few songs you love with a friend and chat about why you chose them.'],
     ['friends', 'Give a small gift.', 'A second-hand book, a homemade treat or a pressed flower can say “I thought of you.”'],
@@ -225,7 +225,7 @@ window.TOL_TIPS = {
     ['work', 'Welcome someone new.', 'If a new person joins, invite them for a coffee or show them where things are.'],
     ['work', 'Keep meetings kind.', 'Starting a meeting with a quick friendly check-in can help everyone feel more at ease.'],
     ['work', 'Share credit generously.', 'When your work goes well, mention the people who helped. It builds trust.'],
-    ['work', 'Keep a win file.', 'Save kind messages and things that went well in a folder. It’s lovely to look back on.'],
+    ['work', 'Keep a win file.', 'Save kind messages and things that went well in a folder. It’s wonderful to look back on.'],
     ['work', 'Mark the end of the day.', 'A small ritual, like changing clothes or a short walk, can mark the end of the working day.'],
     ['work', 'Ask for help early.', 'Raising a problem early is usually easier for everyone than waiting until it’s urgent.'],
     ['work', 'Clear your desk.', 'Tidying your workspace for two minutes can make it feel calmer to start again.'],
@@ -297,7 +297,7 @@ window.TOL_TIPS = {
     ['focus', 'Work with a buddy.', 'Working alongside someone, in person or on a call, can help you both stay on track.'],
     ['focus', 'Notice when you drift.', 'When your mind wanders, gently bring it back without scolding yourself. That’s the practice.'],
     ['focus', 'Plan a small reward.', 'Line up a little treat, like a walk or a cup of tea, for when you finish a chunk of work.'],
-    ['focus', 'Single-task for five minutes.', 'Pick one thing and do only that for five minutes. Then decide whether to carry on.'],
+    ['focus', 'Single-task for five minutes.', 'Pick one thing and do only that for five minutes. Then decide whether to keep going.'],
 
     // Rest
     ['rest', 'Rest before you’re exhausted.', 'Taking breaks before you’re worn out often works better than waiting until you’re running on empty.'],
@@ -305,7 +305,7 @@ window.TOL_TIPS = {
     ['rest', 'Close your eyes briefly.', 'Closing your eyes for a minute and breathing slowly can be a small reset in a busy day.'],
     ['rest', 'Plan a proper day off.', 'If you can, plan a day with nothing on the list. Protect it like any other appointment.'],
     ['rest', 'Say no without guilt.', 'Turning down an invitation to rest is a valid choice. “Not this time, thank you” is enough.'],
-    ['rest', 'Enjoy a warm shower.', 'A warm shower or bath in the evening can be a lovely way to help your body relax.'],
+    ['rest', 'Enjoy a warm shower.', 'A warm shower or bath in the evening can be a wonderful way to help your body relax.'],
     ['rest', 'Lie down with a song.', 'Put on a calm song and lie down for its whole length. Let yourself be still.'],
     ['rest', 'Rest your ears.', 'Enjoy a few minutes of quiet, without podcasts, music or chatter.'],
     ['rest', 'Take a screen break.', 'Step away from all screens for fifteen minutes and notice how your eyes and mind feel.'],
@@ -338,7 +338,7 @@ window.TOL_TIPS = {
     ['outdoors', 'Sit by water.', 'If there’s a river, pond or fountain nearby, sit for a while and watch it move.'],
     ['outdoors', 'Wake up your senses.', 'Outside, find one thing to see, hear, smell and touch. It can help you feel present.'],
     ['outdoors', 'Map a nearby green space.', 'Look up the nearest park or nature spot to you and plan a short visit this week.'],
-    ['outdoors', 'Join a local clean-up.', 'Helping tidy a park or beach can be a lovely way to be outside and meet neighbors.'],
+    ['outdoors', 'Join a local clean-up.', 'Helping tidy a park or beach can be a wonderful way to be outside and meet neighbors.'],
     ['outdoors', 'Enjoy a rainy walk.', 'With a coat and good shoes, a walk in light rain can feel refreshing and peaceful.']
   ]
 };

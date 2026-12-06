@@ -25,7 +25,7 @@
       why: { spark: 'Recovery that feels too passive with pure calm needs a little aliveness, and this gives it.', curious: 'Its shifting textures stimulate curiosity and mild alertness.' } },
     { id: 'watching', name: 'Watching a Shooting Star', m: 3.6, e: .6, n: .35, tags: ['stuck', 'walk', 'big'],
       note: 'The most expansive and cinematic one, with a journey-like arc.',
-      why: { stuck: 'It builds a sense of expansion and forward motion that can lift a stuck or low mood.', walk: 'It keeps a relaxed baseline with a light current of energy, so it feels purposeful.', big: 'Full orchestral writing with math-rock drive: the biggest of the four.' } },
+      why: { stuck: 'It builds a sense of expansion and forward motion that can lift a stuck or sadness.', walk: 'It keeps a relaxed baseline with a light current of energy, so it feels purposeful.', big: 'Full orchestral writing with math-rock drive: the biggest of the four.' } },
     { id: 'bedroom', name: 'Bouncy Bedroom', m: 1.55, e: .4, n: .1, tags: ['lift', 'cozy'],
       note: 'Short, warm and playful. A cozy little bounce.',
       why: { lift: 'It gently lifts low energy or mild boredom without asking for deep focus.', cozy: 'Pure calm can feel flat. This is close-up and cozy, with a light bounce that stays relaxed.' } }

@@ -176,9 +176,9 @@
         ['/neurodivergent-relationships.html','Neurodivergent families','When the grown-ups are wired differently too.']
       ]},
     { id:'illness', ico:'\uD83E\uDEF6', label:'Illness, disability or low energy',
-      say:'When one of you is ill or disabled, the load is better shared by energy than by hours. Nobody here is a burden. Plan around good days and bad days, and let whoever has more energy that day carry more, without keeping score.',
+      say:'When one of you is sick or disabled, the load is better shared by energy than by hours. Nobody here is a burden. Plan around good days and bad days, and let whoever has more energy that day carry more, without keeping score.',
       picks:[
-        ['/when-one-is-ill.html','When one of you is ill','Sharing the load by energy, not hours, with ideas for bad days.'],
+        ['/when-one-is-ill.html','When one of you is sick or disabled','Sharing the load by energy, not hours, with ideas for bad days.'],
         ['/caregivers.html','Caring for someone you love','For the one who cares: your battery matters too.'],
         ['/turning-toward.html','Turning toward','Gentle ways to stay close, even on a day in bed.']
       ]},

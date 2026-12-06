@@ -89,7 +89,7 @@ window.TOLToolGuideData = {
       name: 'Rewind the talk',
       reg: 'decoder',
       pages: ['/carrier-wave-decoder.html', '/perspective-shifter.html'],
-      when: 'After a conversation went wrong between two people who usually get on, and you want to settle, work out what slipped, step around to their side, and practice what to say next time. The Their side step alone is for when someone’s reaction surprised or hurt you.',
+      when: 'After a conversation went wrong between two people who usually get on, and you want to settle, figure out what slipped, step around to their side, and practice what to say next time. The Their side step alone is for when someone’s reaction surprised or hurt you.',
       notWhen: 'Not in the heat of the moment: use <a href="/upset-right-now.html">Upset right now?</a> first. If it’s a big topic, raise it later in a <a href="/check-ins.html">check-in</a>. Not as a way to excuse something that keeps hurting you, and not to decide what the other person thinks: Their side gives you questions to ask them, not answers.',
       time: 'One session takes about 15 to 20 minutes. Each step is a few minutes and you can skip any. Their side on its own takes about 5.',
       result: 'A short note on what was out of sync (pace, words, state, timing), a picture of their side of the moment with two or three questions to check with them, one sentence to bridge the gap, an opening line you have practiced and checked, and a journal entry to look back on.',
@@ -157,7 +157,7 @@ window.TOLToolGuideData = {
       ],
       idea: 'The three-part sentence and the self-check order are this site’s adaptation.',
       limits: 'A kinder sentence makes a good talk more likely, not certain. Not a script to make someone agree.',
-      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is ticked. Nothing is sent anywhere.'
+      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is checked. Nothing is sent anywhere.'
     },
 
     'soften-a-tense-moment': {
@@ -211,7 +211,7 @@ window.TOLToolGuideData = {
       idea: 'The plan’s format (pause word, length, return time, first sentence) is this site’s own. The 20-minute break follows common couples-therapy advice.',
       limits: 'A plan helps the pause feel safe for both of you. It can’t make the topic itself easy.',
       fair: ['A pause is a promise to come back, not a way to end the talk for good.', 'Neither role is wrong: wanting to talk now and needing space are both ways of trying to feel safe again.'],
-      privacy: 'Your plan is kept in this browser only while “Keep our plan on this device” is ticked. Nothing is sent anywhere.'
+      privacy: 'Your plan is kept in this browser only while “Keep our plan on this device” is checked. Nothing is sent anywhere.'
     },
 
     'check-in-card': {
@@ -220,8 +220,8 @@ window.TOLToolGuideData = {
       pages: ['/check-ins.html'],
       two: true,
       when: 'When something needs a real talk, but not right now: you agree a short, calm time for one topic. With a parent or grown child, the family plan card covers visits, advice and a review date.',
-      notWhen: 'Not for several topics at once: pick the one that would make the rest feel lighter. Not straight after a fight. Wait until you’ve both settled.',
-      time: 'About 5 minutes to fill in. The talk itself about 20 minutes.',
+      notWhen: 'Not for several topics at once: pick the one that would make the rest feel lighter. Not right after a fight. Wait until you’ve both settled.',
+      time: 'About 5 minutes to fill out. The talk itself about 20 minutes.',
       result: 'A small card that names one topic, when and where you’ll talk, and the ground rules you both agreed (one topic, no blame, a pause word), ready to copy, send or stick on the fridge.',
       next: [
         ['/signal-translator.html', 'Write your opening sentence', 'and check how it may land'],
@@ -308,7 +308,7 @@ window.TOLToolGuideData = {
       idea: 'The four lines, the questions and the scoring are this site’s own; the scoring is written out on <a href="/method-and-limits.html">Method and limits</a>.',
       limits: 'A way to describe what you prefer, not a validated test. Your answers can change with mood and setting.',
       fair: ['Use it to tell others how you work, not to tell them how they are.'],
-      privacy: 'Your answers are kept in this browser only if you tick “Keep my answers and journal on this device.” Nothing is sent anywhere.'
+      privacy: 'Your answers are kept in this browser only if you check “Keep my answers and journal on this device.” Nothing is sent anywhere.'
     },
 
     'wiring-card': {
@@ -365,7 +365,7 @@ window.TOLToolGuideData = {
       name: 'How much are you carrying? A quick stress check',
       pages: ['/workpapers/wp-02-how-much-are-you-carrying.html', '/workpapers/fill/wp-02.html'],
       when: 'Before a hard conversation, or when a small thing stings more than it should, to tell apart what you’re already carrying from the thing in front of you.',
-      notWhen: 'Not about anyone else: fill it in only about yourself. Not a reason to skip a talk forever. A high score means “later,” not “never.”',
+      notWhen: 'Not about anyone else: fill it out only about yourself. Not a reason to skip a talk forever. A high score means “later,” not “never.”',
       time: 'About 2 minutes.',
       result: 'A number from 0 to 1 and a plain next step, for example: “0.65, high. Say ‘I’m carrying a lot today’ and move the money talk to Saturday.”',
       next: [
@@ -381,7 +381,7 @@ window.TOLToolGuideData = {
       idea: 'The five questions and the bands are this site’s rule of thumb; the scoring is on <a href="/method-and-limits.html">Method and limits</a>.',
       limits: 'A gut-check, not a validated or clinical scale.',
       fair: ['Each person scores only themselves. Never score someone else.'],
-      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is ticked. Nothing is sent anywhere.'
+      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is checked. Nothing is sent anywhere.'
     },
 
     'self-path': {
@@ -501,7 +501,7 @@ window.TOLToolGuideData = {
       ],
       idea: 'The plan’s three parts and the “come back” check are this site’s own; the rule of thumb is on <a href="/method-and-limits.html">Method and limits</a>.',
       limits: 'A personal plan, not a treatment.',
-      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is ticked. Nothing is sent anywhere.'
+      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is checked. Nothing is sent anywhere.'
     },
 
     'upset-right-now': {
@@ -607,7 +607,7 @@ window.TOLToolGuideData = {
       idea: 'The log’s layout and the kind-no scripts are this site’s own.',
       limits: 'A week is a snapshot. Unusual weeks (illness, travel) will look unusual.',
       fair: ['Each person writes only their own side.'],
-      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is ticked. Nothing is sent anywhere.'
+      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is checked. Nothing is sent anywhere.'
     },
 
     'one-owner': {
@@ -615,7 +615,7 @@ window.TOLToolGuideData = {
       reg: 'owner',
       pages: ['/workpapers/wp-03-one-owner-per-job.html', '/workpapers/fill/wp-03.html'],
       two: true,
-      when: 'When the same jobs keep being re-decided, forgotten or done by whoever cracks first, at home, in a team or among family sharing someone’s care.',
+      when: 'When the same jobs keep being re-decided, forgotten or done by whoever cracks first, at home, on a team or among family sharing someone’s care.',
       notWhen: 'Not if one person would be handed jobs they never agreed to. Every owner says yes to their jobs.',
       time: 'About 30 minutes together, then a 10-minute look each week.',
       result: 'A shared list where every regular job has one owner who sees it through (and, if you like, a helper), for example “Trash: Sam owns it, Priya helps when Sam travels.”',
@@ -632,7 +632,7 @@ window.TOLToolGuideData = {
       idea: 'One owner plus an optional helper is this site’s simplified take on role charts used at work.',
       limits: 'A list makes things clearer. It doesn’t make an unfair amount of work fair. Check the totals too.',
       fair: ['Owners choose or agree to their jobs. Nobody is assigned a job in their absence.', 'Fair doesn’t have to mean 50/50. It means everyone agrees the split works.'],
-      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is ticked. Names and jobs are shared with the site’s other tools only if you tick “Use these names in the other tools.”'
+      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is checked. Names and jobs are shared with the site’s other tools only if you check “Use these names in the other tools.”'
     },
 
     'keeps-coming-back': {
@@ -656,7 +656,7 @@ window.TOLToolGuideData = {
       idea: 'The three kinds of repeat and the monthly rhythm are this site’s own.',
       limits: 'It shows patterns in what you wrote down. It can’t see jobs nobody logged.',
       fair: ['A job with no owner is a gap in the list, not a judgment on whoever kept covering it.'],
-      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is ticked. Nothing is sent anywhere.'
+      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is checked. Nothing is sent anywhere.'
     },
 
     'daily-check-in': {
@@ -681,7 +681,7 @@ window.TOLToolGuideData = {
       idea: 'The four questions and the 90-second format are this site’s own.',
       limits: 'Works best as a light habit. Skip days freely. There is nothing to keep up.',
       fair: ['One person speaks, the others just listen. No debate.', 'Keep it a quick update, not a complaint.'],
-      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is ticked. Nothing is sent anywhere.'
+      privacy: 'The fill-in sheet keeps a draft in this browser only while “Keep a draft on this device” is checked. Nothing is sent anywhere.'
     },
 
     'setup-check': {
@@ -788,7 +788,7 @@ window.TOLToolGuideData = {
       idea: 'The deal’s parts are this site’s own.',
       limits: 'A deal is a starting point. If it isn’t working after a month, change it together.',
       fair: ['Both people’s needs count: unwinding and feeling close.'],
-      privacy: 'Your deal is kept in this browser only while “keep it on this device” is ticked. The link you send carries the deal inside it.'
+      privacy: 'Your deal is kept in this browser only while “keep it on this device” is checked. The link you send carries the deal inside it.'
     },
 
     'week-on-one-page': {
@@ -863,7 +863,7 @@ window.TOLToolGuideData = {
       ],
       idea: 'The roads, the order and the report are this site’s own. Each sheet’s own page says what it draws on.',
       limits: 'Worksheets help you see and agree. They don’t replace talking.',
-      privacy: 'Nothing is kept unless you tick “Keep a draft on this device,” or “Use these names in the other tools” (which keeps just the names and jobs). Nothing is sent anywhere.'
+      privacy: 'Nothing is kept unless you check “Keep a draft on this device,” or “Use these names in the other tools” (which keeps just the names and jobs). Nothing is sent anywhere.'
     },
 
     /* ---------------- Closeness ---------------- */
@@ -917,7 +917,7 @@ window.TOLToolGuideData = {
       name: 'How you connect · What feels like care: a card',
       reg: 'carecard',
       problem: 'Knowing what you need before you ask for it',
-      'do': 'Tick what would feel like care to you right now: words, help, time, small gifts or touch.',
+      'do': 'Check what would feel like care to you right now: words, help, time, small gifts or touch.',
       leave: 'A short care card to copy and share.',
       pages: ['/love-languages.html'],
       when: 'When you’d like to tell someone the small, specific things that make you feel cared for, and ask what works for them.',
@@ -987,7 +987,7 @@ window.TOLToolGuideData = {
       ],
       idea: 'The tap-through and the example rules are this site’s own.',
       limits: 'A gentle look back, not therapy.',
-      privacy: 'Your answers stay until you close the tab, or are kept in this browser only if you tick “Keep my answers on this device.” Nothing is sent anywhere.'
+      privacy: 'Your answers stay until you close the tab, or are kept in this browser only if you check “Keep my answers on this device.” Nothing is sent anywhere.'
     },
 
     'snapshot': {
@@ -1095,8 +1095,8 @@ window.TOLToolGuideData = {
       'do': 'Fill in what you are happy to do, what you are not ready to talk about, and one ask.',
       leave: 'A calm message to copy into your own text.',
       pages: ['/family-rifts.html'],
-      when: 'Before a wedding, funeral, christening or holiday with family you’re estranged from or on careful terms with: you can go and still keep some things off the table.',
-      notWhen: 'Not something you have to send. You can fill it in just to get clear for yourself.',
+      when: 'Before a wedding, funeral, baptism or holiday with family you’re estranged from or on careful terms with: you can go and still keep some things off the table.',
+      notWhen: 'Not something you have to send. You can fill it out just to get clear for yourself.',
       time: 'About 5 minutes.',
       result: 'A calm message in your own words: what you’re happy to do, what you’re not ready to talk about, and one thing you’d ask.',
       next: [
@@ -1125,7 +1125,7 @@ window.TOLToolGuideData = {
       next: [
         ['/prog-01.html', 'Six-week program', 'the same sheets, one a week'],
         ['/method-and-limits.html', 'How the scores work', 'the plain rules behind each one'],
-        ['/workpapers/fill/suite.html', 'All the worksheets on screen', 'fill them in here instead']
+        ['/workpapers/fill/suite.html', 'All the worksheets on screen', 'fill them out here instead']
       ],
       research: [
         ['tannenbaum-cerasoli-2013', 'Structured look-backs help people and groups improve (Tannenbaum and Cerasoli, 2013).']
@@ -1155,7 +1155,7 @@ window.TOLToolGuideData = {
       ],
       idea: 'The six steps and their order are this site’s own. The program hasn’t been tested in a study.',
       limits: 'Self-help, not couples or family therapy.',
-      privacy: 'Your start date and the weeks you ticked are kept in this browser. Worksheet drafts only if you choose to keep them. Nothing is sent anywhere.'
+      privacy: 'Your start date and the weeks you checked are kept in this browser. Worksheet drafts only if you choose to keep them. Nothing is sent anywhere.'
     },
 
     'week-0': {
@@ -1220,7 +1220,7 @@ window.TOLToolGuideData = {
       idea: 'The five moments, the three questions (speed, talk, urgency) and how the gaps are counted are this site’s own. No study is behind these questions.',
       limits: 'It shows what each of you says about your own pace. It can’t tell you why, and it is not a tested tool.',
       fair: ['Mark your own speeds before you look at the other person’s answers.'],
-      privacy: 'The worksheet runs on this device. What you type stays in this tab until you close it, or longer only if you tick “Keep a draft on this device.” Nothing is sent anywhere.'
+      privacy: 'The worksheet runs on this device. What you type stays in this tab until you close it, or longer only if you check “Keep a draft on this device.” Nothing is sent anywhere.'
     },
 
     'is-it-us': {
@@ -1244,7 +1244,7 @@ window.TOLToolGuideData = {
       idea: 'The two-column log, the “mostly” labels and the end-of-week count are this site’s own.',
       limits: 'Your labels are guesses, and they can change. A week is short, and it can’t prove what caused what.',
       fair: ['Each person fills in only their own rows.'],
-      privacy: 'The worksheet runs on this device. What you type stays in this tab until you close it, or longer only if you tick “Keep a draft on this device.” Nothing is sent anywhere.'
+      privacy: 'The worksheet runs on this device. What you type stays in this tab until you close it, or longer only if you check “Keep a draft on this device.” Nothing is sent anywhere.'
     },
 
     'little-rituals': {
@@ -1267,7 +1267,7 @@ window.TOLToolGuideData = {
       ],
       idea: 'The alive, fading or stopped marks and the “smallest form” restart are this site’s own.',
       limits: 'It helps you notice and choose. It can’t make a ritual feel the way it used to, and it is not a tested tool.',
-      privacy: 'The worksheet runs on this device. What you type stays in this tab until you close it, or longer only if you tick “Keep a draft on this device.” Nothing is sent anywhere.'
+      privacy: 'The worksheet runs on this device. What you type stays in this tab until you close it, or longer only if you check “Keep a draft on this device.” Nothing is sent anywhere.'
     },
 
     'look-back': {
@@ -1289,7 +1289,7 @@ window.TOLToolGuideData = {
       ],
       idea: 'The cut-offs (0.10 on a 0 to 1 scale, 1 rescue a week) are this site’s own rule of thumb.',
       limits: 'It describes what you typed in. It predicts nothing and is not a tested tool.',
-      privacy: 'Nothing is sent anywhere. The full page keeps entries only if you tick “Keep my entries on this device.”'
+      privacy: 'Nothing is sent anywhere. The full page keeps entries only if you check “Keep my entries on this device.”'
     }
   }
 };

@@ -119,7 +119,7 @@
       A('yes', 'Yes, both of us can', -2, ['mutual']),
       A('awkward', 'Mostly. It can be a bit awkward', 0),
       A('upset', 'One of us gets upset or goes quiet for a while', 1),
-      A('fallout', 'It leads to a big row, days of silence, or something being taken away', 2, ['fallout'])
+      A('fallout', 'It leads to a big fight, days of silence, or something being taken away', 2, ['fallout'])
     ]);
   }
   // asked gently, and last, and only for the types where it fits
@@ -199,7 +199,7 @@
       why: 'Everyone snaps or tunes out on a bad day. A few answers help tell a rough patch from a way of talking that keeps leaving someone unheard.',
       questions: [
         qOften('How often do talks end with one of you feeling unheard or spoken down to?'),
-        Q('stress', 'On hard days', 'Does it happen more when one of you is tired, stressed or unwell?', [
+        Q('stress', 'On hard days', 'Does it happen more when one of you is tired, stressed or sick?', [
           A('hard', 'Yes, mostly on hard days', -1, ['context']),
           A('any', 'No, it happens on good days too', 1)
         ]),
