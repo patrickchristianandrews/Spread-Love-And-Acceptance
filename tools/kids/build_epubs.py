@@ -223,6 +223,7 @@ def build_chapter_epub():
     copy = xhtml('Copyright', '<div class="small"><p><em>%s</em>, Book %d: <em>%s</em>. By %s. Independently published.</p>'
                  '<p>Text and pictures &#169; 2026 %s. First edition, %s.</p>'
                  '<p><strong>Free to download.</strong> This book is free to download (the site asks for an email address once) at <a href="https://spreadloveandacceptance.com/book/download.html#kids-chapter-book">spreadloveandacceptance.com/book/download</a>. The characters in this book have games, videos and more at %s. You may copy pages for personal use and for non-commercial teaching, with credit to &#8220;%s.&#8221;</p>'
+                 '<p>All other rights reserved.</p>'
                  '<p><strong>Made up.</strong> Wren, Theo and their family and friends are made up. Nobody in this book is a real person. The story and characters are original to this book.</p>'
                  '<p>This is a story. It is general education about feelings and getting along, not a diagnosis or treatment, and it cannot know your family.</p></div>' % (
                      xesc(B['series']), B['series_no'], xesc(B['title']), xesc(C.AUTHOR), xesc(C.AUTHOR), C.UPDATED, C.SITE, C.SITE))

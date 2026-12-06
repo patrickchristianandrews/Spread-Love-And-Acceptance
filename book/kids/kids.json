@@ -17,12 +17,12 @@
     "picture-book": {
      "pdf": "picture-book.pdf",
      "pages": 40,
-     "bytes": 17789048
+     "bytes": 17788968
     },
     "picture-book-screen": {
      "pdf": "picture-book-screen.pdf",
      "pages": 40,
-     "bytes": 4530249
+     "bytes": 4530154
     }
    },
    "pages_printed": 40
@@ -85,7 +85,7 @@
     "coloring-older": {
      "pdf": "coloring-older.pdf",
      "pages": 70,
-     "bytes": 8198273
+     "bytes": 8198213
     }
    },
    "pages_printed": 70,

@@ -46,7 +46,7 @@ OLDER = dict(
         tidbit='Tidbit is the quick, curious pup with the black coat, the tan eyebrows and the tan socks. She always wears her purple heart-bead collar. Zoom first, look second.',
         sugarfoot='Sugarfoot is the steady, gentle pup with the long, fluffy ears, the white stripe on her face, the cream paws and the best hugs. She always wears something pink.',
         grownups_head='Before you begin',
-        grownups='Every picture has a blank page behind it, so markers stay put, and a sheet of paper under the page helps too. Take your time, color a whole scene or just one pattern, and read the short calm prompt at the bottom of each page. Look for a tiny heart or paw print hidden in every scene.',
+        grownups='Every picture has a blank page behind it, so markers stay put. Take your time, color a whole scene or just one pattern, and read the short calm prompt at the bottom of each page. Look for a tiny heart or paw print hidden in every scene.',
         test_head='Color test',
         test_note='Try your pens and markers here.',
     ),

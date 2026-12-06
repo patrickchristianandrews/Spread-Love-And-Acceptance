@@ -205,7 +205,7 @@ def s_puddles(P):
     P.raw('<g stroke="#3A3350" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M1130 700 Q1210 705 1262 732"/><path d="M1530 392 Q1460 395 1405 418"/><path d="M1515 572 Q1420 585 1352 602"/></g>')
     label(P, 1040, 705, 'buzzy paws', 26, 'middle')
     label(P, 1600, 390, 'hot ears', 26, 'middle')
-    label(P, 1600, 575, 'tight tummy', 26, 'middle')
+    label(P, 1560, 575, 'tight tummy', 26, 'middle')
     A.sparkle(P, 640, 420, 2.0)
 
 
@@ -733,6 +733,8 @@ def main():
             im = _Im.open(src); k = 560 / max(im.size); im.resize((round(im.width * k), round(im.height * k)), _Im.LANCZOS).save(dst, optimize=True)
         return '/book/kids/src/pups/screen/' + fn
     screen_pages = _re.sub(r'/book/kids/src/pups/([a-z0-9-]+\.png)', _small, '\n'.join(pages))
+    # the screen pages also make the Kindle edition, which is not printed
+    screen_pages = screen_pages.replace('First print edition, %s. Printed on demand.' % C.UPDATED, 'First edition, %s.' % C.UPDATED)
     C.write(os.path.join(C.SRC, 'picture-book-screen.html'), C.doc(BOOK['title'], screen_css + SCREEN_CSS, screen_pages))
     html, info = cover(PAGES)
     C.write(os.path.join(C.SRC, 'cover-picture-book.html'), html)
