@@ -254,7 +254,7 @@
   function pageWp01(ctx) {
     var sc = schemaFor('WP-01'), blocks = [], i;
     if (!ctx.road.refusalsOnly) {
-      blocks.push({ kind: 'fields', fields: [f('wp01.weekOf', 'Week beginning', 'date', { half: true })] });
+      blocks.push({ kind: 'fields', fields: [f('wp01.weekOf', 'Week of', 'date', { half: true })] });
       var audit = section(sc, 'audit'), rows = [];
       var how = opts(['Asked for', 'Noticed and handled', 'Thinking and planning'], ['Asked', 'Noticed', 'Thinking']);
       for (i = 0; i < Math.max(10, ctx.sizes.audit || 0); i++) {
@@ -412,7 +412,7 @@
       f('wp11.plan.back', 'How we set the time to come back', 'text', { optional: true, placeholder: 'e.g. Whoever pauses names a time, within the day' }),
       f('wp11.plan.first', 'The first sentence when we come back', 'text', { optional: true, placeholder: 'e.g. Thanks for waiting. I\u2019m ready to listen now.' })
     ] });
-    blocks.push({ kind: 'grid', title: 'Part C: Coming back', intro: 'After each round, ask yourself one thing: do I still feel hot? If you still feel hot, take another round. If you feel settled enough to listen, ' + (ctx.road.solo ? 'go back to what you were doing.' : 'go back at the time you named.') + ' Still hot after two rounds? Put it off to a named time; that is a plan, not giving up. If you like numbers (WP-02, 0 to 1): under 0.50 go back, 0.50 to 0.59 another round, 0.60 or above after two rounds put it off. The list: 1 breathing, 2 naming the room, 3 weight and pressure, 4 gating, 5 walking it out, 6 low, steady sound.', rows: re });
+    blocks.push({ kind: 'grid', title: 'Part C: Coming back', intro: 'After each round, ask yourself one thing: do I still feel hot? If you still feel hot, take another round. If you feel settled enough to listen, ' + (ctx.road.solo ? 'go back to what you were doing.' : 'go back at the time you named.') + ' Still hot after two rounds? Put it off to a named time; that is a plan, not giving up. If you like numbers (WP-02, 0 to 1): under 0.50 go back, 0.50 or more another round, 0.50 or more after two rounds put it off. The list: 1 breathing, 2 naming the room, 3 weight and pressure, 4 gating, 5 walking it out, 6 low, steady sound.', rows: re });
     blocks.push({ kind: 'fields', fields: [f('wp11.nextAction', 'Next small action', 'text'), f('wp11.resume', ctx.road.solo ? 'If you put it off: when you’ll pick it back up' : 'If you put the conversation off: when you’ll pick it back up', 'text')] });
     blocks.push(closing(ctx, 'wp11', null, true));
     return { id: 'wp11', code: 'WP-11', title: sc.title, blocks: blocks };
@@ -434,7 +434,7 @@
   function pageWp13(ctx) {
     var sc = schemaFor('WP-13'), blocks = [], rows = [], k = 0;
     var load = opts(['Low', 'Medium', 'High'], ['Low', 'Med', 'High']);
-    blocks.push({ kind: 'fields', fields: [f('wp13.weekOf', 'Week beginning', 'date', { half: true })] });
+    blocks.push({ kind: 'fields', fields: [f('wp13.weekOf', 'Week of', 'date', { half: true })] });
     DAYS.forEach(function (d) {
       for (var i = 0; i < ctx.n; i++) {
         k++;
@@ -1840,7 +1840,7 @@
       if (k.plan && k.plan.any) s.entered.push([R.solo ? 'Pause plan' : 'Our pause plan (shared)', [k.plan.word && 'pause word: ' + k.plan.word, k.plan.min && 'shortest break: ' + k.plan.min, k.plan.back && 'coming back: ' + k.plan.back, k.plan.first && 'first words back: ' + q(k.plan.first)].filter(Boolean).join('; ')]);
       if (!R.solo && !(k.plan && k.plan.any)) s.shows.push('Our pause plan isn\u2019t agreed yet: a pause word, the shortest break, and how you come back. It is the one part of the plan made to share.');
       if (k.triggers.length) s.entered.push(['What tends to start it', k.triggers.map(function (t) { return [t.trigger, t.body].filter(Boolean).join(' (felt in: ') + (t.body && t.trigger ? ')' : ''); }).join('; ')]);
-      if (k.latest != null) s.shows.push('Latest reading after settling: ' + fmt(k.latest) + (k.before != null ? ' (from ' + fmt(k.before) + ')' : '') + '. ' + (k.ret === 'back' ? 'Settled enough (under 0.50): go back in, at the time you named.' : k.ret === 'again' ? 'Still a bit hot (0.50 to 0.60, or one round so far): take another round first.' : 'Still hot after two rounds (0.60 or above): put it off to a named time. “Tomorrow after dinner” is a real plan; “later” is not.'));
+      if (k.latest != null) s.shows.push('Latest reading after settling: ' + fmt(k.latest) + (k.before != null ? ' (from ' + fmt(k.before) + ')' : '') + '. ' + (k.ret === 'back' ? 'Settled enough (under 0.50): go back in, at the time you named.' : k.ret === 'again' ? 'Still a bit hot (0.50 or more, or one round so far): take another round first.' : 'Still hot after two rounds (0.60 or above): put it off to a named time. “Tomorrow after dinner” is a real plan; “later” is not.'));
       var missingLines = P.list.filter(function (p) { return !k.lines[p.i]; });
       if (!R.solo && missingLines.length && missingLines.length < c.n) s.shows.push('Pause lines still to write: ' + list(missingLines.map(function (p) { return p.label; })) + '.');
       if (k.first && k.second) s.shows.push('Both defaults are chosen ahead of time, so nobody has to decide in the moment.');

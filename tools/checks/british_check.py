@@ -142,6 +142,9 @@ FLAG = [
     (r'\bat the moment\b(?=[.?!,”)])', 'right now'), (r'\bphon(?:ing|ed)\b', 'calling'), (r'\blovely\b', 'wonderful / great'), (r'\bwork(?:s|ed|ing)? out (?:that|why|which|whether|who|your own)\b', 'figure out'),
     (r'\bRaleigh\b', 'Schwinn'), (r'\bschool trip\b', 'field trip'), (r'\bwell done\b', 'great job'), (r'\bpeelings\b', 'peels'), (r'\bclimbing wall\b', 'climbing gym'),
     (r'\bcan’t be doing with\b|\bhaving a go at\b', 'can’t stand / yelling at'), (r'\bfrom outside\b(?! the| of| a | an | your| my| their| his| her| our| its| this| that)', 'from the outside'),
+    # fill in a form (Dec 2026 final review)
+    (r'\b(?:you|we|they) filled in\b(?! (?:the|a) gaps?)|\bfill (?:those|them|it|this|these) in\b(?! (?:the|a) gaps?)|\bfills (?:it|them|this) in\b|\bfill in together\b|\b(?:is|are|was|were|be) filled in\b|\bFill in (?=[A-Z][a-z])', 'fill out'),
+    (r'\bon the \d{1,3}\b(?= (?:to|from|at|this|that|every|each|and)\b)', 'the 42 bus'), (r'\btea break\b', 'coffee break'),
 ]
 # exact words that are fine where they stand (lowercase, the matched text plus a few words of context), with the reason
 ALLOW = {

@@ -118,6 +118,14 @@ def _words(m):
 
 
 # ---------- phrases (ordered: specific first). (regex, replacement, flags) ----------
+def _filled_in(m):
+    """a form or a page is filled out; a blank, a field or a value is filled in (American usage keeps both)"""
+    before = m.string[max(0, m.start() - 45):m.start()].lower()
+    if re.search(r'\b(blanks?|names?|minutes?|owners?\)?|fields?|boxes|box|gaps?|spaces?|details?|dates?|numbers?|values?|answers?|times?|days?)\b[^.]*$', before):
+        return m.group(0)
+    return m.group(1) + ' filled out'
+
+
 P = [
     # settings and places
     (r'\bLeyton\b', 'Queens'), (r'\bTenby\b', 'Cape Cod'), (r'\bStockport\b', 'Columbus'), (r'\bLeeds\b', 'Chicago'), (r'\bthe M6\b', 'I-95'),
@@ -252,7 +260,7 @@ P = [
     (r'\bthe row (he|she|they|we|you|I)\b', r'the fight \1'), (r'\ba row (turning|getting|going|starting)\b', r'a fight from \1'),
     (r'\bBiscuit\b(?=,? the family)', 'Pickles'),
     (r'\b([Aa]) GPS\b', r'\1 navigation app'), (r'\btalking therapies\b', 'talk therapies'), (r'\btalking therapy\b', 'talk therapy'),
-    (r'\bTalking therapies\b', 'Talk therapies'), (r'\ba cup of tea at\b', 'a cup of tea together at'), (r' A therapist can help with strong fears\.', ''),
+    (r'\bTalking therapies\b', 'Talk therapies'), (r'(?<!together, such as )\ba cup of tea at\b', 'a cup of tea together at'), (r' A therapist can help with strong fears\.', ''),
     (r'\bBins out\b', 'Trash out'), (r'\bBins and recycling\b', 'Trash and recycling'), (r'\bBins:', 'Trash:'), (r'\bBins\b', 'Trash'),
     (r'\bA row about\b', 'A fight about'), (r'\bbig rows\b', 'big fights'), (r'\bWashing\b(?! machine| dishes| up)', 'Laundry'), (r'\bbaby’s washing\b', 'baby’s laundry'),
     (r'\bdiapers, washing,', 'diapers, laundry,'), (r'\bhalls and shared flats\b', 'dorms and shared apartments'), (r'\bhalls and flats\b', 'dorms and apartments'),
@@ -331,7 +339,11 @@ P = [
     (r'\bAfter tea, at\b', 'After dinner, at'), (r'\bFriday tea together\b', 'Friday dinner together'), (r'\bTick the ones\b', 'Check the ones'), (r'\bThe cross goes next to\b', 'The ✗ goes next to'),
     (r'\bwith the sums laid out\b', 'with the math laid out'),
     (r'\bTick a job\b', 'Check off a job'), (r'\beach ticked job\b', 'each checked job'), (r'\bif you tick\b', 'if you check'), (r'\bcan tick off\b', 'can check off'), (r'\btick off\b', 'check off'),
-    (r'\b([Tt])ick\b(?= (the|a|each|every|one|it|them|this|that|your|any|whichever|what|which|yes|no|“))', lambda m: ('C' if m.group(1) == 'T' else 'c') + 'heck'), (r'\bunticked\b', 'unchecked'), (r'\buntick\b', 'uncheck'), (r'\bticked\b', 'checked'),
+    # fill in vs fill out, the remaining shapes (book review, Dec 2026)
+    (r'\b([Ff])ill in (?=<a\b|“|[A-Z][a-z]|your own\b)', r'\1ill out '), (r'\b(you|we|they|I) filled in\b(?! (the|a) gap)', r'\1 filled out'),
+    (r'\b([Ff])ill (those|them|it|this|these) in\b(?! (any|a|an|the|your|this|that|their|our|my|from)\b)', r'\1ill \2 out'), (r'\b([Ff])ill (those|them|it|this|these) in (?=(any|a|an|the|your|this|that|their|our|my)\b)', r'\1ill \2 out in '),
+    (r'\bfills (it|them|this) in\b', r'fills \1 out'), (r'\bfill in together\b', 'fill out together'), (r'\bfill in (someone|somebody) else(’|\')s\b', r'fill out \1 else\2s'), (r'\b(is|are|was|were|be) filled in\b', _filled_in),
+    (r'\b([Tt])ick\b(?= (the|a|each|every|one|it|them|this|that|your|any|whichever|what|which|yes|no|“))', lambda m: ('C' if m.group(1) == 'T' else 'c') + 'heck'), (r'\bunticked\b', 'unchecked'), (r'\buntick\b', 'uncheck'), (r'\bticked\b', 'checked'), (r'\b([Ff])ills in (?=(their|your|his|her|my|our) own\b|the other\b|both\b|about\b)', r'\1ills out '), (r'\bTick (?=(at least|the|a|one|any|each|every|what|whichever|all|“)\b)', 'Check '), (r'\btick (them|it|this|these|those|one|any|each|what)\b', r'check \1'),
     (r'\bgoes round and round\b', 'goes around and around'), (r'\bround and round\b', 'around and around'), (r'\band round again\b', 'and around again'), (r'^round again\b', 'around again'), (r'\bslightly better tea\b', 'slightly better dinner'),
     # book28 (proofreader): British words, customs and formats found in the final read. Context-free where a word has no US use.
     (r'\bCV\b', 'resume'), (r'\bhalf-three\b', '3:30'), (r'\bparents’ evenings?\b', 'parent-teacher conferences'), (r'\bterraces? (with|house)\b', 'row house \\1'),

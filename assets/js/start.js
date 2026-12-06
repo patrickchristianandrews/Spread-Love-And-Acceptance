@@ -289,7 +289,7 @@
     $$('[data-st-done]').forEach(function (b) {
       var id = b.getAttribute('data-st-done'), i = +b.getAttribute('data-st-i') || 0;
       function rec() { try { var o = JSON.parse(localStorage.getItem('tol-journeys-v1') || 'null'); return o && o.j && o.j[id] ? o.j[id] : null; } catch (e) { return null; } }
-      function paint() { var r = rec(), on = !!(r && Array.isArray(r.d) && r.d.indexOf(i) >= 0); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '✓ Step ' + (i + 1) + ' ticked. Your next step is below' : 'Read it. Tick step ' + (i + 1) + ' of my journey'; }
+      function paint() { var r = rec(), on = !!(r && Array.isArray(r.d) && r.d.indexOf(i) >= 0); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '✓ Step ' + (i + 1) + ' checked. Your next step is below' : 'Read it. Tick step ' + (i + 1) + ' of my journey'; }
       b.addEventListener('click', function () {
         var o = null; try { o = JSON.parse(localStorage.getItem('tol-journeys-v1') || 'null'); } catch (e) {}
         if (!o || typeof o !== 'object' || !o.j) o = { v: 1, j: {} };

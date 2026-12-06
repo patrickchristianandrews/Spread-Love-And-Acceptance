@@ -279,7 +279,7 @@
     if (state.me < 0 && document.getElementById('who-ask')) return 'First, tap your name under “Who are you?” so this device knows whose side it holds.';
     var me = state.me, mine = me >= 0 && w.indexOf(me) >= 0, rest = w.filter(function (i) { return i !== me; }), restNamed = waitNames(rest);
     if (mine) {
-      return 'Waiting for your side' + (placeholder(state.people[me]) ? '' : ', ' + nameOf(me)) + '. Fill in your own ' + (what === 'bills' ? 'amounts' : 'hours') + ' above ' + see +
+      return 'Waiting for your side' + (placeholder(state.people[me]) ? '' : ', ' + nameOf(me)) + '. Fill out your own ' + (what === 'bills' ? 'amounts' : 'hours') + ' above ' + see +
         (rest.length ? (restNamed.length === rest.length ? ', and ask ' + joinNames(restNamed) + ' for theirs.' : ', and ask the others for theirs.') : '.');
     }
     var named = waitNames(w);
@@ -300,10 +300,10 @@
     var set = function (id, t) { var e = $(id); if (e && e.textContent !== t) e.textContent = t; };
     set('send-side', W.send()); set('add-side', W.add());
     set('sides-h', many() ? 'On more than one device?' : 'On two devices?');
-    set('sides-t', many() ? 'Each of you fills in your own side, then you bring them together here.' : 'Each of you fills in your own side, then you bring the two together here.');
+    set('sides-t', many() ? 'Each of you fills out your own side, then you bring them together here.' : 'Each of you fills out your own side, then you bring the two together here.');
     set('add-code-q', many() ? 'Someone sent you their side? Paste it here' : 'Someone sent you their side? Paste it here');
     set('other-ways-t', 'On the other device, open the Lemonade Stand, tap “' + W.add() + '” and paste the code, or open the file.');
-    set('checked-who', many() ? 'Optional, and any of you can tick it.' : 'Optional, and either of you can tick it.');
+    set('checked-who', many() ? 'Optional, and any of you can check it.' : 'Optional, and either of you can check it.');
     set('data-send-t', '“' + W.send() + '” makes a link, a code or a file on your device. It only goes where you send it yourself. In a link, your side sits after the “#,” which browsers never send to a server, and the page clears it from the address bar once it’s read.');
     set('how-send-t', 'On ' + (many() ? 'more than one phone' : 'two phones') + ', tap “' + W.send() + '” on one and “' + W.add() + '” on the other.');
   }
@@ -1060,7 +1060,7 @@
     persBox.appendChild(document.createTextNode(' My own family or personal life (counted on its own, not in the shared split)'));
     function showPers() {
       persTag.hidden = solo() || !item.personal;
-      persTag.textContent = 'Own family or personal: counted on its own, not in the shared split. If it’s for the whole home (like keeping up with both families), untick it under “More.”';
+      persTag.textContent = 'Own family or personal: counted on its own, not in the shared split. If it’s for the whole home (like keeping up with both families), uncheck it under “More.”';
     }
     persIn.addEventListener('change', function () {
       own(); item.personal = persIn.checked; showPers(); markEdited(); renderOwners(); recalc();
@@ -2616,7 +2616,7 @@
     renderOwnSend();
     // the printout's note matches what's picked
     var fn = document.querySelector('#own-fridge .tfs-note');
-    if (fn) fn.textContent = list.length ? 'One clean page: each job, its owner and a box to tick, with a few blank lines for more. Fits A4 and US Letter.' : 'One clean page to fill in together. With nothing picked yet, it prints a blank list. Fits A4 and US Letter.';
+    if (fn) fn.textContent = list.length ? 'One clean page: each job, its owner and a box to tick, with a few blank lines for more. Fits A4 and US Letter.' : 'One clean page to fill out together. With nothing picked yet, it prints a blank list. Fits A4 and US Letter.';
     renderOwnNames();
     var fl = $('fridge'); if (fl) fl.textContent = fridgeText();
     renderKeepAsk();
@@ -3003,7 +3003,7 @@
   }
   if (window.TOLFridge && $('own-fridge')) {
     window.TOLFridge.button($('own-fridge'), fridgeData, {
-      note: 'One clean page: each job, its owner and a box to tick. Fits A4 and US Letter. With nothing picked yet, it prints a blank list to fill in together.',
+      note: 'One clean page: each job, its owner and a box to tick. Fits A4 and US Letter. With nothing picked yet, it prints a blank list to fill out together.',
       before: function () {
         var noNames = ownersList().length && state.people.some(function (p) { return placeholder(p); });
         var ut = unownedText();
@@ -3961,7 +3961,7 @@
   });
 
   // The "Share this tool" button (placed by site.js) says how to bring the other side over
-  var SHARE_TOOL_TEXT = 'A free, friendly way to see who does what at home. On more than one device? Each of you fills in your own side, then taps “Send my side” and “Add someone’s side” to put them together. Nothing is uploaded.';
+  var SHARE_TOOL_TEXT = 'A free, friendly way to see who does what at home. On more than one device? Each of you fills out your own side, then taps “Send my side” and “Add someone’s side” to put them together. Nothing is uploaded.';
   function shareHint() {
     document.querySelectorAll('.tol-share-row [data-share]').forEach(function (b) {
       if (!b.hasAttribute('data-share-result')) b.setAttribute('data-share-text', SHARE_TOOL_TEXT);

@@ -90,7 +90,7 @@
       openLabel: ['Open both cards side by side'] },
     { id: 'care', title: ['Your care card (what feels like care right now)'], v: 1,
       get: function (store) { var r = J(store.ss('tol-collab-results')), c = r && r.care; if (!c) return null; var o = {}, any = false; CARE.forEach(function (g) { if (Array.isArray(c[g[0]]) && c[g[0]].length) { o[g[0]] = c[g[0]].slice(0, 12).map(function (x) { return str(x, 120); }); any = true; } }); return any ? o : null; },
-      sub: function (d) { var n = 0; Object.keys(d).forEach(function (k) { n += (d[k] || []).length; }); return (n + (n === 1 ? ' thing ticked' : ' things ticked')); },
+      sub: function (d) { var n = 0; Object.keys(d).forEach(function (k) { n += (d[k] || []).length; }); return (n + (n === 1 ? ' thing checked' : ' things checked')); },
       view: { kind: 'fields', fields: CARE.map(function (g) { return { k: g[0], en: g[1] }; }),
         next: function () { return 'This week, each try one thing from the other’s card.'; } } },
     { id: 'rituals', title: ['Your rituals and touchstones (the touchstone list and WP-15)'], v: 1,
@@ -225,7 +225,7 @@
     if (!have.length) {
       box.appendChild(mk('p', { cls: 'tres-none', text: 'Nothing to share from this device yet. Your results show up here once you’ve done a tool (and it was kept on this device, or done in this tab).' }));
     }
-    box.appendChild(mk('p', { cls: 'tcol-send-h', text: have.length ? 'Choose what goes in. Nothing is ticked for you.' : '' }));
+    box.appendChild(mk('p', { cls: 'tcol-send-h', text: have.length ? 'Choose what goes in. Nothing is checked for you.' : '' }));
     // tools and workpapers are listed apart, each under its own heading
     var ul = mk('div', { cls: 'tres-groups', role: 'group', 'aria-label': 'Results to share' });
     var groups = [['From the tools', have.filter(function (a) { return !BY_ID[a.id].wp; })], ['From the workpapers', have.filter(function (a) { return BY_ID[a.id].wp; })]];
@@ -242,7 +242,7 @@
       list.appendChild(mk('li', {}, [lab]));
     }
     if (have.length) box.appendChild(ul);
-    if (have.some(function (a) { return BY_ID[a.id].private; })) box.appendChild(mk('p', { cls: 'tcol-small', text: '“Private” ones are about how you are, or something you wrote for one person. They only go in if you tick them yourself.' }));
+    if (have.some(function (a) { return BY_ID[a.id].private; })) box.appendChild(mk('p', { cls: 'tcol-small', text: '“Private” ones are about how you are, or something you wrote for one person. They only go in if you check them yourself.' }));
     function url() {
       if (!chosen.length) return '';
       var me = C.me(), base = getBase ? getBase() : null;
@@ -251,7 +251,7 @@
     }
     var send = C.sendBlock({ url: url, title: 'My results', subject: 'Some of my results, to put next to yours',
       text: function () { var n = (name.value || '').trim(); return ((n ? n + ' here. ' : '') + 'Here are some of my results from Spread Love & Acceptance. Open the link to see them, and put yours next to them if you like. Nothing is uploaded: it travels inside the link.'); },
-      empty: function () { return 'Tick at least one result first.'; },
+      empty: function () { return 'Check at least one result first.'; },
       onSent: function () { C.saveMe((name.value || '').trim() || null); } });
     box.appendChild(send);
     ul.addEventListener('change', function () { chosen = Array.prototype.filter.call(ul.querySelectorAll('input:checked'), function () { return true; }).map(function (i) { return i.getAttribute('data-res'); }); send.refresh(); });

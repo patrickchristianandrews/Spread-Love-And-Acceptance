@@ -257,7 +257,7 @@
       if (pick) why = by[pick.key].label + (pick.status === 'better' ? ': better than at the start, and still the part most worth a look.' : ': no real change, and still worth a look.');
     }
     if (!items.some(function (x) { return x.status !== 'na'; })) return { key: 'none', why: '', text: 'Fill in at least one week near the start of the month and one near the end, for the same thing, to see what shifted.', link: null };
-    if (!pick) return { key: 'keep', why: 'Nothing that was filled in needs a change right now.', text: 'Keep the same rhythm of check-ins, and look back again in 30 days.', link: ['Check-ins', '/check-ins.html'] };
+    if (!pick) return { key: 'keep', why: 'Nothing that was filled out needs a change right now.', text: 'Keep the same rhythm of check-ins, and look back again in 30 days.', link: ['Check-ins', '/check-ins.html'] };
     var s = STEPS[pick.key], text = s.text;
     if (pick.key === 'wb' && end.lastBal) {
       var h = C.balanceHandoff(end.lastBal);

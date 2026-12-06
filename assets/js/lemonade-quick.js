@@ -1835,7 +1835,7 @@
     goTo(bar);
     if (msg) {
       msg.textContent = !jobs.length ? 'Your names are in. Add jobs from the task library below.'
-        : r && r.added ? 'Your names and ' + r.added + (r.added === 1 ? ' job are' : ' jobs are') + ' on the list below. Your own times are filled in where you said you do a job (half where you share it). Change them to fit your week. Everyone else fills in their own side.'
+        : r && r.added ? 'Your names and ' + r.added + (r.added === 1 ? ' job are' : ' jobs are') + ' on the list below. Your own times are filled in where you said you do a job (half where you share it). Change them to fit your week. Everyone else fills out their own side.'
         : 'Those jobs are already on the list below.';
     }
     var b = $('back-quick'); if (b) b.focus({ preventScroll: true });

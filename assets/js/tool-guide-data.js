@@ -848,7 +848,7 @@ window.TOLToolGuideData = {
       reg: 'suite',
       pages: ['/workpapers/fill/suite.html', '/full-path.html'],
       two: true,
-      when: 'When you’d like to work through several worksheets in a sensible order for your situation (just you, a couple, a household, co-parents, a team), and get one report at the end. Fill them in one at a time, or all of them in one PDF (“Full path package”).',
+      when: 'When you’d like to work through several worksheets in a sensible order for your situation (just you, a couple, a household, co-parents, a team), and get one report at the end. Fill them out one at a time, or all of them in one PDF (“Full path package”).',
       notWhen: 'Not all in one sitting. One sheet a week is plenty; <a href="/prog-01.html">Six-week program</a> paces it for you.',
       time: 'Each sheet takes 5 to 30 minutes. The whole road takes a few weeks.',
       result: 'Your filled-in sheets in one PDF you can type into or print, and a report written for your road: findings, things worth a second look, and a short plan.',

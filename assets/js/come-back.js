@@ -279,7 +279,7 @@
       15: [
         { t: 'Read all of ' + nc.code + ': ' + nc.t, u: nc.u, m: 12, why: nc.n, tag: 'book' },
         { t: 'See how you connect', u: '/wavelength.html', m: 12, why: 'how you think, talk and listen', tag: 'self' },
-        { t: (mode() === 'me' ? 'List your own jobs in Who does what?' : 'Fill in Who does what? together'), u: '/lemonade-stand.html', m: 10, why: mode() === 'me' ? 'see your own load, with no blame' : 'jobs and hours side by side, together', tag: 'load' },
+        { t: (mode() === 'me' ? 'List your own jobs in Who does what?' : 'Fill out Who does what? together'), u: '/lemonade-stand.html', m: 10, why: mode() === 'me' ? 'see your own load, with no blame' : 'jobs and hours side by side, together', tag: 'load' },
         { t: 'Play a calm game level', u: '/pause-and-play.html', m: 8, why: 'no timers and no way to lose', tag: 'calm' }
       ],
       30: [

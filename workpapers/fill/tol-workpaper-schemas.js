@@ -99,7 +99,7 @@
     purpose: "Write down what actually happened this week, before anyone starts remembering it as a story. Fill it in together, or each keep your own copy and compare at the end of the week. Either way, write down only what you did or saw yourself; never fill in someone else's side for them.",
     people: true,
     meta: [
-      { id: 'weekOf', label: 'Week beginning', type: 'date' }
+      { id: 'weekOf', label: 'Week of', type: 'date' }
     ],
     sections: [
       {
@@ -675,7 +675,7 @@
       // for number fans: the stress tank score as a second opinion
       var last = rows[rows.length - 1], a = inRange(last.after, 0, 1), b = inRange(last.before, 0, 1);
       var band = a < 0.5 ? 'Settled enough: ' + BACK + ', at the time you named. (Under 0.50.)'
-        : a < 0.6 ? 'If you still feel hot, take another round, with the same calming step or the other one. (0.50 to 0.59.)'
+        : a < 0.6 ? 'If you still feel hot, take another round, with the same calming step or the other one. (0.50 or more.)'
           : (rows.length >= 2 ? 'Still hot after two rounds: put it off to a specific time. "Tomorrow after dinner" is a real plan; "later" is not. (0.60 or above.)' : 'Still hot: take another round first. (0.60 or above.)');
       var out = [{ label: 'Latest reading', value: fmt(a, 2) }];
       // a reading that went up is worth saying out loud, kindly
@@ -772,7 +772,7 @@
       {
         id: 'reentry', type: 'table', title: 'Part C: Coming back',
         intro: 'Still hot? Another round. Twice? Name a new time. Settled enough to listen? Go back at the time you named. After each round, write what you did and how you feel now. Putting it off to a named time is a plan, not giving up.',
-        fans: { label: 'For number fans: add stress tank scores', note: 'If you like numbers, the stress tank score (WP-02, 0 to 1) is a second opinion: under 0.50 go back, 0.50 to 0.59 another round, 0.60 or above after two rounds put it off. ' + 'These bands are this site\u2019s rule of thumb, not a validated clinical scale.' },
+        fans: { label: 'For number fans: add stress tank scores', note: 'If you like numbers, the stress tank score (WP-02, 0 to 1) is a second opinion: under 0.50 go back, 0.50 or more another round, 0.50 or more after two rounds put it off. ' + 'These bands are this site\u2019s rule of thumb, not a validated clinical scale.' },
         addLabel: 'Add a reading',
         rangeCols: true,
         columns: [
@@ -820,7 +820,7 @@
     purpose: 'A 90-second daily check-in that keeps everyone in step with small, steady corrections instead of occasional big ones. Each person answers each prompt in one sentence, about their own day. No debating, no solving, no arguing back.',
     people: true,
     meta: [
-      { id: 'weekOf', label: 'Week beginning', type: 'date' }
+      { id: 'weekOf', label: 'Week of', type: 'date' }
     ],
     sections: [
       {
@@ -1011,12 +1011,12 @@
     purpose: 'A one-week log that keeps two things apart: pressure from outside (money, work, health, sleep, family) and friction that really starts between you. A line or two each evening, each person about their own day. At the end of the week, you look at what got blamed on the wrong thing, and make one plan for the pressure.',
     people: true,
     meta: [
-      { id: 'weekOf', label: 'Week beginning', type: 'date' }
+      { id: 'weekOf', label: 'Week of', type: 'date' }
     ],
     sections: [
       {
         type: 'note', pdf: false,
-        text: 'Each person fills in only their own rows, about their own day. Outside pressure is anything that weighs on you from beyond the two of you: a deadline, a bill, a bad night, an ill parent, a long commute. A tense moment is any small snap, sulk or silence between you. Write what happened in a few plain words, not who was wrong. Skip a day if you miss one; a few evenings are enough to see a pattern.'
+        text: 'Each person fills in only their own rows, about their own day. Outside pressure is anything that weighs on you from beyond the two of you: a deadline, a bill, a bad night, a sick parent, a long commute. A tense moment is any small snap, sulk or silence between you. Write what happened in a few plain words, not who was wrong. Skip a day if you miss one; a few evenings are enough to see a pattern.'
       },
       {
         id: 'log', type: 'table', title: 'Part A: Each evening',
@@ -1391,7 +1391,7 @@
           { id: 'planBack', label: 'How I set the time to come back', type: 'text', placeholder: 'e.g. I name a time, within the day' },
           { id: 'planFirst', label: 'The first sentence when I come back', type: 'text', placeholder: 'e.g. Thanks for waiting. I\'m ready now.' }
         ], intro: 'The one part of the plan you might share with someone close: the word you\'ll use, how long a break you take, and how you come back. A few words in each box is plenty.' },
-        reentry: { intro: 'Still hot? Another round. Twice? Name a new time. Settled? Pick things back up. After each round, write what you did and how you feel now.', fans: { label: 'For number fans: add stress tank scores', note: 'If you like numbers, the stress tank score (WP-02, 0 to 1) is a second opinion: under 0.50 pick things back up, 0.50 to 0.59 another round, 0.60 or above after two rounds put it off. These bands are this site\u2019s rule of thumb, not a validated clinical scale.' } },
+        reentry: { intro: 'Still hot? Another round. Twice? Name a new time. Settled? Pick things back up. After each round, write what you did and how you feel now.', fans: { label: 'For number fans: add stress tank scores', note: 'If you like numbers, the stress tank score (WP-02, 0 to 1) is a second opinion: under 0.50 pick things back up, 0.50 or more another round, 0.50 or more after two rounds put it off. These bands are this site\u2019s rule of thumb, not a validated clinical scale.' } },
         next: { compute: wp11Next(true) },
         after: {
           fields: [

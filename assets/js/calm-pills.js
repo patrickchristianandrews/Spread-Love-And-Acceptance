@@ -199,7 +199,7 @@
     });
     clr.hidden = !T;
     if (!T) msg.textContent = 'Pick one to begin.';
-    else { var c = T.d.reduce(function (a, b) { return a + b; }, 0); msg.textContent = (fresh ? 'A new week. ' : '') + byId[T.id].name + ': ' + c + (c === 1 ? ' day' : ' days') + ' ticked this week.'; }
+    else { var c = T.d.reduce(function (a, b) { return a + b; }, 0); msg.textContent = (fresh ? 'A new week. ' : '') + byId[T.id].name + ': ' + c + (c === 1 ? ' day' : ' days') + ' checked this week.'; }
   }
   function pickTry(id) {
     T = { id: id, wk: weekStart(), d: [0, 0, 0, 0, 0, 0, 0] }; saveT(); drawT();

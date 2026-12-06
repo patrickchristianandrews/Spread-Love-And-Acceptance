@@ -340,7 +340,7 @@
       var h = H(), hh = h && h.get ? h.get() : null, jobs = hh ? hh.jobs : [];
       list.innerHTML = '';
       if (!jobs.length) {
-        list.appendChild(mk('p', 'tfs-hh-empty', 'No list kept on this device yet. Make one in a minute, or print a blank one and fill it in together.'));
+        list.appendChild(mk('p', 'tfs-hh-empty', 'No list kept on this device yet. Make one in a minute, or print a blank one and fill it out together.'));
         return;
       }
       var ul = mk('ul', 'tfs-hh-list');
@@ -509,7 +509,7 @@
         title: 'Our weekly check-in',
         sub: [weekLabel(wk), str(st.names, 80)].filter(Boolean).join(' · '),
         items: items,
-        footer: 'One topic at a time. We’re on the same side. Tick a job once it has one owner.',
+        footer: 'One topic at a time. We’re on the same side. Check off a job once it has one owner.',
         file: 'weekly-check-in'
       };
     }

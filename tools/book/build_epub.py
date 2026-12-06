@@ -378,6 +378,13 @@ def pre(s):
     # the three friends: small PNG badges with a name
     for key, svg, alt in FRIENDS:
         s = s.replace(svg, '<img class="bh-img" src="images/%s.png" alt="%s"/>' % (key, html.escape(alt, quote=True)))
+    # final review (epubcheck): any badge drawing the exact match missed becomes the same PNG, chosen by the hint's name
+    alts = {k: a for k, _, a in FRIENDS}
+    def _badge(m):
+        who = m.group(2).lower()
+        key = 'puddles' if 'puddles' in who else ('sugarfoot' if 'sugarfoot' in who else 'tidbit')
+        return m.group(1) + '<img class="bh-img" src="images/%s.png" alt="%s"/>' % (key, html.escape(alts[key], quote=True))
+    s = re.sub(r'(<aside class="book-hint[^"]*"[^>]*? aria-label="A hint from ([^"]+)"><span class="bh-badge"[^>]*>)<svg\b.*?</svg>', _badge, s, flags=re.S)
     return s
 
 

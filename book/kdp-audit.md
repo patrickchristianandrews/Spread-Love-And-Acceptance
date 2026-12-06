@@ -11,7 +11,7 @@ Made by tools/book/kdp_audit.py from the built files.
 | workbook | The Workpapers: The Bound Edition | 78 | 8.50 x 11.00 | 17.426 x 11.250 in, spine 0.1757 in | None | OK |
 | workbook-bw | The Workpapers: The Bound Edition (black-and-white edition) | 78 | 8.50 x 11.00 | 17.426 x 11.250 in, spine 0.1757 in | 300 | OK |
 | pocket-the-logic-behind-it | The Logic Behind It | 74 | 5.00 x 8.00 | 10.417 x 8.250 in, spine 0.1666 in | None | OK |
-| picture-book | Tidbit and Sugarfoot’s Big Picnic | 40 | 8.63 x 8.75 | 17.347 x 8.750 in, spine 0.0939 in | 278 | OK |
+| picture-book | Tidbit and Sugarfoot’s Big Picnic | 40 | 8.63 x 8.75 | 17.347 x 8.750 in, spine 0.0939 in | 306 | OK |
 | chapter-book | Turn Down the Static | 92 | 6.00 x 9.00 | 12.457 x 9.250 in, spine 0.2072 in | 1258 | OK |
 | coloring-younger | Color with Tidbit and Sugarfoot | 70 | 8.50 x 11.00 | 17.403 x 11.250 in, spine 0.1576 in | 300 | OK |
 | coloring-older | Color and Calm with Tidbit and Sugarfoot | 70 | 8.50 x 11.00 | 17.403 x 11.250 in, spine 0.1576 in | 300 | OK |

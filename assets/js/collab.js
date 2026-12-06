@@ -747,7 +747,7 @@
     var hid = 'tcol-h-' + tool;
     var panel = mk('section', { cls: 'tcol no-print', 'aria-labelledby': hid, 'data-collab': tool });
     panel.appendChild(mk('h3', { cls: 'tcol-h', id: hid, text: 'Work on this together' }));
-    panel.appendChild(mk('p', { cls: 'tcol-lede', text: opts.lede || 'Each of you fills in your own part, on your own phone. Send yours, they add theirs and send it back. Nobody’s answers overwrite anyone else’s, and it works for three or more of you too.' }));
+    panel.appendChild(mk('p', { cls: 'tcol-lede', text: opts.lede || 'Each of you fills out your own part, on your own phone. Send yours, they add theirs and send it back. Nobody’s answers overwrite anyone else’s, and it works for three or more of you too.' }));
     var banner = mk('div', { cls: 'tcol-in', role: 'status', tabindex: '-1', hidden: '' });
     var pick = mk('div', { cls: 'tcol-pick', hidden: '' });
     var people = mk('p', { cls: 'tcol-people', hidden: '' });

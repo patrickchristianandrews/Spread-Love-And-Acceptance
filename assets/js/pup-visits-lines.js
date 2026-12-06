@@ -184,13 +184,13 @@ window.TOL_PUP_LINES = {
       ['Want more to read after this?', '/library.html', 'The Professor’s Library']
     ],
     workpapers: [
-      'Fill it in about yourself, not about the other person.',
+      'Fill it out about yourself, not about the other person.',
       'Rough numbers are fine. Honest beats perfect.',
       'A worksheet starts a talk. It isn’t a scorecard.',
       'Blank spots are okay. Come back to them later.',
       ['Start by listing the quiet jobs nobody sees.', '/workpapers/wp-01.html', 'Who did what (WP-01)'],
       ['Every job gets one owner. Try it with just one chore!', '/workpapers/wp-03-one-owner-per-job.html', 'One owner per job (WP-03)'],
-      ['Fill them in on your phone, or print them.', '/workpapers/fill/suite.html', 'The Workpaper Suite'],
+      ['Fill them out on your phone, or print them.', '/workpapers/fill/suite.html', 'The Workpaper Suite'],
       ['Can the way you share the load last? The calculator can help.', '/workpapers/calculators/is-the-setup-working-quick.html', 'Is the setup working for everyone? (CALC-01)']
     ],
     program: [

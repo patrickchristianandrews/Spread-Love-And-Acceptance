@@ -631,7 +631,7 @@ def fig_html(f, markers=True):
 def ex_html(x):
     body = read(x['path'])
     body = re.sub(r'<script\b.*?</script>', '', body, flags=re.S)
-    # printed copies show where the "Fill in your own" link goes, as a short address
+    # printed copies show where the "Fill out your own" link goes, as a short address
     body = re.sub(r'(<p class="bk-ex-link"[^>]*>.*?)</p>', lambda m: re.sub(
         r'<a href="(/[^"]*)"([^>]*)>(.*?)</a>', lambda a: '<a href="%s" data-u="%s"%s>%s</a><span class="pe-only pe-u"> (%s)</span>' % (
             a.group(1), esc(short_address(a.group(1))), a.group(2), a.group(3), addr_html(short_address(a.group(1)))), m.group(0), flags=re.S), body, flags=re.S)
@@ -1708,9 +1708,9 @@ DOWNLOAD_TMPL = '''<body data-no-offer data-no-learnplay data-no-pillars data-no
 .bk-dl [id]{ scroll-margin-top:5rem; }
 </style>
 <section class="bk-dl-more" id="dl-workpapers" aria-labelledby="dl-wp-h"><h2 id="dl-wp-h">Workpapers</h2>
-<p>Fill in a workpaper on the site, then download it as a PDF to keep, print or share, or as a fillable PDF to type into in any PDF app. The PDFs use the same one-time email step.</p>
+<p>Fill out a workpaper on the site, then download it as a PDF to keep, print or share, or as a fillable PDF to type into in any PDF app. The PDFs use the same one-time email step.</p>
 <ul class="bk-dl-links">
-<li><a href="/workpapers/fill/">Fill in a workpaper</a><span>Each workpaper on its own, with a PDF and a fillable PDF</span></li>
+<li><a href="/workpapers/fill/">Fill out a workpaper</a><span>Each workpaper on its own, with a PDF and a fillable PDF</span></li>
 <li><a href="/workpapers/fill/suite.html">All the worksheets for your situation, in order</a><span>Every worksheet for your situation as one PDF, with a report at the end</span></li>
 <li><a href="/workpapers/fill/suite.html#full-path">The full path package</a><span>One fillable PDF for your whole road: fill it out in any PDF app, bring it back, and get one report</span></li>
 </ul></section>

@@ -1,7 +1,7 @@
 /*
   tol-suite.js — Spread Love & Acceptance
   The Workpaper Suite: choose your road (just you, a kind of relationship, or
-  the 6-week program), fill in its workpapers in order, bring in drafts and
+  the 6-week program), fill out its workpapers in order, bring in drafts and
   filled-in PDFs, and make one PDF you can fill in or print, plus a report
   grouped the way your road goes.
 
@@ -437,7 +437,7 @@
         kidsFit();
         var kb = h('input', { type: 'checkbox', id: 'ws-kid-' + i, 'data-kid': String(i), autocomplete: 'off' });
         kb.checked = !!S.kids[i];
-        cell.appendChild(h('label', { className: 'ws-kid', for: 'ws-kid-' + i, title: 'Children aren\u2019t asked to fill in a stress tank score or a calm-down plan, and the shared numbers don\u2019t wait for them.' }, [kb, ' Child']));
+        cell.appendChild(h('label', { className: 'ws-kid', for: 'ws-kid-' + i, title: 'Children aren\u2019t asked to fill out a stress tank score or a calm-down plan, and the shared numbers don\u2019t wait for them.' }, [kb, ' Child']));
         // lives here part of the time (a child who lives in two homes, a partner who works away):
         // the nights out of 14, kept by name, so the report reads a fair share for the nights they're here
         var nightsNow = nightsOf(nm), sel = h('select', { id: 'ws-nights-' + i, 'data-nights': String(i), autocomplete: 'off' });
@@ -1291,7 +1291,7 @@
             var a = en ? SP.answers(en) : 0;
             var label = en ? (en.label || SP.labelOf(en, i)) : 'Sheet 1';
             var btn = h('button', { type: 'button', className: 'ws-sheet-btn' + (a ? ' is-filled' : ''), 'data-open': st.key, 'data-entry': en ? en.id : '' }, [
-              h('span', { className: 'ws-sheet-label', text: a ? label : (en ? 'Keep going: ' + label : 'Fill it in') }),
+              h('span', { className: 'ws-sheet-label', text: a ? label : (en ? 'Keep going: ' + label : 'Fill it out') }),
               h('span', { className: 'ws-sheet-meta', text: a ? a + (a === 1 ? ' answer' : ' answers') + ' · open' : '✎' })
             ]);
             btn.setAttribute('aria-label', (a ? 'Open ' : 'Fill in ') + st.wp + ' ' + SP.nameOf(st.wp) + (a ? ', ' + label : ''));
@@ -1720,8 +1720,8 @@
     // the plain name is the title; the technical name sits in the small line above it
     $('ws-sheet-code').textContent = st.wp + (sc.title !== SP.nameOf(st.wp) ? ' · ' + sc.title : '') + ' · ' + st.group;
     $('ws-sheet-title').textContent = SP.nameOf(st.wp) + (perPerson(st.wp) && p != null ? ' · ' + whoLabel(p) : '');
-    $('ws-sheet-why').textContent = st.why + (perPerson(st.wp) ? ' Everyone fills in their own, about themselves.' : '') +
-      (perPerson(st.wp) && p != null && S.names.length > 1 ? ' This one is ' + whoLabel(p) + '\u2019s to fill in. On a shared device? Hand it over to ' + whoLabel(p) + ' now.' + (st.wp === 'WP-02' ? ' Everyone on your road will see it if you share the file.' : '') : '');
+    $('ws-sheet-why').textContent = st.why + (perPerson(st.wp) ? ' Everyone fills out their own, about themselves.' : '') +
+      (perPerson(st.wp) && p != null && S.names.length > 1 ? ' This one is ' + whoLabel(p) + '\u2019s to fill out. On a shared device? Hand it over to ' + whoLabel(p) + ' now.' + (st.wp === 'WP-02' ? ' Everyone on your road will see it if you share the file.' : '') : '');
     $('ws-sheet-label').value = en.label || '';
     var root = $('ws-sheet-root');
     // People come from "Who's on this road?", and are named the way this road does.
@@ -2250,7 +2250,7 @@
     } else if (q && pathById(q)) setPath(q, qf); else renderRoad();
 
     var nameTimer = null;
-    // A name box loses focus the moment a finger or mouse goes down on "Fill it in". Redrawing the road
+    // A name box loses focus the moment a finger or mouse goes down on "Fill it out". Redrawing the road
     // right then swaps that button for a new one, so the tap was lost (the page only scrolled). While a
     // press is under way, the redraw waits until it is over, and the tap opens the sheet the first time.
     var pressing = false, roadWaits = false;
@@ -2439,7 +2439,7 @@
     // "Include private notes in the link": off unless ticked, and only for this link
     var sendRow = sendB && sendB.closest('.ws-send-row');
     if (sendRow && !$('ws-link-private')) {
-      var pl = h('label', { className: 'ws-link-private' }, [h('input', { type: 'checkbox', id: 'ws-link-private', autocomplete: 'off' }), ' Include private notes in the link (the note on How much are you carrying?, and the calm-down plan beyond the pause plan). Left out unless you tick this.']);
+      var pl = h('label', { className: 'ws-link-private' }, [h('input', { type: 'checkbox', id: 'ws-link-private', autocomplete: 'off' }), ' Include private notes in the link (the note on How much are you carrying?, and the calm-down plan beyond the pause plan). Left out unless you check this.']);
       sendRow.parentNode.insertBefore(h('p', { className: 'ws-send-private' }, [pl]), sendRow.nextSibling);
       $('ws-link-private').addEventListener('change', function (e) { linkPrivate = e.target.checked; suiteLinkSoon(); });
     }

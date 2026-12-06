@@ -168,7 +168,7 @@
       else if (v < 0 || v > 1) res.error = 'A stress tank score runs from 0 to 1 (the five answers added up, then divided by 20).';
     });
     if (res.error) return res;
-    if (res.missing.length) { res.error = 'Waiting on ' + res.missing.length + ' stress tank score' + (res.missing.length === 1 ? '' : 's') + '. Each person fills in their own. It is never worked out for someone else.'; return res; }
+    if (res.missing.length) { res.error = 'Waiting on ' + res.missing.length + ' stress tank score' + (res.missing.length === 1 ? '' : 's') + '. Each person fills out their own. It is never worked out for someone else.'; return res; }
     var v = scores.map(num);
     res.value = sum(v) / v.length;
     return res;

@@ -222,8 +222,8 @@ def main():
             if g: out.append('<h2 class="go-h2">%s</h2>' % html.escape(g))
             out.append('<ul class="go-list no-bubble no-cheer">')
             for it in lst:
-                pic = it['art'] or '<span class="go-mono">%s</span>' % html.escape(re.sub(r'[^A-Z0-9]', '', it['key'][:5].upper()) if it['kind'] == 'workpaper' else it['name'][:1])
-                label = {'tool': 'Tool', 'workpaper': 'Worksheet'}.get(it['kind'], 'Page')
+                pic = it['art'] or '<span class="go-mono">%s</span>' % html.escape(re.sub(r'^WP(\d)', r'WP-\1', re.sub(r'[^A-Z0-9]', '', it['key'][:5].upper())) if it['kind'] == 'workpaper' else it['name'][:1])
+                label = {'tool': 'Tool', 'workpaper': 'Workpaper'}.get(it['kind'], 'Page')
                 more = ''.join(' <a class="go-more" href="%s">%s</a>' % (html.escape(h), html.escape(t)) for t, h in it['extra'])
                 out.append('<li class="go-card" id="%s"><span class="go-pic" aria-hidden="true">%s</span><span class="go-tx"><span class="go-name">%s</span>'
                            '<span class="go-line">%s</span><span class="go-kind">%s%s</span></span><a class="go-open" href="%s">Open<span class="sr-only"> %s</span></a></li>'

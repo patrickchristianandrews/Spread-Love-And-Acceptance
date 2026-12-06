@@ -158,7 +158,7 @@
     { id:'sharing-a-room', ico:'\uD83D\uDECF\uFE0F', label:'Sharing a room or a dorm',
       say:'Sharing a room is close quarters, and small things like lights, noise and guests add up fast. A short room agreement, made early and checked again later, saves a lot of awkward moments.',
       picks:[
-        ['/sharing-a-room.html','Sharing a room','Sleep, noise, guests and tidiness, with a room agreement to fill in.'],
+        ['/sharing-a-room.html','Sharing a room','Sleep, noise, guests and tidiness, with a room agreement to fill out.'],
         ['/share-the-load.html#roommates','Roommates','Chores, bills and a house meeting.'],
         ['/signal-translator.html','Check a message first','Raise it kindly before it builds up.']
       ]},

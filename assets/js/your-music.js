@@ -147,7 +147,7 @@
         stream.getVideoTracks().forEach(function (t) { try { t.stop(); stream.removeTrack(t); } catch (e) {} });
         if (!stream.getAudioTracks().length) {
           stream.getTracks().forEach(function (t) { t.stop(); });
-          tell('No sound came with that. Try again, choose a tab (not a window), and make sure Share tab audio is ticked.');
+          tell('No sound came with that. Try again, choose a tab (not a window), and make sure Share tab audio is checked.');
           return;
         }
         wire(stream, 'tab');

@@ -123,7 +123,7 @@ def paperback_content_rows(it):
     return [
         ('Print ISBN', 'Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book.'),
         ('Imprint', 'Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say.'),
-        ('Publication Date', 'Leave empty. KDP fills it in when the book goes live.'),
+        ('Publication Date', 'Leave empty. KDP adds it when the book goes live.'),
         ('Print Options: Ink and Paper Type', '%s, white paper' % ('Black & white interior' if bw else 'Standard color interior')),
         ('Print Options: Trim Size', trim),
         ('Print Options: Bleed Settings', 'No Bleed'),
@@ -133,7 +133,7 @@ def paperback_content_rows(it):
         ('Book Cover', '“Upload a cover you already have (print-ready PDF only),” then upload %s (full wrap %.4f x %.2f in, spine %.4f in = %d pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator.' % (
             m.get('cover_pdf', 'cover-' + it['id'] + '.pdf'), m.get('cover_in', [0, 0])[0], m.get('cover_in', [0, 0])[1], m.get('spine_in', 0), m.get('pages', 0))),
         ('AI-Generated Content', 'See “The AI questions” near the start of this guide. Answer truthfully about how this book was made.'),
-        ('Book Preview', 'Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.”'),
+        ('Book Preview', 'Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.”'),
         ('Summary', 'KDP shows the printing cost. It should be %s on Amazon.com. If it is different, check that the page count and ink choice above are right.' % money(m.get('costs', {}).get('kdp_amazon', {}).get('print', 0))),
     ]
 
@@ -182,7 +182,7 @@ def kindle_content_rows(it):
         ('Kindle eBook Preview', 'Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first.'),
         ('Kindle eBook ISBN (optional)', 'Leave blank. Amazon gives the ebook an ASIN.'),
         ('Publisher (optional)', 'Leave blank (decided).'),
-        ('EPUBCheck result (for you, not KDP)', (ep.get('epubcheck') or {}).get('summary', 'see the README')),
+        ('EPUBCheck result (for you, not KDP)', (ep.get('epubcheck') or {}).get('summary', 'run epubcheck on the file before uploading')),
     ]
 
 

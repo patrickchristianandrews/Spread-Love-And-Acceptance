@@ -552,7 +552,7 @@ window.TOLLearnPlayData = {
               ['The elephant keeps moving', false, 'Not quite. Each thinks his part is the whole.']] },
         { at: 'What a high reading asks', k: 'quiz', q: 'After a round of calming steps, your stress tank reads 0.45. Now what?',
           o: [['Go back at the time you said', true, 'Yes! Under 0.50, you go back as planned.'],
-              ['Do another round', false, 'Not quite. Another round is for 0.50 to 0.60.'],
+              ['Do another round', false, 'Not quite. Another round is for 0.50 or more.'],
               ['Skip the talk for good', false, 'Not quite. A high reading means later, never never.']] }
       ],
       e: [
@@ -621,7 +621,7 @@ window.TOLLearnPlayData = {
       m: [
         { at: 'Write down the week', k: 'quiz', q: 'Who fills in each side of the log?',
           o: [['Each of you writes only your own side', true, 'Yes! You’re the only expert on your own week.'],
-              ['Whoever does more fills in both', false, 'Not quite. Nobody fills in the other person’s side.']] },
+              ['Whoever does more fills out both', false, 'Not quite. Nobody fills out the other person’s side.']] },
         { at: 'log the small jobs', k: 'gap', q: 'Fill the gap with the sheet’s own word.',
           s: 'For every task, note the day, what it was, who did it, roughly how many ___, and whether someone asked for it.', o: ['minutes', 'feelings', 'complaints'], a: 0,
           say: 'Yes! Those minutes go into Who does what? and Is the setup working for everyone? (CALC-01).' },
@@ -737,7 +737,7 @@ window.TOLLearnPlayData = {
       t: 'Is this right for you?', g: 'harbor', n: '/how-it-works.html',
       m: [
         { at: 'shared ledger, not a scorecard', k: 'sort', q: 'Is it, or isn’t it?', bins: ['It is', 'It isn’t'],
-          items: [['Worksheets each person fills in about themselves, then reads together', 0], ['A way to prove who’s right', 1, 'It isn’t. Every score describes how things are shared, never a person.'],
+          items: [['Worksheets each person fills out about themselves, then reads together', 0], ['A way to prove who’s right', 1, 'It isn’t. Every score describes how things are shared, never a person.'],
                   ['Therapy or a diagnosis', 1, 'It isn’t. It’s a practical way to see what each of you carries.'], ['A fair way for two people to see what each one carries', 0]] },
         { at: 'same disagreements keep coming back', k: 'quiz', q: 'When does it fit best?',
           o: [['When the same disagreements keep coming back, and you’re both willing to write down your own side honestly', true, 'Yes! That’s the sweet spot. And you can also start on your own.'],

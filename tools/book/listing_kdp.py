@@ -122,7 +122,7 @@ L = {
         'hook': 'Every workpaper from the series, bound together on big pages with room to write.',
         'body': [
             'Inside are blank copies of all ten workpapers: a quick check of how much you are carrying, a calm-down plan you make on a calm day, a self-check before you reply to something that stung, a 90-second daily check-in, a one-week log of who did what, a list that gives every job one owner, a monthly look-back, and more, plus a paper version of the setup score with the math laid out.',
-            'Each one starts with a short page that says when to use it, how long it takes, who fills it in and which book explains it. Then come spare copies for the weeks ahead, a planner for the six-week program, “How the numbers work” and pages for your own notes.',
+            'Each one starts with a short page that says when to use it, how long it takes, who fills it out and which book explains it. Then come spare copies for the weeks ahead, a planner for the six-week program, “How the numbers work” and pages for your own notes.',
         ],
         'inside': ['10 workpapers and a paper setup score, %d blank copies in all' % sum(w[1] for w in WB), 'A short guide page before each one', 'Single sheets on one page, longer sheets over two pages', 'A six-week planner, one page of “All the free tools” with a code for each of its seven website pages, and lined pages for notes', 'Large 8.5 × 11 in pages'],
         'cats': ['Books › Self-Help › Relationships', 'Books › Parenting & Relationships › Marriage & Adult Relationships', 'Books › Self-Help › Communication & Social Skills'],
@@ -270,9 +270,9 @@ def expanded_text(c, price):
 
 
 def kindle_net(price, mb):
-    """70% band ($2.99 to $9.99 on Amazon.com): 70% x price - delivery ($0.15 a MB); 35% outside it, with no delivery fee"""
+    """70% band ($2.99 to $9.99 on Amazon.com): 70% x (price - delivery at $0.15 a MB); 35% outside it, with no delivery fee"""
     if 2.99 <= price <= 9.99:
-        return 0.70 * price - 0.15 * mb, 70
+        return 0.70 * (price - 0.15 * mb), 70   # final review: KDP pays 70% of (price minus delivery)
     return 0.35 * price, 35
 
 
@@ -326,7 +326,7 @@ def main():
 - **Order a proof copy of every paperback before you publish.** Check the color, the margins, the QR codes (scan each one) and the spine.
 - **Free online and on Amazon.** KDP accepts content that is free on the web when the copyright owner publishes it, and may ask you to show that you own it. Keep an email from your site's domain ready. Because Chapter 1 of each book is free online in full, **do not enroll any Kindle edition in KDP Select**, the pocket guide and the box set included (see "Kindle extras").
 - **The Kindle editions have their own files.** KDP takes EPUB, DOCX or KPF for ebooks; the PDFs here are for print. Upload **book/print/epub/<book>.epub** as the Kindle manuscript (EPUB 3, reflowable: the same chapters as the paperback, no page numbers, live links instead of QR codes; checked with EPUBCheck) and **book/print/cover-<book>-front.jpg** as the Kindle cover. Open each EPUB in Amazon's free Kindle Previewer before you publish. [OWNER]
-- **The workbook is print only.** Its forms are made to be written in, and every one is already free to print or fill in on the website, so a Kindle edition would only repeat links (and KDP can turn away ebooks that are mostly links or freely available content). Each Kindle book already links every workpaper to its free form. The workbook has no Kindle row to fill in.
+- **The workbook is print only.** Its forms are made to be written in, and every one is already free to print or fill out on the website, so a Kindle edition would only repeat links (and KDP can turn away ebooks that are mostly links or freely available content). Each Kindle book already links every workpaper to its free form. The workbook has no Kindle row to fill in.
 - **The pocket guide** (*%s*, %d pages, 5 × 8 in) is a paperback and a Kindle ebook.
 - **No box set in this wave.** The Kindle box set is held back and comes with Book 5, in the second wave, so it is published once with every book in it.
 - **Series numbers.** The books are numbered in the series in order. The pocket guide and the workbook are companions and carry **no number**, the same in print and on Kindle.
@@ -472,7 +472,7 @@ def main():
                           'about %s less than at $12.99. $12.99 is also about half the price of the four Kindle books and the pocket guide bought one by one (%s). If you prefer a round "$14.99" '
                           'box set, it pays less. [OWNER] |' % (money(low), money(k_net - low), money(4 * KINDLE_PRICE + POCKET['kindle_price_usd'])))
             elif kind == 'pocket':
-                md.append('| Kindle price | **$%.2f** with the **70%%** royalty: 70%% × $%.2f − delivery (%.2f MB × $0.15 = %s) = about **%s a copy**. The owner\'s range is $0.99 to $2.99; '
+                md.append('| Kindle price | **$%.2f** with the **70%%** royalty: 70%% × ($%.2f − delivery of %.2f MB × $0.15 = %s) = about **%s a copy**. The owner\'s range is $0.99 to $2.99; '
                           'below $2.99 KDP pays only 35%% (at $0.99, about $0.35 a copy), so $2.99 is the one price in that range that earns 70%%. It is also at least 20%% below the paperback (%s), '
                           'as the 70%% band requires. [OWNER] |' % (k_price, k_price, k_mb, money(0.15 * k_mb), money(k_net), money(price)))
             else:
@@ -481,7 +481,7 @@ def main():
             md.append('| DRM | %s |' % DRM_NO)
             md.append('| Kindle categories and keywords | %s |' % ('as above' if kind == 'boxset' else 'the same as the paperback'))
         else:
-            md.append('### Kindle\n**No Kindle edition: the workbook is print only.** It is made to be written in, and every form is already free to print or fill in at spreadloveandacceptance.com/workpapers/fill. A companion ebook would only repeat those links, so there is no file to upload. On the paperback\'s page, leave the Kindle edition empty. Each Kindle book in the series links every workpaper to its free form instead.\n')
+            md.append('### Kindle\n**No Kindle edition: the workbook is print only.** It is made to be written in, and every form is already free to print or fill out at spreadloveandacceptance.com/workpapers/fill. A companion ebook would only repeat those links, so there is no file to upload. On the paperback\'s page, leave the Kindle edition empty. Each Kindle book in the series links every workpaper to its free form instead.\n')
         md.append('### Taglines for ads (short and true)\n')
         md.append('\n'.join('- %s' % t for t in TAGLINES[bid]))
         base = {

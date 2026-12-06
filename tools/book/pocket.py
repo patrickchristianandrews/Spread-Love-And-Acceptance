@@ -334,7 +334,7 @@ def online_html(p, S, epub=False):
     s += ('<ul class="pk-online-l"><li><strong>More than seventy situations.</strong> Every one in this guide, and many more, each with all six parts.</li>'
           '<li><strong>Find the logic.</strong> Type what happened in your own words, and it shows the closest situations.</li>'
           '<li><strong>Another picture.</strong> Most situations have two or three analogies; one of them may click where another doesn’t.</li>'
-          '<li><strong>Build your own.</strong> Fill in the six parts and get a card to save or share.</li>'
+          '<li><strong>Build your own.</strong> Fill out the six parts and get a card to save or share.</li>'
           '<li><strong>The full guide.</strong> How the lens works, the research behind it, and when logic isn’t an excuse.</li>'
           '<li><strong>This guide, free.</strong> Download it as a PDF or ebook at spreadloveandacceptance.com/book/download.</li></ul>'
           '<p class="pk-small">The website is free, with no account. What you type stays on your own device.</p></section>')
@@ -484,7 +484,7 @@ def epub_docs(S, Doc, B):
     docs.append(None)  # nav.xhtml
     how = how_html(S).replace('Use the contents, the section pages or “Find it fast” at the back', 'Use the contents or “Find it fast” at the back')
     # voice18 (bookqa18 M9): an ebook has links, not codes
-    how = how.replace('<strong>Scan for more.</strong> Each section opens with a code to that section on the website,', '<strong>Tap for more.</strong> Each page links to the same situation on the website,')
+    how = how.replace('<strong>Scan for more.</strong> Each section opens with a code to that section on the website,', '<strong>More online.</strong> Every situation is also on the website,')
     how = how.replace('Each section opens with a code to that section on the website', 'Each page links to the same situation on the website')
     docs.append(Doc('how.xhtml', 'How to use this guide', how))
     for key, title, h in lens_parts(S):

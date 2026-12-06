@@ -85,7 +85,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 |---|---|
 | Print ISBN | Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book. |
 | Imprint | Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say. |
-| Publication Date | Leave empty. KDP fills it in when the book goes live. |
+| Publication Date | Leave empty. KDP adds it when the book goes live. |
 | Print Options: Ink and Paper Type | Standard color interior, white paper |
 | Print Options: Trim Size | 6 x 9 in (15.24 x 22.86 cm) |
 | Print Options: Bleed Settings | No Bleed |
@@ -94,7 +94,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Manuscript | Upload book-1-know-yourself-kindly.pdf from the package (154 pages; KDP reads the count from the file). |
 | Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-1-know-yourself-kindly.pdf (full wrap 12.5968 x 9.25 in, spine 0.3468 in = 154 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
-| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
+| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
 | Summary | KDP shows the printing cost. It should be $4.93 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
@@ -150,14 +150,14 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload book-1-know-yourself-kindly.epub from the package (EPUB 3, 1.26 MB). Do not upload the PDF. |
+| Manuscript | Upload book-1-know-yourself-kindly.epub from the package (EPUB 3, 1.23 MB). Do not upload the PDF. |
 | Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-1-know-yourself-kindly-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
 | Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
 | Publisher (optional) | Leave blank (decided). |
-| EPUBCheck result (for you, not KDP) | see the README |
+| EPUBCheck result (for you, not KDP) | run epubcheck on the file before uploading |
 
 ### Kindle, screen 3 of 3: Kindle eBook Pricing
 
@@ -169,7 +169,7 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $5.99 [OWNER]: about $4.00 a copy at 70% (1.26 MB file). |
+| Amazon.com list price | $5.99 [OWNER]: about $4.06 a copy at 70% (1.23 MB file). |
 | Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
@@ -218,7 +218,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 |---|---|
 | Print ISBN | Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book. |
 | Imprint | Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say. |
-| Publication Date | Leave empty. KDP fills it in when the book goes live. |
+| Publication Date | Leave empty. KDP adds it when the book goes live. |
 | Print Options: Ink and Paper Type | Standard color interior, white paper |
 | Print Options: Trim Size | 6 x 9 in (15.24 x 22.86 cm) |
 | Print Options: Bleed Settings | No Bleed |
@@ -227,7 +227,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Manuscript | Upload book-2-heal-and-steady.pdf from the package (146 pages; KDP reads the count from the file). |
 | Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-2-heal-and-steady.pdf (full wrap 12.5788 x 9.25 in, spine 0.3288 in = 146 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
-| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
+| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
 | Summary | KDP shows the printing cost. It should be $4.72 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
@@ -283,14 +283,14 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload book-2-heal-and-steady.epub from the package (EPUB 3, 1.12 MB). Do not upload the PDF. |
+| Manuscript | Upload book-2-heal-and-steady.epub from the package (EPUB 3, 1.10 MB). Do not upload the PDF. |
 | Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-2-heal-and-steady-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
 | Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
 | Publisher (optional) | Leave blank (decided). |
-| EPUBCheck result (for you, not KDP) | see the README |
+| EPUBCheck result (for you, not KDP) | run epubcheck on the file before uploading |
 
 ### Kindle, screen 3 of 3: Kindle eBook Pricing
 
@@ -302,7 +302,7 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $5.99 [OWNER]: about $4.02 a copy at 70% (1.12 MB file). |
+| Amazon.com list price | $5.99 [OWNER]: about $4.08 a copy at 70% (1.10 MB file). |
 | Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
@@ -351,7 +351,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 |---|---|
 | Print ISBN | Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book. |
 | Imprint | Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say. |
-| Publication Date | Leave empty. KDP fills it in when the book goes live. |
+| Publication Date | Leave empty. KDP adds it when the book goes live. |
 | Print Options: Ink and Paper Type | Standard color interior, white paper |
 | Print Options: Trim Size | 6 x 9 in (15.24 x 22.86 cm) |
 | Print Options: Bleed Settings | No Bleed |
@@ -360,7 +360,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Manuscript | Upload book-3-understanding-each-other.pdf from the package (146 pages; KDP reads the count from the file). |
 | Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-3-understanding-each-other.pdf (full wrap 12.5788 x 9.25 in, spine 0.3288 in = 146 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
-| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
+| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
 | Summary | KDP shows the printing cost. It should be $4.72 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
@@ -416,14 +416,14 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload book-3-understanding-each-other.epub from the package (EPUB 3, 1.13 MB). Do not upload the PDF. |
+| Manuscript | Upload book-3-understanding-each-other.epub from the package (EPUB 3, 1.11 MB). Do not upload the PDF. |
 | Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-3-understanding-each-other-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
 | Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
 | Publisher (optional) | Leave blank (decided). |
-| EPUBCheck result (for you, not KDP) | see the README |
+| EPUBCheck result (for you, not KDP) | run epubcheck on the file before uploading |
 
 ### Kindle, screen 3 of 3: Kindle eBook Pricing
 
@@ -435,7 +435,7 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $5.99 [OWNER]: about $4.02 a copy at 70% (1.13 MB file). |
+| Amazon.com list price | $5.99 [OWNER]: about $4.08 a copy at 70% (1.11 MB file). |
 | Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
@@ -461,7 +461,7 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (2626 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (2628 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
@@ -473,7 +473,7 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Every shared home runs on work that nobody sees.</b></p><p>Noticing the shoes are too small. Scheduling the dentist. Remembering trash day, the birthday card, the permission slip. When this invisible work goes uncounted, one person ends up carrying far more than anyone realizes, and resentment grows quietly on both sides.</p><p>Share the Load helps you see the whole load together, kindly and without keeping score. It gives you a simple way to check whether the way you split the work can last, shows how much of a blowup is really leftover stress, helps you agree on what fair means to each of you, and sets up a short monthly look-back that catches what weekly chats miss.</p><p><b>Inside this book</b></p><ul><li>The mental load, made visible: the noticing, planning and remembering</li><li>Is the split working? A simple setup score you fill in together</li><li>Full stress tanks, and seven angles on the same moment</li><li>Two kinds of fair, and letting words land</li><li>The monthly look-back</li><li>How the numbers work, in plain arithmetic</li><li>An afterword that draws the series together</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It counts the thinking work, the noticing, planning and remembering, alongside the chores themselves.</li><li>The setup score is filled in from both people’s own notes, so nobody has to win an argument about who does more.</li><li>It works for couples, families, roommates, co-parents and teams.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+<p><b>Every shared home runs on work that nobody sees.</b></p><p>Noticing the shoes are too small. Scheduling the dentist. Remembering trash day, the birthday card, the permission slip. When this invisible work goes uncounted, one person ends up carrying far more than anyone realizes, and resentment grows quietly on both sides.</p><p>Share the Load helps you see the whole load together, kindly and without keeping score. It gives you a simple way to check whether the way you split the work can last, shows how much of a blowup is really leftover stress, helps you agree on what fair means to each of you, and sets up a short monthly look-back that catches what weekly chats miss.</p><p><b>Inside this book</b></p><ul><li>The mental load, made visible: the noticing, planning and remembering</li><li>Is the split working? A simple setup score you fill out together</li><li>Full stress tanks, and seven angles on the same moment</li><li>Two kinds of fair, and letting words land</li><li>The monthly look-back</li><li>How the numbers work, in plain arithmetic</li><li>An afterword that draws the series together</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It counts the thinking work, the noticing, planning and remembering, alongside the chores themselves.</li><li>The setup score is worked out from both people’s own notes, so nobody has to win an argument about who does more.</li><li>It works for couples, families, roommates, co-parents and teams.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Paperback, screen 2 of 3: Paperback Content
@@ -484,7 +484,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 |---|---|
 | Print ISBN | Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book. |
 | Imprint | Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say. |
-| Publication Date | Leave empty. KDP fills it in when the book goes live. |
+| Publication Date | Leave empty. KDP adds it when the book goes live. |
 | Print Options: Ink and Paper Type | Standard color interior, white paper |
 | Print Options: Trim Size | 6 x 9 in (15.24 x 22.86 cm) |
 | Print Options: Bleed Settings | No Bleed |
@@ -493,7 +493,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Manuscript | Upload book-4-share-the-load.pdf from the package (148 pages; KDP reads the count from the file). |
 | Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-4-share-the-load.pdf (full wrap 12.5833 x 9.25 in, spine 0.3333 in = 148 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
-| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
+| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
 | Summary | KDP shows the printing cost. It should be $4.77 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
@@ -528,7 +528,7 @@ On your Bookshelf, next to this book’s paperback, use the link to create the K
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (2626 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (2628 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
@@ -540,7 +540,7 @@ On your Bookshelf, next to this book’s paperback, use the link to create the K
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Every shared home runs on work that nobody sees.</b></p><p>Noticing the shoes are too small. Scheduling the dentist. Remembering trash day, the birthday card, the permission slip. When this invisible work goes uncounted, one person ends up carrying far more than anyone realizes, and resentment grows quietly on both sides.</p><p>Share the Load helps you see the whole load together, kindly and without keeping score. It gives you a simple way to check whether the way you split the work can last, shows how much of a blowup is really leftover stress, helps you agree on what fair means to each of you, and sets up a short monthly look-back that catches what weekly chats miss.</p><p><b>Inside this book</b></p><ul><li>The mental load, made visible: the noticing, planning and remembering</li><li>Is the split working? A simple setup score you fill in together</li><li>Full stress tanks, and seven angles on the same moment</li><li>Two kinds of fair, and letting words land</li><li>The monthly look-back</li><li>How the numbers work, in plain arithmetic</li><li>An afterword that draws the series together</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It counts the thinking work, the noticing, planning and remembering, alongside the chores themselves.</li><li>The setup score is filled in from both people’s own notes, so nobody has to win an argument about who does more.</li><li>It works for couples, families, roommates, co-parents and teams.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+<p><b>Every shared home runs on work that nobody sees.</b></p><p>Noticing the shoes are too small. Scheduling the dentist. Remembering trash day, the birthday card, the permission slip. When this invisible work goes uncounted, one person ends up carrying far more than anyone realizes, and resentment grows quietly on both sides.</p><p>Share the Load helps you see the whole load together, kindly and without keeping score. It gives you a simple way to check whether the way you split the work can last, shows how much of a blowup is really leftover stress, helps you agree on what fair means to each of you, and sets up a short monthly look-back that catches what weekly chats miss.</p><p><b>Inside this book</b></p><ul><li>The mental load, made visible: the noticing, planning and remembering</li><li>Is the split working? A simple setup score you fill out together</li><li>Full stress tanks, and seven angles on the same moment</li><li>Two kinds of fair, and letting words land</li><li>The monthly look-back</li><li>How the numbers work, in plain arithmetic</li><li>An afterword that draws the series together</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It counts the thinking work, the noticing, planning and remembering, alongside the chores themselves.</li><li>The setup score is worked out from both people’s own notes, so nobody has to win an argument about who does more.</li><li>It works for couples, families, roommates, co-parents and teams.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Kindle, screen 2 of 3: Kindle eBook Content
@@ -549,14 +549,14 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload book-4-share-the-load.epub from the package (EPUB 3, 1.13 MB). Do not upload the PDF. |
+| Manuscript | Upload book-4-share-the-load.epub from the package (EPUB 3, 1.08 MB). Do not upload the PDF. |
 | Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-4-share-the-load-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
 | Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
 | Publisher (optional) | Leave blank (decided). |
-| EPUBCheck result (for you, not KDP) | see the README |
+| EPUBCheck result (for you, not KDP) | run epubcheck on the file before uploading |
 
 ### Kindle, screen 3 of 3: Kindle eBook Pricing
 
@@ -568,7 +568,7 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $5.99 [OWNER]: about $4.02 a copy at 70% (1.13 MB file). |
+| Amazon.com list price | $5.99 [OWNER]: about $4.08 a copy at 70% (1.08 MB file). |
 | Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
@@ -617,7 +617,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 |---|---|
 | Print ISBN | Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book. |
 | Imprint | Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say. |
-| Publication Date | Leave empty. KDP fills it in when the book goes live. |
+| Publication Date | Leave empty. KDP adds it when the book goes live. |
 | Print Options: Ink and Paper Type | Standard color interior, white paper |
 | Print Options: Trim Size | 5 x 8 in (12.7 x 20.32 cm) |
 | Print Options: Bleed Settings | No Bleed |
@@ -626,7 +626,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Manuscript | Upload pocket-the-logic-behind-it.pdf from the package (74 pages; KDP reads the count from the file). |
 | Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-pocket-the-logic-behind-it.pdf (full wrap 10.4166 x 8.25 in, spine 0.1666 in = 74 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
-| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
+| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
 | Summary | KDP shows the printing cost. It should be $2.89 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
@@ -689,7 +689,7 @@ Click “Save and Continue” to get here.
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
 | Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
 | Publisher (optional) | Leave blank (decided). |
-| EPUBCheck result (for you, not KDP) | see the README |
+| EPUBCheck result (for you, not KDP) | run epubcheck on the file before uploading |
 
 ### Kindle, screen 3 of 3: Kindle eBook Pricing
 
@@ -701,7 +701,7 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $2.99 [OWNER: recommended]: about $2.05 a copy at 70% (0.31 MB file). |
+| Amazon.com list price | $2.99 [OWNER: recommended]: about $2.06 a copy at 70% (0.31 MB file). |
 | Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
@@ -725,7 +725,7 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (1598 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (1599 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
@@ -737,7 +737,7 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Every workpaper from the series, bound together on big pages with plenty of room to write.</b></p><p>Inside are blank copies of all ten workpapers: a quick check of how much you are carrying, a calm-down plan you make on a calm day, a self-check before you reply to something that stung, a 90-second daily check-in, a one-week log of who did what, a list that gives every job one owner, a monthly look-back, and more, plus a paper version of the setup score with the math laid out.</p><p>Use it with the four books or on its own, alone or together, for a week or for a whole six-week program.</p><p><b>Inside</b></p><ul><li>10 workpapers and a paper setup score, 30 blank copies in all</li><li>A short guide page before each one</li><li>Single sheets on one page, longer sheets over two pages</li><li>A six-week planner, one page of “All the free tools” with a code for each of its seven website pages, and lined pages for notes</li><li>Large 8.5 × 11 in pages, printed in black and white, under a color cover</li></ul><p><b>What makes this book different</b></p><ul><li>Each workpaper opens with a short guide: when to use it, how long it takes, who fills it in, and which book explains it.</li><li>The sheets describe what happened, never who someone is. On shared sheets each person writes only their own rows.</li><li>Spare copies for the weeks ahead and a six-week planner carry you through a whole program.</li></ul><p><b>Part of a series.</b> The companion workbook to the Spread Love &amp; Acceptance books.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+<p><b>Every workpaper from the series, bound together on big pages with plenty of room to write.</b></p><p>Inside are blank copies of all ten workpapers: a quick check of how much you are carrying, a calm-down plan you make on a calm day, a self-check before you reply to something that stung, a 90-second daily check-in, a one-week log of who did what, a list that gives every job one owner, a monthly look-back, and more, plus a paper version of the setup score with the math laid out.</p><p>Use it with the four books or on its own, alone or together, for a week or for a whole six-week program.</p><p><b>Inside</b></p><ul><li>10 workpapers and a paper setup score, 30 blank copies in all</li><li>A short guide page before each one</li><li>Single sheets on one page, longer sheets over two pages</li><li>A six-week planner, one page of “All the free tools” with a code for each of its seven website pages, and lined pages for notes</li><li>Large 8.5 × 11 in pages, printed in black and white, under a color cover</li></ul><p><b>What makes this book different</b></p><ul><li>Each workpaper opens with a short guide: when to use it, how long it takes, who fills it out, and which book explains it.</li><li>The sheets describe what happened, never who someone is. On shared sheets each person writes only their own rows.</li><li>Spare copies for the weeks ahead and a six-week planner carry you through a whole program.</li></ul><p><b>Part of a series.</b> The companion workbook to the Spread Love &amp; Acceptance books.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Paperback, screen 2 of 3: Paperback Content
@@ -748,7 +748,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 |---|---|
 | Print ISBN | Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book. |
 | Imprint | Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say. |
-| Publication Date | Leave empty. KDP fills it in when the book goes live. |
+| Publication Date | Leave empty. KDP adds it when the book goes live. |
 | Print Options: Ink and Paper Type | Black & white interior, white paper |
 | Print Options: Trim Size | 8.5 x 11 in (21.59 x 27.94 cm) |
 | Print Options: Bleed Settings | No Bleed |
@@ -757,7 +757,7 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Manuscript | Upload workbook-bw.pdf from the package (78 pages; KDP reads the count from the file). |
 | Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-workbook-bw.pdf (full wrap 17.4257 x 11.25 in, spine 0.1757 in = 78 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
-| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
+| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
 | Summary | KDP shows the printing cost. It should be $2.84 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
@@ -769,7 +769,7 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
-| Amazon.com list price | $9.99 (the owner’s rule: under 100 pages is a short edition at $9.99). Printing $2.84, so you keep about $3.15 a copy (60% x $9.99 - ($2.84 + 78 x $0)). |
+| Amazon.com list price | $9.99 (the owner’s rule: under 100 pages is a short edition at $9.99). Printing $2.84, so you keep about $3.15 a copy (60% x $9.99 - $2.84 printing). |
 | Amazon.co.uk | £7.99 [OWNER: KDP shows the exact royalty] |
 | Amazon.de, .fr, .es, .it, .nl, .ie, .be | €9.99 |
 | Amazon.ca | CA$13.99 |

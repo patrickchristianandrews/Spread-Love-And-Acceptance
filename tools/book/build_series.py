@@ -572,7 +572,7 @@ def meet_page(book, found=()):
     wp = next((hints.WP[k] for (kind, k) in found if kind == 'wp' and k in hints.WP), hints.WP.get('wp03'))
     tl = next((hints.TL[k] for (kind, k) in found if kind == 'tool' and k in hints.TL), None)
     s = '<section class="ps-meet pe-only" id="meet">%s<h1>Workpapers, tools and three friends</h1>' % mark('meet')
-    s += ('<div class="ps-meet-kinds"><p>%s <strong>A workpaper</strong> is a page you fill in, on your own or together, such as “%s: %s.” '
+    s += ('<div class="ps-meet-kinds"><p>%s <strong>A workpaper</strong> is a page you fill out, on your own or together, such as “%s: %s.” '
           'Every workpaper is free to print or to fill out on the website. '
           '<em>%s</em> has them all in one place, on big pages.</p>'
           '<p>%s <strong>A tool</strong> is a helper you use on the website%s. You use it and it gives you something back.</p>'
@@ -956,7 +956,7 @@ FREE_ADULT = 'Color and Breathe'
 FREE_LINKS = [
     ('/research.html', 'All the research', 'Every study the book mentions, what it found, how strong it is, and links.'),
     ('/glossary.html', 'Words used in the book', 'Each of the book’s own words, in one plain sentence.'),
-    ('/workpapers/fill/index.html', 'Fill in the workpapers', 'Every workpaper on screen. It does the math, and what you type stays on your device.'),
+    ('/workpapers/fill/index.html', 'Fill out the workpapers', 'Every workpaper on screen. It does the math, and what you type stays on your device.'),
 ]
 
 
@@ -1299,7 +1299,7 @@ WB = [
     ('wp02', 4, 'Before any hard talk, and on ordinary days too, so you can see your own pattern.', 'About 2 minutes', 'On your own, about yourself only'),
     ('wp11', 2, 'On a calm day, before you need it. Look at it again after a heated moment.', 'About 10 minutes', 'On your own; the pause plan is made to share'),
     ('wp09', 3, 'Before you answer something that stung.', 'About 5 minutes', 'On your own, about your own side'),
-    ('wp13', 4, 'Once a day, for a week at a time: one sheet a week.', 'About 90 seconds a day', 'Together; each person fills in only their own rows. Three or more of you: use two sheets'),
+    ('wp13', 4, 'Once a day, for a week at a time: one sheet a week.', 'About 90 seconds a day', 'Together; each person fills out only their own rows. Three or more of you: use two sheets'),
     ('wp12', 2, 'Once, then again every few months or after a big change.', 'About 20 minutes', 'Together; each person fills in their own rows first'),
     ('wp14', 2, 'For one week in a hard stretch, a line each evening.', 'A minute a day, then 15 minutes', 'Together'),
     ('wp01', 3, 'For one ordinary week: one sheet a week.', 'A few minutes a day', 'Together; write only what you did or saw yourself'),
@@ -1329,9 +1329,9 @@ WB_NOTE = {
     'wp11': 'Make this on a dull, ordinary day, ideally with a cup of tea. Trying to write a calm-down plan in the middle of a fight is like reading the instructions on a fire extinguisher while the pan is still burning.',
     'wp09': 'For one thing that actually stung, not a list of grievances. It’s a check on your side of the conversation. Most people find the first draft of their reply is about twice as long as it needs to be.',
     'wp13': 'Ninety seconds, once a day, both of you. It’s meant to be almost too small to bother with, which is exactly why it keeps going. If you miss a day, write nothing and pick it up tomorrow.',
-    'wp12': 'Fill in your own rows first, before you look at theirs. Often one moment stands out, bedtime, say, or the first ten minutes after someone gets home.',
+    'wp12': 'Fill out your own rows first, before you look at theirs. Often one moment stands out, bedtime, say, or the first ten minutes after someone gets home.',
     'wp14': 'A line each evening, about your own day. At the end of the week, the question is simple. Was it us, or was it everything else? Often it was everything else.',
-    'wp01': 'One ordinary week. Write only what you did or saw yourself, including the thinking jobs, the remembering and the booking. Nobody fills in anybody else’s side, however sure they are.',
+    'wp01': 'One ordinary week. Write only what you did or saw yourself, including the thinking jobs, the remembering and the booking. Nobody fills out anybody else’s side, however sure they are.',
     'wp03': 'A name next to every regular job, and a second name if you like for someone who notices when it slips. Leave the jobs nobody owns on the list, because they are the reason you’re doing this. A made-up example of how it tends to go: when Sian and Huw did theirs at the kitchen table, nineteen jobs went on the list and fourteen had a name within five minutes. The other five, which included the car registration and Huw’s mom’s birthday, took the rest of the evening, and the car registration turned out to be two weeks overdue.',
     'setup': 'The math from Book 4, done with a pencil. You’ll need a week of Who did what, your job list, and each person’s own tank score. If anyone’s tank is 0.60 or more, start there, whatever the total says.',
     'wp04': 'Once a month, twenty minutes, something nice to drink. Start with one thing that went well. You’re looking for the jobs that keep slipping, and nobody is being blamed. Another made-up example: Ifan and Kemal’s first look-back found the trash slipped three weeks out of four, every time on the week Kemal was on late shifts, so Ifan took the trash and Kemal took the Sunday grocery run. It took eleven minutes, most of it spent finding a pen.',
@@ -1391,7 +1391,7 @@ SETUP_SHEET = ('<section class="pe-ws-sheet"><div class="pe-ws-head"><h2>Is the 
                '<div class="pe-ws-meta"><span>Add the three: setup score = ____</span></div>'
                '<p class="pe-ws-opts">0.70 or more: working well. 0.40 up to 0.70: needs a look. Below 0.40: needs a rethink, together.</p>'
                '<h3>Part E: The biggest shortfall</h3>'
-               '<div class="pe-ws-meta"><span>Balance: 0.40 − ____ = ____</span><span>Ownership: 0.35 − ____ = ____</span><span>Tank: 0.25 − ____ = ____</span></div>'
+               '<div class="pe-ws-meta"><span>Balance: 0.40 − (Balance × 0.40 from Part D) ____ = ____</span><span>Ownership: 0.35 − (Ownership × 0.35 from Part D) ____ = ____</span><span>Tank: 0.25 − (tank line from Part D) ____ = ____</span></div>'
                '<div class="pe-ws-meta"><span>The biggest one is ____________</span><span>One small change we’ll try ____________</span><span>Look again on ____</span></div>'
                '<p class="pe-ws-foot">It describes the setup, never a person. A worked example: “How the numbers work,” at the back of this workbook.</p></section>')
 
@@ -1439,7 +1439,10 @@ def build_workbook(where, bw=False):
         if key in WB_EXPLAINED:
             s += '<div><dt>Explained in</dt><dd>%s</dd></div>' % esc(WB_EXPLAINED[key][0])
         elif ins:
-            s += '<div><dt>Explained in</dt><dd>%s</dd></div>' % esc(' · '.join(ins[:5]))
+            def _ord(l):  # final review: list in book and chapter order
+                m_ = re.match(r'Book (\d+), (?:Chapter (\d+)|the afterword)', l)
+                return (int(m_.group(1)), int(m_.group(2) or 99)) if m_ else (99, 99)
+            s += '<div><dt>Explained in</dt><dd>%s</dd></div>' % esc(' · '.join(sorted(ins, key=_ord)[:5]))
         s += ('<div><dt>Copies here</dt><dd>%d, one after the other. Photocopy them for your own use, or print more free from the website, '
               'where you can also fill the form out on screen.</dd></div></dl>') % copies
         if key in WB_NOTE:
@@ -1479,7 +1482,7 @@ def build_workbook(where, bw=False):
     front += ('<section class="wb-how pe-only" id="wb-how">%s<h1>How to use this workbook</h1>'
               '<p class="wb-lede">Every workpaper from the books, on big pages with room to write. Pencil is fine. Crossing out is fine. There are no right answers, '
               'and nothing here is graded.</p><ul class="wb-how-list">'
-              '<li><strong>One sheet, one sitting.</strong> Each workpaper opens with a short page that says when to use it, how long it takes, who fills it in and which book '
+              '<li><strong>One sheet, one sitting.</strong> Each workpaper opens with a short page that says when to use it, how long it takes, who fills it out and which book '
               'explains it. The blank copies follow, one after another.</li>'
               '<li><strong>On your own, or together.</strong> Some sheets are only about you, so fill those in for yourself and never for anyone else. On shared sheets, '
               'each person writes only their own rows, even when it’s very tempting to help.</li>'
@@ -1589,8 +1592,8 @@ def cover_html(item, trim, pages_hint=0, workbook=False, pocket=False, boxset=Fa
     spine_t = esc(spine_t) + '<em>%s</em>' % esc(B.AUTHOR)   # owner, Dec 2026: the author's name on every cover
     title = item.get('short_title') or item['title']
     hook, rest = (item['hook'], item.get('blurb', '')) if item.get('hook') else back_hook(item.get('blurb', ''))
-    free_url, free_t, free_l = ('%s%s' % (SITE, LOGIC_PAGE), 'Every situation, free online', 'All 38 and more, free at<br>spreadloveandacceptance.com<br>/the-logic-behind-it') if pocket else (
-        ('%s/workpapers/fill/' % SITE, 'Fill them out online, free', 'Every workpaper, ready to fill out on screen, at spreadloveandacceptance.com') if workbook else
+    free_url, free_t, free_l = ('%s/book/download' % SITE, 'Free to download', 'at spreadloveandacceptance.com<br>/book/download') if pocket else (
+        ('%s/book/download' % SITE, 'Free to download', 'at spreadloveandacceptance.com/book/download') if workbook else
         (SITE + '/', 'Learn more about the program', 'spreadloveandacceptance.com'))   # owner: Books 1 to 4 point to the home page only
     extra_css = ('.cv-text { top: .92in; left: .64in; right: .38in; } .cv-sub { font-size: 10.6pt; max-width: 3.9in; } .cv-art { left: .64in; right: .38in; } '
                  '.cv-foot { left: .64in; right: .38in; bottom: .42in; } .cv-line { font-size: 8.6pt; } .cv-by { font-size: 13pt; } .cv-back-in { left: .42in; right: .45in; top: .5in; } '

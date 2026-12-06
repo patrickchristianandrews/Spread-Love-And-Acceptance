@@ -144,7 +144,7 @@ def home_html():
                      '<p class="bk-sb-meta">%s</p><p class="bk-sb-links"><a class="tol-btn" href="%s">Read free online</a> '
                      '<a class="tol-btn is-quiet" href="/book/download.html#%s">%s</a></p>%s</div></li>') % (
             b['color'], cover_img(b['id'], 'Cover of Book %d, %s' % (b['n'], b['title'])), b['n'], esc(b['title']), esc(b['line']), meta, first,
-            book_anchor(b), pdf_label(m), shop_row(b['id'])))
+            book_anchor(b), 'Chapter 1 sample (PDF)', shop_row(b['id'])))   # final review: the download page offers a Chapter 1 sample of Books 1 to 4
     # voice18: the paperbacks under 100 pages (the pocket guide and the workbook) are grouped as the short editions,
     # after the books, each under its own name
     short = []
@@ -152,7 +152,7 @@ def home_html():
     m = made.get(w['id'], {})
     meta = 'Every workpaper, to fill in by hand' + (' · %d large pages' % m['pages'] if m.get('pages') else '')
     short.append(('<li class="bk-sb" style="--bc:%s">%s<div class="bk-sb-body"><p class="bk-sb-k">Workbook</p><h3>%s</h3><p class="bk-sb-line">%s</p>'
-                 '<p class="bk-sb-meta">%s</p><p class="bk-sb-links"><a class="tol-btn" href="/workpapers/fill/index.html">Fill them in free online</a>%s</p>%s</div></li>') % (
+                 '<p class="bk-sb-meta">%s</p><p class="bk-sb-links"><a class="tol-btn" href="/workpapers/fill/index.html">Fill them out free online</a>%s</p>%s</div></li>') % (
         w['color'], cover_img(w['id'], 'Cover of %s' % w['title'], 621), esc(w['title']), esc(w['line']), meta, free_pdf(w['id'], m), shop_row(w['id'])))
     try:
         with open(os.path.join(HERE, 'series-extras.json'), encoding='utf-8') as f:
@@ -168,7 +168,7 @@ def home_html():
     return ('%s\n%s\n<section class="bk-series no-bubble no-dive no-cheer" data-no-bubble id="print-series" aria-labelledby="series-h">'
             '<h2 id="series-h">The book in print</h2>'
             '<p>The same chapters, as a series of color books that each stand on their own, plus a workbook with every workpaper and a pocket guide. '
-            'In print, each chapter holds the core of the chapter, with a code to scan for the expanded version.</p>'
+            'In print, each chapter holds the core of the chapter.</p>'
             '<p class="bk-series-note" data-shop-soon>Paperbacks: coming to Amazon soon. Everything here stays free to read online.</p>'
             '<p class="bk-series-note">' + EMAIL_LINE + ' ' + FREE_LINE + '</p>'
             '<ol class="bk-series-list">%s</ol>'
@@ -207,7 +207,7 @@ def patch_home(path):
 DL_START, DL_END = '<!-- book-dl-books:start -->', '<!-- book-dl-books:end -->'
 # the one sentence about email, the same everywhere it is said (download page, book page, Professor Puddles)
 EMAIL_LINE = 'Read every chapter free online. To download a book as a PDF, we’ll ask for your email.'
-FREE_LINE = 'Both are free to download, with the same one-time email step as the samples.'
+FREE_LINE = 'The workbook and the pocket guide are free to download, with the same one-time email step as the samples.'
 DL_CSS = '''<style>
 .bk-dl .bk-dl-books{ list-style:none; padding:0 !important; margin:.6rem 0 1.4rem; display:grid; gap:1rem; }
 @media (min-width:760px){ .bk-dl .bk-dl-books{ grid-template-columns:1fr 1fr; } }

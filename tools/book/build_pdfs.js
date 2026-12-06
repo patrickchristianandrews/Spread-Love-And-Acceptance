@@ -582,7 +582,7 @@ function seriesCosts(job, pages, C) {
   // reads right ("$5.99 - $2.89 = $3.10")
   return {
     list_price: P,
-    kdp_amazon: Object.assign({ print: r2(kdpPrint), royalty_rate: royalty, how: `${Math.round(royalty * 100)}% x $${P.toFixed(2)} - ($${kdp.fixed.toFixed(2)} + ${pages} x $${kdp.per_page})` }, row(r2(royalty * P) - r2(kdpPrint))),
+    kdp_amazon: Object.assign({ print: r2(kdpPrint), royalty_rate: royalty, how: kdp.per_page ? `${Math.round(royalty * 100)}% x $${P.toFixed(2)} - ($${kdp.fixed.toFixed(2)} + ${pages} x $${kdp.per_page})` : `${Math.round(royalty * 100)}% x $${P.toFixed(2)} - $${kdp.fixed.toFixed(2)} printing` }, row(r2(royalty * P) - r2(kdpPrint))),
     kdp_expanded: Object.assign({ print: r2(kdpPrint), min_price: Math.ceil(r2(kdpPrint) / kdp.expanded * 100) / 100 }, row(r2(kdp.expanded * P) - r2(kdpPrint))),
   };
 }

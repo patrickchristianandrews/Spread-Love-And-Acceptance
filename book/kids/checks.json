@@ -20,7 +20,7 @@
    "Fraunces-Bold",
    "Fraunces-ExtraBold"
   ],
-  "bytes": 17788968,
+  "bytes": 17776250,
   "cover": {
    "size_in": [
     17.347,
@@ -61,7 +61,7 @@
    "Lora-Regular",
    "Lora-SemiBold"
   ],
-  "bytes": 4013489,
+  "bytes": 3996855,
   "gray_only": true,
   "cover": {
    "size_in": [
@@ -100,7 +100,7 @@
    "Andika-Italic",
    "Fraunces-ExtraBold"
   ],
-  "bytes": 3447323,
+  "bytes": 3447380,
   "gray_only": true,
   "cover": {
    "size_in": [
@@ -140,7 +140,7 @@
    "Fraunces-ExtraBold",
    "Lora-Italic"
   ],
-  "bytes": 8198213,
+  "bytes": 8198020,
   "gray_only": true,
   "cover": {
    "size_in": [

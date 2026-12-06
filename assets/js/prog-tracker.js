@@ -109,7 +109,7 @@
     card.addEventListener('click', function (e) {
       var b = e.target.closest('[data-pt]'); if (!b) return;
       var what = b.getAttribute('data-pt');
-      if (what === 'on') { save({ on: true, start: today(), done: [] }); redraw('Tracker on. Tick each week as you finish it.'); var f = card.querySelector('input'); if (f) f.focus(); }
+      if (what === 'on') { save({ on: true, start: today(), done: [] }); redraw('Tracker on. Check each week as you finish it.'); var f = card.querySelector('input'); if (f) f.focus(); }
       if (what === 'erase') { erase(); redraw(); card.querySelector('button').focus(); }
     });
     card.addEventListener('change', function (e) {
@@ -121,7 +121,7 @@
         v.done = v.done.filter(function (x) { return x !== n; });
         if (t.checked) v.done.push(n);
         v.done.sort(); save(v); drawBar(); resumeCards();
-        var s = card.querySelector('[data-pt="status"]'); if (s) s.textContent = t.checked ? 'Week ' + n + ' ticked. Well done.' : 'Week ' + n + ' unticked.';
+        var s = card.querySelector('[data-pt="status"]'); if (s) s.textContent = t.checked ? 'Week ' + n + ' checked. Well done.' : 'Week ' + n + ' unticked.';
       }
     });
   }
