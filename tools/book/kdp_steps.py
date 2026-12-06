@@ -176,7 +176,7 @@ def kindle_content_rows(it):
     front = 'cover-%s-kindle.jpg' % it['id']
     return [
         ('Manuscript', 'Upload %s.epub from the package (EPUB 3, %.2f MB). Do not upload the PDF.' % (it['id'], LK.kindle_mb(it['id']))),
-        ('Digital Rights Management (DRM)', 'Choose No (do not apply DRM). The same chapters are free online, so DRM protects nothing. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER]'),
+        ('Digital Rights Management (DRM)', 'Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER]'),
         ('Kindle eBook Cover', '“Upload a cover you already have,” then upload %s (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator.' % front),
         ('AI-Generated Content', 'See “The AI questions.” Same honest answers as the paperback.'),
         ('Kindle eBook Preview', 'Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first.'),
@@ -193,7 +193,7 @@ def kindle_pricing_rows(it):
     net, pct = LK.kindle_net(k_price, mb)
     rec = ' [OWNER: recommended]' if kind in ('boxset', 'pocket') else ' [OWNER]'
     return [
-        ('KDP Select Enrollment', 'Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and every chapter is free on your website and in free PDFs. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself.'),
+        ('KDP Select Enrollment', 'Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and your website offers a Chapter 1 sample of each book. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself.'),
         ('Territories', '“All territories (worldwide rights)”'),
         ('Primary marketplace', 'Amazon.com'),
         ('Royalty Plan', '70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte.'),

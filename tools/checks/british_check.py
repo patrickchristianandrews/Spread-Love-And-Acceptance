@@ -139,7 +139,7 @@ FLAG = [
     (r'\bcarr(?:y|ies|ied|ying) on\b(?! (?:bag|luggage))', 'keep going'), (r'\bclever\b', 'smart'), (r'\bmore use than\b', 'more useful than'), (r'\bmoved schools\b', 'changed schools'),
     (r'\bmedical notes\b', 'doctor’s notes'), (r'\boverran\b', 'ran long'), (r'\bthe whole lot\b', 'all of it'), (r'\bfull up\b', 'full'), (r'\blate home\b', 'home late'),
     (r'\bcard machine\b', 'card reader'), (r'\buniversity students\b', 'college students'), (r'\bjigsaw\b', 'puzzle'), (r'\bin PE\b', 'gym class'), (r'\bin a team\b', 'on a team'),
-    (r'\bat the moment\b', 'right now'), (r'\bphon(?:ing|ed)\b', 'calling'), (r'\blovely\b', 'wonderful / great'), (r'\bwork(?:s|ed|ing)? out (?:that|why|which|whether|who|your own)\b', 'figure out'),
+    (r'\bat the moment\b(?=[.?!,”)])', 'right now'), (r'\bphon(?:ing|ed)\b', 'calling'), (r'\blovely\b', 'wonderful / great'), (r'\bwork(?:s|ed|ing)? out (?:that|why|which|whether|who|your own)\b', 'figure out'),
     (r'\bRaleigh\b', 'Schwinn'), (r'\bschool trip\b', 'field trip'), (r'\bwell done\b', 'great job'), (r'\bpeelings\b', 'peels'), (r'\bclimbing wall\b', 'climbing gym'),
     (r'\bcan’t be doing with\b|\bhaving a go at\b', 'can’t stand / yelling at'), (r'\bfrom outside\b(?! the| of| a | an | your| my| their| his| her| our| its| this| that)', 'from the outside'),
 ]

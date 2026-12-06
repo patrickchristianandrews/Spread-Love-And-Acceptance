@@ -125,7 +125,7 @@ HOW = [
 
 LENS = [
     ('lens-why', 'Why a reaction can look odd', [
-        'A friend leaves the party without saying goodbye. A colleague’s feedback lands like a slap. Someone says “I’m fine” when they very obviously aren’t. From outside, each of these can look odd, or rude, or a bit much, when it may be plain, direct speech or a tired body.',
+        'A friend leaves the party without saying goodbye. A colleague’s feedback lands like a slap. Someone says “I’m fine” when they very obviously aren’t. From the outside, each of these can look odd, or rude, or a bit much, when it may be plain, direct speech or a tired body.',
         'Most of them have a logic behind them. Once you can see it, it usually makes sense, given how someone is built, what they learned and what kind of day they’ve had. The trouble is that the logic is hidden, so the rest of us fill the gap with a guess. The guess is often unkind.',
         'This guide puts the logic into words, a step at a time, and every page gives the other person’s side as well, because otherwise it wouldn’t be fair.',
         {'sn': 'ross-greene-house-1977', 'title': 'Why our own way looks normal',

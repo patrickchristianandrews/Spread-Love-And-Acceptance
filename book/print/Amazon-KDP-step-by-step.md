@@ -45,7 +45,7 @@ KDP asks, on the Content screen of every book, whether you used AI-based tools t
 
 ## Book 1: Know Yourself Kindly
 
-Paperback: 152 pages, 6 x 9 in, spine 0.3423 in (8.69 mm), list price $14.99.
+Paperback: 154 pages, 6 x 9 in, spine 0.3468 in (8.81 mm), list price $14.99.
 
 Kindle: book-1-know-yourself-kindly.epub with cover-book-1-know-yourself-kindly-kindle.jpg as the cover, $5.99.
 
@@ -62,19 +62,19 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (1867 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (2860 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
 | Primary marketplace | Amazon.com |
-| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Personal Transformation; 2. Books › Self-Help › Emotions; 3. Books › Health, Fitness & Dieting › Psychology & Counseling › Personality. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Self-Esteem; Books › Health, Fitness & Dieting › Mental Health › Neuropsychology; Books › Politics & Social Sciences › Philosophy › Ethics & Morality. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. self discovery book for adults / 2. self worth and self compassion / 3. understanding emotions and feelings / 4. adult adhd and autism self understanding / 5. childhood patterns and family rules / 6. personality traits and temperament / 7. gentle personal growth for beginners |
+| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Personal Transformation; 2. Books › Self-Help › Emotions; 3. Books › Health, Fitness & Dieting › Psychology & Counseling › Personality. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Self-Esteem; Books › Health, Fitness & Dieting › Mental Health › Neuropsychology; Books › Self-Help › Happiness. [OWNER: confirm in the picker] |
+| Keywords (7 boxes) | 1. self discovery and self compassion for adults / 2. understanding emotions and how feelings work / 3. self esteem healing shame and the inner critic / 4. adult adhd autism and sensory processing / 5. childhood patterns family rules and upbringing / 6. personality traits temperament introvert / 7. personal growth habits small steps beginners |
 | Large-print book / Low-content book (if shown) | Leave both unticked. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Before you can share a life well, it helps to understand your own.</b></p><p>This warm book starts with you. Where did your way of seeing things come from: the home you grew up in, the old rules, the things life taught you? How are you wired today: your energy, your weather, the words that land and the ones that sting? And who are you becoming, one small step at a time?</p><p>Along the way it explains, in plain words, how feelings work, why your worth is not a score, why personality is more like a set of sliders than a box, and how minds work differently, from ADHD and autism to sensory and learning differences.</p><p><b>Inside this book</b></p><ul><li>Where your lens came from, and the rulebook from home</li><li>Your wiring, your weather and your words</li><li>Who you are becoming: one small goal and a kind monthly look at yourself</li><li>How feelings work, and naming what you feel</li><li>Self-worth, shame and a kinder inner voice</li><li>Personality and temperament: sliders, not boxes</li><li>Minds that work differently, and meeting in the middle</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p>Each chapter has everyday scenes (all made up), words you could use and one small thing to try this week. Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints, and keep to the lighter pages.</p><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p>Each chapter holds the core of the idea. An expanded version of every chapter, with the research, more examples and more to try, is free to read online.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+<p><b>Why do you react the way you do? This book helps you find out, kindly, one layer at a time.</b></p><p>Some of it started long before today: the home you grew up in, the rules nobody wrote down, the things life taught you to expect. Some of it is how you are wired, how much noise, change and talk you can take in before it costs you. And some of it is simply the week you are having. Know Yourself Kindly helps you tell these apart, so you can stop blaming yourself for the wrong thing and start changing the right one.</p><p>In plain words, it explains how feelings work and why they show up in the body first, why your worth is not a score you have to earn, why personality is more like a set of sliders than a box, and how minds work differently, from ADHD and autism to sensory and learning differences. Then it helps you choose who you want to become, one small, doable step at a time.</p><p><b>Inside this book</b></p><ul><li>Where your way of seeing came from: home, the rules nobody wrote down, and what life taught you</li><li>Your wiring, your weather and your words: what you can take in, what you need, and what lands</li><li>How feelings work, and why naming them helps</li><li>Self-worth and shame, and a kinder inner voice</li><li>Personality and temperament as sliders, not boxes</li><li>Minds that work differently: ADHD, autism, sensory and learning differences, and meeting in the middle</li><li>Who you are becoming: one small goal and a kind monthly look at yourself</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It separates three things people often mix up: your history, your wiring and your current weather, because each one needs a different kind of care.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Paperback, screen 2 of 3: Paperback Content
@@ -91,11 +91,11 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Print Options: Bleed Settings | No Bleed |
 | Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
 | Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Manuscript | Upload book-1-know-yourself-kindly.pdf from the package (152 pages; KDP reads the count from the file). |
-| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-1-know-yourself-kindly.pdf (full wrap 12.5923 x 9.25 in, spine 0.3423 in = 152 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
+| Manuscript | Upload book-1-know-yourself-kindly.pdf from the package (154 pages; KDP reads the count from the file). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-1-know-yourself-kindly.pdf (full wrap 12.5968 x 9.25 in, spine 0.3468 in = 154 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
 | Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
-| Summary | KDP shows the printing cost. It should be $4.88 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
+| Summary | KDP shows the printing cost. It should be $4.93 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
 
@@ -106,13 +106,13 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
-| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.88, so you keep about $4.11 a copy (60% x $14.99 - ($1.00 + 152 x $0.0255)). |
+| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.93, so you keep about $4.06 a copy (60% x $14.99 - ($1.00 + 154 x $0.0255)). |
 | Amazon.co.uk | £11.99 [OWNER: KDP shows the exact royalty] |
 | Amazon.de, .fr, .es, .it, .nl, .ie, .be | €13.99 |
 | Amazon.ca | CA$19.99 |
 | Amazon.com.au | AU$23.99 |
 | Other marketplaces (.co.jp, .pl, .se and so on) | Leave them “based on Amazon.com.” KDP converts the price. |
-| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.12 a copy). |
+| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.07 a copy). |
 | Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
 | Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
 
@@ -129,19 +129,19 @@ On your Bookshelf, next to this book’s paperback, use the link to create the K
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (1867 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (2860 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
 | Primary marketplace | Amazon.com |
-| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Personal Transformation; 2. Books › Self-Help › Emotions; 3. Books › Health, Fitness & Dieting › Psychology & Counseling › Personality. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Self-Esteem; Books › Health, Fitness & Dieting › Mental Health › Neuropsychology; Books › Politics & Social Sciences › Philosophy › Ethics & Morality. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. self discovery book for adults / 2. self worth and self compassion / 3. understanding emotions and feelings / 4. adult adhd and autism self understanding / 5. childhood patterns and family rules / 6. personality traits and temperament / 7. gentle personal growth for beginners |
+| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Personal Transformation; 2. Books › Self-Help › Emotions; 3. Books › Health, Fitness & Dieting › Psychology & Counseling › Personality. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Self-Esteem; Books › Health, Fitness & Dieting › Mental Health › Neuropsychology; Books › Self-Help › Happiness. [OWNER: confirm in the picker] |
+| Keywords (7 boxes) | 1. self discovery and self compassion for adults / 2. understanding emotions and how feelings work / 3. self esteem healing shame and the inner critic / 4. adult adhd autism and sensory processing / 5. childhood patterns family rules and upbringing / 6. personality traits temperament introvert / 7. personal growth habits small steps beginners |
 | Pre-order | “I am ready to release my book now.” (A pre-order is possible but not needed.) |
 
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Before you can share a life well, it helps to understand your own.</b></p><p>This warm book starts with you. Where did your way of seeing things come from: the home you grew up in, the old rules, the things life taught you? How are you wired today: your energy, your weather, the words that land and the ones that sting? And who are you becoming, one small step at a time?</p><p>Along the way it explains, in plain words, how feelings work, why your worth is not a score, why personality is more like a set of sliders than a box, and how minds work differently, from ADHD and autism to sensory and learning differences.</p><p><b>Inside this book</b></p><ul><li>Where your lens came from, and the rulebook from home</li><li>Your wiring, your weather and your words</li><li>Who you are becoming: one small goal and a kind monthly look at yourself</li><li>How feelings work, and naming what you feel</li><li>Self-worth, shame and a kinder inner voice</li><li>Personality and temperament: sliders, not boxes</li><li>Minds that work differently, and meeting in the middle</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p>Each chapter has everyday scenes (all made up), words you could use and one small thing to try this week. Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints, and keep to the lighter pages.</p><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p>Each chapter holds the core of the idea. An expanded version of every chapter, with the research, more examples and more to try, is free to read online.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+<p><b>Why do you react the way you do? This book helps you find out, kindly, one layer at a time.</b></p><p>Some of it started long before today: the home you grew up in, the rules nobody wrote down, the things life taught you to expect. Some of it is how you are wired, how much noise, change and talk you can take in before it costs you. And some of it is simply the week you are having. Know Yourself Kindly helps you tell these apart, so you can stop blaming yourself for the wrong thing and start changing the right one.</p><p>In plain words, it explains how feelings work and why they show up in the body first, why your worth is not a score you have to earn, why personality is more like a set of sliders than a box, and how minds work differently, from ADHD and autism to sensory and learning differences. Then it helps you choose who you want to become, one small, doable step at a time.</p><p><b>Inside this book</b></p><ul><li>Where your way of seeing came from: home, the rules nobody wrote down, and what life taught you</li><li>Your wiring, your weather and your words: what you can take in, what you need, and what lands</li><li>How feelings work, and why naming them helps</li><li>Self-worth and shame, and a kinder inner voice</li><li>Personality and temperament as sliders, not boxes</li><li>Minds that work differently: ADHD, autism, sensory and learning differences, and meeting in the middle</li><li>Who you are becoming: one small goal and a kind monthly look at yourself</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It separates three things people often mix up: your history, your wiring and your current weather, because each one needs a different kind of care.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Kindle, screen 2 of 3: Kindle eBook Content
@@ -150,8 +150,8 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload book-1-know-yourself-kindly.epub from the package (EPUB 3, 1.21 MB). Do not upload the PDF. |
-| Digital Rights Management (DRM) | Choose No (do not apply DRM). The same chapters are free online, so DRM protects nothing. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
+| Manuscript | Upload book-1-know-yourself-kindly.epub from the package (EPUB 3, 1.26 MB). Do not upload the PDF. |
+| Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-1-know-yourself-kindly-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
@@ -165,11 +165,11 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and every chapter is free on your website and in free PDFs. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
+| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and your website offers a Chapter 1 sample of each book. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $5.99 [OWNER]: about $4.01 a copy at 70% (1.21 MB file). |
+| Amazon.com list price | $5.99 [OWNER]: about $4.00 a copy at 70% (1.26 MB file). |
 | Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
@@ -178,7 +178,7 @@ Click “Save and Continue” to get here.
 
 ## Book 2: Heal and Steady
 
-Paperback: 148 pages, 6 x 9 in, spine 0.3333 in (8.47 mm), list price $14.99.
+Paperback: 146 pages, 6 x 9 in, spine 0.3288 in (8.35 mm), list price $14.99.
 
 Kindle: book-2-heal-and-steady.epub with cover-book-2-heal-and-steady-kindle.jpg as the cover, $5.99.
 
@@ -195,19 +195,19 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (1833 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (2790 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
 | Primary marketplace | Amazon.com |
-| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Stress Management; 2. Books › Self-Help › Anger Management; 3. Books › Self-Help › Death & Grief › Grief & Bereavement. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Anxieties & Phobias; Books › Self-Help › Emotions; Books › Health, Fitness & Dieting › Mental Health › Post-traumatic Stress Disorder. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. coping with burnout and feeling overwhelmed / 2. managing temper and irritability / 3. anxiety and low mood self help / 4. grief after a death breakup or divorce / 5. how to apologize and forgive / 6. trauma informed self care / 7. small habits for lasting change |
+| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Stress Management; 2. Books › Self-Help › Anger Management; 3. Books › Self-Help › Death & Grief › Grief & Bereavement. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Anxieties & Phobias; Books › Self-Help › Emotions; Books › Health, Fitness & Dieting › Mental Health › Depression. [OWNER: confirm in the picker] |
+| Keywords (7 boxes) | 1. burnout and feeling overwhelmed self help / 2. anxiety relief and calming racing thoughts / 3. grief after a death divorce or breakup / 4. temper irritability and emotional regulation / 5. how to apologize forgive and rebuild trust / 6. trauma depression and kind self care / 7. resilience and coping skills for hard times |
 | Large-print book / Low-content book (if shown) | Leave both unticked. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Some days are heavy. This book helps you find your footing again, gently and without blame.</b></p><p>Stress piles up, anger flares, worry keeps you awake, or a loss changes everything. This book explains what is going on inside you, in plain words, and gives you small, practical things to try.</p><p>It explains what stress does to the body and why it adds up, what anger is for and what helps in the hot minutes, and how worry, low mood and trauma work. It walks with you through grief in its many forms, through repair and apologies that land, and through the slow work of change. It ends with what matters to you, and what a good life can mean.</p><p><b>Inside this book</b></p><ul><li>Stress, the ladder, flooding and rest that helps</li><li>Anger: what it is for, and the hot minutes</li><li>Worry, low mood and trauma, and what helps</li><li>Grief in waves, and losses nobody sees</li><li>Repair, apologies that land and forgiveness</li><li>Habits and change, one small step at a time</li><li>Values, meaning and a good life</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p>Each chapter has everyday scenes (all made up), words you could use and one small thing to try this week. Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints, and keep to the lighter pages.</p><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p>Each chapter holds the core of the idea. An expanded version of every chapter, with the research, more examples and more to try, is free to read online.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+<p><b>Some days are heavy. This book helps you get your balance back, calmly and without blame.</b></p><p>Pressure piles up until a missing shoe sets off an argument. Anger flares hot and fast. Worry keeps you awake, sadness drains the color from things, or a loss changes everything. Heal and Steady explains what is going on inside you in plain words, and gives you small, practical things to try in the moment and over time.</p><p>It covers what stress does to the body and why it adds up, what anger is for and what helps in the hot minutes, and how worry, sadness and trauma work. It walks with you through grief in its many forms, including the losses nobody sees, through repair and apologies that land, and through the slow work of change. It ends with what matters most to you, and what a good life can mean.</p><p><b>Inside this book</b></p><ul><li>Stress, the ladder from calm to flooded, and rest that helps</li><li>Anger: what it is for, and what helps in the hot minutes</li><li>Worry, sadness and trauma, and what helps</li><li>Grief in waves, and the losses nobody sees</li><li>Repair, the three parts of a real apology (name it, own it, mend it), and what forgiveness does and does not mean</li><li>Habits and change, one small step at a time</li><li>Values, meaning and a good life</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It gives you two kinds of help for every hard feeling: a short step you can use while you are upset, and the bigger picture for when you are calm again.</li><li>It treats grief broadly: a death, a breakup, a move, a friendship that faded, or a future that did not happen.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Paperback, screen 2 of 3: Paperback Content
@@ -224,11 +224,11 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Print Options: Bleed Settings | No Bleed |
 | Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
 | Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Manuscript | Upload book-2-heal-and-steady.pdf from the package (148 pages; KDP reads the count from the file). |
-| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-2-heal-and-steady.pdf (full wrap 12.5833 x 9.25 in, spine 0.3333 in = 148 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
+| Manuscript | Upload book-2-heal-and-steady.pdf from the package (146 pages; KDP reads the count from the file). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-2-heal-and-steady.pdf (full wrap 12.5788 x 9.25 in, spine 0.3288 in = 146 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
 | Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
-| Summary | KDP shows the printing cost. It should be $4.77 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
+| Summary | KDP shows the printing cost. It should be $4.72 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
 
@@ -239,13 +239,13 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
-| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.77, so you keep about $4.22 a copy (60% x $14.99 - ($1.00 + 148 x $0.0255)). |
+| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.72, so you keep about $4.27 a copy (60% x $14.99 - ($1.00 + 146 x $0.0255)). |
 | Amazon.co.uk | £11.99 [OWNER: KDP shows the exact royalty] |
 | Amazon.de, .fr, .es, .it, .nl, .ie, .be | €13.99 |
 | Amazon.ca | CA$19.99 |
 | Amazon.com.au | AU$23.99 |
 | Other marketplaces (.co.jp, .pl, .se and so on) | Leave them “based on Amazon.com.” KDP converts the price. |
-| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.23 a copy). |
+| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.28 a copy). |
 | Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
 | Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
 
@@ -262,19 +262,19 @@ On your Bookshelf, next to this book’s paperback, use the link to create the K
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (1833 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (2790 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
 | Primary marketplace | Amazon.com |
-| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Stress Management; 2. Books › Self-Help › Anger Management; 3. Books › Self-Help › Death & Grief › Grief & Bereavement. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Anxieties & Phobias; Books › Self-Help › Emotions; Books › Health, Fitness & Dieting › Mental Health › Post-traumatic Stress Disorder. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. coping with burnout and feeling overwhelmed / 2. managing temper and irritability / 3. anxiety and low mood self help / 4. grief after a death breakup or divorce / 5. how to apologize and forgive / 6. trauma informed self care / 7. small habits for lasting change |
+| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Stress Management; 2. Books › Self-Help › Anger Management; 3. Books › Self-Help › Death & Grief › Grief & Bereavement. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Anxieties & Phobias; Books › Self-Help › Emotions; Books › Health, Fitness & Dieting › Mental Health › Depression. [OWNER: confirm in the picker] |
+| Keywords (7 boxes) | 1. burnout and feeling overwhelmed self help / 2. anxiety relief and calming racing thoughts / 3. grief after a death divorce or breakup / 4. temper irritability and emotional regulation / 5. how to apologize forgive and rebuild trust / 6. trauma depression and kind self care / 7. resilience and coping skills for hard times |
 | Pre-order | “I am ready to release my book now.” (A pre-order is possible but not needed.) |
 
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Some days are heavy. This book helps you find your footing again, gently and without blame.</b></p><p>Stress piles up, anger flares, worry keeps you awake, or a loss changes everything. This book explains what is going on inside you, in plain words, and gives you small, practical things to try.</p><p>It explains what stress does to the body and why it adds up, what anger is for and what helps in the hot minutes, and how worry, low mood and trauma work. It walks with you through grief in its many forms, through repair and apologies that land, and through the slow work of change. It ends with what matters to you, and what a good life can mean.</p><p><b>Inside this book</b></p><ul><li>Stress, the ladder, flooding and rest that helps</li><li>Anger: what it is for, and the hot minutes</li><li>Worry, low mood and trauma, and what helps</li><li>Grief in waves, and losses nobody sees</li><li>Repair, apologies that land and forgiveness</li><li>Habits and change, one small step at a time</li><li>Values, meaning and a good life</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p>Each chapter has everyday scenes (all made up), words you could use and one small thing to try this week. Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints, and keep to the lighter pages.</p><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p>Each chapter holds the core of the idea. An expanded version of every chapter, with the research, more examples and more to try, is free to read online.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+<p><b>Some days are heavy. This book helps you get your balance back, calmly and without blame.</b></p><p>Pressure piles up until a missing shoe sets off an argument. Anger flares hot and fast. Worry keeps you awake, sadness drains the color from things, or a loss changes everything. Heal and Steady explains what is going on inside you in plain words, and gives you small, practical things to try in the moment and over time.</p><p>It covers what stress does to the body and why it adds up, what anger is for and what helps in the hot minutes, and how worry, sadness and trauma work. It walks with you through grief in its many forms, including the losses nobody sees, through repair and apologies that land, and through the slow work of change. It ends with what matters most to you, and what a good life can mean.</p><p><b>Inside this book</b></p><ul><li>Stress, the ladder from calm to flooded, and rest that helps</li><li>Anger: what it is for, and what helps in the hot minutes</li><li>Worry, sadness and trauma, and what helps</li><li>Grief in waves, and the losses nobody sees</li><li>Repair, the three parts of a real apology (name it, own it, mend it), and what forgiveness does and does not mean</li><li>Habits and change, one small step at a time</li><li>Values, meaning and a good life</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It gives you two kinds of help for every hard feeling: a short step you can use while you are upset, and the bigger picture for when you are calm again.</li><li>It treats grief broadly: a death, a breakup, a move, a friendship that faded, or a future that did not happen.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Kindle, screen 2 of 3: Kindle eBook Content
@@ -283,8 +283,8 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload book-2-heal-and-steady.epub from the package (EPUB 3, 1.08 MB). Do not upload the PDF. |
-| Digital Rights Management (DRM) | Choose No (do not apply DRM). The same chapters are free online, so DRM protects nothing. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
+| Manuscript | Upload book-2-heal-and-steady.epub from the package (EPUB 3, 1.12 MB). Do not upload the PDF. |
+| Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-2-heal-and-steady-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
@@ -298,11 +298,11 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and every chapter is free on your website and in free PDFs. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
+| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and your website offers a Chapter 1 sample of each book. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $5.99 [OWNER]: about $4.03 a copy at 70% (1.08 MB file). |
+| Amazon.com list price | $5.99 [OWNER]: about $4.02 a copy at 70% (1.12 MB file). |
 | Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
@@ -311,7 +311,7 @@ Click “Save and Continue” to get here.
 
 ## Book 3: Understanding Each Other
 
-Paperback: 148 pages, 6 x 9 in, spine 0.3333 in (8.47 mm), list price $14.99.
+Paperback: 146 pages, 6 x 9 in, spine 0.3288 in (8.35 mm), list price $14.99.
 
 Kindle: book-3-understanding-each-other.epub with cover-book-3-understanding-each-other-kindle.jpg as the cover, $5.99.
 
@@ -328,19 +328,19 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (1842 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (2572 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
 | Primary marketplace | Amazon.com |
 | Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Communication & Social Skills; 2. Books › Parenting & Relationships › Marriage & Adult Relationships; 3. Books › Self-Help › Relationships › Interpersonal Relations. If one is missing in the picker, use the alternate in the same position: Books › Parenting & Relationships › Family Relationships; Books › Health, Fitness & Dieting › Psychology & Counseling › Social Psychology & Interactions; Books › Self-Help › Relationships › Love & Romance. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. communication skills for couples / 2. how to stop arguing and listen better / 3. neurodivergent relationships / 4. attachment styles and rebuilding trust / 5. relationship book for couples and families / 6. peer pressure conformity and team dynamics / 7. support someone without burning out |
+| Keywords (7 boxes) | 1. communication skills for couples and families / 2. how to stop arguing and listen better / 3. neurodivergent relationships adhd and autism / 4. attachment styles and rebuilding trust / 5. conflict resolution and repair after a fight / 6. empathy perspective taking and bias / 7. peer pressure team dynamics and friendship |
 | Large-print book / Low-content book (if shown) | Leave both unticked. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Two people can care about each other and still fall out of tune.</b></p><p>One wants to talk now, and the other needs an hour. A comment meant lightly lands hard. This book is about understanding the people around you: at home, in families, with friends, at work and in every group you belong to.</p><p>It explains how pace and tone pull people apart, how communication really works, and why two people can see the same moment so differently. It looks at why we need to belong, how trust grows and is rebuilt, how love takes many forms, and the quiet pull of groups. It ends with helping others well, with kind limits and without burning out.</p><p><b>Inside this book</b></p><ul><li>Why we get out of tune, and how to get back</li><li>How communication works: meaning, listening and repair</li><li>How we see each other: perception, bias and the stories we tell</li><li>Attachment, trust and belonging</li><li>Closeness and love in many forms</li><li>Groups, influence and disagreeing kindly</li><li>Helping others well, without burning out</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p>Each chapter has everyday scenes (all made up), words you could use and one small thing to try this week. Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints, and keep to the lighter pages.</p><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p>Each chapter holds the core of the idea. An expanded version of every chapter, with the research, more examples and more to try, is free to read online.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+<p><b>Two people can care about each other deeply and still fall out of tune.</b></p><p>One wants to talk now, and the other needs an hour. A short text lands cold. A wave goes unreturned, and a whole story writes itself in a second. Understanding Each Other is about the people around you: partners, families, friends, coworkers and every group you are part of.</p><p>It explains how communication really works and where it slips, why two people can see the same moment so differently, why we need to belong, how trust grows and how it is rebuilt, how love takes many forms, and how groups quietly pull us along. It ends with how to help someone you care about well, with kind limits and without burning out.</p><p><b>Inside this book</b></p><ul><li>Why we fall out of tune, and how to get back</li><li>How communication works: meaning, tone, listening and repair</li><li>How we see each other: perception, shortcuts and the stories we tell</li><li>Attachment, trust and belonging</li><li>Closeness and love in many forms</li><li>Groups, influence and disagreeing kindly</li><li>Helping others well, without burning out</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It explains both sides of a misunderstanding, so neither person has to be wrong for things to get better.</li><li>It works for every kind of relationship: couples, parents and kids, siblings, friends, roommates, coworkers and teams.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Paperback, screen 2 of 3: Paperback Content
@@ -357,8 +357,141 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Print Options: Bleed Settings | No Bleed |
 | Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
 | Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Manuscript | Upload book-3-understanding-each-other.pdf from the package (148 pages; KDP reads the count from the file). |
-| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-3-understanding-each-other.pdf (full wrap 12.5833 x 9.25 in, spine 0.3333 in = 148 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
+| Manuscript | Upload book-3-understanding-each-other.pdf from the package (146 pages; KDP reads the count from the file). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-3-understanding-each-other.pdf (full wrap 12.5788 x 9.25 in, spine 0.3288 in = 146 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
+| AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
+| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
+| Summary | KDP shows the printing cost. It should be $4.72 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
+
+### Paperback, screen 3 of 3: Paperback Rights & Pricing
+
+Click “Save and Continue” to get here.
+
+| Box on the screen | What to type or choose |
+|---|---|
+| Territories | “All territories (worldwide rights)” |
+| Primary marketplace | Amazon.com |
+| Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
+| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.72, so you keep about $4.27 a copy (60% x $14.99 - ($1.00 + 146 x $0.0255)). |
+| Amazon.co.uk | £11.99 [OWNER: KDP shows the exact royalty] |
+| Amazon.de, .fr, .es, .it, .nl, .ie, .be | €13.99 |
+| Amazon.ca | CA$19.99 |
+| Amazon.com.au | AU$23.99 |
+| Other marketplaces (.co.jp, .pl, .se and so on) | Leave them “based on Amazon.com.” KDP converts the price. |
+| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.28 a copy). |
+| Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
+| Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
+
+### Kindle, screen 1 of 3: Kindle eBook Details
+
+On your Bookshelf, next to this book’s paperback, use the link to create the Kindle eBook (KDP copies the details across; the exact link name was not confirmed), or “+ Create” then “Kindle eBook.” Check every box against this table.
+
+| Box on the screen | What to type or choose |
+|---|---|
+| Language | English |
+| Book Title | Understanding Each Other |
+| Subtitle | How we hear, see and belong to each other, at home and in every group |
+| Series | Spread Love & Acceptance, number 3. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Edition Number | 1 |
+| Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
+| Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
+| Description | Paste the text in the box under this table (2572 characters; KDP allows 4,000). |
+| Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
+| Primary Audience: Sexually Explicit Images or Title | No |
+| Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
+| Primary marketplace | Amazon.com |
+| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Communication & Social Skills; 2. Books › Parenting & Relationships › Marriage & Adult Relationships; 3. Books › Self-Help › Relationships › Interpersonal Relations. If one is missing in the picker, use the alternate in the same position: Books › Parenting & Relationships › Family Relationships; Books › Health, Fitness & Dieting › Psychology & Counseling › Social Psychology & Interactions; Books › Self-Help › Relationships › Love & Romance. [OWNER: confirm in the picker] |
+| Keywords (7 boxes) | 1. communication skills for couples and families / 2. how to stop arguing and listen better / 3. neurodivergent relationships adhd and autism / 4. attachment styles and rebuilding trust / 5. conflict resolution and repair after a fight / 6. empathy perspective taking and bias / 7. peer pressure team dynamics and friendship |
+| Pre-order | “I am ready to release my book now.” (A pre-order is possible but not needed.) |
+
+Description to paste (KDP accepts these tags):
+
+```html
+<p><b>Two people can care about each other deeply and still fall out of tune.</b></p><p>One wants to talk now, and the other needs an hour. A short text lands cold. A wave goes unreturned, and a whole story writes itself in a second. Understanding Each Other is about the people around you: partners, families, friends, coworkers and every group you are part of.</p><p>It explains how communication really works and where it slips, why two people can see the same moment so differently, why we need to belong, how trust grows and how it is rebuilt, how love takes many forms, and how groups quietly pull us along. It ends with how to help someone you care about well, with kind limits and without burning out.</p><p><b>Inside this book</b></p><ul><li>Why we fall out of tune, and how to get back</li><li>How communication works: meaning, tone, listening and repair</li><li>How we see each other: perception, shortcuts and the stories we tell</li><li>Attachment, trust and belonging</li><li>Closeness and love in many forms</li><li>Groups, influence and disagreeing kindly</li><li>Helping others well, without burning out</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It explains both sides of a misunderstanding, so neither person has to be wrong for things to get better.</li><li>It works for every kind of relationship: couples, parents and kids, siblings, friends, roommates, coworkers and teams.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+```
+
+### Kindle, screen 2 of 3: Kindle eBook Content
+
+Click “Save and Continue” to get here.
+
+| Box on the screen | What to type or choose |
+|---|---|
+| Manuscript | Upload book-3-understanding-each-other.epub from the package (EPUB 3, 1.13 MB). Do not upload the PDF. |
+| Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
+| Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-3-understanding-each-other-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
+| AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
+| Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
+| Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
+| Publisher (optional) | Leave blank (decided). |
+| EPUBCheck result (for you, not KDP) | see the README |
+
+### Kindle, screen 3 of 3: Kindle eBook Pricing
+
+Click “Save and Continue” to get here.
+
+| Box on the screen | What to type or choose |
+|---|---|
+| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and your website offers a Chapter 1 sample of each book. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
+| Territories | “All territories (worldwide rights)” |
+| Primary marketplace | Amazon.com |
+| Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
+| Amazon.com list price | $5.99 [OWNER]: about $4.02 a copy at 70% (1.13 MB file). |
+| Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
+| Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
+| Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
+
+---
+
+## Book 4: Share the Load
+
+Paperback: 148 pages, 6 x 9 in, spine 0.3333 in (8.47 mm), list price $14.99.
+
+Kindle: book-4-share-the-load.epub with cover-book-4-share-the-load-kindle.jpg as the cover, $5.99.
+
+### Paperback, screen 1 of 3: Paperback Details
+
+From your Bookshelf click “+ Create,” then “Paperback.”
+
+| Box on the screen | What to type or choose |
+|---|---|
+| Language | English |
+| Book Title | Share the Load |
+| Subtitle | The work nobody sees, and a fair, kind way to share it |
+| Series | Spread Love & Acceptance, number 4. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Edition Number | 1 |
+| Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
+| Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
+| Description | Paste the text in the box under this table (2626 characters; KDP allows 4,000). |
+| Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
+| Primary Audience: Sexually Explicit Images or Title | No |
+| Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
+| Primary marketplace | Amazon.com |
+| Categories | Click “Choose categories” and pick these three: 1. Books › Parenting & Relationships › Marriage & Adult Relationships; 2. Books › Parenting & Relationships › Family Relationships; 3. Books › Parenting & Relationships › Parenting › Parenting Skills. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Relationships; Books › Business & Money › Management & Leadership › Teams; Books › Self-Help › Time Management. [OWNER: confirm in the picker] |
+| Keywords (7 boxes) | 1. mental labor and invisible chores in marriage / 2. dividing household chores equally as a couple / 3. chore chart for families and roommates / 4. household management for working parents / 5. resentment over housework and burnout / 6. equal partnership and domestic labor / 7. co parenting and family meeting planner |
+| Large-print book / Low-content book (if shown) | Leave both unticked. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
+
+Description to paste (KDP accepts these tags):
+
+```html
+<p><b>Every shared home runs on work that nobody sees.</b></p><p>Noticing the shoes are too small. Scheduling the dentist. Remembering trash day, the birthday card, the permission slip. When this invisible work goes uncounted, one person ends up carrying far more than anyone realizes, and resentment grows quietly on both sides.</p><p>Share the Load helps you see the whole load together, kindly and without keeping score. It gives you a simple way to check whether the way you split the work can last, shows how much of a blowup is really leftover stress, helps you agree on what fair means to each of you, and sets up a short monthly look-back that catches what weekly chats miss.</p><p><b>Inside this book</b></p><ul><li>The mental load, made visible: the noticing, planning and remembering</li><li>Is the split working? A simple setup score you fill in together</li><li>Full stress tanks, and seven angles on the same moment</li><li>Two kinds of fair, and letting words land</li><li>The monthly look-back</li><li>How the numbers work, in plain arithmetic</li><li>An afterword that draws the series together</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It counts the thinking work, the noticing, planning and remembering, alongside the chores themselves.</li><li>The setup score is filled in from both people’s own notes, so nobody has to win an argument about who does more.</li><li>It works for couples, families, roommates, co-parents and teams.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+```
+
+### Paperback, screen 2 of 3: Paperback Content
+
+Click “Save and Continue” at the bottom of screen 1 to get here.
+
+| Box on the screen | What to type or choose |
+|---|---|
+| Print ISBN | Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book. |
+| Imprint | Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say. |
+| Publication Date | Leave empty. KDP fills it in when the book goes live. |
+| Print Options: Ink and Paper Type | Standard color interior, white paper |
+| Print Options: Trim Size | 6 x 9 in (15.24 x 22.86 cm) |
+| Print Options: Bleed Settings | No Bleed |
+| Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
+| Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
+| Manuscript | Upload book-4-share-the-load.pdf from the package (148 pages; KDP reads the count from the file). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-4-share-the-load.pdf (full wrap 12.5833 x 9.25 in, spine 0.3333 in = 148 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
 | Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
 | Summary | KDP shows the printing cost. It should be $4.77 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
@@ -389,25 +522,25 @@ On your Bookshelf, next to this book’s paperback, use the link to create the K
 | Box on the screen | What to type or choose |
 |---|---|
 | Language | English |
-| Book Title | Understanding Each Other |
-| Subtitle | How we hear, see and belong to each other, at home and in every group |
-| Series | Spread Love & Acceptance, number 3. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Book Title | Share the Load |
+| Subtitle | The work nobody sees, and a fair, kind way to share it |
+| Series | Spread Love & Acceptance, number 4. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (1842 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (2626 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
 | Primary marketplace | Amazon.com |
-| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Communication & Social Skills; 2. Books › Parenting & Relationships › Marriage & Adult Relationships; 3. Books › Self-Help › Relationships › Interpersonal Relations. If one is missing in the picker, use the alternate in the same position: Books › Parenting & Relationships › Family Relationships; Books › Health, Fitness & Dieting › Psychology & Counseling › Social Psychology & Interactions; Books › Self-Help › Relationships › Love & Romance. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. communication skills for couples / 2. how to stop arguing and listen better / 3. neurodivergent relationships / 4. attachment styles and rebuilding trust / 5. relationship book for couples and families / 6. peer pressure conformity and team dynamics / 7. support someone without burning out |
+| Categories | Click “Choose categories” and pick these three: 1. Books › Parenting & Relationships › Marriage & Adult Relationships; 2. Books › Parenting & Relationships › Family Relationships; 3. Books › Parenting & Relationships › Parenting › Parenting Skills. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Relationships; Books › Business & Money › Management & Leadership › Teams; Books › Self-Help › Time Management. [OWNER: confirm in the picker] |
+| Keywords (7 boxes) | 1. mental labor and invisible chores in marriage / 2. dividing household chores equally as a couple / 3. chore chart for families and roommates / 4. household management for working parents / 5. resentment over housework and burnout / 6. equal partnership and domestic labor / 7. co parenting and family meeting planner |
 | Pre-order | “I am ready to release my book now.” (A pre-order is possible but not needed.) |
 
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Two people can care about each other and still fall out of tune.</b></p><p>One wants to talk now, and the other needs an hour. A comment meant lightly lands hard. This book is about understanding the people around you: at home, in families, with friends, at work and in every group you belong to.</p><p>It explains how pace and tone pull people apart, how communication really works, and why two people can see the same moment so differently. It looks at why we need to belong, how trust grows and is rebuilt, how love takes many forms, and the quiet pull of groups. It ends with helping others well, with kind limits and without burning out.</p><p><b>Inside this book</b></p><ul><li>Why we get out of tune, and how to get back</li><li>How communication works: meaning, listening and repair</li><li>How we see each other: perception, bias and the stories we tell</li><li>Attachment, trust and belonging</li><li>Closeness and love in many forms</li><li>Groups, influence and disagreeing kindly</li><li>Helping others well, without burning out</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p>Each chapter has everyday scenes (all made up), words you could use and one small thing to try this week. Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints, and keep to the lighter pages.</p><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p>Each chapter holds the core of the idea. An expanded version of every chapter, with the research, more examples and more to try, is free to read online.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+<p><b>Every shared home runs on work that nobody sees.</b></p><p>Noticing the shoes are too small. Scheduling the dentist. Remembering trash day, the birthday card, the permission slip. When this invisible work goes uncounted, one person ends up carrying far more than anyone realizes, and resentment grows quietly on both sides.</p><p>Share the Load helps you see the whole load together, kindly and without keeping score. It gives you a simple way to check whether the way you split the work can last, shows how much of a blowup is really leftover stress, helps you agree on what fair means to each of you, and sets up a short monthly look-back that catches what weekly chats miss.</p><p><b>Inside this book</b></p><ul><li>The mental load, made visible: the noticing, planning and remembering</li><li>Is the split working? A simple setup score you fill in together</li><li>Full stress tanks, and seven angles on the same moment</li><li>Two kinds of fair, and letting words land</li><li>The monthly look-back</li><li>How the numbers work, in plain arithmetic</li><li>An afterword that draws the series together</li><li>A closing spread of every free tool and workpaper, grouped by website page, with a code for each page</li></ul><p><b>What makes this book different</b></p><ul><li>It counts the thinking work, the noticing, planning and remembering, alongside the chores themselves.</li><li>The setup score is filled in from both people’s own notes, so nobody has to win an argument about who does more.</li><li>It works for couples, families, roommates, co-parents and teams.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of four books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Kindle, screen 2 of 3: Kindle eBook Content
@@ -416,141 +549,8 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload book-3-understanding-each-other.epub from the package (EPUB 3, 1.10 MB). Do not upload the PDF. |
-| Digital Rights Management (DRM) | Choose No (do not apply DRM). The same chapters are free online, so DRM protects nothing. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
-| Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-3-understanding-each-other-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
-| AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
-| Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
-| Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
-| Publisher (optional) | Leave blank (decided). |
-| EPUBCheck result (for you, not KDP) | see the README |
-
-### Kindle, screen 3 of 3: Kindle eBook Pricing
-
-Click “Save and Continue” to get here.
-
-| Box on the screen | What to type or choose |
-|---|---|
-| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and every chapter is free on your website and in free PDFs. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
-| Territories | “All territories (worldwide rights)” |
-| Primary marketplace | Amazon.com |
-| Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $5.99 [OWNER]: about $4.03 a copy at 70% (1.10 MB file). |
-| Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
-| Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
-
----
-
-## Book 4: Share the Load
-
-Paperback: 152 pages, 6 x 9 in, spine 0.3423 in (8.69 mm), list price $14.99.
-
-Kindle: book-4-share-the-load.epub with cover-book-4-share-the-load-kindle.jpg as the cover, $5.99.
-
-### Paperback, screen 1 of 3: Paperback Details
-
-From your Bookshelf click “+ Create,” then “Paperback.”
-
-| Box on the screen | What to type or choose |
-|---|---|
-| Language | English |
-| Book Title | Share the Load |
-| Subtitle | The work nobody sees, and a fair, kind way to share it |
-| Series | Spread Love & Acceptance, number 4. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
-| Edition Number | 1 |
-| Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
-| Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (1879 characters; KDP allows 4,000). |
-| Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
-| Primary Audience: Sexually Explicit Images or Title | No |
-| Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
-| Primary marketplace | Amazon.com |
-| Categories | Click “Choose categories” and pick these three: 1. Books › Parenting & Relationships › Marriage & Adult Relationships; 2. Books › Self-Help › Relationships; 3. Books › Crafts, Hobbies & Home › Home Improvement & Design › Household Hints. If one is missing in the picker, use the alternate in the same position: Books › Parenting & Relationships › Family Relationships › Family Activities; Books › Business & Money › Management & Leadership › Teams; Books › Parenting & Relationships › Parenting › Parenting Skills. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. mental labor in marriage and relationships / 2. dividing household chores equally / 3. chore chart for couples and families / 4. invisible labor at home / 5. household management for working parents / 6. roommates and co-parenting chores / 7. resentment in relationships over housework |
-| Large-print book / Low-content book (if shown) | Leave both unticked. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-
-Description to paste (KDP accepts these tags):
-
-```html
-<p><b>Every shared home runs on work that nobody sees.</b></p><p>Noticing the shoes are too small, booking the appointment, remembering trash day: when that work is not counted, someone ends up carrying more than anyone realizes, and resentment grows quietly.</p><p>This book helps you see the whole load, kindly and without keeping score. It shows a simple way to check whether the way you share the work can last, how much of a reaction is leftover stress, how to agree on what fair means to each of you, and a gentle monthly look-back that catches what weekly chats miss. It works for couples, families, roommates, co-parents and teams. It looks at the setup, never at the person.</p><p><b>Inside this book</b></p><ul><li>The work nobody sees: the mental load, made visible</li><li>Is the split working? A simple check you can both trust</li><li>Full stress tanks and seven angles on the same moment</li><li>Two kinds of fair, and letting words land</li><li>The monthly look-back</li><li>How the numbers work, in plain arithmetic</li><li>An afterword that draws the series together</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p>Each chapter has everyday scenes (all made up), words you could use and one small thing to try this week. Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints, and keep to the lighter pages.</p><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p>Each chapter holds the core of the idea. An expanded version of every chapter, with the research, more examples and more to try, is free to read online.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
-```
-
-### Paperback, screen 2 of 3: Paperback Content
-
-Click “Save and Continue” at the bottom of screen 1 to get here.
-
-| Box on the screen | What to type or choose |
-|---|---|
-| Print ISBN | Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book. |
-| Imprint | Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say. |
-| Publication Date | Leave empty. KDP fills it in when the book goes live. |
-| Print Options: Ink and Paper Type | Standard color interior, white paper |
-| Print Options: Trim Size | 6 x 9 in (15.24 x 22.86 cm) |
-| Print Options: Bleed Settings | No Bleed |
-| Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
-| Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Manuscript | Upload book-4-share-the-load.pdf from the package (152 pages; KDP reads the count from the file). |
-| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-4-share-the-load.pdf (full wrap 12.5923 x 9.25 in, spine 0.3423 in = 152 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
-| AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
-| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
-| Summary | KDP shows the printing cost. It should be $4.88 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
-
-### Paperback, screen 3 of 3: Paperback Rights & Pricing
-
-Click “Save and Continue” to get here.
-
-| Box on the screen | What to type or choose |
-|---|---|
-| Territories | “All territories (worldwide rights)” |
-| Primary marketplace | Amazon.com |
-| Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
-| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.88, so you keep about $4.11 a copy (60% x $14.99 - ($1.00 + 152 x $0.0255)). |
-| Amazon.co.uk | £11.99 [OWNER: KDP shows the exact royalty] |
-| Amazon.de, .fr, .es, .it, .nl, .ie, .be | €13.99 |
-| Amazon.ca | CA$19.99 |
-| Amazon.com.au | AU$23.99 |
-| Other marketplaces (.co.jp, .pl, .se and so on) | Leave them “based on Amazon.com.” KDP converts the price. |
-| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.12 a copy). |
-| Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
-| Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
-
-### Kindle, screen 1 of 3: Kindle eBook Details
-
-On your Bookshelf, next to this book’s paperback, use the link to create the Kindle eBook (KDP copies the details across; the exact link name was not confirmed), or “+ Create” then “Kindle eBook.” Check every box against this table.
-
-| Box on the screen | What to type or choose |
-|---|---|
-| Language | English |
-| Book Title | Share the Load |
-| Subtitle | The work nobody sees, and a fair, kind way to share it |
-| Series | Spread Love & Acceptance, number 4. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
-| Edition Number | 1 |
-| Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
-| Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (1879 characters; KDP allows 4,000). |
-| Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
-| Primary Audience: Sexually Explicit Images or Title | No |
-| Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
-| Primary marketplace | Amazon.com |
-| Categories | Click “Choose categories” and pick these three: 1. Books › Parenting & Relationships › Marriage & Adult Relationships; 2. Books › Self-Help › Relationships; 3. Books › Crafts, Hobbies & Home › Home Improvement & Design › Household Hints. If one is missing in the picker, use the alternate in the same position: Books › Parenting & Relationships › Family Relationships › Family Activities; Books › Business & Money › Management & Leadership › Teams; Books › Parenting & Relationships › Parenting › Parenting Skills. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. mental labor in marriage and relationships / 2. dividing household chores equally / 3. chore chart for couples and families / 4. invisible labor at home / 5. household management for working parents / 6. roommates and co-parenting chores / 7. resentment in relationships over housework |
-| Pre-order | “I am ready to release my book now.” (A pre-order is possible but not needed.) |
-
-Description to paste (KDP accepts these tags):
-
-```html
-<p><b>Every shared home runs on work that nobody sees.</b></p><p>Noticing the shoes are too small, booking the appointment, remembering trash day: when that work is not counted, someone ends up carrying more than anyone realizes, and resentment grows quietly.</p><p>This book helps you see the whole load, kindly and without keeping score. It shows a simple way to check whether the way you share the work can last, how much of a reaction is leftover stress, how to agree on what fair means to each of you, and a gentle monthly look-back that catches what weekly chats miss. It works for couples, families, roommates, co-parents and teams. It looks at the setup, never at the person.</p><p><b>Inside this book</b></p><ul><li>The work nobody sees: the mental load, made visible</li><li>Is the split working? A simple check you can both trust</li><li>Full stress tanks and seven angles on the same moment</li><li>Two kinds of fair, and letting words land</li><li>The monthly look-back</li><li>How the numbers work, in plain arithmetic</li><li>An afterword that draws the series together</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p>Each chapter has everyday scenes (all made up), words you could use and one small thing to try this week. Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints, and keep to the lighter pages.</p><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of books that each stand on their own, plus a workbook with every form and a pocket guide. Read them in any order.</p><p>Each chapter holds the core of the idea. An expanded version of every chapter, with the research, more examples and more to try, is free to read online.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
-```
-
-### Kindle, screen 2 of 3: Kindle eBook Content
-
-Click “Save and Continue” to get here.
-
-| Box on the screen | What to type or choose |
-|---|---|
-| Manuscript | Upload book-4-share-the-load.epub from the package (EPUB 3, 1.07 MB). Do not upload the PDF. |
-| Digital Rights Management (DRM) | Choose No (do not apply DRM). The same chapters are free online, so DRM protects nothing. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
+| Manuscript | Upload book-4-share-the-load.epub from the package (EPUB 3, 1.13 MB). Do not upload the PDF. |
+| Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-4-share-the-load-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
@@ -564,11 +564,11 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and every chapter is free on your website and in free PDFs. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
+| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and your website offers a Chapter 1 sample of each book. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $5.99 [OWNER]: about $4.03 a copy at 70% (1.07 MB file). |
+| Amazon.com list price | $5.99 [OWNER]: about $4.02 a copy at 70% (1.13 MB file). |
 | Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
@@ -577,7 +577,7 @@ Click “Save and Continue” to get here.
 
 ## Short edition, pocket guide: The Logic Behind It
 
-Paperback: 78 pages, 5 x 8 in, spine 0.1757 in (4.46 mm), list price $9.99.
+Paperback: 74 pages, 5 x 8 in, spine 0.1666 in (4.23 mm), list price $9.99.
 
 Kindle: pocket-the-logic-behind-it.epub with cover-pocket-the-logic-behind-it-kindle.jpg as the cover, $2.99.
 
@@ -594,19 +594,19 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (2066 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (2494 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
 | Primary marketplace | Amazon.com |
 | Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Communication & Social Skills; 2. Books › Health, Fitness & Dieting › Psychology & Counseling › Social Psychology & Interactions; 3. Books › Self-Help › Relationships › Interpersonal Relations. If one is missing in the picker, use the alternate in the same position: Books › Health, Fitness & Dieting › Mental Health › Neuropsychology; Books › Parenting & Relationships › Family Relationships; Books › Self-Help › Emotions. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. understanding autistic adults and neurodiversity / 2. unwritten social rules explained / 3. adhd and autism in relationships / 4. small talk white lies and hints / 5. cross cultural communication differences / 6. empathy and seeing the other side / 7. why my partner goes quiet in arguments |
+| Keywords (7 boxes) | 1. understanding autistic adults and neurodiversity / 2. unwritten social rules and hidden expectations / 3. adhd and autism in relationships and friendship / 4. small talk white lies and hints explained / 5. cross cultural communication differences / 6. empathy and perspective taking for adults / 7. when someone shuts down or goes quiet in a fight |
 | Large-print book / Low-content book (if shown) | Leave both unticked. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Why did they react like that? Most reactions that look odd, rude or over the top from outside make sense once you can see the logic.</b></p><p>A friend leaves the party without a goodbye. A colleague’s feedback lands like a slap. Someone says “I’m fine” when they plainly aren’t. This pocket guide takes thirty-eight everyday reactions like these and lays out the reasoning behind each one, step by step, on a single page.</p><p>It runs both ways. Some pages explain neurodivergent logic for people who don’t share it, such as headphones at dinner or a long talk about one interest. Some explain common social habits in plain logic for anyone who finds them baffling, such as small talk, white lies, hints and “Let’s get coffee sometime.” Many cover things anyone does, like snapping when hungry or going quiet in an argument. A short section on “different rulebooks” looks at habits learned in a particular family, place or generation.</p><p><b>Inside</b></p><ul><li>38 situations, one to a page, in nine short sections</li><li>On every page: what it looks like, the logic in steps, an everyday picture, why it fits, the other side, one sentence and one small step</li><li>“With care” notes where a reaction can land hard on someone else</li><li>A short introduction to the six-part lens, and why logic explains but never excuses</li><li>Blank cards to work out a reaction of your own</li><li>A code on each section’s opening page (a link on every page in the ebook) that opens the section online</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p>No page labels or diagnoses anyone, and the situations are made up from common patterns. Logic explains a reaction. It never excuses harm, and the pages say so where it matters.</p><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of books that each stand on their own. This pocket guide goes with them, or on its own.</p><p><i>This guide is general education, not therapy or a diagnosis.</i></p>
+<p><b>Why did they react like that? Most reactions that look odd, rude or over the top make sense once you can see the logic behind them.</b></p><p>A friend leaves the party without a goodbye. A colleague’s feedback lands like a slap. Someone says “I’m fine” when they plainly aren’t. This pocket guide takes thirty-eight everyday reactions like these and lays out the reasoning behind each one, step by step, on a single page.</p><p>Some pages explain neurodivergent logic for people who don’t share it, such as headphones at dinner or a long talk about one interest. Some explain common social habits in plain logic for anyone who finds them baffling, such as small talk, white lies, hints and “Let’s get coffee sometime.” Many cover things anyone does, like snapping when hungry or going quiet in an argument. A short section on “different rulebooks” looks at habits learned in a particular family, place or generation.</p><p><b>Inside</b></p><ul><li>38 situations, one to a page, in nine short sections</li><li>On every page: what it looks like, the logic in steps, an everyday picture, why it fits, the other side, one sentence and one small step</li><li>“With care” notes where a reaction can land hard on someone else</li><li>A short introduction to the six-part lens, and why logic explains but never excuses</li><li>Blank cards to work out a reaction of your own</li><li>A code on each section’s opening page (a link on every page in the ebook) that opens the section online</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p><b>What makes this book different</b></p><ul><li>It runs both ways. Neurodivergent logic is explained for people who don’t share it, and common social habits are explained for people who find them baffling.</li><li>One situation per page, always in the same order, so it is quick to look something up in the moment.</li><li>Every page shows the other person’s side too, with one sentence you could say and one small step.</li><li>Logic explains a reaction. It never excuses harm, and the pages say so where it matters.</li><li>Small enough to keep in a bag or by the bed.</li></ul><p>No page labels or diagnoses anyone, and the situations are made up from common patterns.</p><p><b>Part of a series.</b> This pocket guide goes with the Spread Love &amp; Acceptance books, or on its own.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Paperback, screen 2 of 3: Paperback Content
@@ -623,11 +623,11 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Print Options: Bleed Settings | No Bleed |
 | Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
 | Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Manuscript | Upload pocket-the-logic-behind-it.pdf from the package (78 pages; KDP reads the count from the file). |
-| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-pocket-the-logic-behind-it.pdf (full wrap 10.4257 x 8.25 in, spine 0.1757 in = 78 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
+| Manuscript | Upload pocket-the-logic-behind-it.pdf from the package (74 pages; KDP reads the count from the file). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-pocket-the-logic-behind-it.pdf (full wrap 10.4166 x 8.25 in, spine 0.1666 in = 74 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
 | Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered, no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
-| Summary | KDP shows the printing cost. It should be $2.99 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
+| Summary | KDP shows the printing cost. It should be $2.89 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
 
@@ -638,13 +638,13 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
-| Amazon.com list price | $9.99 (the owner’s rule: under 100 pages is a short edition at $9.99). Printing $2.99, so you keep about $3.00 a copy (60% x $9.99 - ($1.00 + 78 x $0.0255)). |
+| Amazon.com list price | $9.99 (the owner’s rule: under 100 pages is a short edition at $9.99). Printing $2.89, so you keep about $3.10 a copy (60% x $9.99 - ($1.00 + 74 x $0.0255)). |
 | Amazon.co.uk | £7.99 [OWNER: KDP shows the exact royalty] |
 | Amazon.de, .fr, .es, .it, .nl, .ie, .be | €9.99 |
 | Amazon.ca | CA$13.99 |
 | Amazon.com.au | AU$15.99 |
 | Other marketplaces (.co.jp, .pl, .se and so on) | Leave them “based on Amazon.com.” KDP converts the price. |
-| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $9.99 it would pay only $1.01 a copy). |
+| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $9.99 it would pay only $1.11 a copy). |
 | Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
 | Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
 
@@ -661,19 +661,19 @@ On your Bookshelf, next to this book’s paperback, use the link to create the K
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (2066 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (2494 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
 | Primary marketplace | Amazon.com |
 | Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Communication & Social Skills; 2. Books › Health, Fitness & Dieting › Psychology & Counseling › Social Psychology & Interactions; 3. Books › Self-Help › Relationships › Interpersonal Relations. If one is missing in the picker, use the alternate in the same position: Books › Health, Fitness & Dieting › Mental Health › Neuropsychology; Books › Parenting & Relationships › Family Relationships; Books › Self-Help › Emotions. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. understanding autistic adults and neurodiversity / 2. unwritten social rules explained / 3. adhd and autism in relationships / 4. small talk white lies and hints / 5. cross cultural communication differences / 6. empathy and seeing the other side / 7. why my partner goes quiet in arguments |
+| Keywords (7 boxes) | 1. understanding autistic adults and neurodiversity / 2. unwritten social rules and hidden expectations / 3. adhd and autism in relationships and friendship / 4. small talk white lies and hints explained / 5. cross cultural communication differences / 6. empathy and perspective taking for adults / 7. when someone shuts down or goes quiet in a fight |
 | Pre-order | “I am ready to release my book now.” (A pre-order is possible but not needed.) |
 
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Why did they react like that? Most reactions that look odd, rude or over the top from outside make sense once you can see the logic.</b></p><p>A friend leaves the party without a goodbye. A colleague’s feedback lands like a slap. Someone says “I’m fine” when they plainly aren’t. This pocket guide takes thirty-eight everyday reactions like these and lays out the reasoning behind each one, step by step, on a single page.</p><p>It runs both ways. Some pages explain neurodivergent logic for people who don’t share it, such as headphones at dinner or a long talk about one interest. Some explain common social habits in plain logic for anyone who finds them baffling, such as small talk, white lies, hints and “Let’s get coffee sometime.” Many cover things anyone does, like snapping when hungry or going quiet in an argument. A short section on “different rulebooks” looks at habits learned in a particular family, place or generation.</p><p><b>Inside</b></p><ul><li>38 situations, one to a page, in nine short sections</li><li>On every page: what it looks like, the logic in steps, an everyday picture, why it fits, the other side, one sentence and one small step</li><li>“With care” notes where a reaction can land hard on someone else</li><li>A short introduction to the six-part lens, and why logic explains but never excuses</li><li>Blank cards to work out a reaction of your own</li><li>A code on each section’s opening page (a link on every page in the ebook) that opens the section online</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p>No page labels or diagnoses anyone, and the situations are made up from common patterns. Logic explains a reaction. It never excuses harm, and the pages say so where it matters.</p><p><b>Part of a series.</b> Spread Love &amp; Acceptance is a series of books that each stand on their own. This pocket guide goes with them, or on its own.</p><p><i>This guide is general education, not therapy or a diagnosis.</i></p>
+<p><b>Why did they react like that? Most reactions that look odd, rude or over the top make sense once you can see the logic behind them.</b></p><p>A friend leaves the party without a goodbye. A colleague’s feedback lands like a slap. Someone says “I’m fine” when they plainly aren’t. This pocket guide takes thirty-eight everyday reactions like these and lays out the reasoning behind each one, step by step, on a single page.</p><p>Some pages explain neurodivergent logic for people who don’t share it, such as headphones at dinner or a long talk about one interest. Some explain common social habits in plain logic for anyone who finds them baffling, such as small talk, white lies, hints and “Let’s get coffee sometime.” Many cover things anyone does, like snapping when hungry or going quiet in an argument. A short section on “different rulebooks” looks at habits learned in a particular family, place or generation.</p><p><b>Inside</b></p><ul><li>38 situations, one to a page, in nine short sections</li><li>On every page: what it looks like, the logic in steps, an everyday picture, why it fits, the other side, one sentence and one small step</li><li>“With care” notes where a reaction can land hard on someone else</li><li>A short introduction to the six-part lens, and why logic explains but never excuses</li><li>Blank cards to work out a reaction of your own</li><li>A code on each section’s opening page (a link on every page in the ebook) that opens the section online</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p><b>What makes this book different</b></p><ul><li>It runs both ways. Neurodivergent logic is explained for people who don’t share it, and common social habits are explained for people who find them baffling.</li><li>One situation per page, always in the same order, so it is quick to look something up in the moment.</li><li>Every page shows the other person’s side too, with one sentence you could say and one small step.</li><li>Logic explains a reaction. It never excuses harm, and the pages say so where it matters.</li><li>Small enough to keep in a bag or by the bed.</li></ul><p>No page labels or diagnoses anyone, and the situations are made up from common patterns.</p><p><b>Part of a series.</b> This pocket guide goes with the Spread Love &amp; Acceptance books, or on its own.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Kindle, screen 2 of 3: Kindle eBook Content
@@ -682,8 +682,8 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload pocket-the-logic-behind-it.epub from the package (EPUB 3, 0.30 MB). Do not upload the PDF. |
-| Digital Rights Management (DRM) | Choose No (do not apply DRM). The same chapters are free online, so DRM protects nothing. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
+| Manuscript | Upload pocket-the-logic-behind-it.epub from the package (EPUB 3, 0.31 MB). Do not upload the PDF. |
+| Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-pocket-the-logic-behind-it-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
@@ -697,11 +697,11 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and every chapter is free on your website and in free PDFs. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
+| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and your website offers a Chapter 1 sample of each book. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $2.99 [OWNER: recommended]: about $2.05 a copy at 70% (0.30 MB file). |
+| Amazon.com list price | $2.99 [OWNER: recommended]: about $2.05 a copy at 70% (0.31 MB file). |
 | Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
@@ -725,19 +725,19 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (1398 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (1598 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
 | Primary marketplace | Amazon.com |
 | Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Relationships; 2. Books › Parenting & Relationships › Marriage & Adult Relationships; 3. Books › Self-Help › Communication & Social Skills. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Stress Management; Books › Parenting & Relationships › Family Relationships; Books › Self-Help › Personal Transformation. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. communication workbook for couples / 2. relationship worksheets for couples / 3. chore chart for couples and families / 4. self help workbook for adults / 5. family meeting planner / 6. calm down plan for adults / 7. couples check in journal |
+| Keywords (7 boxes) | 1. relationship worksheets for couples / 2. couples communication exercises and prompts / 3. chore chart and family meeting planner / 4. adult self help workbook and journaling prompts / 5. calm down plan and emotional check in journal / 6. mental load tracker for household tasks / 7. weekly check in log and six week program planner |
 | Large-print book / Low-content book (if shown) | Leave both unticked. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>Every workpaper from the series, bound together on big pages with room to write.</b></p><p>Inside are blank copies of all ten workpapers: a quick check of how much you are carrying, a calm-down plan you make on a calm day, a self-check before you reply to something that stung, a 90-second daily check-in, a one-week log of who did what, a list that gives every job one owner, a monthly look-back, and more, plus a paper version of the setup score with the math laid out.</p><p>Each one starts with a short page that says when to use it, how long it takes, who fills it in and which book explains it. Then come spare copies for the weeks ahead, a planner for the six-week program, “How the numbers work” and pages for your own notes.</p><p><b>Inside</b></p><ul><li>10 workpapers and a paper setup score, 30 blank copies in all</li><li>A short guide page before each one</li><li>Single sheets on one page, longer sheets over two pages</li><li>A six-week planner, one page of “All the free tools” with a code for each of its seven website pages, and lined pages for notes</li><li>Large 8.5 × 11 in pages, printed in black and white, under a color cover</li></ul><p>The sheets describe what happened, never who someone is. Fill them out on your own or together. On shared sheets each person writes only their own rows.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
+<p><b>Every workpaper from the series, bound together on big pages with plenty of room to write.</b></p><p>Inside are blank copies of all ten workpapers: a quick check of how much you are carrying, a calm-down plan you make on a calm day, a self-check before you reply to something that stung, a 90-second daily check-in, a one-week log of who did what, a list that gives every job one owner, a monthly look-back, and more, plus a paper version of the setup score with the math laid out.</p><p>Use it with the four books or on its own, alone or together, for a week or for a whole six-week program.</p><p><b>Inside</b></p><ul><li>10 workpapers and a paper setup score, 30 blank copies in all</li><li>A short guide page before each one</li><li>Single sheets on one page, longer sheets over two pages</li><li>A six-week planner, one page of “All the free tools” with a code for each of its seven website pages, and lined pages for notes</li><li>Large 8.5 × 11 in pages, printed in black and white, under a color cover</li></ul><p><b>What makes this book different</b></p><ul><li>Each workpaper opens with a short guide: when to use it, how long it takes, who fills it in, and which book explains it.</li><li>The sheets describe what happened, never who someone is. On shared sheets each person writes only their own rows.</li><li>Spare copies for the weeks ahead and a six-week planner carry you through a whole program.</li></ul><p><b>Part of a series.</b> The companion workbook to the Spread Love &amp; Acceptance books.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Paperback, screen 2 of 3: Paperback Content

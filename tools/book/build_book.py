@@ -95,7 +95,7 @@ ORDER = [
         (13, 'anger', 'What anger is for, the hot minutes, repair, and when it becomes harm'),
         (14, 'personality', 'Sliders, not boxes: the Big Five, temperament, and how people change'),
         (15, 'love', 'Love in many forms, being known, and love across ages and relationship types'),
-        (16, 'worry', 'How anxiety works, low mood vs depression, trauma and what helps'),
+        (16, 'worry', 'How anxiety works, sadness vs depression, trauma and what helps'),
         (17, 'groups', 'Conformity, obedience, us and them, culture, and disagreeing kindly'),
     ]
 ] + [
@@ -129,7 +129,7 @@ SHORT = {
     'understanding-13-anger': 'Anger',
     'understanding-14-personality': 'Personality, temperament and change',
     'understanding-15-love': 'Closeness and love',
-    'understanding-16-worry': 'Worry, low mood and trauma',
+    'understanding-16-worry': 'Worry, sadness and trauma',
     'understanding-17-groups': 'Groups, influence and culture',
     'afterword': 'What the book adds up to',
 }
@@ -180,7 +180,7 @@ CONNECT = {
     'understanding-2-stress': [('chapter-3', 'the stress tank in a shared home'),
                                ('self-2-now', 'your weather before you speak'),
                                ('chapter-1', 'how stress knocks two people out of tune'),
-                               ('understanding-16-worry', 'when stress turns into worry or low mood')],
+                               ('understanding-16-worry', 'when stress turns into worry or sadness')],
     'understanding-3-seeing': [('self-1-then', 'where your lens came from'),
                                ('preface', 'why the other person doesn’t see the work'),
                                ('chapter-3', 'seven angles on the same moment'),
@@ -203,7 +203,7 @@ CONNECT = {
                               ('understanding-16-worry', 'when the inner critic gets loud')],
     'understanding-8-loss': [('understanding-5-belonging', 'why losing a bond hurts so much'),
                              ('understanding-12-helping', 'supporting someone who is grieving'),
-                             ('understanding-16-worry', 'when grief turns into low mood'),
+                             ('understanding-16-worry', 'when grief turns into sadness'),
                              ('self-1-then', 'losses that shaped your lens')],
     'understanding-9-minds': [('self-2-now', 'getting to know your own wiring'),
                               ('chapter-1', 'pace, tone and meeting in the middle'),
@@ -264,7 +264,7 @@ INDEX_TERMS = [
     ('communication', r'communicat(?:ion|e|ing)'), ('compassion', r'compassion(?:ate)?'), ('conflict', r'conflicts?'),
     ('conformity', r'conform(?:ity|ing|ed|s)?'), ('control, circle of', r'circle of control'), ('co-regulation', r'co-regulat(?:ion|e)'),
     ('criticism', r'critici(?:sm|se|sed|sing|ze)'), ('culture', r'cultur(?:e|es|al)'), ('curiosity', r'curio(?:us|sity)'),
-    ('defensiveness', r'defensive(?:ness)?'), ('depression, low mood', r'depress(?:ion|ed)|low mood'), ('desire', r'desire'),
+    ('defensiveness', r'defensive(?:ness)?'), ('depression, sadness', r'depress(?:ion|ed)|sadness|low mood'), ('desire', r'desire'),
     ('disagreeing kindly', r'disagree(?:ing|ment|ments)?'), ('double empathy', r'double empathy'), ('drift', r'drift(?:s|ed|ing)?'),
     ('emotions, feelings', r'emotions?|feelings?'), ('empathy', r'empath(?:y|ise|ic)'), ('energy, matching', r'matching energy'),
     ('expectations', r'expectations?'), ('fairness', r'fair(?:ness|ly)?'), ('fear', r'fear(?:s|ful)?'), ('feedback', r'feedback'),
@@ -1332,7 +1332,7 @@ def research_notes(here):
     """The verified references the chapters in this book mention, by chapter. Entries that share an id are
     merged the way the research page merges them (tools/research/build_research.py), and corrections in
     tools/research/refs-j.json (bookfixA: proper sources instead of Wikipedia, missing years) win for the book.
-    Encyclopaedia pages are never listed as a source."""
+    Encyclopedia pages are never listed as a source."""
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'research'))
     import build_research as br  # noqa: E402
     refs, _ = br.merge(br.load())

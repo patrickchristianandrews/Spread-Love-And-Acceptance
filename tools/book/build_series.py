@@ -1314,7 +1314,7 @@ WB_ONE_PAGE = {'wp02', 'wp09'}
 WB_SUMS = {'wp01', 'wp02', 'wp03', 'wp04', 'setup'}
 # printfix13: what each sheet's opening page says where no book chapter teaches it, and how to read the answers
 WB_EXPLAINED = {
-    'wp12': ('Book 3, Chapter 1 (Why we get out of tune), and in full at spreadloveandacceptance.com/go/worksheets',
+    'wp12': ('Built on Rhythms side by side in Book 3, Chapter 1 (Why we get out of tune); in full at spreadloveandacceptance.com/go/worksheets',
              'Look at Part B first. A gap of two or more steps on the same moment is where most friction starts, so that’s the moment for Part C. '
              'A gap in speed is about pace. It says nothing about how much either of you cares. If your answers barely differ, the friction is probably coming '
              'from somewhere else, tiredness or pressure from the outside.'),
@@ -1642,7 +1642,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
 .cv-spine-t { position: absolute; left: 50%%; top: 50%%; transform: translate(-50%%, -50%%) rotate(90deg); white-space: nowrap; font-family: "Fraunces", serif; font-weight: 600; font-size: min(9pt, calc((var(--spine) - 0.125in) * 0.9)); line-height: 1; margin: 0; letter-spacing: .02em; display: none; }
 .cv-spine-t em { font-family: "Lora", serif; font-weight: 400; font-style: italic; margin-left: 0.18in; }
 .has-spine-text .cv-spine-t { display: block; }
-.cv-badge { position: absolute; right: 0.45in; bottom: 1.15in; background: #2B2620; color: #FFFDF8; font-family: "Fraunces", serif; font-weight: 600; font-size: 15pt; line-height: 1.1; text-align: center; padding: 0.12in 0.22in; border-radius: 0.14in; transform: rotate(-4deg); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.cv-badge { position: absolute; right: 0.45in; bottom: 1.4in; background: #2B2620; color: #FFFDF8; font-family: "Fraunces", serif; font-weight: 600; font-size: 15pt; line-height: 1.1; text-align: center; padding: 0.12in 0.22in; border-radius: 0.14in; transform: rotate(-4deg); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
 %(extra_css)s
 </style></head>
 <body><div class="cv" id="cover">

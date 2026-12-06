@@ -372,7 +372,7 @@ P = [
     (r'\bBook (\w+’s) (one-year shots|car service|checkup)\b', r'Schedule \1 \2'), (r'\bDan books; tells\b', 'Dan schedules; tells'),
     (r'\bYou booked the car in\b', 'You took the car in for service'), (r'\bI’ve booked us dinner with\b', 'I made us a dinner reservation with'),
     (r'\bthe taxi’s booked for ten after\b', 'the cab’s coming at ten after'), (r'\bbooked a quiet table\b', 'reserved a quiet table'),
-    (r'\bthe table’s booked\b', 'the table’s reserved'), (r'\bthe table is booked\b', 'the table is reserved'), (r'\bbooked the table\b', 'reserved the table'),
+    (r'\b([Tt])he table’s booked\b', r'\1he table’s reserved'), (r'\bthe table is booked\b', 'the table is reserved'), (r'\bbooked the table\b', 'reserved the table'),
     (r'\bnot a booking\b', 'not a reservation'),
     (r'\bthe ankle he went over on\b', 'the ankle he rolled'), (r'\band has done since\b', 'and has since'),
     (r'\b(stop|stops|stopped) (the (?:\w+ ){0,2}?\w+) (getting|going|coming|turning|being)\b', lambda m: {'stop': 'keep', 'stops': 'keeps', 'stopped': 'kept'}[m.group(1)] + ' ' + m.group(2) + ' from ' + m.group(3)),
@@ -422,6 +422,7 @@ P = [
     (r'\bWorks out\b', 'Figures out'), (r'\bstill being worked out\b', 'still being figured out'),
     (r'\b([Ww])ork(s|ed|ing)? out(,? eventually,)? (that|why|which|what|where|whether|who|how|one thing|your own)\b', lambda m: ('F' if m.group(1) == 'W' else 'f') + 'igur' + {None: 'e', 's': 'es', 'ed': 'ed', 'ing': 'ing'}[m.group(2)] + ' out' + (m.group(3) or '') + ' ' + m.group(4)),
     (r'\bsaw (it )?before it went\b', r'saw \1before it was gone'), (r'\bpeelings\b', 'peels'), (r'\bclimbing wall\b', 'climbing gym'),
+    (r'\bFrom outside\b(?! the| of| a | an | your| my| their| his| her| our| its| this| that)', 'From the outside'), (r'\bLow Mood\b', 'Sadness'),
     (r'\bfrom outside\b(?! the| of| a | an | your| my| their| his| her| our| its| this| that)', 'from the outside'),
 ]
 

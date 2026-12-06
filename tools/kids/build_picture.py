@@ -66,11 +66,15 @@ def clouds_bg(P, spots):
         A.sky_cloud(P, x, y, s, '#FFFFFF', 0.9)
 
 
-def flowers_row(P, y, x0, x1, step=62, seed=1, scale=0.9):
+def flowers_row(P, y, x0, x1, step=62, seed=1, scale=0.9, skip=None):
     cols = ['#F7A8C2', '#FFFFFF', '#FAD27A', '#C7B2EE', '#F6B99F']
     x = x0
     i = seed
     while x < x1:
+        if skip and skip[0] <= x <= skip[1]:   # review (Dec 2026): nothing in the barcode box
+            x += step + (i * 13) % 40
+            i += 1
+            continue
         A.flower(P, x, y + (i * 7) % 18, scale * (0.8 + (i % 3) * 0.15), cols[i % len(cols)], '#FAD27A' if cols[i % len(cols)] != '#FAD27A' else '#E0957B', petals=5 if i % 2 else 6, stem=True)
         x += step + (i * 13) % 40
         i += 1
@@ -685,7 +689,7 @@ def cover(pages=PAGES):
     A.sky_cloud(P, bx + 200, 200, 1.3); A.sky_cloud(P, bx + 640, 300, 1.0)
     P.raw('<path d="M0 %s C%s %s %s %s %s %s S%s %s %s %s V%s H0Z" fill="#BFE6A0"/>' % (f(hu * 0.64), f(wu * .15), f(hu * .55), f(wu * .3), f(hu * .66), f(wu * .5), f(hu * .6), f(wu * .8), f(hu * .66), f(wu), f(hu * .6), f(hu)))
     P.raw('<path d="M0 %s C%s %s %s %s %s %s V%s H0Z" fill="#A9DB84"/>' % (f(hu * 0.8), f(wu * .3), f(hu * .72), f(wu * .7), f(hu * .86), f(wu), f(hu * .78), f(hu)))
-    flowers_row(P, hu - 50, 20, wu - 20, 90, 4, 0.8)
+    flowers_row(P, hu - 50, 20, wu - 20, 90, 4, 0.8, skip=((B + TRIM - 2.45) * U, (B + TRIM + 0.1) * U))
     # front: the two pups, the basket and the friends
     A.pup_side(P, 'tidbit', fx + 215, 760, 4.5, 'run', 'happy', ph=0.9, wag=0.3)
     A.sugarfoot_front(P, fx + 690, 765, 4.4, 'happy', 'smile', view='front')
@@ -703,8 +707,8 @@ def cover(pages=PAGES):
     front = ('<div style="position:absolute;left:.45in;right:.45in;top:.4in;text-align:center">'
              '<div style="font:700 10.5pt Andika;letter-spacing:.07em;color:#3A3350">A FREQUENCY BUDDIES BOOK &middot; %s &middot; PICTURE BOOK</div>'
              '<div style="font:800 49pt/0.98 Fraunces,serif;color:#2F3566;-webkit-text-stroke:6px #FFFDF5;paint-order:stroke fill;margin-top:.1in;text-shadow:0 4px 8px rgba(47,53,102,.35)">%s</div>'
-             '<div style="font:700 13pt/1.3 Andika;color:#2F3566;margin:.12in auto 0;width:6.4in;background:rgba(255,253,245,.82);border-radius:.2in;padding:.07in .15in">%s</div>'
-             '<div style="display:inline-block;font:italic 600 17pt Lora,serif;color:#2F3566;margin-top:.1in;background:rgba(255,253,245,.82);border-radius:.2in;padding:.04in .18in">by %s</div></div>'
+             '<div style="font:700 13pt/1.3 Andika;color:#2F3566;margin:.12in auto 0;width:6.4in;background:#FFFDF5;border-radius:.2in;padding:.07in .15in">%s</div>'
+             '<div style="display:inline-block;font:italic 600 17pt Lora,serif;color:#2F3566;margin-top:.1in;background:#FFFDF5;border-radius:.2in;padding:.04in .18in">by %s</div></div>'
              ) % (C.esc(BOOK['ages'].upper()), "Tidbit and Sugarfoot&rsquo;s<br>Big Picnic", C.esc(BOOK['subtitle']), C.esc(C.AUTHOR))   # owner, Dec 2026: the author's name on the cover
     back = ('<div style="position:absolute;left:.7in;right:.7in;top:.55in;font-size:13.5pt;line-height:1.45;background:#FFFDF5;border-radius:.25in;padding:.22in .3in;border:2.5px solid #E8D5A2">'
             '<div style="font:800 17pt Fraunces,serif;margin-bottom:.1in;color:#3A3350">Zoom. Slow. Together.</div>%s'
