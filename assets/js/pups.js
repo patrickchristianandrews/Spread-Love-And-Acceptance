@@ -412,14 +412,12 @@
     ctx.scale(K, K * sy);
     // talking: the same drawing with its jaw dropped (made ahead of time by tools/pups3/make_talk.py), never drawn on top
     var lvl = tk < 0.18 ? 0 : tk < 0.42 ? 1 : tk < 0.68 ? 2 : 3, mouthy = fr.img === S.walk || f.ang === 1 || f.ang === 2;
-    // owner, Dec 2026: "their mouths should be moving like real pups and make expressions based on the context". When she is
-    // not talking: a happy pup pants softly (faster when excited), a surprised pup's jaw drops and stays open, and a calm,
-    // sleepy, sad, cross or sleeping pup closes her mouth (the mood sheets below)
+    // owner, Dec 2026: "their mouths should be moving like real pups and make expressions based on the context", and "mouths
+    // keep moving after they stop talking": her mouth moves only while she talks. When she is quiet it holds still: a happy
+    // pup's painted open mouth, a surprised pup's jaw dropped open, and a calm, sleepy, sad, cross or sleeping pup's mouth
+    // closed (the mood sheets below)
     var md = o && o.mood;
-    if (!lvl && mouthy && !(window.TOLPups || {}).reduced && !(md && FACE[md])) {
-      if (md === 'surprised') lvl = 2;
-      else { var pw = Math.sin(tt * (md === 'excited' ? 19 : 11) + dog * 2.3); lvl = pw > 0.25 ? (md === 'excited' && pw > 0.8 ? 2 : 1) : 0; }
-    }
+    if (!lvl && mouthy && md === 'surprised') lvl = 2;
     var tsheet = !lvl || !mouthy ? null : fr.img === S.walk ? S.walkTalk : S.posesTalk, soff = tsheet ? (lvl - 1) * fr.img.height : 0;
     // her face for how she feels (owner, Dec 2026): the same drawing with the face changed (tools/pups3/make_moods.py)
     var fk = o && o.mood && FACE[o.mood];
