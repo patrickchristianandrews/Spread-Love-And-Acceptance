@@ -1199,6 +1199,8 @@
         var a = (bb.env.charCodeAt(i) - 48) / 9, b2 = (bb.env.charCodeAt(i + 1) - 48) / 9, v = a + (b2 - a) * f;
         return 0.05 + 0.95 * v;
       }
+      // owner, Dec 2026 ("mouths keep moving after they stop talking"): while someone else's line is showing, she is quiet
+      if (bb && !bb.wait && bb.who && bb.who !== c.id && bb.who !== 'both' && !(bb.until && S.t >= bb.until)) return 0;
       var t = S.t * 10.5 + (c.id === 'sugarfoot' ? 1.3 : 0); var v2 = 0.5 + 0.5 * Math.sin(t) * Math.sin(t * 0.37 + 1); return 0.25 + 0.75 * Math.abs(v2);
     }
 

@@ -150,7 +150,8 @@ FACES = {'soft': (None, None), 'sleepy': (None, 'half'), 'sad': (None, 'sad'), '
          'shout': (None, 'cross'), 'o': (None, None), 'oh': (None, None)}
 
 
-def lineart(path, face=None, fur=None, out=None):
+def lineart(path, face=None, fur=None, out=None, pen=None):
+    """pen: page units per render pixel, for the fine pen look (owner, Dec 2026): every line a thin pen line at that size"""
     if fur is None:
         fur = os.environ.get('INKED') == '1'
     name = os.path.basename(path)[:-4]; who, pose, wear, eyes = name.split('-')
@@ -162,6 +163,8 @@ def lineart(path, face=None, fur=None, out=None):
     H, W = a.shape
     U = info['unit']                          # pixels per pup unit
     LW_OUT, LW_IN, LW_F = 0.78 * U, 0.36 * U, 0.42 * U   # line weights: a bold outline (as bold as the scenes' own lines), softer inner lines
+    if pen:
+        LW_OUT, LW_IN, LW_F = 1.7 / pen, 1.0 / pen, 1.3 / pen
     # the shape: smoothed so the outline is calm, with fur tufts kept as soft bumps
     raw = (a > 0.45).astype(np.uint8)
     # a calm outline: the fluffy edge smoothed into soft, deliberate curves...
@@ -214,11 +217,26 @@ def lineart(path, face=None, fur=None, out=None):
     nx, ny, nrx, nry = Hd['nose']; cx, cy = P((nx, ny))
     feat.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#111"/>' % (cx, cy, nrx * k, nry * k))
     feat.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#fff"/>' % (cx - nrx * k * 0.35, cy - nry * k * 0.4, nrx * k * 0.28, nry * k * 0.2))
+    if pen:   # dotted whisker rows on the muzzle
+        (sx0, sy0), (sx1, sy1) = sm[0], sm[-1]
+        for row in range(3):
+            for j in range(4):
+                t = 0.2 + 0.6 * (j + 0.5) / 4
+                px, py = P((sx0 + (sx1 - sx0) * t + row * 0.8, sy0 + (sy1 - sy0) * t - 3.2 - row * 1.25))
+                feat.append('<circle cx="%.1f" cy="%.1f" r="%.2f" fill="#111"/>' % (px, py, 0.6 / pen))
     EE = _E[(dog, ang)]
     mid = sum(e[0] for e in EE) / len(EE)
     for (ex, ey, er) in EE:
         cx, cy = P((ex, ey)); r = er * k * 0.8
-        if eyes == 'open':
+        if eyes == 'open' and pen and not lids:   # the pen look: a white of the eye, a dark iris with a lighter ring, two shines, the lid line
+            feat.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#fff" stroke="#111" stroke-width="%.2f"/>' % (cx, cy, r * 1.12, r * 1.15, LW_F))
+            feat.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#111"/>' % (cx + r * 0.05, cy + r * 0.05, r * 0.86, r * 0.9))
+            feat.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="none" stroke="#fff" stroke-width="%.2f" opacity=".8"/>' % (cx + r * 0.05, cy + r * 0.05, r * 0.6, r * 0.63, LW_IN * 0.55))
+            feat.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>' % (cx - r * 0.3, cy - r * 0.34, r * 0.3))
+            feat.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>' % (cx + r * 0.32, cy + r * 0.34, r * 0.12))
+            feat.append('<path d="M%.1f %.1f Q%.1f %.1f %.1f %.1f" fill="none" stroke="#111" stroke-width="%.2f" stroke-linecap="round"/>' % (
+                cx - r * 1.4, cy - r * 0.6, cx, cy - r * 1.95, cx + r * 1.35, cy - r * 0.85, LW_IN))
+        elif eyes == 'open':
             feat.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#111"/>' % (cx, cy, r, r * 1.08))
             feat.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>' % (cx - r * 0.32, cy - r * 0.38, r * 0.32))
             feat.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#fff"/>' % (cx + r * 0.3, cy + r * 0.35, r * 0.14))
@@ -244,10 +262,10 @@ def lineart(path, face=None, fur=None, out=None):
         mp = [P(q) for q in Hd['smile'] + Hd['tongue']]
         mx0, mx1 = min(p[0] for p in mp), max(p[0] for p in mp); my0, my1 = min(p[1] for p in mp), max(p[1] for p in mp)
         ko.append(((mx0 + mx1) / 2, (my0 + my1) / 2 + 0.6 * U, (mx1 - mx0) / 2 + 1.4 * U, (my1 - my0) / 2 + 1.6 * U))
-        fur_out, fur_in = _fur.coat(bgr, a, sil, info, ko)
+        fur_out, fur_in = _fur.coat(bgr, a, sil, info, ko, lw=(1.05 / pen) if pen else None, density=1.35 if pen else 1.0)
         inner.insert(0, fur_in)
         outline = fur_out
-        LW_OUT = 0.62 * U
+        LW_OUT = LW_OUT if pen else 0.62 * U
     cid = 'cl-' + name
     svg = ('<g class="pupline">'
            '<defs><clipPath id="%s"><path d="%s"/></clipPath></defs>'

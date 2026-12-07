@@ -73,7 +73,7 @@ def _streamline(x, y, ln, step, hx, hy, k, fld, ok, sign=1, curl=0.0):
     return pts
 
 
-def coat(bgr, alpha, sil, info, keep_out, seed=7, density=1.0):
+def coat(bgr, alpha, sil, info, keep_out, seed=7, density=1.0, lw=None):
     """the coat in flowing locks (owner, Dec 2026): (fur outline path data, the strokes as one filled path)"""
     rng = np.random.default_rng(seed)
     U = info['unit']; k = 0.52 * U
@@ -117,7 +117,7 @@ def coat(bgr, alpha, sil, info, keep_out, seed=7, density=1.0):
             sx, sy = sx + fx * rng.uniform(-0.4, 0.4) * U, sy + fy * rng.uniform(-0.4, 0.4) * U
             pts = _streamline(sx, sy, ln * rng.uniform(0.6, 1.0), 0.3 * U, hx, hy, k, fld, ok, curl=curl)
             if len(pts) >= 4:
-                out.append(_lock_path(pts, 0.24 * U))
+                out.append(_lock_path(pts, lw or 0.24 * U))
     # where the coat changes color: short strands from the dark coat out across the light marking, so the border is furry
     q = (Lm < 0.42).astype(np.uint8)
     q = cv2.morphologyEx(q, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(0.7 * U) | 1,) * 2))
@@ -142,7 +142,7 @@ def coat(bgr, alpha, sil, info, keep_out, seed=7, density=1.0):
             sx, sy = x - ux * ln * 0.5, y - uy * ln * 0.5
             pts = [(sx + ux * ln * t + (-uy) * math.sin(t * 3.1) * 0.15 * U, sy + uy * ln * t + ux * math.sin(t * 3.1) * 0.15 * U) for t in np.linspace(0, 1, 7)]
             if all(ok(px, py, 0.5) for px, py in pts[::3]):
-                out.append(_lock_path(pts, 0.2 * U))
+                out.append(_lock_path(pts, (lw or 0.24 * U) * 0.85))
     # the outline as fur: little pointed locks all round, combed the way the coat lies; smooth at the face and the paws' soles
     cs, _ = cv2.findContours(sil, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     paw_y = info['paw'][1] - 1.4 * U
@@ -178,7 +178,7 @@ def coat(bgr, alpha, sil, info, keep_out, seed=7, density=1.0):
             else:
                 fx, fy = _flow(xm, ym, hx, hy, k, fld)
                 along = fx * tx + fy * ty                 # lean the tuft the way the coat lies
-                h = U * rng.uniform(0.5, 0.9) * (0.55 if ym > hy + 46 * k else 1.0)   # short, neat hair on the legs
+                h = U * rng.uniform(0.5, 0.9) * (0.55 if ym > hy + 46 * k else 1.0) * (0.6 if lw else 1.0)   # short, neat hair on the legs
                 lean = (0.6 if along >= 0 else -0.6) * h
                 Tx, Ty = xm + nx * h + tx * lean, ym + ny * h + ty * lean
                 # the leading side bows out, the trailing side curls back in under the tip
