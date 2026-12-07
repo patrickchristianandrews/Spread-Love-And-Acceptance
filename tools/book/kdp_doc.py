@@ -18,17 +18,18 @@ import re
 import sys
 
 ADULT_FOLDERS = {'Book 1:': 'book-1-know-yourself-kindly', 'Book 2:': 'book-2-heal-and-steady', 'Book 3:': 'book-3-understanding-each-other',
-                 'Book 4:': 'book-4-share-the-load', 'Short edition, pocket guide': 'pocket-the-logic-behind-it',
-                 'Short edition, workbook (black': 'workbook-bw', 'Short edition, workbook (color': 'workbook',
-                 'Box set': 'boxset', 'Combined paperback': 'omnibus-complete-series'}
+                 'Book 4:': 'book-4-share-the-load', 'Short edition, pocket guide (color': 'pocket-the-logic-behind-it',
+                 'Short edition, pocket guide (black': 'pocket-the-logic-behind-it-bw', 'Short edition, workbook': 'workbook-bw',
+                 'Box set': 'boxset', 'Combined book': 'omnibus-complete-series'}
 HEADS = {'book-1-know-yourself-kindly': 'Book 1: Know Yourself Kindly', 'book-2-heal-and-steady': 'Book 2: Heal and Steady',
          'book-3-understanding-each-other': 'Book 3: Understanding Each Other', 'book-4-share-the-load': 'Book 4: Share the Load',
-         'pocket-the-logic-behind-it': 'Pocket guide: The Logic Behind It',
-         'workbook-bw': 'Workbook, black-and-white edition (recommended)', 'workbook': 'Workbook, color edition (the alternative)',
-         'boxset': 'Kindle box set: The Complete Series', 'omnibus-complete-series': 'Combined paperback: The Complete Series (Books 1 to 4, 7 x 10 in)',
+         'pocket-the-logic-behind-it': 'Pocket guide: The Logic Behind It (color edition)',
+         'pocket-the-logic-behind-it-bw': 'Pocket guide: The Logic Behind It (black-and-white edition)',
+         'workbook-bw': 'Workbook: The Workpapers, The Bound Edition (black and white)',
+         'boxset': 'Kindle box set: The Complete Series', 'omnibus-complete-series': 'Combined book: The Complete Series (Books 1 to 4, 7 x 10 in)',
          'picture-book': "Kids book 1: Tidbit and Sugarfoot's Big Picnic", 'chapter-book': 'Kids book 2: Turn Down the Static'}
-FORMATS = {'boxset': 'Kindle ebook only', 'omnibus-complete-series': 'Paperback only', 'pocket-the-logic-behind-it': 'Paperback only',
-           'workbook': 'Paperback only', 'workbook-bw': 'Paperback only', 'picture-book': 'Paperback only', 'chapter-book': 'Paperback only'}
+FORMATS = {'boxset': 'Kindle ebook only', 'omnibus-complete-series': 'Paperback and hardcover', 'pocket-the-logic-behind-it': 'Paperback only',
+           'pocket-the-logic-behind-it-bw': 'Paperback only', 'workbook-bw': 'Paperback only', 'picture-book': 'Paperback only', 'chapter-book': 'Paperback only'}
 
 
 def sections(text, level):
@@ -98,8 +99,12 @@ def upload_list(pkg, folder):
             out.append([f, 'Kindle manuscript (Kindle eBook Content screen)'])
         elif f.endswith('-kindle.jpg'):
             out.append([f, 'Kindle cover (Kindle eBook Content screen)'])
+        elif f.startswith('cover-') and f.endswith('-hardcover.pdf'):
+            out.append([f, 'Hardcover cover, full wrap (Hardcover Content screen)'])
         elif f.startswith('cover-') and f.endswith('.pdf'):
             out.append([f, 'Paperback cover, full wrap (Paperback Content screen)'])
+        elif f.endswith('.pdf') and folder == 'omnibus-complete-series':
+            out.append([f, 'Manuscript, the inside pages: the same file for the paperback and the hardcover (each Content screen)'])
         elif f.endswith('.pdf'):
             out.append([f, 'Paperback manuscript, the inside pages (Paperback Content screen)'])
     return out
@@ -118,27 +123,13 @@ def adult(steps_md, listing_md, pkg):
             screens.append({'name': sh, 'lead': lead, 'rows': table(sb), 'description': fenced(sb)})
         titles.append({'id': folder, 'head': HEADS[folder], 'format': FORMATS.get(folder, 'Paperback and Kindle'),
                        'files': upload_list(pkg, folder), 'facts': facts, 'screens': screens, 'notes': []})
-    # the color workbook: the step guide only lists how it differs, so its screens come straight from kdp_steps here
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import kdp_steps as KS
-    wb_item = next(it for it in KS.items() if it['kind'] == 'workbook' and not it.get('bw'))
-    rows, desc = KS.details_rows(wb_item, 'paperback')
-    for t in titles:
-        if t['id'] == 'workbook':
-            t['screens'] = [{'name': 'Paperback, screen 1 of 3: Paperback Details', 'lead': 'From your Bookshelf click “+ Create,” then “Paperback.”', 'rows': [list(r) for r in rows], 'description': desc},
-                            {'name': 'Paperback, screen 2 of 3: Paperback Content', 'lead': 'Click “Save and Continue” at the bottom of screen 1 to get here.', 'rows': [list(r) for r in KS.paperback_content_rows(wb_item)], 'description': ''},
-                            {'name': 'Paperback, screen 3 of 3: Paperback Rights & Pricing', 'lead': 'Click “Save and Continue” to get here.', 'rows': [list(r) for r in KS.paperback_pricing_rows(wb_item)], 'description': ''}]
-    # decisions that live in the listing file: which workbook edition, and the combined book's ink and price
+    # the decision table that lives in the listing file: the combined book's two formats and their prices
     L = dict(sections(listing_md, 2))
-    wb = next((b for h, b in L.items() if h.startswith('Which workbook edition')), '')
-    om = next((b for h, b in L.items() if h.startswith('The combined paperback')), '')
-    om_pr = next((b for h, b in sections(om, 3) if h.startswith('Pricing and ink')), '')
+    om = next((b for h, b in L.items() if h.startswith('The combined book')), '')
+    om_pr = next((b for h, b in sections(om, 3) if h.startswith('Pricing')), '')
     for t in titles:
-        if t['id'] in ('workbook', 'workbook-bw') and wb:
-            t['notes'].append({'title': 'Which workbook edition? (publish one) [OWNER: decide; black-and-white is recommended]',
-                               'paras': paras(before_table(wb)), 'table': table(wb, True), 'after': paras(wb.split('\n\n', 1)[-1].split('|---', 1)[-1].split('\n\n', 1)[-1]) if '|' in wb else []})
         if t['id'] == 'omnibus-complete-series' and om_pr:
-            t['notes'].append({'title': 'Ink and price [OWNER: decide before you publish]', 'paras': paras(before_table(om_pr)), 'table': table(om_pr, True),
+            t['notes'].append({'title': 'Prices: paperback and hardcover', 'paras': paras(before_table(om_pr)), 'table': table(om_pr, True),
                                'after': paras(om_pr[om_pr.rfind('|') + 1:])})
     first = dict(sections(listing_md, 2)).get('Read this first', '')
     order = dict(sections(steps_md, 2)).get('The order to do things in', '')

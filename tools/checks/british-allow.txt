@@ -20,3 +20,5 @@ stretch, squash, tilt   # squash as a verb (logo usage rules)
 amazon.co.uk £   # the UK store's price, in pounds
 amazon.co.uk. £   # the UK store's price, in pounds
 handling criticism from your housemates   # Psychology Today article title, cited as published
+facing the loss and getting on   # "getting on with life" (American too); the 7 x 10 page's side column splits the extracted line
+curry and colleagues (2018)   # a researcher's name (Curry, 2018), not food

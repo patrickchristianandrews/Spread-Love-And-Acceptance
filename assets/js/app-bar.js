@@ -457,7 +457,7 @@
   function pageText() {
     var m = document.querySelector('meta[name="description"]'), d = m ? (m.getAttribute('content') || '').trim() : '';
     if (d.length > 200) d = d.slice(0, 197).replace(/\s+\S*$/, '') + '…';
-    return d || 'Free, kind tools for yourself and the people you share a life with.';
+    return d || 'Free, kind tools for yourself and the people you live, love and work with.';
   }
   function pageShare() { return { title: pageTitle(), text: pageText(), url: cleanUrl() }; }
   // the site's own share sheet (the fallback, and "Copy link or show a QR code")

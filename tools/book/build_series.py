@@ -78,6 +78,15 @@ COSTS = {
     # 18 October 2026). Above 110 pages KDP adds a per-page charge, so the build warns if the workbook ever gets that long.
     'kdp_bw_large': {'fixed': 2.84, 'per_page': 0.0, 'max_pages': 110, 'royalty': 0.60, 'royalty_low': 0.50, 'threshold': 9.99, 'expanded': 0.40,
                      'note': 'KDP Amazon.com, black ink, large trim (8.5 x 11), 24 to 110 pages: $2.84 a book (kdp.amazon.com/help/topic/G201834340)'},
+    # owner, Dec 2026: the pocket guide also in black and white (regular trim, 24 to 108 pages: a flat $2.30 a book)
+    'kdp_bw': {'fixed': 2.30, 'per_page': 0.0, 'max_pages': 108, 'royalty': 0.60, 'royalty_low': 0.50, 'threshold': 9.99, 'expanded': 0.40,
+               'note': 'KDP Amazon.com, black ink, regular trim (5 x 8), 24 to 108 pages: $2.30 a book (as publishing guides quote KDP table G201834340; check KDP calculator)'},
+    # owner, Dec 2026: the combined paperback in black ink, large trim (7 x 10), over 108 pages
+    'kdp_bw_large_long': {'fixed': 1.00, 'per_page': 0.017, 'royalty': 0.60, 'royalty_low': 0.50, 'threshold': 9.99, 'expanded': 0.40,
+                          'note': 'KDP Amazon.com, black ink, large trim (7 x 10), 110 to 828 pages: $1.00 + $0.017 a page (as publishing guides quote KDP table; check KDP calculator)'},
+    # owner, Dec 2026: the combined book as a black-ink hardcover (case laminate), 110 to 550 pages
+    'kdp_hc_bw': {'fixed': 5.50, 'per_page': 0.012, 'max_pages': 550, 'royalty': 0.60, 'royalty_low': 0.50, 'threshold': 9.99, 'expanded': 0.40,
+                  'note': 'KDP Amazon.com hardcover, black ink, 110 to 550 pages: $5.50 + $0.012 a page (kdp.amazon.com/help/topic/GHT976ZKSKUXBB6H; check KDP calculator)'},
 }
 
 # logicbook14: "Another way to see it" boxes (tools/book/logic-boxes.json), the pocket guide and the box set
@@ -1589,7 +1598,7 @@ GRAY_SCRIPT = '''<style media="print">@page{@bottom-left{color:#5c5c5c!important
 @page :right{@bottom-left{color:#5c5c5c!important;border-color:#c4c4c4!important}@bottom-center{border-color:#c4c4c4!important}@bottom-right{color:#5c5c5c!important;border-color:#c4c4c4!important}}
 .wb-bw *::before, .wb-bw *::after { filter: grayscale(1); }</style>
 <script>
-window.peGray = function () {
+window.peGray = async function () {
   var P = ['color', 'background-color', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color', 'outline-color',
            'text-decoration-color', 'column-rule-color', 'fill', 'stroke', 'stop-color', 'flood-color', 'lighting-color', 'caret-color'];
   var grey = function (v) {
@@ -1610,6 +1619,56 @@ window.peGray = function () {
     var bi = cs.getPropertyValue('background-image');
     if (bi && bi.indexOf('rgb') >= 0) { var g2 = grey(bi); if (g2 !== bi) { el.style.setProperty('background-image', g2, 'important'); n++; } }
   });
+  // owner, Dec 2026: list numbers and bullets (::marker) keep their own color, so each colored one gets a gray rule
+  var mk = {}, rules = [];
+  document.querySelectorAll('li').forEach(function (el) {
+    var c = getComputedStyle(el, '::marker').color;
+    if (!c || c.indexOf('rgb') < 0) return;
+    var g = grey(c);
+    if (g === c) return;
+    if (!(g in mk)) { mk[g] = rules.length; rules.push('[data-pe-mk="' + mk[g] + '"]::marker{color:' + g + ' !important}'); }
+    el.setAttribute('data-pe-mk', mk[g]);
+    n++;
+  });
+  if (rules.length) { var st = document.createElement('style'); st.textContent = rules.join('\\n'); document.head.appendChild(st); }
+  // owner, Dec 2026: the pictures too. Drawings in .svg files are rewritten with every color as its gray (they stay
+  // vector), and the small painted pictures (the friends' badges) are redrawn in grays at their own size.
+  var hex = function (t) {
+    return t.replace(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z])/g, function (m, h) {
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      var y = Math.round(0.299 * parseInt(h.slice(0, 2), 16) + 0.587 * parseInt(h.slice(2, 4), 16) + 0.114 * parseInt(h.slice(4, 6), 16));
+      var x = (y < 16 ? '0' : '') + y.toString(16);
+      return '#' + x + x + x;
+    });
+  };
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('img'));
+  for (var i = 0; i < imgs.length; i++) {
+    var im = imgs[i], src = im.getAttribute('src') || '';
+    if (!/\\.svg(\\?|#|$)/.test(src)) continue;
+    try {
+      var t = await (await fetch(im.src)).text();
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(grey(hex(t)));
+      await im.decode().catch(function () {});
+      n++;
+    } catch (e) {}
+  }
+  var pics = Array.prototype.slice.call(document.querySelectorAll('image'));
+  for (var j = 0; j < pics.length; j++) {
+    var p = pics[j], href = p.getAttribute('href') || p.getAttribute('xlink:href') || '';
+    if (href.indexOf('data:image/') !== 0 || href.indexOf('svg') === 11) continue;
+    var bmp = new Image();
+    bmp.src = href;
+    try { await bmp.decode(); } catch (e) { continue; }
+    var cv = document.createElement('canvas');
+    cv.width = bmp.naturalWidth; cv.height = bmp.naturalHeight;
+    var cx = cv.getContext('2d');
+    cx.drawImage(bmp, 0, 0);
+    var d = cx.getImageData(0, 0, cv.width, cv.height), a = d.data;
+    for (var k = 0; k < a.length; k += 4) { var yy = Math.round(0.299 * a[k] + 0.587 * a[k + 1] + 0.114 * a[k + 2]); a[k] = a[k + 1] = a[k + 2] = yy; }
+    cx.putImageData(d, 0, 0);
+    p.setAttribute('href', cv.toDataURL('image/png'));
+    n++;
+  }
   return n;
 };
 </script>'''
@@ -1754,6 +1813,10 @@ def jobs():
     # logicbook14: the pocket guide (5 x 8 in) and the box set's front cover (a Kindle cover only)
     j.append({'id': POCKET['id'], 'kind': 'pocket', 'trim': POCKET['trim_in'], 'colPx': COL_PX['pocket'], 'paper_in': PAPER_IN, 'price': POCKET['price_usd'],
               'cover': 'cover-' + POCKET['id'], 'title': POCKET['title'], 'n': 0, 'min_pages': 72, 'max_pages': 80})
+    # owner, Dec 2026: the pocket guide in both inks: the color edition above and this black-and-white one (black ink, regular trim)
+    j.append({'id': POCKET['id'] + '-bw', 'kind': 'pocket', 'edition': 'bw', 'gray': True, 'cost': 'kdp_bw', 'trim': POCKET['trim_in'], 'colPx': COL_PX['pocket'],
+              'paper_in': PAPER_IN, 'price': POCKET['price_usd'], 'cover': 'cover-' + POCKET['id'] + '-bw', 'title': POCKET['title'] + ' (black-and-white edition)',
+              'n': 0, 'min_pages': 72, 'max_pages': 80})
     j.append({'id': BOXSET['id'], 'kind': 'front', 'trim': CFG['trim_in'], 'cover': 'cover-' + BOXSET['id'], 'title': BOXSET['title'], 'n': 0})
     j.append({'id': 'measure', 'kind': 'measure', 'trim': CFG['trim_in'], 'colPx': COL_PX['book'], 'only_when_named': True})
     # voice18: the owner's pricing rule (series.json price_rule): build_pdfs.js sets the list price from the final page count
@@ -1781,6 +1844,7 @@ def main():
     # logicbook14: the pocket guide and the box set's cover
     import pocket
     pstats = pocket.build(sys.modules[__name__])
+    pocket.build(sys.modules[__name__], bw=True)   # owner, Dec 2026: and the black-and-white edition
     B.write(os.path.join(SRC, 'cover-%s.html' % BOXSET['id']), cover_html(dict(BOXSET, n=0), CFG['trim_in'], boxset=True))
     nb = series_site.words(POCKET['blurb'])
     if not 120 <= nb <= 160:

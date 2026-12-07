@@ -641,7 +641,7 @@
       "name": "who this site is for",
       "pat": "\\b(is|are) (this|the|these) (site|website|app|place|program|programme|thing|tools?|stuff|all this)( only| just| mainly| mostly)? (just |only |mainly |mostly )?(for|about) (couples|partners|married (people|couples)|people in (a )?relationships?|relationships|lovers)\\b|\\b(only|just|mainly|mostly) for couples\\b|\\bdo (i|you) (need|have) to (have|be in) (a )?(partner|relationship|couple)\\b|\\b(i m|im|i am) (single|widowed|a widow\\w*|on my own|not in a relationship)\\b.{0,40}\\b(is this|is (it|the site)|can i use|for me)\\b|\\bwhat if i (dont|don t|do not) have a (partner|boyfriend|girlfriend|husband|wife)\\b|\\bdo (i|you) (need|have to have) (a )?(partner|relationship|boyfriend|girlfriend|husband|wife)\\b",
       "what": [
-        "No. Couples are only one part of it. The site is for anyone sharing a life with other people, and for anyone working on things on their own."
+        "No. Couples are only one part of it. The site is for anyone who lives, loves or works with other people, and for anyone working on things on their own."
       ],
       "how": [
         "On your own: tap “Just me” on the home page and the choices change for you, and the self-discovery path goes step by step, at your own pace.",
@@ -15932,7 +15932,7 @@
         "manuscript",
         "the chapters"
       ],
-      "what": "The book, Spread Love & Acceptance, is free to read here, with nothing to sign up for: 26 chapters in three parts, and an afterword. Part One is about yourself, Part Two is about sharing a life fairly (between us), and Part Three is about understanding people. Every chapter has the book text (about 10 to 15 minutes) and an expanded version with the research, more examples and more to try.",
+      "what": "The book, Spread Love & Acceptance, is free to read here, with nothing to sign up for: 26 chapters in three parts, and an afterword. Part One is about yourself, Part Two is about sharing a home, a family or a job fairly (between us), and Part Three is about understanding people. Every chapter has the book text (about 10 to 15 minutes) and an expanded version with the research, more examples and more to try.",
       "how": [
         "Start with Part One, Then, or open the contents and pick what fits.",
         "Read the book text first. The expanded version is there when you want more.",

@@ -602,8 +602,11 @@ async function shootFront(browser, job, dsf) {
 }
 
 async function makeCover(browser, job, pages) {
-  const spine = pages * job.paper_in;
-  const W = 2 * 0.125 + 2 * job.trim[0] + spine, H = job.trim[1] + 0.25;
+  // owner, Dec 2026: a hardcover (case laminate) cover runs further past the trim and its spine is wider (job.edge_x,
+  // job.edge_y, job.spine_add from build_omnibus.py); a paperback has 0.125 in of bleed all round
+  const ex = job.edge_x || 0.125, ey = job.edge_y || 0.125;
+  const spine = pages * job.paper_in + (job.spine_add || 0);
+  const W = 2 * ex + 2 * job.trim[0] + spine, H = job.trim[1] + 2 * ey;
   const shoot = async (dsf, file) => {
     const c = await browser.newContext({ deviceScaleFactor: dsf, viewport: { width: Math.ceil(W * 96) + 2, height: Math.ceil(H * 96) + 2 } });
     const page = await c.newPage();
@@ -641,7 +644,7 @@ async function makeCover(browser, job, pages) {
   const big = path.join(SERIES_OUT, job.cover + '-front.jpg');
   fs.writeFileSync(big, await shoot(1600 / (job.trim[0] * 96), 'jpg'));
   execFileSync('python3', ['-c', 'import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1]); w = 480; h = round(im.height * w / im.width)\nim.convert("RGB").resize((w, h), Image.LANCZOS).save(sys.argv[2], quality=84, optimize=True, progressive=True)', big, path.join(SERIES_OUT, job.cover + '-front-small.jpg')]);
-  return { spine_in: Math.round(spine * 10000) / 10000, spine_mm: Math.round(spine * 25.4 * 100) / 100, cover_in: [Math.round(W * 10000) / 10000, H], spine_text: pages > 79 };
+  return { spine_in: Math.round(spine * 10000) / 10000, spine_mm: Math.round(spine * 25.4 * 100) / 100, cover_in: [Math.round(W * 10000) / 10000, Math.round(H * 10000) / 10000], spine_text: pages > 79 };
 }
 
 async function runSeries(browser, ctx) {
@@ -661,6 +664,17 @@ async function runSeries(browser, ctx) {
       made.fronts = made.fronts || {};
       made.fronts[job.id] = { title: job.title, kind: 'front', front_jpg: job.cover + '-front.jpg', front_small_jpg: job.cover + '-front-small.jpg' };
       console.log(job.id, 'front cover only', ((Date.now() - t0) / 1000).toFixed(0) + 's');
+      continue;
+    }
+    if (job.kind === 'case') {
+      // owner, Dec 2026: the hardcover uses its paperback's interior PDF, so only its own cover is printed here
+      const base = made.books[job.of];
+      if (!base) { console.log('  WARNING: print %s first; %s uses its interior', job.of, job.id); continue; }
+      const cov = await makeCover(browser, job, base.pages);
+      made.books[job.id] = Object.assign({ n: job.n, title: job.title, kind: 'hardcover', of: job.of, edition: job.edition || '', ink: job.gray ? 'black' : 'standard color', trim_in: job.trim,
+        pages: base.pages, pdf: base.pdf, cover_pdf: job.cover + '.pdf', front_jpg: job.cover + '-front.jpg', case: { edge_x: job.edge_x, edge_y: job.edge_y, spine_add: job.spine_add } }, cov,
+        { costs: seriesCosts(job, base.pages, src.costs) });
+      console.log(job.id, 'hardcover cover for', base.pages, 'pages, spine', cov.spine_in, 'in, cover', cov.cover_in.join(' x '), 'in', ((Date.now() - t0) / 1000).toFixed(0) + 's');
       continue;
     }
     const r = await makeBook(ctx, 'print/src/' + job.id, { colPx: job.colPx, fillGaps: job.kind === 'book', gray: !!job.gray });

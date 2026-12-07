@@ -5511,7 +5511,7 @@
   // ---- where a "Share" button sits on its own: content pages, the tools (the link only), kids' pages and games ----
   var SHARE_BLURB = 'Free, kind tools for sharing the load at home.';
   var SHARE_PAGES = [
-    [/^\/book\/(preface|chapter-\d|self-\d-[a-z]+|understanding-\d+-[a-z-]+)(-in-depth)?\.html$/, 'Share this chapter', 'A chapter from Spread Love & Acceptance, a free, kind book about yourself, the people you share a life with, and how people work.'],
+    [/^\/book\/(preface|chapter-\d|self-\d-[a-z]+|understanding-\d+-[a-z-]+)(-in-depth)?\.html$/, 'Share this chapter', 'A chapter from Spread Love & Acceptance, a free, kind book about yourself, the people you live, love and work with, and how people work.'],
     [/^\/communication\.html$/, 'Share this guide', 'A free, practical guide to listening and saying hard things kindly.'],
     [/^\/for-teachers\.html$/, 'Share this page', 'Free lessons on feelings and communication, with printable handouts and permission to use them in class.'],
     [/^\/grandparents\.html$/, 'Share this guide', 'A free, kind guide for grandparents who help with the grandkids.'],

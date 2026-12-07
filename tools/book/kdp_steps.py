@@ -2,7 +2,7 @@
 """kdp_steps.py: "Amazon KDP, step by step" for the owner (voice17).
 
 A plain walk-through of every KDP screen, in the order KDP shows them, for each paperback (the books, the pocket guide,
-the recommended black-and-white workbook, with a note for the color workbook) and each Kindle ebook (the books and the
+both pocket guide editions, the black-and-white workbook and the combined book in paperback and hardcover) and each Kindle ebook (the books and the
 Kindle box set; the pocket guide is a paperback only, because it is free to download). Every value is copied from the same data as book/print/listing-kdp.md (tools/book/listing_kdp.py)
 and from the built files (book/print/series.json), so page counts, spine widths and prices are the real ones.
 
@@ -59,11 +59,11 @@ def items():
     for b in books:
         out.append(dict(b, kind='book'))
     out.append(dict(pocket, kind='pocket'))
-    out.append(dict(wbbw, kind='workbook', bw=True))
-    out.append(dict(wb, kind='workbook', bw=False))
+    out.append(dict(LK.PK_BW, kind='pocket', bw=True))   # owner, Dec 2026: the pocket guide in color and in black and white
+    out.append(dict(wbbw, kind='workbook', bw=True))   # owner, Dec 2026: the workbook in black and white only
     out.append(dict(box, kind='boxset'))  # owner, Dec 7 2026: the Kindle box set is published in this wave
-    if LK.OMNIBUS_ID in MADE:   # owner, December 2026: Books 1 to 4 in one 7 x 10 in paperback
-        out.append({'id': LK.OMNIBUS_ID, 'title': LK._OM.S.SERIES_TITLE + ': ' + LK._OM.TITLE, 'sub': LK._OM.SUB, 'kind': 'omnibus'})
+    if LK.OMNIBUS_ID in MADE:   # owner, December 2026: Books 1 to 4 in one 7 x 10 in volume, black ink, paperback and hardcover
+        out.append({'id': LK.OMNIBUS_ID, 'title': LK._OM.S.SERIES_TITLE + ': ' + LK._OM.TITLE, 'sub': LK._OM.SUB, 'kind': 'omnibus', 'bw': True})
     return out
 
 
@@ -72,11 +72,11 @@ def label(it):
         return 'Book %d: %s' % (it['n'], it['title'])
     # voice18: the paperbacks under 100 pages are grouped as the short editions, each keeping its own name
     if it['kind'] == 'pocket':
-        return 'Short edition, pocket guide: %s' % it['title']
+        return 'Short edition, pocket guide (%s): %s' % ('black and white' if it.get('bw') else 'color', it['title'])
     if it['kind'] == 'workbook':
-        return 'Short edition, workbook (%s): %s' % ('black-and-white, recommended' if it.get('bw') else 'color, the alternative', it['title'])
+        return 'Short edition, workbook (black and white): %s' % it['title']
     if it['kind'] == 'omnibus':
-        return 'Combined paperback (Books 1 to 4, 7 x 10 in): %s' % it['title']
+        return 'Combined book (Books 1 to 4, 7 x 10 in, paperback and hardcover): %s' % it['title']
     return 'Box set (Kindle only): %s' % it['title']
 
 
@@ -128,8 +128,7 @@ def paperback_content_rows(it):
         ('Print ISBN', 'Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book.'),
         ('Imprint', 'Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say.'),
         ('Publication Date', 'Leave empty. KDP adds it when the book goes live.'),
-        ('Print Options: Ink and Paper Type', '%s, white paper%s' % ('Black & white interior' if bw else 'Standard color interior',
-                                                                   ' [OWNER: the file is built in color; see the pricing table in listing-kdp.md for the black-ink option]' if kind == 'omnibus' else '')),
+        ('Print Options: Ink and Paper Type', '%s, white paper' % ('Black & white interior' if bw else 'Standard color interior')),
         ('Print Options: Trim Size', trim),
         ('Print Options: Bleed Settings', 'No Bleed'),
         ('Print Options: Paperback cover finish', 'Matte [OWNER: choose Glossy only if the proof looks dull]'),
@@ -155,9 +154,10 @@ def paperback_pricing_rows(it):
     rec = (' (the owner’s rule: under %d pages is a short edition at %s)' % (LK.RULE['short_under_pages'], money(LK.RULE['short_usd']))) if cheap else (
         ' (the owner’s rule: %d pages or more is %s)' % (LK.RULE['short_under_pages'], money(LK.RULE['regular_usd'])))
     if kind == 'omnibus':
+        price = c.get('list_price') or price
         eu = ca = au = 'Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER]'
         uk = 'Let KDP fill it “based on Amazon.com,” then round to .99.'
-        rec = ' [OWNER: the four paperbacks cost %s bought one by one]' % money(4 * LK.RULE['regular_usd'])
+        rec = ' (owner, December 2026; the four paperbacks cost %s bought one by one)' % money(4 * LK.RULE['regular_usd'])
     ex = c.get('kdp_expanded', {})
     if ex.get('net', 0) <= 0:
         exp = ('Leave it unticked: this edition is Amazon only. At %s KDP can’t offer expanded distribution at all (40%% of %s is less than the %s printing cost; '
@@ -178,6 +178,43 @@ def paperback_pricing_rows(it):
         ('Request a proof copy', 'Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free.'),
         ('Terms & Conditions', 'Read, then “Publish Your Paperback Book” only after the proof has been checked.'),
     ]
+
+
+def hardcover_rows(it):
+    """owner, Dec 2026: the combined book's hardcover: the same details, its own content and pricing screens"""
+    hid = it['id'] + '-hardcover'
+    h = MADE.get(hid, {})
+    hc = h.get('costs', {}).get('kdp_amazon', {})
+    case = h.get('case') or {}
+    content = []
+    for k, v in paperback_content_rows(it):
+        if k == 'Print ISBN':
+            v = 'Choose “Get a free KDP ISBN.” The hardcover gets its own, separate from the paperback’s. Nothing prints inside the book.'
+        elif k == 'Print Options: Paperback cover finish':
+            k, v = 'Print Options: Cover finish', 'Matte (case laminate: the cover is printed on the boards) [OWNER: choose Glossy only if the proof looks dull]'
+        elif k == 'Manuscript':
+            v = 'Upload %s, the same file as the paperback (%d pages; KDP allows 75 to 550 in hardcover).' % (h.get('pdf', it['id'] + '.pdf'), h.get('pages', 0))
+        elif k == 'Book Cover':
+            v = ('“Upload a cover you already have (print-ready PDF only),” then upload %s (full wrap %.4f x %.4f in: the art runs %.3f in past the trim at each side and %.4f in at the top and bottom, '
+                 'to wrap around the boards; spine %.4f in = %d pages x 0.002252 in + %.3f in for the boards; barcode area left clear). [OWNER: before you upload, open KDP’s cover calculator '
+                 '(Hardcover, 7 x 10 in, white paper, %d pages) and check that its full size matches; the hardcover figures here are the ones cover calculators quote for KDP, because KDP’s own pages '
+                 'could not be opened from the build machine. If KDP’s size is different, send the numbers and the cover is rebuilt to match.] Do not use Cover Creator.') % (
+                h.get('cover_pdf', ''), (h.get('cover_in') or [0, 0])[0], (h.get('cover_in') or [0, 0])[1], case.get('edge_x', 0), case.get('edge_y', 0), h.get('spine_in', 0), h.get('pages', 0),
+                case.get('spine_add', 0), h.get('pages', 0))
+        elif k == 'Summary':
+            v = 'KDP shows the printing cost. It should be about %s on Amazon.com. If it is different, check that the page count and ink choice above are right.' % money(hc.get('print', 0))
+        content.append((k, v))
+    pricing = []
+    hp = h.get('costs', {}).get('list_price', 0)
+    for k, v in paperback_pricing_rows(it):
+        if k == 'Amazon.com list price':
+            v = '%s (owner, December 2026: the gift edition). Printing %s, so you keep about %s a copy (%s).' % (money(hp), money(hc.get('print', 0)), money(hc.get('net', 0)), hc.get('how', ''))
+        elif k == 'Expanded Distribution':
+            v = 'Not offered for hardcovers; Amazon only, like every book in the series.'
+        elif k == 'Terms & Conditions':
+            v = 'Read, then “Publish Your Hardcover Book” only after the proof has been checked.'
+        pricing.append((k, v))
+    return content, pricing
 
 
 def kindle_content_rows(it):
@@ -263,9 +300,9 @@ def build():
     order = [
         'Before you start: nothing to buy. Each paperback gets a free KDP ISBN on its Paperback Content screen, and the Kindle editions need no ISBN.',
         'Publish the paperbacks first, one at a time, and order a proof of each. Publish only after the proof is right.',
-        'Prices follow the owner’s rule: a paperback under 100 pages is a short edition at $9.99, anything longer is $14.99. The short editions (the pocket guide and the workbook) come after the books here, each under its own name. At $9.99 the color workbook can’t use Expanded Distribution, so it is Amazon only; every other book is Amazon only by choice.',
+        'Prices follow the owner’s rule: a paperback under 100 pages is a short edition at $9.99, anything longer is $14.99. The short editions (the pocket guide in color, the pocket guide in black and white, and the black-and-white workbook) come after the books here, each under its own name. Every book is Amazon only by choice.',
         'Then the Kindle editions. Use exactly the same title, subtitle and author, so Amazon links each Kindle edition to its paperback.',
-    ] + (['Last, the combined paperback (Books 1 to 4 in one 7 x 10 in volume), once its ink and price are decided.'] if LK.OMNIBUS_ID in MADE else [])
+    ] + (['Last, the combined book (Books 1 to 4 in one 7 x 10 in volume, black ink): the paperback at $29.99, then the hardcover at $39.99.'] if LK.OMNIBUS_ID in MADE else [])
     md += ['# ' + title, '', '\n\n'.join(intro), '', '## The order to do things in', ''] + ['%d. %s' % (i + 1, x) for i, x in enumerate(order)]
     md += ['', '## The AI questions (every book asks them)', '', '\n\n'.join(ai_section())]
     md += ['', '## If the previewer complains', ''] + ['- ' + x for x in previewer_section()]
@@ -288,8 +325,12 @@ def build():
         if it['kind'] == 'pocket':
             facts.append('No Kindle edition: the pocket guide is a paperback only on Amazon, because it is free to download from the website (owner, December 2026). On its paperback page, leave the Kindle edition empty.')
         if it['kind'] == 'omnibus':
-            facts.append('Paperback only: the Kindle box set is the ebook of the same four books. It gets its own free KDP ISBN. Publish it after the four single paperbacks. In standard color it keeps only %s a copy at %s; decide the ink and price first (listing-kdp.md, “The combined paperback”). [OWNER]' % (
-                money(m.get('costs', {}).get('kdp_amazon', {}).get('net', 0)), money(m.get('costs', {}).get('list_price', 0))))
+            hcv = MADE.get(it['id'] + '-hardcover', {})
+            facts.append('Hardcover: the same %d pages and the same inside file, its own cover (cover-%s-hardcover.pdf, %.4f x %.4f in, spine %.4f in), list price %s.' % (
+                hcv.get('pages', 0), it['id'], (hcv.get('cover_in') or [0, 0])[0], (hcv.get('cover_in') or [0, 0])[1], hcv.get('spine_in', 0), money(hcv.get('costs', {}).get('list_price', 0))))
+            facts.append('Printed in black ink under a color cover, in paperback and hardcover (owner, December 2026). No Kindle edition: the Kindle box set is the ebook of the same four books. Each format gets its own free KDP ISBN. Publish the paperback first, then add the hardcover to the same title (on your Bookshelf, “+ Create hardcover” next to it; the exact link name was not confirmed), so both show on one product page.')
+        if it['kind'] == 'pocket':
+            facts.append('Two editions (owner, December 2026): color and black and white, both at %s. Each is its own paperback with its own free KDP ISBN; the black-and-white cover says so on the front.' % money(m.get('costs', {}).get('list_price', 0)))
         if has_print and not m.get('spine_text'):
             facts.append('Spine: blank. KDP allows spine text only above 79 pages, so this spine stays blank (owner, December 2026); the author is on the title page, copyright page and front cover.')
         if it['kind'] == 'workbook' and not it.get('bw'):
@@ -307,6 +348,13 @@ def build():
             steps += [('Paperback, screen 1 of 3: Paperback Details', 'From your Bookshelf click “+ Create,” then “Paperback.”', rows, desc),
                       ('Paperback, screen 2 of 3: Paperback Content', 'Click “Save and Continue” at the bottom of screen 1 to get here.', paperback_content_rows(it), None),
                       ('Paperback, screen 3 of 3: Paperback Rights & Pricing', 'Click “Save and Continue” to get here.', paperback_pricing_rows(it), None)]
+        if it['kind'] == 'omnibus' and MADE.get(it['id'] + '-hardcover'):
+            hrows, _d = details_rows(it, 'paperback')
+            hrows = [(k, 'The same text as the paperback (KDP usually copies it across; if not, paste the paperback’s description again).' if k == 'Description' else v) for k, v in hrows]
+            hcontent, hpricing = hardcover_rows(it)
+            steps += [('Hardcover, screen 1 of 3: Hardcover Details', 'On your Bookshelf, next to the paperback, use the link to create the hardcover (KDP copies the details across; the exact link name was not confirmed), or “+ Create” then “Hardcover.” Check every box against this table; the description is the same as the paperback’s.', hrows, None),
+                      ('Hardcover, screen 2 of 3: Hardcover Content', 'Click “Save and Continue” to get here.', hcontent, None),
+                      ('Hardcover, screen 3 of 3: Hardcover Rights & Pricing', 'Click “Save and Continue” to get here.', hpricing, None)]
         if has_kindle:
             rows, desc = details_rows(it, 'kindle')
             first = ('On your Bookshelf, next to this book’s paperback, use the link to create the Kindle eBook (KDP copies the details across; the exact link name was not confirmed), or “+ Create” then “Kindle eBook.” Check every box against this table.'

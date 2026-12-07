@@ -52,18 +52,18 @@
 @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; unicode-range: U+2190-21FF; src: url(https://fonts.gstatic.com/s/notosansmath/v19/7Aump_cpkSecTWaHRlH2hyV5UHkG.ttf) format('truetype'); }
 @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; unicode-range: U+2713-2718; src: url(https://fonts.gstatic.com/s/notosanssymbols2/v25/I_uyMoGduATTei9eI8daxVHDyfisHr71ypM.ttf) format('truetype'); }
 @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; unicode-range: U+2190-21FF; src: url(https://fonts.gstatic.com/s/notosansmath/v19/7Aump_cpkSecTWaHRlH2hyV5UHkG.ttf) format('truetype'); }
-:root { --spine: 1in; --acc: #2B2620; --w: 7in; --h: 10in; --bleed: 0.125in; --ink: #2B2620; --soft: #5A5346; --paper: #FBF6EA; --cream: #FFFDF8; }
+:root { --spine: 1in; --acc: #2B2620; --w: 7in; --h: 10in; --bx: 0.125in; --by: 0.125in; --ink: #2B2620; --soft: #5A5346; --paper: #FBF6EA; --cream: #FFFDF8; }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 html, body { margin: 0; padding: 0; background: #fff; }
-.cv { position: relative; width: calc(2 * var(--bleed) + 2 * var(--w) + var(--spine)); height: calc(2 * var(--bleed) + var(--h)); overflow: hidden; font-family: "Lora", Georgia, serif; color: var(--ink); }
-.cv-back { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--bleed) + var(--w)); background: var(--acc); color: var(--cream); }
-.cv-spine { position: absolute; top: 0; bottom: 0; left: calc(var(--bleed) + var(--w)); width: var(--spine); background: var(--acc); color: var(--cream); }
-.cv-front { position: absolute; right: 0; top: 0; bottom: 0; width: calc(var(--bleed) + var(--w)); background: var(--paper); }
-.cv-front-trim { position: absolute; left: 0; top: var(--bleed); width: var(--w); height: var(--h); }
-.cv-back-trim { position: absolute; left: var(--bleed); top: var(--bleed); width: var(--w); height: var(--h); }
+.cv { position: relative; width: calc(2 * var(--bx) + 2 * var(--w) + var(--spine)); height: calc(2 * var(--by) + var(--h)); overflow: hidden; font-family: "Lora", Georgia, serif; color: var(--ink); }
+.cv-back { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--bx) + var(--w)); background: var(--acc); color: var(--cream); }
+.cv-spine { position: absolute; top: 0; bottom: 0; left: calc(var(--bx) + var(--w)); width: var(--spine); background: var(--acc); color: var(--cream); }
+.cv-front { position: absolute; right: 0; top: 0; bottom: 0; width: calc(var(--bx) + var(--w)); background: var(--paper); }
+.cv-front-trim { position: absolute; left: 0; top: var(--by); width: var(--w); height: var(--h); }
+.cv-back-trim { position: absolute; left: var(--bx); top: var(--by); width: var(--w); height: var(--h); }
 .cv-rules { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cv-band { position: absolute; top: calc(-1 * var(--bleed)); left: 0; right: calc(-1 * var(--bleed)); height: calc(0.62in + var(--bleed)); background: var(--acc); color: var(--cream);
-  display: flex; justify-content: space-between; align-items: flex-end; padding: 0 calc(0.45in + var(--bleed)) 0.15in 0.62in; font-family: "IBM Plex Mono", monospace; font-size: 7.6pt; letter-spacing: .18em; text-transform: uppercase; }
+.cv-band { position: absolute; top: calc(-1 * var(--by)); left: 0; right: calc(-1 * var(--bx)); height: calc(0.62in + var(--by)); background: var(--acc); color: var(--cream);
+  display: flex; justify-content: space-between; align-items: flex-end; padding: 0 calc(0.45in + var(--bx)) 0.15in 0.62in; font-family: "IBM Plex Mono", monospace; font-size: 7.6pt; letter-spacing: .18em; text-transform: uppercase; }
 .cv-band span:last-child { font-family: "Lora", serif; font-style: italic; text-transform: none; letter-spacing: 0; font-size: 9pt; }
 .om-top { position: absolute; left: 0.62in; right: 0.45in; top: 0.92in; }
 .om-k { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 8.6pt; letter-spacing: .22em; text-transform: uppercase; color: #96412B; margin: 0 0 0.1in; }

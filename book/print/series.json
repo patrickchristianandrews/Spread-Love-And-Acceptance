@@ -12,7 +12,7 @@
    ],
    "pages": 154,
    "blank_pages": 4,
-   "bytes": 2268241,
+   "bytes": 2268034,
    "pdf": "book-1-know-yourself-kindly.pdf",
    "cover_pdf": "cover-book-1-know-yourself-kindly.pdf",
    "front_jpg": "cover-book-1-know-yourself-kindly-front.jpg",
@@ -210,7 +210,7 @@
    ],
    "pages": 148,
    "blank_pages": 0,
-   "bytes": 2359025,
+   "bytes": 2359088,
    "pdf": "book-4-share-the-load.pdf",
    "cover_pdf": "cover-book-4-share-the-load.pdf",
    "front_jpg": "cover-book-4-share-the-load-front.jpg",
@@ -505,15 +505,15 @@
    "n": 0,
    "title": "Spread Love & Acceptance: The Complete Series",
    "kind": "book",
-   "edition": "",
-   "ink": "standard color",
+   "edition": "bw",
+   "ink": "black",
    "trim_in": [
     7,
     10
    ],
    "pages": 508,
    "blank_pages": 20,
-   "bytes": 7822057,
+   "bytes": 8149529,
    "pdf": "omnibus-complete-series.pdf",
    "cover_pdf": "cover-omnibus-complete-series.pdf",
    "front_jpg": "cover-omnibus-complete-series-front.jpg",
@@ -525,19 +525,19 @@
    ],
    "spine_text": true,
    "costs": {
-    "list_price": 39.99,
+    "list_price": 29.99,
     "kdp_amazon": {
-     "print": 21.42,
+     "print": 9.64,
      "royalty_rate": 0.6,
-     "how": "60% x $39.99 - ($1.00 + 508 x $0.0402)",
-     "net": 2.57,
-     "pct": 6.4
+     "how": "60% x $29.99 - ($1.00 + 508 x $0.017)",
+     "net": 8.35,
+     "pct": 27.8
     },
     "kdp_expanded": {
-     "print": 21.42,
-     "min_price": 53.55,
-     "net": -5.42,
-     "pct": -13.6
+     "print": 9.64,
+     "min_price": 24.1,
+     "net": 2.36,
+     "pct": 7.9
     }
    },
    "pagemap": {
@@ -646,6 +646,154 @@
     "b4jot": 506
    },
    "margin_codes": 295
+  },
+  "pocket-the-logic-behind-it-bw": {
+   "n": 0,
+   "title": "The Logic Behind It (black-and-white edition)",
+   "kind": "pocket",
+   "edition": "bw",
+   "ink": "black",
+   "trim_in": [
+    5,
+    8
+   ],
+   "pages": 74,
+   "blank_pages": 0,
+   "bytes": 928088,
+   "pdf": "pocket-the-logic-behind-it-bw.pdf",
+   "cover_pdf": "cover-pocket-the-logic-behind-it-bw.pdf",
+   "front_jpg": "cover-pocket-the-logic-behind-it-bw-front.jpg",
+   "spine_in": 0.1666,
+   "spine_mm": 4.23,
+   "cover_in": [
+    10.4166,
+    8.25
+   ],
+   "spine_text": false,
+   "costs": {
+    "list_price": 9.99,
+    "kdp_amazon": {
+     "print": 2.3,
+     "royalty_rate": 0.6,
+     "how": "60% x $9.99 - $2.30 printing",
+     "net": 3.69,
+     "pct": 36.9
+    },
+    "kdp_expanded": {
+     "print": 2.3,
+     "min_price": 5.75,
+     "net": 1.7,
+     "pct": 17
+    }
+   },
+   "pagemap": {
+    "titlep": 1,
+    "contents": 3,
+    "how": 4,
+    "lens-why": 5,
+    "lens-parts": 6,
+    "lens-ways": 7,
+    "lens-care": 9,
+    "sec-plans": 10,
+    "sit-plan-changed": 11,
+    "sit-late-again": 12,
+    "sit-coffee-sometime": 13,
+    "sit-maybe-means-no": 14,
+    "sec-energy": 15,
+    "sit-left-party": 16,
+    "sit-headphones": 17,
+    "sit-hungry-tired-snap": 18,
+    "sit-cancel-tired": 19,
+    "sit-alone-after-people": 20,
+    "sec-talk": 21,
+    "sit-blunt": 22,
+    "sit-im-fine": 23,
+    "sit-hints": 24,
+    "sit-teasing": 25,
+    "sit-no-eye-contact": 26,
+    "sec-social": 27,
+    "sit-small-talk": 28,
+    "sit-white-lie": 29,
+    "sit-how-are-you": 30,
+    "sit-long-goodbye": 31,
+    "sit-mask-crash": 32,
+    "sec-work": 33,
+    "sit-written-please": 34,
+    "sit-last-minute": 35,
+    "sit-disagree-later": 36,
+    "sit-feedback-sandwich": 37,
+    "sec-family": 38,
+    "sit-love-in-deeds": 39,
+    "sit-quiet-in-fight": 40,
+    "sit-reassurance": 41,
+    "sit-you-should-know": 42,
+    "sit-unasked-advice": 43,
+    "sec-feelings": 44,
+    "sit-meltdown": 45,
+    "sit-shutdown": 46,
+    "sit-dont-know-feeling": 47,
+    "sit-last-straw": 48,
+    "sec-routines": 49,
+    "sit-same-food": 50,
+    "sit-info-dump": 51,
+    "sec-rulebooks": 52,
+    "sit-on-time-means": 53,
+    "sit-loud-family": 54,
+    "sit-direct-culture": 55,
+    "sit-text-generations": 56,
+    "build": 57,
+    "find": 62,
+    "ideas": 64,
+    "online": 65,
+    "alltools": 66,
+    "notes": 68,
+    "series": 70,
+    "jot": 71
+   }
+  },
+  "omnibus-complete-series-hardcover": {
+   "n": 0,
+   "title": "Spread Love & Acceptance: The Complete Series (hardcover)",
+   "kind": "hardcover",
+   "of": "omnibus-complete-series",
+   "edition": "bw",
+   "ink": "black",
+   "trim_in": [
+    7,
+    10
+   ],
+   "pages": 508,
+   "pdf": "omnibus-complete-series.pdf",
+   "cover_pdf": "cover-omnibus-complete-series-hardcover.pdf",
+   "front_jpg": "cover-omnibus-complete-series-hardcover-front.jpg",
+   "case": {
+    "edge_x": 0.787,
+    "edge_y": 0.7085,
+    "spine_add": 0.189
+   },
+   "spine_in": 1.333,
+   "spine_mm": 33.86,
+   "cover_in": [
+    16.907,
+    11.417
+   ],
+   "spine_text": true,
+   "costs": {
+    "list_price": 39.99,
+    "kdp_amazon": {
+     "print": 11.6,
+     "royalty_rate": 0.6,
+     "how": "60% x $39.99 - ($5.50 + 508 x $0.012)",
+     "net": 12.39,
+     "pct": 31
+    },
+    "kdp_expanded": {
+     "print": 11.6,
+     "min_price": 29,
+     "net": 4.4,
+     "pct": 11
+    }
+   }
   }
  },
  "generated": "2026-12-07",
@@ -654,7 +802,10 @@
  "cost_notes": {
   "kdp": "KDP Amazon.com, standard color, regular trim (72-600 pages): $1.00 + $0.0255 a page; royalty 60% at $9.99 and up, 50% below, minus printing; 40% in expanded distribution (not used)",
   "kdp_large": "KDP Amazon.com, standard color, large trim (8.5 x 11): $1.00 + $0.0402 a page",
-  "kdp_bw_large": "KDP Amazon.com, black ink, large trim (8.5 x 11), 24 to 110 pages: $2.84 a book (kdp.amazon.com/help/topic/G201834340)"
+  "kdp_bw_large": "KDP Amazon.com, black ink, large trim (8.5 x 11), 24 to 110 pages: $2.84 a book (kdp.amazon.com/help/topic/G201834340)",
+  "kdp_bw": "KDP Amazon.com, black ink, regular trim (5 x 8), 24 to 108 pages: $2.30 a book (as publishing guides quote KDP table G201834340; check KDP calculator)",
+  "kdp_bw_large_long": "KDP Amazon.com, black ink, large trim (7 x 10), 110 to 828 pages: $1.00 + $0.017 a page (as publishing guides quote KDP table; check KDP calculator)",
+  "kdp_hc_bw": "KDP Amazon.com hardcover, black ink, 110 to 550 pages: $5.50 + $0.012 a page (kdp.amazon.com/help/topic/GHT976ZKSKUXBB6H; check KDP calculator)"
  },
  "fronts": {
   "boxset-complete-series": {

@@ -158,7 +158,6 @@ function descriptionBox(html) {
 }
 
 // ---------- one title ----------
-const seenNotes = new Set();
 function titleSection(t, n) {
   const kids = [breakPage(), H1(`${n}. ${t.head}`), P(t.format, { run: { bold: true, color: ACCENT } })];
   kids.push(H3('Files to upload'));
@@ -178,8 +177,6 @@ function titleSection(t, n) {
     }
   }
   for (const note of t.notes) {
-    if (seenNotes.has(note.title)) { kids.push(H2(note.title)); kids.push(P('See this table under the black-and-white workbook above.')); continue; }
-    seenNotes.add(note.title);
     kids.push(H2(note.title));
     note.paras.forEach(p => kids.push(P(p)));
     if (note.table.length) {
@@ -206,16 +203,16 @@ const body = [];
 body.push(new Paragraph({ children: [], spacing: { before: 2400 } }));
 body.push(new Paragraph({ children: [new TextRun({ text: 'Amazon KDP listings', font: FONT, size: 56, bold: true, color: INK })], spacing: { after: 160 } }));
 body.push(new Paragraph({ children: [new TextRun({ text: 'Every title, in the order KDP’s screens ask for it', size: 30, color: SOFT })], spacing: { after: 480 } }));
-body.push(P('Spread Love & Acceptance: Books 1 to 4, the pocket guide, the workbook, the Kindle box set and the combined paperback.', { run: { size: 22 } }));
+body.push(P('Spread Love & Acceptance: Books 1 to 4, the pocket guide (color and black and white), the workbook, the Kindle box set and the combined book (paperback and hardcover).', { run: { size: 22 } }));
 body.push(P('The Frequency Buddies Books: the picture book and the chapter book.', { run: { size: 22 } }));
 body.push(new Paragraph({ children: [new TextRun({ text: 'Private business notes. Not for the website or the books.', italics: true, color: ACCENT, size: 20 })], spacing: { before: 480 } }));
 
 // how to use
 body.push(breakPage(), H1('How to use this document'));
-['Each title has its own section. Each section starts with the files to upload, then follows KDP’s screens in order: Paperback Details, Paperback Content, Paperback Rights & Pricing, and then the Kindle eBook screens where the title has a Kindle edition.',
+['Each title has its own section. Each section starts with the files to upload, then follows KDP’s screens in order: Paperback Details, Paperback Content, Paperback Rights & Pricing, and then the Kindle eBook screens (or, for the combined book, the Hardcover screens) where the title has them.',
   'In each screen’s table, the left column is the name of the box on KDP’s screen and the right column is exactly what to type or choose. Keywords are listed one per box. Categories are listed in the order to pick them, with an alternate for each in case one is missing from KDP’s picker.',
   'The description for each title is in a shaded box under its Details table, already formatted with bold and bullet points. Copy the text inside the box and paste it into KDP’s Description box.',
-  'Anything marked **[Decide]** in red is a choice only you can make. The decisions still open are listed in the sections on the workbook and the combined paperback.',
+  'Anything marked **[Decide]** in red is a choice only you can make or a figure to confirm on KDP’s own screen.',
 ].forEach(t => body.push(P(t)));
 body.push(H2('Contents'));
 const contents = newList();

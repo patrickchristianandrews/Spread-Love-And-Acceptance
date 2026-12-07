@@ -4,7 +4,8 @@
   interior   trim size, page count in KDP's range and even, every font embedded, gray only for black-and-white interiors,
              picture resolution (KDP asks for 300 ppi; under 200 fails), the author's full name inside, no em dashes, no
              mention of AI, and US English (tools/book/us_english.py --check on the print source)
-  cover      the full-wrap size from KDP's formula (2 x trim + spine + 2 x 0.125 in bleed; height + 0.25 in), the spine from
+  cover      the full-wrap size from KDP's formula (2 x trim + spine + 2 x 0.125 in bleed; height + 0.25 in; a hardcover uses its
+             own wrap and board figures from series.json), the spine from
              the page count and the paper, fonts embedded, and the author's full name on the front (owner, Dec 2026)
 Writes a table to the screen and book/kdp-audit.md; exit 1 if anything fails.
     python3 tools/book/kdp_audit.py"""
@@ -19,7 +20,8 @@ for k, b in ser.items():
         continue
     color = 'colour' in b.get('ink', '') or 'color' in b.get('ink', '')
     TITLES.append(dict(id=k, title=b['title'], pdf='book/print/' + b['pdf'], cover='book/print/' + b['cover_pdf'] if b.get('cover_pdf') else None,
-                       trim=tuple(b['trim_in']), paper='white', gray=not color, src='book/print/src/%s.html' % k, csrc='book/print/src/cover-%s.html' % k))
+                       trim=tuple(b['trim_in']), paper='white', gray=not color, src='book/print/src/%s.html' % b.get('of', k), csrc='book/print/src/cover-%s.html' % k,
+                       case=b.get('case')))
 for k, t, trim, color in (('picture-book', 'Tidbit and Sugarfoot’s Big Picnic', (8.5, 8.5), True), ('chapter-book', 'Turn Down the Static', (6, 9), False)):
     TITLES.append(dict(id=k, title=t, pdf='book/kids/%s.pdf' % k, cover='book/kids/cover-%s.pdf' % k, trim=trim, paper='color' if color else 'white', gray=not color,
                        bleed=k == 'picture-book', src='book/kids/src/%s.html' % k, csrc='book/kids/src/cover-%s.html' % k))
@@ -89,8 +91,10 @@ for T in TITLES:
     if T.get('cover'):
         cp = os.path.join(ROOT, T['cover'])
         cpages, cw, ch = info(cp)
-        spine = pages * PAPER[T['paper']]
-        ew, eh = 2 * T['trim'][0] + spine + 0.25, T['trim'][1] + 0.25
+        # owner, Dec 2026: a hardcover's case-laminate cover runs further past the trim, and its spine adds the boards
+        C = T.get('case') or {'edge_x': 0.125, 'edge_y': 0.125, 'spine_add': 0}
+        spine = pages * PAPER[T['paper']] + C['spine_add']
+        ew, eh = 2 * T['trim'][0] + spine + 2 * C['edge_x'], T['trim'][1] + 2 * C['edge_y']
         if abs(cw - ew) > 0.03 or abs(ch - eh) > 0.03: p.append('cover is %.3f x %.3f in, expected %.3f x %.3f' % (cw, ch, ew, eh))
         if not fonts_ok(cp): p.append('a font is not embedded (cover)')
         ctext = run('pdftotext', cp, '-')

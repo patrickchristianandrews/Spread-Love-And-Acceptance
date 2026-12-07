@@ -238,11 +238,11 @@ def puzzle_svg(color='currentColor', w=None):
             '<path d="M31 6H55V28H31V21C35 22 39 20 39 17S35 12 31 13Z" %s/></svg>') % ((' width="%s"' % w) if w else '', st, st)
 
 
-def copyright_html(p, S):
+def copyright_html(p, S, bw=False):
     s = '<section class="ps-copy pe-only"><div class="ps-copy-in">'
     s += ('<p><em>%s: %s</em>. Part of the %s series.<br>By %s. Independently published.</p>') % (
         esc(p['title']), esc(p['sub']), esc(S.SERIES_TITLE), S.B.AUTHOR)
-    s += '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s. Printed on demand.</p>' % (S.B.AUTHOR, S.B.UPDATED)
+    s += '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s%s. Printed on demand.</p>' % (S.B.AUTHOR, S.B.UPDATED, ', with a black-and-white interior' if bw else '')
     # listing26 (owner): the pocket guide is free to download, with a code to its place on the download page
     s += ('<div class="ps-copy-dl">%s<p><strong>Free to download.</strong> This guide is free to download as a PDF or ebook (the site asks for an email address once) at '
           '<span class="ps-addr">%s</span>. Scan the code to go straight to it. Every situation in it, and more than seventy in all, is also free at '
@@ -413,8 +413,9 @@ def page_rules(p, secs):
     return '<style media="print">%s</style>' % '\n'.join(r)
 
 
-def build(S):
-    """the print page for build_pdfs.js, and its cover; returns facts for the build log"""
+def build(S, bw=False):
+    """the print page for build_pdfs.js, and its cover; returns facts for the build log. owner, Dec 2026: bw=True is the
+    black-and-white edition (<id>-bw.html, its cover marked so the two editions look different on the store page)"""
     p = config()
     secs = sections(p)
     nums, k = {}, 0
@@ -435,7 +436,7 @@ def build(S):
         if key == 'jot' and p.get('notes_pages', 2) <= 0:
             continue
         toc.append(S.B.toc_row(key, '', esc(title), 'is-back'))
-    front = title_html(p, S) + copyright_html(p, S)
+    front = title_html(p, S) + copyright_html(p, S, bw)
     front += '<nav class="pe-toc ps-toc pk-toc is-long pe-only" aria-label="Contents">%s<h1>Contents</h1><ol class="pe-toc-list">%s</ol></nav>' % (S.mark('contents'), ''.join(toc))
     front += how_html(S) + lens_html(S)
     back = build_html(p, S) + find_html(secs, S, nums) + S.ideas_map(p, [], pocket_sections=[(c['id'], c['name']) for c, _x in secs]) + online_html(p, S) + S.alltools_pages(p, kind='pocket') + notes_html(secs, S, nums) + series_html(p, S) + jot_html(p, S)
@@ -443,16 +444,17 @@ def build(S):
     for c, its in secs:
         ol.append([c['name'], 'sec-' + c['id'], 0])
     ol += [['Build your own', 'build', 0], ['Find it fast', 'find', 0], ['How the ideas connect', 'ideas', 0], ['More, free online', 'online', 0], ['All the free tools', 'alltools', 0], ['Research notes', 'notes', 0], ['The series', 'series', 0]]
-    title = '%s: %s' % (p['title'], p['sub'])
+    title = '%s: %s%s' % (p['title'], p['sub'], ' (black-and-white edition)' if bw else '')
     outline = '<script type="application/json" id="pe-outline">%s</script>' % json.dumps(
         {'outline': ol, 'title': title, 'author': S.B.AUTHOR, 'subject': p['line']}, ensure_ascii=False).replace('</', '<\\/')
     page = S.head(title, '/book/print/pocket.css').replace('<link rel="stylesheet" href="/book/print/pocket.css">',
                                                           '<link rel="stylesheet" href="%s">\n<link rel="stylesheet" href="/book/print/pocket.css">' % S.SERIES_CSS)
-    page += ('<body class="whole-book pe-book pe-series pk-book" data-pe="%s" style="--pc:%s;--pt:%s;--acc:%s">\n<main class="read whole" id="main">\n%s\n%s\n%s\n</main>\n%s\n%s\n%s\n'
-             '</body>\n</html>\n') % (p['id'], p['color'], p['tint'], p['color'], front, '\n'.join(body), back, page_rules(p, secs), outline, S.QR_SCRIPT)
-    S.B.write(os.path.join(S.SRC, p['id'] + '.html'), page)
+    pid = p['id'] + ('-bw' if bw else '')
+    page += ('<body class="whole-book pe-book pe-series pk-book%s" data-pe="%s" style="--pc:%s;--pt:%s;--acc:%s">\n<main class="read whole" id="main">\n%s\n%s\n%s\n</main>\n%s\n%s\n%s%s\n'
+             '</body>\n</html>\n') % (' wb-bw' if bw else '', pid, p['color'], p['tint'], p['color'], front, '\n'.join(body), back, page_rules(p, secs), outline, S.QR_SCRIPT, S.GRAY_SCRIPT if bw else '')
+    S.B.write(os.path.join(S.SRC, pid + '.html'), page)
     item_cover = dict(p, n=0, blurb=p['blurb'])
-    S.B.write(os.path.join(S.SRC, 'cover-%s.html' % p['id']), S.cover_html(item_cover, p['trim_in'], pocket=True))
+    S.B.write(os.path.join(S.SRC, 'cover-%s.html' % pid), S.cover_html(item_cover, p['trim_in'], pocket=True, bw=bw))
     return {'situations': k, 'sections': len(secs), 'sides': dict((sd, sum(1 for _c, its in secs for it in its if it['side'] == sd)) for sd in ('nd', 'nt', 'all')),
             'rulebooks': sum(len(its) for c, its in secs if c['id'] == 'rulebooks')}
 

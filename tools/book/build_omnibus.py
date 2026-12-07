@@ -36,9 +36,14 @@ COL_MM = 177.8 - 29 - 19.05          # the text column: 7 in, less the outside m
 SUB = 'Four books on understanding yourself, growing together and building healthy, resilient bonds with partners, family, friends, roommates and coworkers'   # owner, Dec 2026: written for readers new to the series
 TITLE = 'The Complete Series'
 COLOR, TINT = '#2B2620', '#F3EEE2'
-PRICE = 39.99                         # [OWNER] see the listing: standard color at large trim costs about $1.00 + $0.0402 a page
+PRICE = 29.99                         # owner, Dec 2026: black ink at $29.99 (standard color at this length would keep only $2.57 at $39.99)
+HARDCOVER_PRICE = 39.99               # owner, Dec 2026: and a black-ink hardcover at $39.99, the same interior
+# KDP hardcover (case laminate) cover: the art runs 0.787 in past the trim at each side and 0.7085 in at the top and bottom
+# (0.591 in wrap plus the board overhang), and the spine is the page spine plus 0.189 in for the boards. These are the figures
+# cover calculators quote for KDP (KDP's own pages could not be opened from the build machine): check KDP's cover calculator.
+CASE = {'edge_x': 0.787, 'edge_y': 0.7085, 'spine_add': 0.189}
 LINE = 'Four books in one volume: know yourself, steady yourself, understand each other and share the load.'
-BLURB = ('All four Spread Love & Acceptance books in one paperback. Book 1, Know Yourself Kindly, starts with you: where your way of seeing '
+BLURB = ('All four Spread Love & Acceptance books in one volume. Book 1, Know Yourself Kindly, starts with you: where your way of seeing '
          'things came from, your wiring, your feelings and your worth. Book 2, Heal and Steady, is for the heavy days of stress, anger, worry, '
          'grief and repair. Book 3, Understanding Each Other, looks at how we hear, see and belong to each other. Book 4, Share the Load, makes '
          'the unseen work at home visible and offers a fair, kind way to share it.')
@@ -108,7 +113,7 @@ def hero_svg(books):
     return '<svg class="om-hero-svg" viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">%s</svg>' % (W, H, ''.join(g))
 
 
-def cover_html(books):
+def cover_html(books, case=False):
     """the full-wrap cover (back, spine, front). build_pdfs.js sets --spine from the page count and turns the spine text on."""
     esc = S.esc
     rows = ''.join('<li style="--bc:%s"><strong>Book %d: %s</strong><span>%s</span></li>' % (b['color'], b['n'], esc(b['title']), esc(BACK_LINES[b['n']])) for b in books)
@@ -121,18 +126,18 @@ def cover_html(books):
 %(gfonts)s
 <style>
 %(fonts)s
-:root { --spine: 1in; --acc: %(acc)s; --w: %(w)sin; --h: %(h)sin; --bleed: 0.125in; --ink: #2B2620; --soft: #5A5346; --paper: #FBF6EA; --cream: #FFFDF8; }
+:root { --spine: 1in; --acc: %(acc)s; --w: %(w)sin; --h: %(h)sin; --bx: %(bx)sin; --by: %(by)sin; --ink: #2B2620; --soft: #5A5346; --paper: #FBF6EA; --cream: #FFFDF8; }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 html, body { margin: 0; padding: 0; background: #fff; }
-.cv { position: relative; width: calc(2 * var(--bleed) + 2 * var(--w) + var(--spine)); height: calc(2 * var(--bleed) + var(--h)); overflow: hidden; font-family: "Lora", Georgia, serif; color: var(--ink); }
-.cv-back { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--bleed) + var(--w)); background: var(--acc); color: var(--cream); }
-.cv-spine { position: absolute; top: 0; bottom: 0; left: calc(var(--bleed) + var(--w)); width: var(--spine); background: var(--acc); color: var(--cream); }
-.cv-front { position: absolute; right: 0; top: 0; bottom: 0; width: calc(var(--bleed) + var(--w)); background: var(--paper); }
-.cv-front-trim { position: absolute; left: 0; top: var(--bleed); width: var(--w); height: var(--h); }
-.cv-back-trim { position: absolute; left: var(--bleed); top: var(--bleed); width: var(--w); height: var(--h); }
+.cv { position: relative; width: calc(2 * var(--bx) + 2 * var(--w) + var(--spine)); height: calc(2 * var(--by) + var(--h)); overflow: hidden; font-family: "Lora", Georgia, serif; color: var(--ink); }
+.cv-back { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--bx) + var(--w)); background: var(--acc); color: var(--cream); }
+.cv-spine { position: absolute; top: 0; bottom: 0; left: calc(var(--bx) + var(--w)); width: var(--spine); background: var(--acc); color: var(--cream); }
+.cv-front { position: absolute; right: 0; top: 0; bottom: 0; width: calc(var(--bx) + var(--w)); background: var(--paper); }
+.cv-front-trim { position: absolute; left: 0; top: var(--by); width: var(--w); height: var(--h); }
+.cv-back-trim { position: absolute; left: var(--bx); top: var(--by); width: var(--w); height: var(--h); }
 .cv-rules { position: absolute; inset: 0; width: 100%%; height: 100%%; }
-.cv-band { position: absolute; top: calc(-1 * var(--bleed)); left: 0; right: calc(-1 * var(--bleed)); height: calc(0.62in + var(--bleed)); background: var(--acc); color: var(--cream);
-  display: flex; justify-content: space-between; align-items: flex-end; padding: 0 calc(0.45in + var(--bleed)) 0.15in 0.62in; font-family: "IBM Plex Mono", monospace; font-size: 7.6pt; letter-spacing: .18em; text-transform: uppercase; }
+.cv-band { position: absolute; top: calc(-1 * var(--by)); left: 0; right: calc(-1 * var(--bx)); height: calc(0.62in + var(--by)); background: var(--acc); color: var(--cream);
+  display: flex; justify-content: space-between; align-items: flex-end; padding: 0 calc(0.45in + var(--bx)) 0.15in 0.62in; font-family: "IBM Plex Mono", monospace; font-size: 7.6pt; letter-spacing: .18em; text-transform: uppercase; }
 .cv-band span:last-child { font-family: "Lora", serif; font-style: italic; text-transform: none; letter-spacing: 0; font-size: 9pt; }
 .om-top { position: absolute; left: 0.62in; right: 0.45in; top: 0.92in; }
 .om-k { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 8.6pt; letter-spacing: .22em; text-transform: uppercase; color: #96412B; margin: 0 0 0.1in; }
@@ -203,7 +208,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
 </div>
 %(qrscript)s
 </body></html>
-''' % {'title': esc(TITLE), 'series': esc(S.SERIES_TITLE), 'gfonts': S.google_fonts(), 'fonts': S.font_faces(), 'acc': COLOR, 'w': TRIM[0], 'h': TRIM[1],
+''' % {'title': esc(TITLE), 'series': esc(S.SERIES_TITLE), 'gfonts': S.google_fonts(), 'fonts': S.font_faces(), 'acc': COLOR, 'w': TRIM[0], 'h': TRIM[1], 'bx': CASE['edge_x'] if case else 0.125, 'by': CASE['edge_y'] if case else 0.125,
        'hook': esc(BACK_HOOK), 'scene': esc(BACK_SCENE), 'learn': learn, 'start': esc(BACK_START), 'intro': esc(BACK_INTRO), 'who': esc(BACK_WHO), 'rows': rows, 'gives': gives, 'site': S.SITE, 'spine_t': spine_t,
        'rules': rules, 'sub': esc(SUB), 'hero': hero_svg(books), 'author': B.AUTHOR, 'qrscript': S.QR_SCRIPT}
 
@@ -476,23 +481,30 @@ def build():
     tail = book_html(books[0]).split('</main>', 1)[1]
     tail = re.sub(r'<script type="application/json" id="pe-outline">.*?</script>',
                   lambda _m: '<script type="application/json" id="pe-outline">%s</script>' % json.dumps(meta).replace('</', '<\\/'), tail, count=1, flags=re.S)
-    page = (head + '<body class="whole-book pe-book pe-series pe-omnibus" data-pe="%s">\n<main class="read whole" id="main">\n' % ID
+    # owner, Dec 2026: printed in black ink, so the page is drawn in grays (build_pdfs.js calls peGray before printing)
+    tail = tail.replace('</body>', S.GRAY_SCRIPT + '\n</body>', 1)
+    page = (head + '<body class="whole-book pe-book pe-series pe-omnibus wb-bw" data-pe="%s">\n<main class="read whole" id="main">\n' % ID
             + front(books) + '\n' + '\n'.join(parts) + '\n</main>' + tail)
     S.SRC = src
     B.write(os.path.join(src, ID + '.html'), page)
     # the cover, written for readers who don't know the series yet
     cv = cover_html(books)
     B.write(os.path.join(src, 'cover-%s.html' % ID), cv)
+    B.write(os.path.join(src, 'cover-%s-hardcover.html' % ID), cover_html(books, case=True))
     # the print job (only when named)
     jf = os.path.join(src, 'series-src.json')
     j = json.load(open(jf, encoding='utf-8'))
-    j['jobs'] = [x for x in j['jobs'] if x['id'] != ID]
-    j['jobs'].append({'id': ID, 'kind': 'book', 'trim': TRIM, 'colPx': int(round(COL_MM / 25.4 * 96)), 'paper_in': S.PAPER_IN, 'price': PRICE,
-                      'cost': 'kdp_large', 'cover': 'cover-' + ID, 'title': '%s: %s' % (S.SERIES_TITLE, TITLE), 'n': 0,
+    j['jobs'] = [x for x in j['jobs'] if not x['id'].startswith(ID)]
+    j['jobs'].append({'id': ID, 'kind': 'book', 'edition': 'bw', 'gray': True, 'trim': TRIM, 'colPx': int(round(COL_MM / 25.4 * 96)), 'paper_in': S.PAPER_IN, 'price': PRICE,
+                      'cost': 'kdp_bw_large_long', 'cover': 'cover-' + ID, 'title': '%s: %s' % (S.SERIES_TITLE, TITLE), 'n': 0,
                       'chapters': sum(len(b['chapters']) for b in books), 'only_when_named': True})
+    # the hardcover: the same interior PDF, its own case-laminate cover (build_pdfs.js: kind 'case' prints only the cover)
+    j['jobs'].append(dict({'id': ID + '-hardcover', 'kind': 'case', 'of': ID, 'edition': 'bw', 'gray': True, 'trim': TRIM, 'paper_in': S.PAPER_IN, 'price': HARDCOVER_PRICE,
+                           'cost': 'kdp_hc_bw', 'cover': 'cover-%s-hardcover' % ID, 'title': '%s: %s (hardcover)' % (S.SERIES_TITLE, TITLE), 'n': 0,
+                           'only_when_named': True}, **CASE))
     B.write(jf, json.dumps(j, indent=1) + '\n')
-    print('omnibus: wrote %s.html (%d books, %d chapters) and its cover; print it with: BOOK_SERIES=1 node tools/book/build_pdfs.js 8142 %s' % (
-        ID, len(books), sum(len(b['chapters']) for b in books), ID))
+    print('omnibus: wrote %s.html (%d books, %d chapters) and its cover; print it with: BOOK_SERIES=1 node tools/book/build_pdfs.js 8142 %s %s-hardcover' % (
+        ID, len(books), sum(len(b['chapters']) for b in books), ID, ID))
 
 
 if __name__ == '__main__':

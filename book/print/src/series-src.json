@@ -150,6 +150,31 @@
    }
   },
   {
+   "id": "pocket-the-logic-behind-it-bw",
+   "kind": "pocket",
+   "edition": "bw",
+   "gray": true,
+   "cost": "kdp_bw",
+   "trim": [
+    5,
+    8
+   ],
+   "colPx": 382,
+   "paper_in": 0.002252,
+   "price": 9.99,
+   "cover": "cover-pocket-the-logic-behind-it-bw",
+   "title": "The Logic Behind It (black-and-white edition)",
+   "n": 0,
+   "min_pages": 72,
+   "max_pages": 80,
+   "price_rule": {
+    "about": "The owner's pricing rule for every paperback: fewer than short_under_pages printed pages is the short line at short_usd, anything longer is regular_usd. tools/book/build_pdfs.js applies it to the final page count (so it overrides the price_usd values above, which are only the expected results), writes list_price into book/print/series.json, and listing_kdp.py and kdp_steps.py read it from there.",
+    "short_under_pages": 100,
+    "short_usd": 9.99,
+    "regular_usd": 14.99
+   }
+  },
+  {
    "id": "boxset-complete-series",
    "kind": "front",
    "trim": [
@@ -173,19 +198,42 @@
   {
    "id": "omnibus-complete-series",
    "kind": "book",
+   "edition": "bw",
+   "gray": true,
    "trim": [
     7,
     10
    ],
    "colPx": 490,
    "paper_in": 0.002252,
-   "price": 39.99,
-   "cost": "kdp_large",
+   "price": 29.99,
+   "cost": "kdp_bw_large_long",
    "cover": "cover-omnibus-complete-series",
    "title": "Spread Love & Acceptance: The Complete Series",
    "n": 0,
    "chapters": 27,
    "only_when_named": true
+  },
+  {
+   "id": "omnibus-complete-series-hardcover",
+   "kind": "case",
+   "of": "omnibus-complete-series",
+   "edition": "bw",
+   "gray": true,
+   "trim": [
+    7,
+    10
+   ],
+   "paper_in": 0.002252,
+   "price": 39.99,
+   "cost": "kdp_hc_bw",
+   "cover": "cover-omnibus-complete-series-hardcover",
+   "title": "Spread Love & Acceptance: The Complete Series (hardcover)",
+   "n": 0,
+   "only_when_named": true,
+   "edge_x": 0.787,
+   "edge_y": 0.7085,
+   "spine_add": 0.189
   }
  ],
  "costs": {
@@ -216,6 +264,35 @@
    "threshold": 9.99,
    "expanded": 0.4,
    "note": "KDP Amazon.com, black ink, large trim (8.5 x 11), 24 to 110 pages: $2.84 a book (kdp.amazon.com/help/topic/G201834340)"
+  },
+  "kdp_bw": {
+   "fixed": 2.3,
+   "per_page": 0.0,
+   "max_pages": 108,
+   "royalty": 0.6,
+   "royalty_low": 0.5,
+   "threshold": 9.99,
+   "expanded": 0.4,
+   "note": "KDP Amazon.com, black ink, regular trim (5 x 8), 24 to 108 pages: $2.30 a book (as publishing guides quote KDP table G201834340; check KDP calculator)"
+  },
+  "kdp_bw_large_long": {
+   "fixed": 1.0,
+   "per_page": 0.017,
+   "royalty": 0.6,
+   "royalty_low": 0.5,
+   "threshold": 9.99,
+   "expanded": 0.4,
+   "note": "KDP Amazon.com, black ink, large trim (7 x 10), 110 to 828 pages: $1.00 + $0.017 a page (as publishing guides quote KDP table; check KDP calculator)"
+  },
+  "kdp_hc_bw": {
+   "fixed": 5.5,
+   "per_page": 0.012,
+   "max_pages": 550,
+   "royalty": 0.6,
+   "royalty_low": 0.5,
+   "threshold": 9.99,
+   "expanded": 0.4,
+   "note": "KDP Amazon.com hardcover, black ink, 110 to 550 pages: $5.50 + $0.012 a page (kdp.amazon.com/help/topic/GHT976ZKSKUXBB6H; check KDP calculator)"
   }
  },
  "paper_in": 0.002252,

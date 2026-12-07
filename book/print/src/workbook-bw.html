@@ -248,7 +248,7 @@ window.addEventListener('load', function () { var n = 0; (function t() { if (!pe
 @page :right{@bottom-left{color:#5c5c5c!important;border-color:#c4c4c4!important}@bottom-center{border-color:#c4c4c4!important}@bottom-right{color:#5c5c5c!important;border-color:#c4c4c4!important}}
 .wb-bw *::before, .wb-bw *::after { filter: grayscale(1); }</style>
 <script>
-window.peGray = function () {
+window.peGray = async function () {
   var P = ['color', 'background-color', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color', 'outline-color',
            'text-decoration-color', 'column-rule-color', 'fill', 'stroke', 'stop-color', 'flood-color', 'lighting-color', 'caret-color'];
   var grey = function (v) {
@@ -269,6 +269,56 @@ window.peGray = function () {
     var bi = cs.getPropertyValue('background-image');
     if (bi && bi.indexOf('rgb') >= 0) { var g2 = grey(bi); if (g2 !== bi) { el.style.setProperty('background-image', g2, 'important'); n++; } }
   });
+  // owner, Dec 2026: list numbers and bullets (::marker) keep their own color, so each colored one gets a gray rule
+  var mk = {}, rules = [];
+  document.querySelectorAll('li').forEach(function (el) {
+    var c = getComputedStyle(el, '::marker').color;
+    if (!c || c.indexOf('rgb') < 0) return;
+    var g = grey(c);
+    if (g === c) return;
+    if (!(g in mk)) { mk[g] = rules.length; rules.push('[data-pe-mk="' + mk[g] + '"]::marker{color:' + g + ' !important}'); }
+    el.setAttribute('data-pe-mk', mk[g]);
+    n++;
+  });
+  if (rules.length) { var st = document.createElement('style'); st.textContent = rules.join('\n'); document.head.appendChild(st); }
+  // owner, Dec 2026: the pictures too. Drawings in .svg files are rewritten with every color as its gray (they stay
+  // vector), and the small painted pictures (the friends' badges) are redrawn in grays at their own size.
+  var hex = function (t) {
+    return t.replace(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z])/g, function (m, h) {
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      var y = Math.round(0.299 * parseInt(h.slice(0, 2), 16) + 0.587 * parseInt(h.slice(2, 4), 16) + 0.114 * parseInt(h.slice(4, 6), 16));
+      var x = (y < 16 ? '0' : '') + y.toString(16);
+      return '#' + x + x + x;
+    });
+  };
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('img'));
+  for (var i = 0; i < imgs.length; i++) {
+    var im = imgs[i], src = im.getAttribute('src') || '';
+    if (!/\.svg(\?|#|$)/.test(src)) continue;
+    try {
+      var t = await (await fetch(im.src)).text();
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(grey(hex(t)));
+      await im.decode().catch(function () {});
+      n++;
+    } catch (e) {}
+  }
+  var pics = Array.prototype.slice.call(document.querySelectorAll('image'));
+  for (var j = 0; j < pics.length; j++) {
+    var p = pics[j], href = p.getAttribute('href') || p.getAttribute('xlink:href') || '';
+    if (href.indexOf('data:image/') !== 0 || href.indexOf('svg') === 11) continue;
+    var bmp = new Image();
+    bmp.src = href;
+    try { await bmp.decode(); } catch (e) { continue; }
+    var cv = document.createElement('canvas');
+    cv.width = bmp.naturalWidth; cv.height = bmp.naturalHeight;
+    var cx = cv.getContext('2d');
+    cx.drawImage(bmp, 0, 0);
+    var d = cx.getImageData(0, 0, cv.width, cv.height), a = d.data;
+    for (var k = 0; k < a.length; k += 4) { var yy = Math.round(0.299 * a[k] + 0.587 * a[k + 1] + 0.114 * a[k + 2]); a[k] = a[k + 1] = a[k + 2] = yy; }
+    cx.putImageData(d, 0, 0);
+    p.setAttribute('href', cv.toDataURL('image/png'));
+    n++;
+  }
   return n;
 };
 </script>

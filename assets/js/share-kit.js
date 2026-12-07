@@ -1371,7 +1371,7 @@
   function bookButton() {
     return shareBtn('Share the book', {
       title: 'Spread Love & Acceptance: the free book',
-      text: 'A free, kind book about yourself, the people you share a life with, and how people work. Read it online or as free PDFs.',
+      text: 'A free, kind book about yourself, the people you live, love and work with, and how people work. Read it online or as free PDFs.',
       url: '/book/index.html', pin: true
     });
   }
