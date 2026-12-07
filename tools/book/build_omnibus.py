@@ -45,8 +45,6 @@ BLURB = ('All four Spread Love & Acceptance books in one paperback. Book 1, Know
 HOOK = 'Four books, one shelf.'
 
 # the cover, written for someone who has never heard of the series, the books or the website
-FRONT_LINES = {1: 'Your history, your wiring, your feelings and your worth', 2: 'Stress, anger, worry, grief and finding your footing',
-               3: 'How words land, and how to get back in step', 4: 'The work nobody sees, and a fair way to share it'}
 BACK_HOOK = 'Nobody has to be the villain.'
 BACK_INTRO = ('Most of what goes wrong, inside us and between us, comes from people reading the same moment in different ways. '
               'We each bring a different history, a different kind of mind and a different load to carry. This book helps you see how that '
@@ -62,13 +60,50 @@ BACK_START = ('Each book stands on its own, so you can begin with whichever one 
 CHAPTER_GIVES = ['Everyday scenes you’ll recognize', 'Words you could use', 'One small thing to try this week', 'Workpapers to fill out, alone or together']
 
 
+def hero_svg(books):
+    """the front picture: the four books on a shelf, titles on their spines, with the people in your life around them"""
+    A = S.book_art
+    ink, cream = A.INK, '#FFF8EC'
+    W, H, floor = 620, 470, 402
+    g = ['<circle cx="310" cy="250" r="222" fill="#F1E6D0"/>']
+    # the shelf
+    g.append('<rect x="34" y="%d" width="552" height="15" rx="5" fill="#C29355" stroke="%s" stroke-width="2.6"/>' % (floor, ink))
+    g.append('<path d="M92 %d v26 M528 %d v26" stroke="%s" stroke-width="7" stroke-linecap="round"/>' % (floor + 15, floor + 15, '#A8792F'))
+    heights = {1: 326, 2: 282, 3: 308, 4: 292}
+    lines = {1: ['Know Yourself Kindly'], 2: ['Heal and Steady'], 3: ['Understanding', 'Each Other'], 4: ['Share the Load']}
+    bw, gap, x0 = 88, 6, 133
+    tops = {}
+    for i, b in enumerate(books):
+        n = b['n']
+        x, hgt = x0 + i * (bw + gap), heights[n]
+        top = floor - hgt
+        cx = x + bw / 2
+        tops[n] = (cx, top)
+        g.append('<rect x="%d" y="%d" width="%d" height="%d" rx="7" fill="%s" stroke="%s" stroke-width="3"/>' % (x, top, bw, hgt, b['color'], ink))
+        g.append('<path d="M%d %dh%d M%d %dh%d" stroke="%s" stroke-width="3" stroke-linecap="round" opacity=".75"/>' % (
+            x + 12, top + 20, bw - 24, x + 12, floor - 22, bw - 24, cream))
+        g.append('<circle cx="%.1f" cy="%d" r="15" fill="%s"/><text x="%.1f" y="%d" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" '
+                 'font-size="19" style="font-variant-numeric: lining-nums" fill="%s">%d</text>' % (cx, top + 48, cream, cx, top + 55, b['color'], n))
+        mid = (top + 70 + floor - 30) / 2
+        ls = lines[n]
+        dys = [8] if len(ls) == 1 else [-5, 21]
+        t = ''.join('<tspan x="0" y="%d">%s</tspan>' % (dy, S.esc(l)) for l, dy in zip(ls, dys))
+        g.append('<text transform="translate(%.1f %.1f) rotate(90)" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" '
+                 'font-size="%d" letter-spacing=".2" fill="%s">%s</text>' % (cx, mid, {1: 20}.get(n, 22) if len(ls) == 1 else 21, cream, t))
+    # the people in your life: two on the shelf, four sitting on the books
+    g.append(A.buddy(80, 360, 106, 'peach', -6, 1) + A.hands([(118, 372, 7)], 'peach'))
+    g.append(A.buddy(540, 360, 106, 'mint', 6, -1) + A.hands([(502, 372, 7)], 'mint'))
+    for n, tone, look, rot in ((1, 'sky', 1, -6), (2, 'butter', 1, -3), (3, 'lavender', -1, 3), (4, 'rose', -1, 6)):
+        cx, top = tops[n]
+        g.append(A.buddy(cx, top - 27, 70, tone, rot, look) + A.hands([(cx - 17, top + 1, 5.6), (cx + 17, top + 1, 5.6)], tone))
+    g.append(A.heart(310, 34, 40) + A.heart(96, 248, 20) + A.heart(536, 236, 16))
+    g.append(A.spark(60, 150, 16) + A.spark(572, 120, 14) + A.spark(452, 28, 10, '#EE8FA6') + A.spark(160, 26, 11) + A.spark(30, 290, 9, '#EE8FA6') + A.spark(596, 330, 10))
+    return '<svg class="om-hero-svg" viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">%s</svg>' % (W, H, ''.join(g))
+
+
 def cover_html(books):
     """the full-wrap cover (back, spine, front). build_pdfs.js sets --spine from the page count and turns the spine text on."""
     esc = S.esc
-    cards = ''.join(
-        '<div class="om-card" style="--bc:%s;--bt:%s"><p class="om-card-k">Book %d</p><div class="om-card-art">%s</div>'
-        '<p class="om-card-t">%s</p><p class="om-card-l">%s</p></div>' % (b['color'], b['tint'], b['n'], S.series_site.art(b['art']), esc(b['title']), esc(FRONT_LINES[b['n']]))
-        for b in books)
     rows = ''.join('<li style="--bc:%s"><strong>Book %d: %s</strong><span>%s</span></li>' % (b['color'], b['n'], esc(b['title']), esc(BACK_LINES[b['n']])) for b in books)
     gives = ''.join('<li>%s</li>' % esc(x) for x in CHAPTER_GIVES)
     rules = S.book_art.ledger_rules(round(TRIM[0] * 25.4), round(TRIM[1] * 25.4), '#E8DDBE', COLOR, top=22, step=7.5, left=12).replace('class="pe-rules"', 'class="cv-rules"')
@@ -91,17 +126,16 @@ html, body { margin: 0; padding: 0; background: #fff; }
 .cv-band { position: absolute; top: calc(-1 * var(--bleed)); left: 0; right: calc(-1 * var(--bleed)); height: calc(0.62in + var(--bleed)); background: var(--acc); color: var(--cream);
   display: flex; justify-content: space-between; align-items: flex-end; padding: 0 calc(0.45in + var(--bleed)) 0.15in 0.62in; font-family: "IBM Plex Mono", monospace; font-size: 7.6pt; letter-spacing: .18em; text-transform: uppercase; }
 .cv-band span:last-child { font-family: "Lora", serif; font-style: italic; text-transform: none; letter-spacing: 0; font-size: 9pt; }
-.om-top { position: absolute; left: 0.62in; right: 0.45in; top: 1.0in; }
+.om-top { position: absolute; left: 0.62in; right: 0.45in; top: 0.92in; }
 .om-k { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 8.6pt; letter-spacing: .22em; text-transform: uppercase; color: #96412B; margin: 0 0 0.1in; }
-.om-title { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 50pt; line-height: 0.98; letter-spacing: -.015em; margin: 0; }
-.om-sub { font-style: italic; font-size: 15pt; line-height: 1.32; margin: 0.2in 0 0; color: var(--soft); max-width: 5.3in; text-wrap: balance; }
-.om-grid { position: absolute; left: 0.62in; right: 0.45in; top: 4.05in; display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; }
-.om-card { background: var(--bt); border: 1pt solid var(--bc); border-top: 0.2in solid var(--bc); border-radius: 0.1in; padding: 0.08in 0.16in 0.14in; text-align: center; height: 2.16in; position: relative; }
-.om-card-k { position: absolute; left: 0; right: 0; top: -0.185in; margin: 0; font-family: "IBM Plex Mono", monospace; font-size: 7.2pt; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--cream); line-height: 0.16in; }
-.om-card-art { height: 0.98in; display: flex; justify-content: center; align-items: center; }
-.om-card-art .pe-art { height: 0.98in; width: auto; }
-.om-card-t { font-family: "Fraunces", serif; font-weight: 600; font-size: 14.5pt; line-height: 1.08; margin: 0.05in 0 0.05in; color: var(--bc); text-wrap: balance; }
-.om-card-l { font-size: 8.6pt; line-height: 1.32; margin: 0; color: var(--ink); text-wrap: balance; }
+.om-title { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 58pt; line-height: 0.98; letter-spacing: -.015em; margin: 0; }
+.om-sub { font-style: italic; font-size: 13.6pt; line-height: 1.34; margin: 0.18in 0 0; color: var(--soft); max-width: 5.9in; text-wrap: balance; }
+.om-hero { position: absolute; left: 0.3in; right: 0.22in; top: 3.62in; height: 5.0in; }
+.om-hero-svg { width: 100%%; height: 100%%; display: block; }
+.om-badge { position: absolute; right: 0.12in; top: 0.02in; width: 1.22in; height: 1.22in; border-radius: 50%%; background: #96412B; color: var(--cream); border: 2.4pt solid var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(8deg); text-align: center; }
+.om-badge b { font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 36pt; line-height: .9; font-variant-numeric: lining-nums; font-style: normal; }
+.om-badge span { font-family: "IBM Plex Mono", monospace; font-size: 6.6pt; letter-spacing: .12em; text-transform: uppercase; line-height: 1.3; margin-top: .03in; }
 .om-foot { position: absolute; left: 0.62in; right: 0.45in; bottom: 0.48in; border-top: .6pt solid var(--acc); padding-top: 0.14in; display: flex; justify-content: space-between; align-items: baseline; }
 .om-by { font-style: italic; font-weight: 500; font-size: 17pt; letter-spacing: .02em; margin: 0; }
 .om-vol { font-family: "IBM Plex Mono", monospace; font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin: 0; }
@@ -149,7 +183,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
 <div class="cv-front"><div class="cv-front-trim" id="front">%(rules)s
 <div class="cv-band"><span>Four books in one volume</span><span>See it fairly. Say it kindly.</span></div>
 <div class="om-top"><p class="om-k">%(title)s</p><p class="om-title">Spread Love<br>&amp; Acceptance</p><p class="om-sub">%(sub)s</p></div>
-<div class="om-grid">%(cards)s</div>
+<div class="om-hero">%(hero)s<div class="om-badge"><b>4</b><span>books in<br>one volume</span></div></div>
 <div class="om-foot"><p class="om-by">%(author)s</p><p class="om-vol">Books 1 to 4</p></div>
 </div></div>
 </div>
@@ -157,7 +191,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
 </body></html>
 ''' % {'title': esc(TITLE), 'series': esc(S.SERIES_TITLE), 'gfonts': S.google_fonts(), 'fonts': S.font_faces(), 'acc': COLOR, 'w': TRIM[0], 'h': TRIM[1],
        'hook': esc(BACK_HOOK), 'start': esc(BACK_START), 'intro': esc(BACK_INTRO), 'who': esc(BACK_WHO), 'rows': rows, 'gives': gives, 'site': S.SITE, 'spine_t': spine_t,
-       'rules': rules, 'sub': esc(SUB), 'cards': cards, 'author': B.AUTHOR, 'qrscript': S.QR_SCRIPT}
+       'rules': rules, 'sub': esc(SUB), 'hero': hero_svg(books), 'author': B.AUTHOR, 'qrscript': S.QR_SCRIPT}
 
 
 def mangle(key):
