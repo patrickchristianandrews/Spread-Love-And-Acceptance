@@ -181,7 +181,7 @@ CONNECT = {
                                ('self-2-now', 'your weather before you speak'),
                                ('chapter-1', 'how stress knocks two people out of tune'),
                                ('understanding-16-worry', 'when stress turns into worry or sadness')],
-    'understanding-3-seeing': [('self-1-then', 'where your lens came from'),
+    'understanding-3-seeing': [('self-1-then', 'how the rules from home shape what you see'),
                                ('preface', 'why the other person doesn’t see the work'),
                                ('chapter-3', 'seven angles on the same moment'),
                                ('understanding-17-groups', 'us and them, and the stories groups tell')],
@@ -194,7 +194,7 @@ CONNECT = {
                                   ('understanding-17-groups', 'belonging to groups, and their pull'),
                                   ('understanding-8-loss', 'when a bond is lost')],
     'understanding-6-change': [('self-3-next', 'one small goal and tiny steps'),
-                               ('chapter-5', 'the monthly look-back'),
+                               ('chapter-5', 'what keeps coming back, month by month'),
                                ('chapter-2', 'changing the setup, not the person'),
                                ('understanding-14-personality', 'how much people really change')],
     'understanding-7-worth': [('self-1-then', 'old rules that taught you your worth'),
@@ -210,7 +210,7 @@ CONNECT = {
                               ('understanding-14-personality', 'sliders, not boxes'),
                               ('understanding-4-communication', 'saying it so it lands for different minds')],
     'understanding-10-values': [('self-3-next', 'turning values into one small goal'),
-                                ('chapter-4', 'two kinds of fair'),
+                                ('chapter-4', 'fair by results and fair by effort'),
                                 ('understanding-17-groups', 'whose values a group rewards'),
                                 ('understanding-7-worth', 'worth that is not a score')],
     'understanding-11-healing': [('chapter-4', 'covering kindly and saying it out loud'),
@@ -227,7 +227,7 @@ CONNECT = {
                                ('self-3-next', 'a Calm-down plan made on a calm day')],
     'understanding-14-personality': [('self-2-now', 'your wiring today'),
                                      ('self-1-then', 'temperament and how you grew up'),
-                                     ('understanding-9-minds', 'minds that work differently'),
+                                     ('understanding-9-minds', 'wiring differences, and meeting in the middle'),
                                      ('understanding-6-change', 'how change really happens')],
     'understanding-15-love': [('understanding-5-belonging', 'attachment and trust'),
                               ('chapter-1', 'staying in tune day to day'),
@@ -1256,8 +1256,8 @@ def glossary_terms(text):
 GLOSS_OVERRIDE = {
     # printfix13: "load" means the shared work only; the personal score is the stress tank
     'battery': 'Your battery is how much energy you have left today. Full means you have room to spare; low means you’re running on empty. “How much are you carrying?” measures the other side of it, how full your stress tank is: a fuller tank means a lower battery.',
-    'workpaper': 'A page you fill in, on your own or with someone, about your own week or your own side. Every workpaper is free to print or to fill out on the website.',
-    'pressure': 'Pressure, in My weather today, is how much you were already carrying today: light, building or heavy. Behind the forecast sits a rough tally from 0 to 100; under 45 leaves room in the day, 65 or more means go gently. It is a reading of what you told it, not a score or a grade.',
+    'workpaper': 'A page you fill out, on your own or with someone, about your own week or your own side. Every workpaper is free to print or to fill out on the website.',
+    'pressure': 'Pressure, in My weather today, is how much you were already carrying today: light, building or heavy. Behind the forecast sits a rough tally from 0 to 100; under 45 leaves room in the day, 45 to 64 means some room, and 65 or more means go gently. It is a reading of what you told it, not a score or a grade.',
 }
 # Words from the chapters (Part Three above all) that the site's glossary doesn't define: (id, word, definition,
 # what to look for in the text). Each is printed only in a book whose chapters use it.
@@ -1283,7 +1283,7 @@ GLOSS_EXTRA = [
     ('pluralistic-ignorance', 'Pluralistic ignorance', 'When most people in a group privately disagree with something but each thinks they are the only one, so nobody says so.', r'pluralistic ignorance'),
     ('parallel-parenting', 'Parallel parenting', 'Co-parenting with as little direct contact as possible: each home runs its own way, and messages stay short, polite and about the children.', r'parallel parenting'),
     ('kinship-care', 'Kinship care', 'When a grandparent, aunt, older sibling or family friend raises a child whose parents can’t.', r'kinship'),
-    ('gatekeeping', 'Gatekeeping', 'Holding on to how a home or child-care job must be done, so the other person steps back. Researchers first described it in mothers (“maternal gatekeeping”), but anyone can do it.', r'gatekeep\w*'),
+    ('gatekeeping', 'Gatekeeping', 'Holding on to how a home or childcare job must be done, so the other person steps back. Researchers first described it in mothers (“maternal gatekeeping”), but anyone can do it.', r'gatekeep\w*'),
     ('if-then-plan', 'If-then plan', 'A small plan written as “If this happens, then I will do that,” which makes a new habit easier to start (Peter Gollwitzer).', r'if-then'),
 ]
 

@@ -1,4 +1,4 @@
-/* test-reader-accuracy.js — release gates for the whole-conversation reader (the Chat analyzer's "A whole conversation
+/* test-reader-accuracy.js — release gates for the whole-conversation reader (the Message check's "A whole conversation
    or screenshot" view, conversation-reader-engine.js).
 
      node tools/reader/test-reader-accuracy.js           # summary and gates, exit 1 if a gate fails

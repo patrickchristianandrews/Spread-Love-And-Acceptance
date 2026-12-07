@@ -4,7 +4,7 @@
 
    Each tool:
      id      short, stable name
-     name    a short, warm name that still says what it is ("Chat analyzer", names12); benefit is the plain line under it
+     name    a short, warm name that still says what it is ("Message check", names12); benefit is the plain line under it
      brand   the tool's own name, kept as a small "also called" line ('' when it has none)
      href    where it opens (a #part when the tool sits inside a longer page)
      type    its main type (one of TOLToolTypes ids); also: other types it fits
@@ -41,15 +41,15 @@
 
   var T = [
     // ---------- Communication
-    // the Text message checker and the Chat analyzer (the Conversation Reader) are one tool now: old id 'reader' -> 'signal'
+    // the Text message checker and the Message check (the Conversation Reader) are one tool now: old id 'reader' -> 'signal'
     // consol12: "Help me write it" (Say no kindly, and Flip it's complaint into a request) is its fourth mode: 'refusals', 'flip' -> 'signal'
     // modes: [label, href, group, short label for the page's mode switch, icon] (tools/places/build-places.js draws the switch)
-    { id: 'signal', name: 'Chat analyzer', brand: 'the Signal Translator', href: '/signal-translator.html', type: 'talk', also: ['work', 'family'],
+    { id: 'signal', name: 'Message check', brand: 'the Signal Translator', href: '/signal-translator.html', type: 'talk', also: ['work', 'family'],
       does: 'Paste a message you’re about to send, one you got, or a whole chat or screenshot. Or ask it to help you write one.',
       gets: 'A plain read of how it may land, where a chat turned, and calm words that keep your point.',
       mins: 2, time: 'About 2 minutes for a message, 5 for a conversation', who: ['solo'], benefit: 'See how a text will land, or read a whole chat clearly', top: 1,
       modes: [['A message I’m about to send', '/signal-translator.html'], ['A message I got', '/signal-translator.html?mode=got'], ['A whole chat or screenshot', '/signal-translator.html#conversation'], ['Help me write it', '/signal-translator.html#write']],
-      kw: 'chat analyzer chat analyzer text message checker tone checker message analyzer rewrite reply sms whatsapp email before i send conversation reader conversation analyzer thread fight over text group chat screenshot argument signal translator help me write it what to say say no kindly refuse decline boundary boundaries turn down script maker complaint request reframe flip it ask for a change chat analyzer the signal translator text message checker conversation reader' },
+      kw: 'message check message check text message checker tone checker message analyzer rewrite reply sms whatsapp email before i send conversation reader conversation analyzer thread fight over text group chat screenshot argument signal translator help me write it what to say say no kindly refuse decline boundary boundaries turn down script maker complaint request reframe flip it ask for a change message check the signal translator text message checker conversation reader' },
     { id: 'write', name: 'Write it through', brand: '', href: '/write-it-through.html', type: 'talk', also: [],
       does: 'Write about one topic, step by step: facts, not verdicts, one clear ask, and a short wait before you send.',
       gets: 'A calm message ready to send, with a reply-by time.',
@@ -406,7 +406,7 @@
     ladder: 'weather',          // Where am I right now? -> How am I right now?, "Quick: 4 taps" (/ladder.html, #rung= links)
     'load-check': 'weather',    // the load check's card -> the pressure step (the WP-02 worksheet page itself stays)
     perspective: 'decoder',     // See it from their side -> After a talk went wrong, "Their side" (?tab=their-side)
-    reader: 'signal',           // the Conversation Reader -> the Chat analyzer, "A whole conversation or screenshot" (#conversation)
+    reader: 'signal',           // the Conversation Reader -> the Message check, "A whole conversation or screenshot" (#conversation)
     // consol12: 51 tools -> 19 places. Each old id below is now one mode of a place.
     refusals: 'signal', flip: 'signal',
     familyplan: 'checkincard',

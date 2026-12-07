@@ -4,7 +4,7 @@
 
 **Purpose:** a self-report matrix, filled in by each person about themselves, that separates "how much stress am I already carrying" from "how upset am I about this specific thing." Not a clinical instrument — a structured gut-check.
 
-Fill this in independently. Score each row 0 (not at all) to 4 (maximally true) for how the last 24–48 hours have actually gone.
+Fill this in independently. Score each row 0 (not at all) to 4 (maximally true) for how the last 24 to 48 hours have actually gone.
 
 ## The Checklist
 

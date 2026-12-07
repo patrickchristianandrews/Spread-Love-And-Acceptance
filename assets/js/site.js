@@ -256,7 +256,7 @@
       { href: '/relationships.html#partners', deep: true, code: '', title: 'Partners', note: 'Start with who did what, one owner per job, and the daily check-in' },
       { href: '/relationships.html#family', deep: true, code: '', title: 'Family', note: 'Start with getting back in tune, one owner per job, and saying it so it lands' },
       { href: '/relationships.html#co-parents', deep: true, code: '', title: 'Co-parents', note: 'Start with one owner per job, saying it so it lands, and the monthly look-back' },
-      { href: '/relationships.html#friends', deep: true, code: '', title: 'Friends', note: 'Start with Turning Toward, the Chat analyzer, and saying it so it lands' },
+      { href: '/relationships.html#friends', deep: true, code: '', title: 'Friends', note: 'Start with Turning Toward, the Message check, and saying it so it lands' },
       { href: '/relationships.html#roommates', deep: true, code: '', title: 'Roommates', note: 'Start with Who does what?, one owner per job, and the daily check-in' },
       { href: '/relationships.html#coworkers', deep: true, code: '', title: 'Coworkers & teams', note: 'Start with one owner per job, getting back in tune, and saying it so it lands' },
       { href: '/work.html', code: 'New', title: 'At work', note: 'The plain version for teams, with no cartoons: one owner per job, messages, appreciation, a team session' },
@@ -358,7 +358,7 @@
     { id: 'tools', title: 'Tools', blurb: 'Interactive pages. Everything you type stays in your own browser.', items: [
       { href: '/tools.html', code: 'All', title: 'All tools', note: 'Every tool, with filters: self-discovery, communication, share the load, calm, family, work and more' },
       { href: '/ask.html', code: 'New', title: 'Chat with Professor Puddles', note: 'Ask a question in your own words and get an answer made only from this site’s pages. Nothing you type leaves your device' },
-      { href: '/signal-translator.html', code: 'New', title: 'Chat analyzer', note: 'Check how one message may land before you send it, or paste a whole text thread, chat or email exchange: see where it turned and a calmer way to answer' },
+      { href: '/signal-translator.html', code: 'New', title: 'Message check', note: 'Check how one message may land before you send it, or paste a whole text thread, chat or email exchange: see where it turned and a calmer way to answer' },
       { href: '/lemonade-stand.html', code: 'Tool', title: 'Who does what?', note: 'List who did what to keep the household running this week, and see the split as a plain fact' },
       { href: '/wiring-card.html', code: 'New', title: 'How I like to be spoken to: a card', note: 'Make a one-page card for how you receive words, what silence means, and what to avoid' },
       { href: '/wavelength.html', code: 'New', title: 'How you connect', note: 'A communication style guide: your wiring, your Wave Code, the 9 inputs of learning, a personal statement and a way to compare with someone' },
@@ -555,7 +555,7 @@
       { sub: 'Talk and stay close', id: 'talk-tools', hub: '/tools.html#communication', hubLabel: 'All communication tools',
         desc: 'Check a text before you send it, write a hard topic through at your own pace, reset after a talk went sideways, or find how each of you likes to connect.',
         short: 'Check a text, write it through, try again.' },
-      { href: '/signal-translator.html', plain: true, title: 'Chat analyzer', note: 'Check a text before you send it, read one you got, or a whole chat.' },
+      { href: '/signal-translator.html', plain: true, title: 'Message check', note: 'Check a text before you send it, read one you got, or a whole chat.' },
       { href: '/write-it-through.html', plain: true, title: 'Write it through', note: 'Sort out a big topic in writing, at your own pace: one topic, one clear ask.' },
       { href: '/carrier-wave-decoder.html', plain: true, title: 'Rewind the talk', note: 'Turn a talk that went sideways into a better second try, with their side in view.' },
       { href: '/check-ins.html#card', plain: true, title: 'Kitchen-table check-in', note: 'Raise small things before they grow: a short, kind weekly talk, or a family plan.' },
@@ -1010,19 +1010,19 @@
   // Each menu group names a few pages (pick) that show first; the rest wait behind "All N pages"
   // in the menus, tools are named by what they do; the tool's own name follows in brackets
   var PLAIN_LABEL = {
-    '/signal-translator.html': 'Chat analyzer',
-    '/conversation-reader.html': 'Chat analyzer',
+    '/signal-translator.html': 'Message check',
+    '/conversation-reader.html': 'Message check',
     '/write-it-through.html': 'Write it through (Talk it through in writing)',
     '/workpapers/wp-09-say-it-so-it-lands.html': 'Before you reply: say it so it lands',
-    '/refusals.html#make': 'Say no kindly: script maker (also in the Chat analyzer, Help me write it)',
-    '/signal-translator.html#write': 'Chat analyzer: Help me write it',
+    '/refusals.html#make': 'Say no kindly: script maker (also in the Message check, Help me write it)',
+    '/signal-translator.html#write': 'Message check: Help me write it',
     '/make-a-plan.html': 'Plan it once: make a plan together',
     '/work.html#team-tools': 'Team job list: owners, backups and a weekly round',
     '/carrier-wave-decoder.html': 'Rewind the talk: a step-by-step reset after a talk went wrong',
     '/pursue-withdraw.html#plan-h': 'Upset right now?: make a pause plan for arguments',
     '/workpapers/wp-13-daily-check-in.html': '90-second daily check-in',
     '/check-ins.html#card': 'Kitchen-table check-in: weekly, or a family plan',
-    '/small-wins.html#flip-it': 'Turn a complaint into a request (Flip it; also in the Chat analyzer, Help me write it)',
+    '/small-wins.html#flip-it': 'Turn a complaint into a request (Flip it; also in the Message check, Help me write it)',
     '/bonding.html#ideas': 'Stay close: one small bonding idea (idea picker)',
     '/love-languages.html#ll-card-h': 'How you connect: what feels like care, a card (love languages)',
     '/touchstones.html#ts-card-h': 'Stay close: your shared words and rituals (touchstones)',
@@ -1485,8 +1485,8 @@
     head.appendChild(close);
     panel.appendChild(head);
     panel.appendChild(buildSearch());
-    // the most used tool, one tap away, right under search (the Chat analyzer: one message or a whole chat)
-    panel.appendChild(el('p', { class: 'tol-panel-tools' }, '<a href="/signal-translator.html"><span class="tol-qi" aria-hidden="true">' + QICON.chat + '</span> ' + 'Chat analyzer: check a text before you send it' + '</a>'));
+    // the most used tool, one tap away, right under search (the Message check: one message or a whole chat)
+    panel.appendChild(el('p', { class: 'tol-panel-tools' }, '<a href="/signal-translator.html"><span class="tol-qi" aria-hidden="true">' + QICON.chat + '</span> ' + 'Message check: check a text before you send it' + '</a>'));
     // the whole site at a glance, one tap each: the directories first, then what most people come for
     // (the sections below hold everything else)
     panel.appendChild(el('nav', { class: 'tol-panel-quick', 'aria-label': 'The whole site at a glance' },
@@ -2392,7 +2392,7 @@
    ['all tools|every tool|list of tools|tools by type', 'tools'],
    ['everything on this site|whole site|site map|all pages|every page', 'everything'],
    ['text checker|message checker|tone checker', 'checker'],
-   ['chat analyzer|chat analyser|conversation analyzer', 'analyzer'],
+   ['message check|chat analyser|conversation analyzer', 'analyzer'],
    ['where to start|where do i start|not sure where to start|find my start|starting point|what should i do first|which tool', 'starting'],
    ['why this site|vs chatgpt|ai chat|instead of an article|is this evidence based|evidence based', 'whysite'],
    ['book pdf|pdf of the book|the book as a pdf|download the book', 'pdf'],
@@ -4536,7 +4536,7 @@
   var CORE = [
     ['lemonade', 'Who does what?', '/lemonade-stand.html', /^\/lemonade-stand\.html$/],
     ['checkin', 'Check-ins', '/check-ins.html', /^\/(check-ins|workpapers\/wp-13-daily-check-in|workpapers\/fill\/wp-13)\.html$/],
-    ['signal', 'The Chat analyzer', '/signal-translator.html', /^\/signal-translator\.html$/],
+    ['signal', 'The Message check', '/signal-translator.html', /^\/signal-translator\.html$/],
     ['calm', 'Calm-down plan', '/wp-11.html', /^\/(wp-11|workpapers\/fill\/wp-11|ladder)\.html$/],
     ['wave', 'How you connect', '/wavelength.html', /^\/wavelength\.html$/]
   ];

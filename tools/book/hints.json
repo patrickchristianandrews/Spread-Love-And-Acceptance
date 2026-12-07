@@ -19,7 +19,7 @@
     {"key": "progress", "code": "", "name": "Your progress, week by week", "href": "/workpapers/report-01.html", "print": "/workpapers/report-01"}
   ],
   "tools": [
-    {"key": "chat", "name": "Chat analyzer", "href": "/signal-translator.html", "match": ["/conversation-reader.html"]},
+    {"key": "chat", "name": "Message check", "href": "/signal-translator.html", "match": ["/conversation-reader.html"]},
     {"key": "reset", "name": "Rewind the talk", "href": "/carrier-wave-decoder.html", "match": ["/perspective-shifter.html"]},
     {"key": "saynot", "name": "Say no kindly: make your scripts", "href": "/refusals.html#make"},
     {"key": "pause", "name": "One of you wants to talk now, the other needs space", "href": "/pursue-withdraw.html#plan-h"},
@@ -104,7 +104,7 @@
     {"chapter": "chapter-4", "version": "short", "after_id": "e-land", "who": "puddles", "text": "When a comment stings, give it a minute to land before you answer. This workpaper is a short check for your reply.", "wp": "wp09", "print": false},
     {"chapter": "chapter-4", "version": "full", "after_id": "agreeing", "who": "puddles", "text": "Whichever kind of fair you choose, write the owners down. Keep the list short: one name per job, and a backup for the busy weeks.", "wp": "wp03"},
     {"chapter": "chapter-4", "version": "full", "after_heading": "Why silent covering goes sour", "who": "tidbit", "text": "“I’ll take out the trash this week, can you take them next week?” is a great sentence. Turning a grumble into a request is a whole tool.", "tool": "flip"},
-    {"chapter": "chapter-4", "version": "full", "after_id": "gating", "who": "puddles", "text": "Before you reply to a comment that stung, give it a minute to land. The workpaper is a short check for your reply, and the Chat analyzer can help you read a message that has just come in.", "wp": "wp09", "tool": "chat"},
+    {"chapter": "chapter-4", "version": "full", "after_id": "gating", "who": "puddles", "text": "Before you reply to a comment that stung, give it a minute to land. The workpaper is a short check for your reply, and the Message check can help you read a message that has just come in.", "wp": "wp09", "tool": "chat"},
     {"chapter": "chapter-4", "version": "full", "after_id": "money", "who": "sugarfoot", "text": "Money talks go better on a slow evening, not a rushed morning. It can help to count the hours and the money together first.", "tool": "hours"},
     {"chapter": "chapter-5", "version": "short", "idea": 6, "who": "puddles", "text": "The look-back has its own workpaper: a month of notes, one list, and an ✗ for each week a job slipped. It makes a pattern easy to see.", "wp": "wp04", "print": false},
     {"chapter": "chapter-5", "version": "short", "idea": 8, "who": "tidbit", "text": "Start the look-back with something that went well. It changes the temperature of the whole twenty minutes.", "tool": "weekly"},
@@ -191,7 +191,7 @@
     {"chapter": "topic-start-here", "after_heading": "Three ways to read the book", "who": "puddles", "text": "As you read, Tidbit, Sugarfoot and I pop up with small hints. A <em>workpaper</em> is a page you fill in; a <em>tool</em> is a helper you use on the site. If you’re short on time, start here.", "tool": "start10"},
     {"chapter": "topic-calm", "after_heading": "Part One, Now: what settles you", "who": "sugarfoot", "text": "The best time to plan for a stormy moment is a calm one. Make your plan today, while things are quiet.", "wp": "wp11"},
     {"chapter": "topic-share-the-load", "after_heading": "Chapter II: is the split working?", "who": "tidbit", "text": "The quick split check takes a few minutes and shows who does what at a glance.", "tool": "split"},
-    {"chapter": "topic-talk-it-through", "after_heading": "Chapter IV: let a comment land before you react", "who": "puddles", "text": "A message that stung often reads differently an hour later. The Chat analyzer can help you read it calmly before you reply.", "tool": "chat"},
+    {"chapter": "topic-talk-it-through", "after_heading": "Chapter IV: let a comment land before you react", "who": "puddles", "text": "A message that stung often reads differently an hour later. The Message check can help you read it calmly before you reply.", "tool": "chat"},
     {"chapter": "topic-know-yourself", "after_heading": "Part One, Now: your wiring, your weather and your words", "who": "tidbit", "text": "Quick talker or slow thinker? There’s a short quiz to find out, and it’s more fun to compare answers with someone.", "tool": "wavelength"},
     {"chapter": "topic-by-relationship", "after_heading": "Roommates and roommates", "who": "sugarfoot", "text": "Sharing a room goes more smoothly with a few things agreed early, like quiet hours and guests. Write them down together.", "tool": "room"},
     {"chapter": "understanding-1-feelings", "version": "short", "idea": 5, "who": "tidbit", "text": "Not sure what is behind a feeling? Paint Your Feelings asks a few plain questions and draws a private map you can correct.", "tool": "feelings"},

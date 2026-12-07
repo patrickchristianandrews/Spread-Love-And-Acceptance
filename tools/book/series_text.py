@@ -91,10 +91,16 @@ class Namer(object):
             return self.pg(key or slug)
         return self.other_page(slug)
 
-    def ref(self, slug):
-        """for front_back.Ctx(series_ref=...): (label, page or '')"""
+    def ref(self, slug, sec=None):
+        """for front_back.Ctx(series_ref=...): (label, page or ''). With sec (a section or example id), the page of
+        that place in the other book, when the last print run measured it (review, Dec 2026)."""
         lab = self.label(slug)
         lab = lab[0].upper() + lab[1:] if lab else slug
+        b = self.where.get(slug)
+        if sec and b and b is not self.book:
+            p = PAGEMAPS.get(b['id'], {}).get('a-%s--%s' % (slug, sec))
+            if p:
+                return lab, str(p)
         return lab, self.other_page(slug)
 
 

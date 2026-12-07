@@ -31,7 +31,7 @@
         wi: 'Thank someone for one quiet job. Say what they did and how it helped.' },
       { t: 'Before you send',
         tr: 'Read your next message out loud before you send it. Change one word to a gentler one.',
-        k: 'Tool', et: 'Chat analyzer', en: 'Check how a text may land before you send it, or read one you got.', eu: '/signal-translator.html',
+        k: 'Tool', et: 'Message check', en: 'Check how a text may land before you send it, or read one you got.', eu: '/signal-translator.html',
         no: 'Notice how a message sounds when you read it in the other person’s voice.',
         wi: 'After you say something that matters, ask, “Did that come out the way I meant?” Then listen.' },
       { t: 'An if-then plan',

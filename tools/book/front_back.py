@@ -155,7 +155,8 @@ def ref(ctx, key, label):
     href, pkey, inside = resolve(ctx, key)
     slug = key.partition('#')[0]
     if ctx.series_ref and slug in ctx.short:
-        lab, page = ctx.series_ref(slug)
+        sec = key.partition('#')[2]
+        lab, page = ctx.series_ref(slug, sec) if sec else ctx.series_ref(slug)
         if inside:
             return '<a href="%s">%s</a>, page %s' % (href, esc(lab), ctx.pg(pkey))
         if page is None:

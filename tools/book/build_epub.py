@@ -546,9 +546,16 @@ def book_docs(book, where):
                             ('faq.xhtml', 'Questions people ask', S.faq_page(book, namer, epub=True))]:
         if h:
             docs.append(Doc(fname, title, h))
-    found = hints.mentions(dict((s_, B.PAGES[(s_, False)]) for s_ in chs), chs)
+    # review (Dec 2026): the same list as the print book, from the words the chapters print
+    found = S.tidy_found(S.printed_mentions(list(zip(chs, parts))), list(zip(chs, parts)))
+    found = dict((k_, [x for x in v_ if x in chs]) for k_, v_ in found.items())
+    found = dict((k_, v_) for k_, v_ in found.items() if v_)
+    for d_ in docs:
+        if d_.fname == 'meet.xhtml':  # its sample workpaper and tool are ones this book uses, as in print
+            m_ = swap(S.meet_page(book, list(found)), 'Every workpaper is free to print or to fill out on the website. ', 'Every workpaper is free to print or to fill out on the website, and the book links to each one. ', 'meet page')
+            d_.html = re.sub(r'<p class="ps-meet-codes">.*?</p>', '', m_, flags=re.S)
     wt_ref = lambda s_: '<a href="#%s">%s</a>' % (s_, B.esc(B.SHORT[s_]))
-    docs.append(Doc('wp-tools.xhtml', 'Workpapers and tools in this book', hints.back_section(S.mark, found, wt_ref, book['color'])))
+    docs.append(Doc('wp-tools.xhtml', 'Workpapers and tools in this book', hints.back_section(S.mark, found, wt_ref, book['color'], epub=True)))
     if 'numbers' in book.get('extras', []):
         ctx = S.front_back.Ctx('series', False, (1, 2, 3), here, B.PAGES, S.pg, S.mark, lambda s_: B.chapter_name(B.entry(s_)), B.SHORT, SITE, B.XREFS.add,
                                series_ref=ebook_ref)
@@ -557,12 +564,18 @@ def book_docs(book, where):
                 docs.append(Doc('numbers.xhtml', x['toc'], x['html']))
     docs.append(Doc('alltools.xhtml', 'All the free tools', S.alltools_pages(book, epub=True)))
     docs.append(Doc('ideas.xhtml', 'How the ideas connect', S.ideas_map(book, chs, epub=True)))
-    docs.append(Doc('glossary.xhtml', 'Words used in this book', S.glossary_short(book, chs).replace('<section class="pe-back pe-gloss', '<section epub:type="glossary" class="pe-back pe-gloss', 1)))
+    docs.append(Doc('glossary.xhtml', 'Words used in this book', S.glossary_short(book, chs, ''.join(parts)).replace('<section class="pe-back pe-gloss', '<section epub:type="glossary" class="pe-back pe-gloss', 1)))
     docs.append(Doc('notes.xhtml', 'Research notes', S.research_short(book, here).replace('<section class="pe-back ps-notes', '<section epub:type="bibliography" class="pe-back ps-notes', 1)))
     docs.append(Doc('series.xhtml', 'The series', series_page(book)))
     # logicbook14: "The Logic Behind It: more examples, free online", then printfix13's "Free on the website", with links
     docs.append(Doc('free.xhtml', 'On the website', S.showcase(book, epub=True)))
     docs.append(Doc('logic.xhtml', 'The Logic Behind It: more examples', S.logic_free_page(book, epub=True)))
+    # review (Dec 2026): the back of the book in the same order as print
+    order = ['wp-tools.xhtml', 'alltools.xhtml', 'numbers.xhtml', 'glossary.xhtml', 'ideas.xhtml', 'notes.xhtml', 'free.xhtml', 'logic.xhtml', 'series.xhtml']
+    tail = [d_ for d_ in docs if d_.fname in order]
+    first = docs.index(tail[0])
+    rest = [d_ for d_ in docs if d_.fname not in order]
+    docs = rest[:first] + sorted(tail, key=lambda d_: order.index(d_.fname)) + rest[first:]
     return docs, figs, exs
 
 
@@ -574,7 +587,7 @@ def series_page(book):
         pocket_ = b.get('id') == S.POCKET['id']
         k = ('Book %d' % b['n']) if b.get('n') else ('Pocket guide' if pocket_ else 'Workbook')
         online = ('%s/book/%s.html' % (SITE, b['chapters'][0])) if b.get('chapters') else ('%s/book/download.html#%s' % (SITE, 'pocket' if pocket_ else 'workbook'))
-        links = [] if b.get('chapters') else ['<a href="%s">%s</a>' % (online, 'Download it free, and every situation online' if pocket_ else 'Download it free, or fill out the forms online')]
+        links = [] if b.get('chapters') else ['<a href="%s">%s</a>' % (online, 'Free to download, with every situation online' if pocket_ else 'Free to download, or fill out the forms online')]
         st = STORE_LINKS.get(b['id'], {})
         if st.get('kindle'):
             links.append('<a href="%s">Kindle edition</a>' % B.esc(st['kindle']))
@@ -730,6 +743,12 @@ figcaption { text-align: left; font-size: .88em; margin-top: .5em; }
 .pe-end-conn li, .pe-use li { margin: 0 0 .8em; }
 .pe-conn-l { display: block; font-weight: bold; }
 .pe-conn-w, .pe-conn-p, .pe-use-d { display: block; }
+.ps-find-s { display: block; font-weight: bold; margin-top: .5em; }
+.ps-find-w, .ps-find-p { display: block; }
+.ps-ideas-ch { display: block; font-size: .9em; }
+.ps-ideas li b:after { content: ": "; }
+.ps-sc-t, .ps-series-t, .ps-words-h, .ps-words-l, .ps-gc-t { display: block; }
+.pe-ref-a:after { content: " "; }
 .pe-conn-p, .pe-use-d { font-size: .9em; }
 .pe-use-t a { font-weight: bold; }
 .ps-deeper { border-top: 1px dashed %(acc)s; margin-top: 1.2em; padding-top: .6em; }
@@ -875,7 +894,9 @@ def opf(book, items, spine, modified, ident):
     md.append('<dc:language>en-US</dc:language>')
     # voice18 (owner): the Kindle "Publisher" field is left blank, so the EPUBs carry no publisher or imprint either
     md.append('<dc:rights>Copyright © 2026 %s. All rights reserved.</dc:rights>' % xesc(B.AUTHOR))
-    md.append('<dc:description>%s</dc:description>' % xesc(book.get('blurb', book['line'])))
+    desc_ = book.get('blurb', book['line']).replace('Each section has a code to its free online version, and blank cards at the back help you figure out your own.',
+                                                  'Each section links to more situations online, and a “Build your own” guide at the back helps you work out your own.')
+    md.append('<dc:description>%s</dc:description>' % xesc(desc_))
     md.append('<dc:subject>Self-help</dc:subject><dc:subject>Relationships</dc:subject>')
     md.append('<dc:source>%s%s</dc:source>' % (SITE, book.get('source', '/book/')))
     md.append('<meta property="dcterms:modified">%s</meta>' % modified)
@@ -924,9 +945,23 @@ def resolve_links(docs):
                     warn('%s: id used twice: %s' % (d.fname, i))
                 ids.setdefault(i, d.fname)
     bad = []
+    chap = re.compile(r'^https://spreadloveandacceptance\.com/book/([a-z0-9-]+)\.html(?:#([^"]*))?$')
     for d in docs:
         for el in d.root.walk():
             h = el.attrs.get('href') if el.tag == 'a' else None
+            m = chap.match(h or '')
+            if m and m.group(1) not in ('index', 'download'):
+                # review (house rule 5): the books never send readers to a web copy of a chapter. A chapter of this
+                # book becomes a link inside the ebook; a chapter of another book stays as plain words.
+                slug, frag = m.group(1), m.group(2)
+                tgt = frag if frag in ids else (slug if slug in ids else None)
+                if tgt:
+                    el.attrs['href'] = '#' + tgt
+                    h = el.attrs['href']
+                else:
+                    el.tag = 'span'
+                    el.attrs.pop('href', None)
+                    continue
             if h and h.startswith('#'):
                 f = ids.get(h[1:])
                 if not f:

@@ -331,7 +331,7 @@
   "after_heading_full": null,
   "file": "tools/book/examples/ex-signal-zoe.html",
   "tool": "/signal-translator.html",
-  "title": "Chat analyzer",
+  "title": "Message check",
   "who": "A person texting an old friend who moved abroad",
   "relationship": "long-distance friends",
   "versions": [
@@ -348,7 +348,7 @@
   "after_heading_full": null,
   "file": "tools/book/examples/ex-reader-dana-raj.html",
   "tool": "/signal-translator.html#conversation",
-  "title": "Chat analyzer: a whole conversation",
+  "title": "Message check: a whole conversation",
   "who": "Coworkers on the same project",
   "relationship": "coworkers",
   "versions": [

@@ -10,7 +10,7 @@ site's characters, and for workpapers and tools to be kept separate. So:
                           calculators), "tools": the interactive helpers on the site (as named in
                           /assets/js/tools-registry.js), and "hints": every hint, where it goes and who says it.
   A hint is a small box: a character badge and name, one or two short sentences, then one line for a workpaper
-  ("Workpaper WP-03: One owner per job") and/or one line for a tool ("Tool: Chat analyzer"). The two kinds never
+  ("Workpaper WP-03: One owner per job") and/or one line for a tool ("Tool: Message check"). The two kinds never
   share a line or a list, and they look different (a square, dashed "paper" tag against a round, solid "tool" tag).
   Online the name is a link; on paper the short address is printed after it.
 
@@ -347,9 +347,9 @@ def meet_html(print_edition):
           'Each one has a number, like <strong>WP-03</strong>, and it is always called a workpaper, for example %s.%s</p></div>') % (
         tag('wp', ex_wp), '“Workpaper WP-03: One owner per job”' if ex_wp else 'Workpaper WP-03', blank)
     s += ('<div class="bh-kind bh-kind-tool"><p class="bh-kind-h">%s Tools: helpers you use on the site</p>'
-          '<p>A tool is an interactive helper on the website: a quiz, a calm-down timer, a card maker, or the Chat analyzer that reads a message with you. '
+          '<p>A tool is an interactive helper on the website: a quiz, a calm-down timer, a card maker, or the Message check that reads a message with you. '
           'You use it and it gives you something back. It is always called a tool, for example %s.</p></div>') % (
-        tag('tool'), '“Tool: Chat analyzer”' if ex_tool else 'Tool: Chat analyzer')
+        tag('tool'), '“Tool: Message check”' if ex_tool else 'Tool: Message check')
     s += '</div>'
     s += ('<p class="bh-meet-note">The book keeps the two apart: a workpaper and a tool never share a list. Both are free, need no account, '
           'and what you type stays on your device.</p>')
@@ -415,10 +415,10 @@ def lists_html(found, chapter_ref, h='h2'):
     return s
 
 
-def back_section(mark, found, chapter_ref, pc):
+def back_section(mark, found, chapter_ref, pc, epub=False):
     """For the packages: a back-matter section (on screen and on paper), placed with the other back sections."""
-    body = ('<p class="pe-fb-lede">The main workpapers and tools this book points to, in two separate lists, with the chapters and '
-            'pages that mention each one. All of them are free at %s, with no account, and what you type stays on your device.</p>') % SITE_SHORT
+    body = ('<p class="pe-fb-lede">The workpapers and tools this book names, in two separate lists, with the chapters '
+            + ('' if epub else 'and pages ') + 'that mention each one. All of them are free at %s, with no account, and what you type stays on your device.</p>') % SITE_SHORT
     body += lists_html(found, chapter_ref)
     return ('<section class="pe-fb pe-fb-back pe-back pe-fb-wt no-bubble no-cheer no-dive" data-no-bubble id="wp-tools" style="--pc:%s">%s'
             '<h1 class="pe-fb-title">Workpapers and tools in this book</h1>\n%s\n</section>') % (pc, mark('wp-tools'), body)

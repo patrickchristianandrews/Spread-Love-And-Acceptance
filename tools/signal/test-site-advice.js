@@ -1,7 +1,7 @@
 /* test-site-advice.js — the site's own suggested openers and scripts are never flagged as harsh.
 
    Every line in tools/signal/site-advice.json (built from the pages by build-site-advice.js --extract) goes through the
-   same steps as the pocket checker and the Chat analyzer's "A message I'm about to send": no one-question-first, a verdict
+   same steps as the pocket checker and the Message check's "A message I'm about to send": no one-question-first, a verdict
    of "okay", and no rewrite that adds blame. Also: the same lines inside a longer message, the negation and self-reference
    cases reviewers met ("Nothing's wrong", "I don't want to be annoying"), and how many pass on the rules alone, without
    the guard list (the honest number for openers the site hasn't written yet).

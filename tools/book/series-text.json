@@ -19,7 +19,7 @@
     "who": "It is for anyone who shares a home, a family or a job, whether that is a couple, a family, roommates, co-parents or coworkers. Most of it also works if you are the only one reading."
    }
   },
-  "how": "Read the chapters in any order. The series and other great books can be found on Amazon. To learn more about the program, visit spreadloveandacceptance.com.",
+  "how": "Read the chapters in any order.",
   "others": {
    "1": "about yourself",
    "2": "about the heavy days",
@@ -27,7 +27,7 @@
    "4": "about sharing the work of a shared life"
   },
   "series_lead": "Each book in the series stands on its own.",
-  "refs": "When a chapter mentions another book, it gives the book, the chapter and the page in that book, as in “{example}.” The workbook, The Workpapers, has every form from the series on big pages",
+  "refs": "When a chapter mentions another book, it gives the book, the chapter and the page in that book, as in “{example}.” The workbook, The Workpapers: The Bound Edition, has every form from the series on big pages",
   "ideas_lead": "Five ideas run under the whole series.",
   "ideas": [
    [
@@ -103,7 +103,7 @@
    ],
    [
     "I keep starting good habits and dropping them. What am I doing wrong?",
-    "<p>Probably nothing, except starting too big. Habits stick when the first step is tiny, tied to something you already do and easy to restart after a missed day. <a href=\"/book/understanding-6-change.html\">Habits and change</a> shows how to shrink a step until it takes two minutes or less.</p>"
+    "<p>Probably nothing, except starting too big. Habits stick when the first step is tiny, tied to something you already do and easy to restart after a missed day. <a href=\"/book/understanding-6-change.html\">Habits and change</a> shows how to shrink a step until it’s easy on a bad day.</p>"
    ],
    [
     "Do I have to forgive someone who hurt me?",
@@ -117,7 +117,7 @@
    ],
    [
     "Our messages keep going wrong. Any quick fixes?",
-    "<p>Read a message twice before you reply, and assume the warmest tone that fits the words. Short texts lose their tone on the way, so a quick “Do you mean…?” saves a lot. <a href=\"/book/understanding-4-communication.html\">How communication works</a> covers this, and the <a href=\"/signal-translator.html\">Chat analyzer</a> on the website lets you check how a message may land before you send it.</p>"
+    "<p>Read a message twice before you reply, and assume the warmest tone that fits the words. Short texts lose their tone on the way, so a quick “Do you mean…?” saves a lot. <a href=\"/book/understanding-4-communication.html\">How communication works</a> covers this, and the <a href=\"/signal-translator.html\">Message check</a> on the website lets you check how a message may land before you send it.</p>"
    ],
    [
     "My family remembers things completely differently from me. Who is right?",

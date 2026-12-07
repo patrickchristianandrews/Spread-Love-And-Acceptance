@@ -1,5 +1,5 @@
 /* context-panel.js: "Add context (optional, makes the reading fairer)".
-   One shared, collapsible panel for every tool that reads something said (the Text message checker, the Chat analyzer,
+   One shared, collapsible panel for every tool that reads something said (the Text message checker, the Message check,
    the Carrier Wave Decoder, the Perspective Shifter, Soften a tense moment, Write it through, WP-09).
    It asks a few short, optional questions (who they are to you, what happened just before, how they usually write,
    whether the topic keeps coming back, how you're each doing today, how you each take things in, culture or language

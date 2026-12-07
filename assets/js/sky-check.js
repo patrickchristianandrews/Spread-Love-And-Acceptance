@@ -67,7 +67,7 @@
     calm: {
       name: 'Calm and connected', sky: 'Clear',
       what: 'Breathing is easy, and you can hear something hard without getting defensive. Calm doesn’t mean happy: you can be calm and sad, or calm and firm.',
-      helps: ['If there’s a talk you’ve been putting off, this is a good window. Keep it to one topic.', 'Try your opening line in the <a href="/signal-translator.html">Chat analyzer</a> before you say it.', 'Notice what helped you get here today (sleep, food, a walk), so you can do more of it.'],
+      helps: ['If there’s a talk you’ve been putting off, this is a good window. Keep it to one topic.', 'Try your opening line in the <a href="/signal-translator.html">Message check</a> before you say it.', 'Notice what helped you get here today (sleep, food, a walk), so you can do more of it.'],
       pause: 'I’m in a decent place to talk. Is now good for you?',
       when: 'Now is a decent time, if the other person is ready too. Ask first, and keep it to one topic.',
       short: 'A good time to talk, if they are ready too.'

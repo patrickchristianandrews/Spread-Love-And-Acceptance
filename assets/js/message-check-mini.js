@@ -1,4 +1,4 @@
-/* message-check-mini.js — a small "check a message" card for any page (a pocket version of the Chat analyzer,
+/* message-check-mini.js — a small "check a message" card for any page (a pocket version of the Message check,
    /signal-translator.html).
 
    Place it with:
@@ -11,8 +11,8 @@
 
    The card itself is tiny. The message engine (message-patterns.js + signal-engine.js, about 250 KB) loads
    only when someone focuses the box or presses "Check it", so pages stay light.
-   "Got a screenshot or a whole chat?" opens the Chat analyzer's "A whole conversation or screenshot" view.
-   Everything runs on the device. Nothing typed is saved or sent. "Open the Chat analyzer" hands the words over
+   "Got a screenshot or a whole chat?" opens the Message check's "A whole conversation or screenshot" view.
+   Everything runs on the device. Nothing typed is saved or sent. "Open the Message check" hands the words over
    through this tab's sessionStorage ('tol-st-text', already listed on /on-this-device.html); the checker removes
    them as soon as it reads them. */
 (function () {
@@ -225,8 +225,8 @@
         '<label class="mcm-sub no-bubble" for="' + id + 't" style="display:block;margin:0 0 4px;font-weight:600;color:inherit">Your message</label>' +
         '<textarea id="' + id + 't" maxlength="1500" placeholder="Type or paste it the way you would send it."></textarea>' +
         '<div class="mcm-row"><button type="button" class="mcm-go">Check it</button>' +
-        '<a class="mcm-full" href="' + full + '">Open the Chat analyzer &rarr;</a></div>' +
-        // a screenshot or a whole chat: the Chat analyzer's "A whole conversation or screenshot" view
+        '<a class="mcm-full" href="' + full + '">Open the Message check &rarr;</a></div>' +
+        // a screenshot or a whole chat: the Message check's "A whole conversation or screenshot" view
         '<p class="mcm-sub no-bubble mcm-shot"><a class="mcm-shotl" href="' + full + '#conversation"><span aria-hidden="true">📷</span> Got a screenshot or a whole chat?</a></p>' +
         // the full checker has "Add context" (who they are, how they usually write, what you want): the fairer reading
         '<p class="mcm-sub no-bubble mcm-ctx-l"><a class="mcm-ctx" href="' + full + '#add-context">Add context</a> for a fairer reading (who they are, how they usually write, what you want).</p>' +
@@ -237,7 +237,7 @@
     // only load the engine when someone shows they want it
     box.addEventListener('focus', function () { engine().catch(function () {}); }, { once: true });
     // the full checker gets the words, without putting them in the address
-    // the one-tap answer ("a joke we both share") goes along as context, through the same tab-only key the Chat analyzer reads
+    // the one-tap answer ("a joke we both share") goes along as context, through the same tab-only key the Message check reads
     var answer = null, answeredFor = '', answerCtx = null;
     // land16: data-rel may change after the card is built (a page's one-tap "Who's it for?" row), so it is read again
     // at each check and before the links hand over. A page that never changes it behaves exactly as before.
@@ -308,7 +308,7 @@
         }
         // sig17: texting a teen? the parents' page has house rules with the reason said out loud
         if (rel === 'family' && !an.selfHarm && !an.danger) h += '<p class="mcm-for no-bubble">Texting a teen? <a href="/parents.html#house-rules">House rules with the why &rarr;</a></p>';
-        h += '<p class="mcm-note no-bubble">It reads the words only, not your tone or your history, so it&rsquo;s a second opinion, not a verdict. The Chat analyzer shows why, and more ways to say it.</p>';
+        h += '<p class="mcm-note no-bubble">It reads the words only, not your tone or your history, so it&rsquo;s a second opinion, not a verdict. The Message check shows why, and more ways to say it.</p>';
         out.innerHTML = h;
         resultShown();
         wireKeep(out, text);
@@ -326,7 +326,7 @@
         });
         reveal(out);
       }).catch(function () {
-        out.innerHTML = '<p class="mcm-note no-bubble">The checker couldn&rsquo;t load just now. <a href="' + full + '">Open the Chat analyzer</a> instead.</p>';
+        out.innerHTML = '<p class="mcm-note no-bubble">The checker couldn&rsquo;t load just now. <a href="' + full + '">Open the Message check</a> instead.</p>';
       }).then(function () { go.disabled = false; go.textContent = 'Check it'; });
     }
     go.addEventListener('click', check);

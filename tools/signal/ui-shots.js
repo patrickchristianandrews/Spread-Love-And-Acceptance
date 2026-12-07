@@ -1,4 +1,4 @@
-/* ui-shots.js — the Chat analyzer's screenshot reader, end to end, in a real browser.
+/* ui-shots.js — the Message check's screenshot reader, end to end, in a real browser.
 
    1. Accuracy: renders made-up chat screenshots (tools/signal/fake-chats.js: iMessage light with a keyboard and
       dark, WhatsApp light and dark, Messenger, Android Messages light and dark, Instagram, a WhatsApp group chat,

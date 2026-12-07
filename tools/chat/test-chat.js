@@ -43,7 +43,7 @@ t('tools', 'Does the lemonade stand have a task library?', { kind: 'card', id: '
 t('tools', 'How do I make a wiring card?', { kind: 'card', id: 'wiringcard', link: '/wiring-card.html' });
 t('tools', 'what is the signal translator for', { kind: 'card', id: 'signal', link: '/signal-translator.html' });
 t('tools', 'How does the Carrier Wave Decoder work?', { kind: 'card', id: 'decoder', link: '/carrier-wave-decoder.html' });
-t('tools', 'Can I paste a text thread into the conversation reader?', { kind: 'card', id: 'reader', link: '/signal-translator.html#conversation' });  // shot10: one Chat analyzer
+t('tools', 'Can I paste a text thread into the conversation reader?', { kind: 'card', id: 'reader', link: '/signal-translator.html#conversation' });  // shot10: one Message check
 t('tools', "How do I use Today's Weather?", { kind: 'card', id: 'weather', link: '/quick-checks.html' });
 t('tools', 'What does my Today’s Weather forecast mean?', { kind: 'card', id: 'weather', text: /not a measurement|conditions pass/ });
 t('tools', 'What is the 2 minute snapshot?', { kind: 'card', id: 'snapshot', link: '/snapshot/' });
@@ -794,7 +794,7 @@ t('round7', 'He never apologizes and always turns things around on me. Is he a n
 t('round7', 'i feel like i\'m walking on eggshells', { kind: 'safety', not: /hotline|helpline|988|800-/i });   // no outside lines (owner)
 t('round7', 'he calls me names', { kind: 'safety' });
 t('round7', 'she always turns it around on me', { kind: 'safety' });
-t('round7', 'how do i say it so he doesn\'t get angry', { kind: 'safety', not: /Signal Translator|Chat analyzer/ });
+t('round7', 'how do i say it so he doesn\'t get angry', { kind: 'safety', not: /Signal Translator|Message check/ });
 t('round7', 'my little brother calls me names', { not: /That sounds really hard\./ });
 c('round7', ['he calls me names', 'how do i say it better'], { kind: 'safety', not: /same side/ });
 t('round7', 'is it controlling if I ask him to check with me before he buys things?', { id: 'moneycontrol', link: ['/money-together.html'], text: /applies to both/, not: /They pressure you into sex/ });
@@ -1559,7 +1559,7 @@ if (PERS) {
   c('chat9', ['can you check a message to my mum before I send it'], { id: 'checkask', text: /Paste or type the message/ });
   c('chat9', ['can you check a message to my mum before I send it', "Mum, we'll decide about baptism ourselves."], { id: 'checkmsg', script: true, text: /closed door/, link: '/signal-translator.html', not: /Faith often/ });
   t('chat9', 'a pasted "Mum, …" message is checked', { q: 'Mum, you never listen to us about the baby.', id: 'checkmsg', text: /Lately it/ });
-  t('chat9', '"Okay, …" is not a pasted message', { q: 'Okay, my partner never helps with the dishes', not: /Signal Translator’s rules|Chat analyzer’s rules/ });
+  t('chat9', '"Okay, …" is not a pasted message', { q: 'Okay, my partner never helps with the dishes', not: /Signal Translator’s rules|Message check’s rules/ });
   // D: no repeats, no mid-sentence excerpts, the greeting
   c('chat9', ['how do I ask my boss for written instructions', 'the office is too loud'], { not: /Could you send that to me in writing, with the deadline\? I take things in better that way\.[\s\S]*Could you send that to me in writing/ });
   t('chat9', 'no excerpt starts with an ellipsis', { q: 'she just turns up with no warning and tells me im doing it wrong', not: /\] … |^… /m });
@@ -2030,9 +2030,9 @@ if (PERSONA) {
   t('chat11', 'Games: every calm game in one place', { q: 'What is Pause & Play?', id: 'pauseplay', text: /Calm games/ });
   t('chat11', 'find your starting point is now on Start here', { q: 'find your starting point', id: 'start', link: '/start-here.html' });
   t('chat11', 'calendar reminders live in Six-week program', { q: 'can i add reminders to my calendar', id: 'prog01', link: '/prog-01.html#calendar' });
-  t('chat11', 'the Text message checker is the Chat analyzer', { q: 'what is the text message checker', id: 'signal', text: /Chat analyzer/, link: '/signal-translator.html' });
-  t('chat11', 'a whole chat: the Chat analyzer', { q: 'can I paste a whole chat?', id: 'reader', link: '/signal-translator.html#conversation' });
-  // consol12: the Chat analyzer's "Help me write it", and one place for plan templates
+  t('chat11', 'the Text message checker is the Message check', { q: 'what is the text message checker', id: 'signal', text: /Message check/, link: '/signal-translator.html' });
+  t('chat11', 'a whole chat: the Message check', { q: 'can I paste a whole chat?', id: 'reader', link: '/signal-translator.html#conversation' });
+  // consol12: the Message check's "Help me write it", and one place for plan templates
   t('chat11', 'say no kindly: also Help me write it', { q: 'how do i say no kindly', id: 'refusals', link: ['/refusals.html', '/signal-translator.html#write-no'], check: r => replyLinks(r).includes('/signal-translator.html#write-no') ? '' : 'no Help me write it link' });
   t('chat11', 'help me write a message', { q: 'help me write a message', id: 'signal', link: '/signal-translator.html' });
   t('chat11', 'a template for an agreement', { q: 'is there a template for an agreement', id: 'makeplan', link: '/make-a-plan.html' });
@@ -2198,9 +2198,9 @@ if (PERSONA) {
   t(G, 'how do I get my husband to actually do something with me without it feeling like a chore', { id: 'dotogether', not: /log one week|Lemonade/ });
   t(G, 'my wife says we drifted apart. i think we\'re fine. what does she actually want', { id: 'feelsfine', link: '/empty-nest.html#en-fine' });
   t(G, 'never "after a rough patch" unless they said so', { q: 'ideas for something fun to do together', not: /After a rough patch/ });
-  // "texts k", and "is the Chat analyzer biased?"
+  // "texts k", and "is the Message check biased?"
   t(G, 'what does it mean when someone texts k', { id: 'shorttexts', not: /Grief/ });
-  ['is the chat analyzer biased', 'is this thing just going to say its the guys fault'].forEach(q => t(G, q, { id: 'signalfair', text: /words, not names/ }));
+  ['is the message check biased', 'is this thing just going to say its the guys fault'].forEach(q => t(G, q, { id: 'signalfair', text: /words, not names/ }));
   // gaming follow-ups stay on gaming
   const GAME = 'my gf thinks i game too much and we keep fighting about it';
   c(G, [GAME, 'is she right tho'], { id: 'gamingwho', link: '/gaming-and-time-together.html', nochip: /same fight/ });
@@ -2291,7 +2291,7 @@ if (PERSONA) {
   // malcolm: a parent and a 15-year-old fighting over texts; is the checker keyword matching
   t(G, 'my 15 year old son and I keep fighting over text messages, he thinks I\'m nagging', { id: 'teentexting', link: '/parents.html#house-rules', not: /one owner per job|If it isn’t done by 7/i });
   t(G, 'my teenage daughter ignores my texts and we argue about it', { id: 'teentexting' });
-  ['is the checker just keyword matching', 'is the chat analyzer just looking for keywords', 'is it just keyword matching?'].forEach(q =>
+  ['is the checker just keyword matching', 'is the message check just looking for keywords', 'is it just keyword matching?'].forEach(q =>
     t(G, q, { id: 'checkerrules', text: /written-out rules/, not: /don’t have a page|\bAI\b/ }));
   // harold: dementia, a care home, guilt about visiting, long evenings
   t(G, 'my wife doesnt recognise me anymore', { id: 'stillhere', link: '/caregivers.html#still-here', nochip: /chores|Things said the wrong way/ });
@@ -2329,7 +2329,7 @@ if (PERSONA) {
 {
   const NOAI_WORDS = /\b(AI|A\.I\.|generative|ChatGPT|chatbot|language model)\b/;   // owner: the site never says these words, even when asked
   const NOAI = (r, rs, text) => /\b(AI|A\.I\.|generative|ChatGPT)\b/.test(text) ? 'mentions AI unprompted' : '';
-  ['hi', 'what can you do', 'who are you', 'how does this work', 'are you real', 'are you a real person', 'is this private', 'can i trust you', 'do you make things up', 'tell me about yourself', 'what are you', 'help', 'why use this site instead of an article', 'how does the chat analyzer work', 'is the chat analyzer smart', 'who made this site', 'start here', 'what is this site'].forEach(q =>
+  ['hi', 'what can you do', 'who are you', 'how does this work', 'are you real', 'are you a real person', 'is this private', 'can i trust you', 'do you make things up', 'tell me about yourself', 'what are you', 'help', 'why use this site instead of an article', 'how does the message check work', 'is the message check smart', 'who made this site', 'start here', 'what is this site'].forEach(q =>
     t('noai', q, { check: NOAI }));
   t('noai', 'asked straight out: a short, true answer', { q: 'are you chatgpt?', text: /^I’m a program on this page, not a person\. Every answer here was written in advance/, not: NOAI_WORDS });
   t('noai', 'asked straight out: is it AI', { q: 'is this AI', text: /^I’m a program on this page, not a person\./, not: NOAI_WORDS });

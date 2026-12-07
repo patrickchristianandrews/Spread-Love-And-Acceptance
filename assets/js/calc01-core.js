@@ -159,7 +159,7 @@
     if (x < WP02.high) return { key: 'mid', label: 'medium load' };
     return { key: 'high', label: 'high load' };
   }
-  // scores: array of each person's load score (0–1) or null
+  // scores: array of each person's load score (0 to 1) or null
   function stress(scores) {
     var res = { value: null, error: null, scores: scores, missing: [] };
     scores.forEach(function (s, i) {

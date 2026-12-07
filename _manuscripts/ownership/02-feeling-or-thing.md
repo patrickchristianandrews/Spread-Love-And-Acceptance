@@ -98,7 +98,7 @@ It helps more than you'd think to say what you're *not* asking for. A lot of peo
 >
 > Change every word that doesn't sound like you. Keep the last sentence.
 
-You can say it, write it, or do some of each. Some things go better on paper, because the other person gets to read the whole thought before they answer and can take their time. The site's *Write it through* tool is built for exactly this: write one thing, wait, then send (spreadloveandacceptance.com/write-it-through). If you want to check how a message might land before it goes, paste it into the *Chat analyzer* first (spreadloveandacceptance.com/signal-translator).
+You can say it, write it, or do some of each. Some things go better on paper, because the other person gets to read the whole thought before they answer and can take their time. The site's *Write it through* tool is built for exactly this: write one thing, wait, then send (spreadloveandacceptance.com/write-it-through). If you want to check how a message might land before it goes, paste it into the *Message check* first (spreadloveandacceptance.com/signal-translator).
 
 ## If you're the one who says "sorry you feel that way".
 

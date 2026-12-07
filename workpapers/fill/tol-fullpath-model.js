@@ -397,7 +397,7 @@
     for (i = 0; i < Math.max(3, ctx.sizes.triggers || 0); i++) tr.push({ fields: [f('wp11.triggers.r' + (i + 1) + '.trigger', 'What tends to start it', 'text', { w: 2.5 }), f('wp11.triggers.r' + (i + 1) + '.body', 'Where my body feels it first', 'text', { w: 2.5 })] });
     blocks.push({ kind: 'grid', title: section(sc, 'triggers').title, intro: section(sc, 'triggers').intro, rows: tr });
     var tac = opts(TACTICS, ['Breathing 4 in, 6 out', 'Naming the room', 'Weight and pressure', 'Gating', 'Walking it out', 'Low, steady sound']);
-    blocks.push({ kind: 'fields', title: 'Part A: My two defaults', intro: 'Pick two now, so you don’t have to choose in the moment.', fields: [f('wp11.first', 'First default', 'radio', { options: tac, stack: true }), f('wp11.second', 'Second, if the first isn’t available', 'radio', { options: tac, stack: true })] });
+    blocks.push({ kind: 'fields', title: 'Part A2: My two defaults', intro: 'Pick two now, so you don’t have to choose in the moment.', fields: [f('wp11.first', 'First default', 'radio', { options: tac, stack: true }), f('wp11.second', 'Second, if the first isn’t available', 'radio', { options: tac, stack: true })] });
     var lines = [];
     for (i = 0; i < ctx.n; i++) lines.push({ label: ctx.labels[i], fields: [f('wp11.lines.p' + (i + 1) + '.line', 'Pause line', 'textarea', { small: true })] });
     blocks.push({ kind: 'cards', title: 'Part A: ' + (ctx.n > 1 ? 'Pause lines' : 'My pause line'), intro: ctx.road.solo ? 'One sentence, ready ahead of time, for when you need a break from a hard moment, so stepping away feels planned instead of like giving up. Say how you are, how long you need, and what you’ll do next: "I’m at capacity. I’m taking twenty minutes, then I’ll come back to this."' : section(sc, 'lines').intro, rows: lines });
@@ -1989,7 +1989,7 @@
       if (t && t.unowned.length) sug('Put one name next to each part of the care that doesn’t have one: ' + list(t.unowned.slice(0, 4)) + '.');
       sug('At each handoff, say what the next person needs to know, in one or two lines.');
     }
-    out.links = [['The Five Pillars', '/five-pillars.html'], ['Check-ins', '/check-ins.html'], ['The Chat analyzer', '/signal-translator.html'], ['CALC-01', '/is-the-setup-working.html']];
+    out.links = [['The Five Pillars', '/five-pillars.html'], ['Check-ins', '/check-ins.html'], ['The Message check', '/signal-translator.html'], ['CALC-01', '/is-the-setup-working.html']];
     return out;
   }
 
@@ -2102,7 +2102,7 @@
     know: ['Know yourself', '/know-yourself.html'],
     pillars: ['The Five Pillars', '/five-pillars.html'],
     checkins: ['Check-ins', '/check-ins.html'],
-    signal: ['The Chat analyzer', '/signal-translator.html'],
+    signal: ['The Message check', '/signal-translator.html'],
     lemonade: ['The Lemonade Stand', '/lemonade-stand.html'],
     decoder: ['Carrier Wave Decoder', '/carrier-wave-decoder.html'],
     pause: ['Pause and Play', '/pause-and-play.html'],

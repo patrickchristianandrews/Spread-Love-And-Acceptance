@@ -131,7 +131,7 @@ The ideas stay the same with everyone. The wording changes. These are starting p
 
 Everything is in that last version: the setting chosen, her own part owned (her nerves), the request specific and future-facing, no verdict on his character, and an open question that hands him half the plan.
 
-The website has tools for most of these steps, if you want something to practise with. *Rewind the talk* is for after a conversation went wrong (spreadloveandacceptance.com/carrier-wave-decoder). *Write it through* is for things that are easier to say on paper (spreadloveandacceptance.com/write-it-through). The *Chat analyzer* reads a message for how it might land (spreadloveandacceptance.com/signal-translator). *Say it so it lands* gives you the fact, the feeling and the ask (spreadloveandacceptance.com/wp-09). *Apology languages* helps you ask which part of a sorry someone needs (spreadloveandacceptance.com/apology-languages).
+The website has tools for most of these steps, if you want something to practise with. *Rewind the talk* is for after a conversation went wrong (spreadloveandacceptance.com/carrier-wave-decoder). *Write it through* is for things that are easier to say on paper (spreadloveandacceptance.com/write-it-through). The *Message check* reads a message for how it might land (spreadloveandacceptance.com/signal-translator). *Say it so it lands* gives you the fact, the feeling and the ask (spreadloveandacceptance.com/wp-09). *Apology languages* helps you ask which part of a sorry someone needs (spreadloveandacceptance.com/apology-languages).
 
 ## One small thing to try
 

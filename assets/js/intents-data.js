@@ -34,7 +34,7 @@
       line: 'Check a text before it goes, or rewind a talk that went sideways.',
       lead: 'A hard talk usually goes wrong in the first sentence. These help you pick yours before you send it or say it.',
       picks: [
-        { href: '/signal-translator.html', title: 'Chat analyzer', time: '2 min', cta: 'Check a text',
+        { href: '/signal-translator.html', title: 'Message check', time: '2 min', cta: 'Check a text',
           why: 'Paste in what you’ve typed, see how it may land, and get a clearer way to say it. It also reads a text or a whole chat that someone sent you.' },
         { href: '/write-it-through.html', title: 'Write it through', time: '10 min', cta: 'Write it through',
           why: 'Some topics are too big for a text, and you can already hear the shouting. Write your side, wait, then send. Nobody has to answer on the spot.' },

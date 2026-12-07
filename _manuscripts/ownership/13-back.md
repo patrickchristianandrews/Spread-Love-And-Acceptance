@@ -175,7 +175,7 @@ Every study here was checked on 20 October 2026 against the published record or 
 
 Everything on spreadloveandacceptance.com is free, works on your own device, and needs no account. These are the pages this book mentions.
 
-- **Chat analyzer**: check how a message may land, or what one you received might mean. spreadloveandacceptance.com/signal-translator (chapters 1, 2, 5, 12)
+- **Message check**: check how a message may land, or what one you received might mean. spreadloveandacceptance.com/signal-translator (chapters 1, 2, 5, 12)
 - **The logic behind it**: why a reaction makes sense, in camera words and steps. spreadloveandacceptance.com/the-logic-behind-it (chapters 1, 8)
 - **Write it through**: write it, wait, then send. spreadloveandacceptance.com/write-it-through (chapters 2, 12)
 - **Apology languages**: the parts of a sorry, as a menu. spreadloveandacceptance.com/apology-languages (chapters 2, 4, 12)

@@ -1,4 +1,4 @@
-/* test-rewrites.js — gates for every suggested rewrite: the Chat analyzer's "clearer way to say it" (E.rewrite, also used
+/* test-rewrites.js — gates for every suggested rewrite: the Message check's "clearer way to say it" (E.rewrite, also used
    by the pocket checker and Professor Puddles) and "Help me write it" (write-helper.js: Ask for a change, Reply to
    something that stung).
 

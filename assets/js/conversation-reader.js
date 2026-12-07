@@ -491,7 +491,7 @@
   $('cr-clear').addEventListener('click', function () {
     input.value = ''; draft.value = ''; out.innerHTML = ''; pre(''); drawMe(); draftOut.innerHTML = ''; draftStep.hidden = true; state = null; input.focus();
   });
-  // A whole conversation handed over from another page or another part of the Chat analyzer waits in this tab's
+  // A whole conversation handed over from another page or another part of the Message check waits in this tab's
   // sessionStorage ('tol-cr-text': {text, me} or plain text), never in the address. It is removed as soon as it's read.
   try {
     var handed = sessionStorage.getItem('tol-cr-text');

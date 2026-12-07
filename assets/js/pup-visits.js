@@ -125,8 +125,8 @@
     if (n.hidden || !n.getClientRects().length) return false;
     var cs = getComputedStyle(n); return cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity || '1') > 0.05;
   }
-  // a message checker's result on screen (the pocket checker, the Chat analyzer): the pups wait, and for a minute after
-  // it was shown, so no tip ever covers a result (message-check-mini.js marks the time; the Chat analyzer has #results)
+  // a message checker's result on screen (the pocket checker, the Message check): the pups wait, and for a minute after
+  // it was shown, so no tip ever covers a result (message-check-mini.js marks the time; the Message check has #results)
   var RESULT = '.mcm-out:not(:empty), #results:not([hidden]) .verdict, #cr-out .cr-summary';
   function resultUp() {
     var at = +(H.getAttribute('data-checker-result') || 0) || +(window.TOLCheckerShownAt || 0);

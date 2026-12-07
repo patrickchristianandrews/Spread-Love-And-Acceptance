@@ -7,25 +7,25 @@
 <text x="28" y="76" font-size="19" font-style="italic" fill="#5A5346">Ages are rough. People move at their own pace.</text>
 <path d="M54 130.0 C54 159.0 78 159.0 78 188.0 C78 217.0 54 217.0 54 246.0 C54 287.8 78 287.8 78 329.6 C78 358.6 54 358.6 54 387.6 C54 416.6 78 416.6 78 445.6 C78 474.6 54 474.6 54 503.6 C54 545.4 78 545.4 78 587.2" fill="none" stroke="#D9CBA3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="54" cy="130" r="13" fill="#FCF9F1" stroke="#2F5F8A" stroke-width="3"/>
-<text x="106" y="128" font-size="18" font-style="italic" fill="#2F5F8A">about 0–1</text>
+<text x="106" y="128" font-size="18" font-style="italic" fill="#2F5F8A">about 0 to 1</text>
 <text x="106" y="152" font-size="20">Is the world safe? Will someone come?</text>
 <circle cx="78" cy="188" r="13" fill="#FCF9F1" stroke="#2F5F8A" stroke-width="3"/>
-<text x="106" y="186" font-size="18" font-style="italic" fill="#2F5F8A">about 2–3</text>
+<text x="106" y="186" font-size="18" font-style="italic" fill="#2F5F8A">about 2 to 3</text>
 <text x="106" y="210" font-size="20">Can I do it myself?</text>
 <circle cx="54" cy="246" r="13" fill="#FCF9F1" stroke="#3E6B4C" stroke-width="3"/>
-<text x="106" y="244" font-size="18" font-style="italic" fill="#3E6B4C">about 4–5</text>
+<text x="106" y="244" font-size="18" font-style="italic" fill="#3E6B4C">about 4 to 5</text>
 <text x="106" y="268" font-size="20"><tspan x="106" dy="0">Is it okay to start things and take up</tspan><tspan x="106" dy="25.6">space?</tspan></text>
 <circle cx="78" cy="329.6" r="13" fill="#FCF9F1" stroke="#3E6B4C" stroke-width="3"/>
-<text x="106" y="327.6" font-size="18" font-style="italic" fill="#3E6B4C">about 6–11</text>
+<text x="106" y="327.6" font-size="18" font-style="italic" fill="#3E6B4C">about 6 to 11</text>
 <text x="106" y="351.6" font-size="20">Am I capable?</text>
 <circle cx="54" cy="387.6" r="13" fill="#FCF9F1" stroke="#7A5620" stroke-width="3"/>
-<text x="106" y="385.6" font-size="18" font-style="italic" fill="#7A5620">about 12–17</text>
+<text x="106" y="385.6" font-size="18" font-style="italic" fill="#7A5620">about 12 to 17</text>
 <text x="106" y="409.6" font-size="20">Who am I, and where do I belong?</text>
 <circle cx="78" cy="445.6" r="13" fill="#FCF9F1" stroke="#7A5620" stroke-width="3"/>
-<text x="106" y="443.6" font-size="18" font-style="italic" fill="#7A5620">about 18–39</text>
+<text x="106" y="443.6" font-size="18" font-style="italic" fill="#7A5620">about 18 to 39</text>
 <text x="106" y="467.6" font-size="20">Can I be close without losing myself?</text>
 <circle cx="54" cy="503.6" r="13" fill="#FCF9F1" stroke="#96412B" stroke-width="3"/>
-<text x="106" y="501.6" font-size="18" font-style="italic" fill="#96412B">about 40–64</text>
+<text x="106" y="501.6" font-size="18" font-style="italic" fill="#96412B">about 40 to 64</text>
 <text x="106" y="525.6" font-size="20"><tspan x="106" dy="0">What am I building, and who am I making</tspan><tspan x="106" dy="25.6">room for?</tspan></text>
 <circle cx="78" cy="587.2" r="13" fill="#FCF9F1" stroke="#96412B" stroke-width="3"/>
 <text x="106" y="585.2" font-size="18" font-style="italic" fill="#96412B">about 65 on</text>

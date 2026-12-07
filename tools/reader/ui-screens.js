@@ -1,5 +1,5 @@
 /* ui-screens.js — the screenshot import, end to end, in a real browser.
-   The Conversation Reader is now the Chat analyzer's "A whole conversation or screenshot" view
+   The Conversation Reader is now the Message check's "A whole conversation or screenshot" view
    (/signal-translator.html#conversation), and its screenshot test moved with it: tools/signal/ui-shots.js
    renders made-up chat screenshots (iMessage, WhatsApp, Messenger, Android Messages, Instagram, a group chat,
    light and dark, overlapping screenshots, mine on the left), reads them with the on-device OCR, measures

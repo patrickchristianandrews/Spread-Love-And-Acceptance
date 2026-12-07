@@ -1,4 +1,4 @@
-/* conversation-reader-ocr.js — read screenshots of a chat into the Chat analyzer (/signal-translator.html,
+/* conversation-reader-ocr.js — read screenshots of a chat into the Message check (/signal-translator.html,
    "A whole conversation or screenshot"; this was the Conversation Reader's screenshot import).
 
    Everything happens on this device. The screenshot is read in the browser with Tesseract
@@ -579,7 +579,7 @@
     step.addEventListener('dragover', function (e) { if (e.dataTransfer && Array.prototype.some.call(e.dataTransfer.items || [], function (i) { return i.kind === 'file'; })) { e.preventDefault(); step.classList.add('is-drop'); } });
     step.addEventListener('dragleave', function () { step.classList.remove('is-drop'); });
     step.addEventListener('drop', function (e) { var f = imagesFrom(e.dataTransfer); if (f.length) { e.preventDefault(); step.classList.remove('is-drop'); run(f); } });
-    // only while this step is on screen (on the Chat analyzer it sits in the "whole conversation" view)
+    // only while this step is on screen (on the Message check it sits in the "whole conversation" view)
     doc.addEventListener('paste', function (e) { if (!step.offsetParent) return; var f = imagesFrom(e.clipboardData); if (f.length) { e.preventDefault(); run(f); } });
 
     // Only when a bubble sits in the middle, so its side really can't be told: one question, about that message

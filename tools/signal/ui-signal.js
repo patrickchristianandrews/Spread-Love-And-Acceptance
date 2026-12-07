@@ -385,7 +385,7 @@ async function openFine(p){ await p.evaluate(()=>{ document.querySelector('#fine
     ok(errs.length===0, `${tag}: console errors after context checks: ${errs.join(' | ')}`);
     await ctx.close();
   }
-  // ---------- shot10: the Chat analyzer (one page: a message to send, a message I got, a whole conversation or screenshot) ----------
+  // ---------- shot10: the Message check (one page: a message to send, a message I got, a whole conversation or screenshot) ----------
   // The screenshot reader itself (real OCR on made-up chat screenshots) is checked by tools/signal/ui-shots.js.
   const CHAT = 'Sam: are we still on for Saturday?\nAlex: maybe, I\'ll let you know later\nSam: you said that last week. When will you know?\nAlex: I SAID later. Why do you always do this??\nSam: ok. Can we talk tonight?';
   for(const [w,h] of [[390,844],[1366,768]]){
@@ -402,7 +402,7 @@ async function openFine(p){ await p.evaluate(()=>{ document.querySelector('#fine
       // the page: one name, four ways in (consol12: "Help me write it" is the fourth)
       const head = await p.evaluate(()=>({h1:document.querySelector('h1').innerText, title:document.title, aka:document.querySelector('.tol-aka').innerText,
         modes:[...document.querySelectorAll('input[name="stmode"]')].map(r=>r.value+':'+r.closest('label').querySelector('b').innerText)}));
-      ok(head.h1==='Chat analyzer' && /Chat Analyzer/.test(head.title) && /Signal Translator/.test(head.aka), `${tag}: page named Chat analyzer: ${JSON.stringify(head)}`);
+      ok(head.h1==='Message check' && /Chat Analyzer/.test(head.title) && /Signal Translator/.test(head.aka), `${tag}: page named Message check: ${JSON.stringify(head)}`);
       ok(JSON.stringify(head.modes)===JSON.stringify(['send:A message I’m about to send','got:A message I got','chat:A whole chat or screenshot','write:Help me write it']), `${tag}: four choices: ${head.modes.join(' | ')}`);
       ok(await vis('#stFromShot') && await vis('#stFromChat') && /From a screenshot/.test(await p.innerText('#stFromShot')) && /Paste a whole conversation/.test(await p.innerText('#stFromChat')), `${tag}: the two buttons by the box`);
       ok(!reqs.some(u=>/conversation-reader|tesseract/.test(u)), `${tag}: the conversation and screenshot readers don't load until asked for`);
@@ -508,13 +508,13 @@ async function openFine(p){ await p.evaluate(()=>{ document.querySelector('#fine
     await q.goto(BASE+'/conversation-reader.html'); await q.waitForURL(/signal-translator\.html#conversation$/, {timeout:10000}).catch(()=>{});
     ok(/signal-translator\.html#conversation$/.test(q.url()), 'redirect with JavaScript off: '+q.url());
     await off.close();
-    // the mini checker points to the Chat analyzer, with the screenshot and whole-chat way in
+    // the mini checker points to the Message check, with the screenshot and whole-chat way in
     // (the new home page has no mini checker, so this uses the communication page)
     const m = await b.newPage({viewport:{width:390,height:844}});
     await m.route('**/*', r=>/^http:\/\/(localhost|127\.0\.0\.1)/.test(r.request().url()) ? r.continue() : r.abort());
     await m.goto(BASE+'/communication.html'); await m.waitForSelector('[data-message-check-mini] .mcm-shotl', {timeout:10000});
     const mini = await m.evaluate(()=>({full:document.querySelector('.mcm-full').getAttribute('href'), fullT:document.querySelector('.mcm-full').innerText, shot:document.querySelector('.mcm-shotl').getAttribute('href'), shotT:document.querySelector('.mcm-shotl').innerText}));
-    ok(mini.full==='/signal-translator.html' && /Chat analyzer/.test(mini.fullT) && mini.shot==='/signal-translator.html#conversation' && /Got a screenshot or a whole chat\?/.test(mini.shotT), 'mini checker links: '+JSON.stringify(mini));
+    ok(mini.full==='/signal-translator.html' && /Message check/.test(mini.fullT) && mini.shot==='/signal-translator.html#conversation' && /Got a screenshot or a whole chat\?/.test(mini.shotT), 'mini checker links: '+JSON.stringify(mini));
     await m.click('.mcm-shotl'); await m.waitForURL(/#conversation$/); await m.waitForLoadState('load');
     ok(await m.evaluate(()=>document.querySelector('#conversation').checkVisibility()), 'mini checker: the screenshot link opens the conversation view');
     await m.close();

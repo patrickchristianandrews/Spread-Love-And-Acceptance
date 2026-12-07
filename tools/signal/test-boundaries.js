@@ -1,4 +1,4 @@
-/* test-boundaries.js: expert-proofread gates for the Chat analyzer and the Who does what? quick page (site30).
+/* test-boundaries.js: expert-proofread gates for the Message check and the Who does what? quick page (site30).
 
      node tools/signal/test-boundaries.js
 

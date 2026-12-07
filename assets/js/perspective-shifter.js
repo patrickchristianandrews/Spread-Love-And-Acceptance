@@ -2,7 +2,7 @@
    for them (who they are to you, how they're wired, the state they were in, what was going on around them, their
    history), and what each of you could or couldn't see. It builds a picture of how the moment may have looked from
    where they stood, why it can look different from what was meant, questions to check instead of guessing, and a
-   sentence to bridge the gap (which you can test in the Chat analyzer). Built on the seven angles of Chapter III.
+   sentence to bridge the gap (which you can test in the Message check). Built on the seven angles of Chapter III.
    It is now the "Their side" step of /carrier-wave-decoder.html (After a talk went wrong: a step-by-step reset), which
    loads this file when that step opens; /perspective-shifter.html redirects there. With data-pshift-step on the root,
    "Use it in the last step" fires a "tol-ps-bridge" event (detail.text) so the page can carry the sentence on.
@@ -181,9 +181,9 @@
     h += '<h3>A sentence to bridge the gap</h3><p class="ps-bridge">' + esc(bridge) + '</p>' +
       '<p class="ps-acts"><button type="button" class="ps-b" data-copy>Copy the sentence</button>' +
       (STEP ? '<button type="button" class="ps-b is-main" data-ps-use>Use it in the last step: check the sentence →</button>'
-            : '<a class="ps-b is-main" href="/signal-translator.html" data-st-text="' + escA(bridge) + '">Check how it may land in the Chat analyzer →</a>') + '</p>';
+            : '<a class="ps-b is-main" href="/signal-translator.html" data-st-text="' + escA(bridge) + '">Check how it may land in the Message check →</a>') + '</p>';
     var said = (root.querySelector('[data-said]') || {}).value;
-    if (said && said.trim()) h += '<p class="ps-acts"><a class="ps-b" href="/signal-translator.html" data-st-text="' + escA(said.trim()) + '">See how the words that were said may have been heard, in the Chat analyzer →</a></p>';
+    if (said && said.trim()) h += '<p class="ps-acts"><a class="ps-b" href="/signal-translator.html" data-st-text="' + escA(said.trim()) + '">See how the words that were said may have been heard, in the Message check →</a></p>';
     if (rift) h += '<p class="ps-why"><strong>After a long rift:</strong> old roles often come back into the room, and reaching out is optional, on both sides. <a href="/family-rifts.html#old-roles">Family rifts: old roles at the table</a> and <a href="/family-rifts.html#reaching-out">reaching out after a long silence</a> go further.</p>';
     if (cx && !cx.empty) h += TOLContext.usedHTML(cx, { skip: ['short', 'emoji', 'direct'], noChange: true });
     h += '<p class="ps-tag">Built on the seven angles in <a href="/book/chapter-3.html">Chapter III</a> and <a href="/five-pillars.html#tune-signals">Pillar IV, Tune how you send and receive</a>. For how different wiring changes what’s heard, see <a href="/wired-differently.html">Wired Differently</a>.</p>';

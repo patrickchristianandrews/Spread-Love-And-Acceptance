@@ -1,4 +1,4 @@
-/* test-sig16.js — the round-16 reviewer panel's findings, as gates (Chat analyzer and the pocket checker).
+/* test-sig16.js — the round-16 reviewer panel's findings, as gates (Message check and the pocket checker).
 
    1. Contempt (mockery, disgust, looking down on them) is named, and no suggestion keeps it or leaves a dangling fragment.
    2. One verdict: the plain line and the level agree ("may hurt" never sits over "clear").

@@ -38,7 +38,7 @@ window.TOLToolGuideData = {
     /* ---------------- Talk it through ---------------- */
 
     'signal-translator': {
-      name: 'Chat analyzer',
+      name: 'Message check',
       reg: 'signal',
       pages: ['/signal-translator.html'],
       when: 'Before you send a text, email or work message that matters. Or when a message you got stung or confused you and you want a calmer reading of it. For a whole conversation or a screenshot, choose “A whole chat or screenshot” at the top.',
@@ -60,9 +60,9 @@ window.TOLToolGuideData = {
       privacy: 'The checking happens on this device. What you type is not sent anywhere. Only your view settings are kept in this browser.'
     },
 
-    // the Chat analyzer's "A whole conversation or screenshot" view (this was the Conversation Reader's own page)
+    // the Message check's "A whole conversation or screenshot" view (this was the Conversation Reader's own page)
     'conversation-reader': {
-      name: 'Chat analyzer',
+      name: 'Message check',
       reg: 'signal',
       pages: ['/signal-translator.html', '/signal-translator.html#conversation'],
       when: 'After a text or chat exchange went sideways and you want to see where it turned, what each of you may have been hearing, and a calmer way to reply.',
@@ -94,7 +94,7 @@ window.TOLToolGuideData = {
       time: 'One session takes about 15 to 20 minutes. Each step is a few minutes and you can skip any. Their side on its own takes about 5.',
       result: 'A short note on what was out of sync (pace, words, state, timing), a picture of their side of the moment with two or three questions to check with them, one sentence to bridge the gap, an opening line you have practiced and checked, and a journal entry to look back on.',
       next: [
-        ['/signal-translator.html', 'Check your sentence in the Chat analyzer', 'the last step hands it over for you'],
+        ['/signal-translator.html', 'Check your sentence in the Message check', 'the last step hands it over for you'],
         ['/check-ins.html', 'Raise it once, at a set time', 'one topic, no blame'],
         ['/wp-11.html', 'Make a calm-down plan', 'for next time it heats up']
       ],
@@ -109,7 +109,7 @@ window.TOLToolGuideData = {
       idea: 'The radio picture (two signals slightly out of tune), the practices and the session order are this site’s own, and so are the five things Their side looks at (who they are, their wiring, their state, what was around them, what they could see).',
       limits: 'A self-help practice, not therapy. It helps you look at your side. Their side is only your best guess about another person, so treat it as a question to ask, not a conclusion.',
       fair: ['Treat a mismatch as tuning, not a failing in either person.', 'Use Their side to understand, not to win. It never decides who was right.'],
-      privacy: 'Your progress and notes are kept in this browser only if you say yes when it asks. You can see and erase them on <a href="/on-this-device.html">What’s stored on this device</a>. Your taps on Their side stay on the page and are never kept. A sentence you check goes to the Chat analyzer in this tab only.'
+      privacy: 'Your progress and notes are kept in this browser only if you say yes when it asks. You can see and erase them on <a href="/on-this-device.html">What’s stored on this device</a>. Your taps on Their side stay on the page and are never kept. A sentence you check goes to the Message check in this tab only.'
     },
 
     'write-it-through': {
@@ -239,7 +239,7 @@ window.TOLToolGuideData = {
     },
 
     'say-no-kindly': {
-      name: 'Chat analyzer · Help me write it',
+      name: 'Message check · Help me write it',
       reg: 'refusals',
       problem: 'Saying no without the guilt spiral',
       'do': 'Pick the situation and how you want to sound: warmer, plainer or firmer.',
@@ -454,7 +454,7 @@ window.TOLToolGuideData = {
     },
 
     'flip-it': {
-      name: 'Chat analyzer · Help me write it',
+      name: 'Message check · Help me write it',
       reg: 'flip',
       problem: 'A grumble or a harsh thought going around in your head',
       'do': 'Type a complaint, a worry or a harsh thought about yourself.',

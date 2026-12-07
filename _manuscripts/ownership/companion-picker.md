@@ -4,7 +4,7 @@ spin19, 20 October 2026. From the end of the owner's source notes. The book's fr
 
 ## What it is
 
-A two-question picker, one screen, no typing. It sends the reader to the right chapter of *Both Sides of Sorry* (online reading page) and shows one matching script they can copy, edit and check in the Chat analyzer. Everything stays on the device; nothing is saved unless the reader taps "Keep this script", which uses the site's existing local-notes pattern (if one is added, the lead lists the localStorage key on on-this-device.html).
+A two-question picker, one screen, no typing. It sends the reader to the right chapter of *Both Sides of Sorry* (online reading page) and shows one matching script they can copy, edit and check in the Message check. Everything stays on the device; nothing is saved unless the reader taps "Keep this script", which uses the site's existing local-notes pattern (if one is added, the lead lists the localStorage key on on-this-device.html).
 
 The owner's key sentence drives the routing: the best approach for someone who is ashamed and defensive is different from the approach for someone who repeatedly avoids responsibility while understanding exactly what they're doing.
 
@@ -50,7 +50,7 @@ The scripts are the book's own (chapter 12 has them by relationship). The picker
 | `repeat` | "I believe you mean it. I don't need another sorry. What can we change so it doesn't happen again?" | same | "I'm going to send the report on the sixth with whatever's in. I'd much rather yours was there." (a limit about what you'll do) | same as partner |
 | `me` | "I can see this really hurt. I don't understand yet what I did. Will you tell me, and give me a minute to think about it?" | same | same, with "I can see this has affected you" | same |
 
-Under every script: **Copy**, **Make it mine** (opens it in an editable box), **Check it in the Chat analyzer** (passes the text to /signal-translator.html, the same hand-off the refusals page already uses), and **Read the chapter**.
+Under every script: **Copy**, **Make it mine** (opens it in an editable box), **Check it in the Message check** (passes the text to /signal-translator.html, the same hand-off the refusals page already uses), and **Read the chapter**.
 
 ## A second step for `understand` and `repeat` (optional)
 
@@ -66,7 +66,7 @@ No verdicts, no labels: the card describes behaviour and points to a chapter.
 ## Where it would live and how it's built
 
 - One page, e.g. `/both-sides-of-sorry.html` (the book's landing page online) with the picker at the top and the chapter list below; or a block on the book's /book/ index entry.
-- Plain HTML and a small script (no libraries), modelled on the refusals page (`refusals.html`), which already does "pick a situation and a tone → three scripts → Make it mine → Check it in the Chat analyzer".
+- Plain HTML and a small script (no libraries), modelled on the refusals page (`refusals.html`), which already does "pick a situation and a tone → three scripts → Make it mine → Check it in the Message check".
 - URL parameters so a result can be linked or put on a QR code in print: `?what=turn&who=work`.
 - No storage needed. If "Keep this script" is added, one localStorage key (for example `sla-sorry-script`) for the last kept script, listed on on-this-device.html.
 - Accessibility: radio groups with visible labels, the result in an `aria-live="polite"` region, works without JavaScript by showing the full routing table above (as the logic page does).

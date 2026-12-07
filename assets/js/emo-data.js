@@ -350,7 +350,7 @@
       steps: [{ t: 'Write today’s good-enough version', d: 'For one task, write what good enough looks like today, and stop there.', link: ['/small-wins.html', 'Small wins'], sig: 'You finished something at good enough, and it was fine.' }] },
     mindread: { label: 'Guessing what someone else thinks', kind: 'inner', ctl: 'mine', art: 'haze',
       unsure: 'Your guess may be right. Only checking can tell.',
-      steps: [{ t: 'Check one guess with a curious question', d: 'Pick one guess about what someone meant, and ask a short, curious question instead: “When you said that, did you mean…?”', link: ['/signal-translator.html', 'Chat analyzer'], sig: 'You know a little more about what they meant.' }] },
+      steps: [{ t: 'Check one guess with a curious question', d: 'Pick one guess about what someone meant, and ask a short, curious question instead: “When you said that, did you mean…?”', link: ['/signal-translator.html', 'Message check'], sig: 'You know a little more about what they meant.' }] },
     comparing: { label: 'Comparing yourself with others', kind: 'inner', ctl: 'mine', art: 'haze',
       unsure: 'Comparing is human. It weighs more in some settings than others.',
       steps: [{ t: 'Take a one-day break from what sets off comparing', d: 'Notice where comparing starts (a feed, a group chat) and take one day away from it.', link: ['/small-wins.html', 'Small wins'], sig: 'The day feels a little lighter.' }] },

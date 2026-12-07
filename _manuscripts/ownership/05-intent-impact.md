@@ -111,7 +111,7 @@ The person who received the impact gets something cheap and valuable too: the ch
 
 ## One small thing to try
 
-Before you send your next message that matters, read it aloud in a flat, neutral voice, like a station announcement. Any sentence that sounds harsher, colder or more sarcastic than you meant is a sentence the other person may hear that way. Then paste it into the *Chat analyzer* (spreadloveandacceptance.com/signal-translator), which reads a message for how it may land and offers a clearer version that keeps your point. The *Say it so it lands* workpaper (spreadloveandacceptance.com/wp-09) has a three-part shape for anything hard: the fact, how it felt, and what you're asking for.
+Before you send your next message that matters, read it aloud in a flat, neutral voice, like a station announcement. Any sentence that sounds harsher, colder or more sarcastic than you meant is a sentence the other person may hear that way. Then paste it into the *Message check* (spreadloveandacceptance.com/signal-translator), which reads a message for how it may land and offers a clearer version that keeps your point. The *Say it so it lands* workpaper (spreadloveandacceptance.com/wp-09) has a three-part shape for anything hard: the fact, how it felt, and what you're asking for.
 
 ## What to remember
 

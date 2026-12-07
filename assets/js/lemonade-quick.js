@@ -1282,13 +1282,13 @@
       (elder ? '<li><a href="/family-obligations.html#visits">' + esc('Caring for a parent at home? Supporting family: visits, long stays and elders' + ' →') + '</a><span>' + esc('Words for both of you, and one owner for each part of the care.') + '</span></li>' : '') +
       '<li><a href="/journeys.html#busy2">' + esc('For tonight: Busy? Five minutes together' + ' →') + '</a><span>' + esc('Small, low-energy things to do once the day is done.') + '</span></li>' +
       '<li><a href="' + esc(wp01Link(diff)) + '">' + esc(('Next: log the ' + (n === 1 ? 'job' : n + ' jobs') + ' you see differently for a week') + ' →') + '</a><span>' + esc(('“Who did what,” with ' + (n === 1 ? 'that job' : 'those jobs') + ' already on it.')) + '</span></li>' +
-      '<li><a href="/signal-translator.html?rel=partner" data-lq-st="' + esc(stText(o, diff)) + '">' + esc('Check how you’ll bring it up' + ' →') + '</a><span>' + esc('The Chat analyzer, with a first line ready to change.') + '</span></li>' +
+      '<li><a href="/signal-translator.html?rel=partner" data-lq-st="' + esc(stText(o, diff)) + '">' + esc('Check how you’ll bring it up' + ' →') + '</a><span>' + esc('The Message check, with a first line ready to change.') + '</span></li>' +
       (babyOn() ? '<li><a href="/new-parent.html">' + esc('New baby: when you’re both running on empty' + ' →') + '</a><span>' + esc('Splitting the nights, and one clear ask at 3am.') + '</span></li>' : '') + '</ul>';
   }
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('[data-lq-fridge-go]')) { fridge(); return; }
     var a = e.target.closest && e.target.closest('a[data-lq-st]'); if (!a) return;
-    // the first line waits in this tab for the Chat analyzer (its own way in), so it never sits in the address
+    // the first line waits in this tab for the Message check (its own way in), so it never sits in the address
     try { sessionStorage.setItem('tol-st-text', a.getAttribute('data-lq-st')); } catch (er) {}
   });
   // someone's own context, sent by them on purpose ("Include my context")

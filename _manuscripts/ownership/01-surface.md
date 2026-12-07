@@ -125,7 +125,7 @@ Ask about their layer before defending yours. "What does it look like from where
 
 Look for the root before you fix the surface. If the root is an unowned job, the fix is ownership: Pete tells his mother to ring him, and the job has an owner again. If the root is two different speeds, the fix is a time to talk. If the root is a tired body, the fix might be bed, and the conversation tomorrow.
 
-The site's *The logic behind it* page has a short version of this habit: describe the moment in "camera words" first, with no "rude" and no "weird", then walk the logic one step at a time (spreadloveandacceptance.com/the-logic-behind-it). The *Chat analyzer* does a version for messages: paste in a text you've had, or one you're about to send, and it shows how it might land and where it turned (spreadloveandacceptance.com/signal-translator).
+The site's *The logic behind it* page has a short version of this habit: describe the moment in "camera words" first, with no "rude" and no "weird", then walk the logic one step at a time (spreadloveandacceptance.com/the-logic-behind-it). The *Message check* does a version for messages: paste in a text you've had, or one you're about to send, and it shows how it might land and where it turned (spreadloveandacceptance.com/signal-translator).
 
 > **Say it**
 >

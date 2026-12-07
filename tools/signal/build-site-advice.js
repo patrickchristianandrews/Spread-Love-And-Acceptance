@@ -1,4 +1,4 @@
-/* build-site-advice.js — the site's own suggested openers and scripts, kept as a guard set the Chat analyzer never flags.
+/* build-site-advice.js — the site's own suggested openers and scripts, kept as a guard set the Message check never flags.
 
    node tools/signal/build-site-advice.js --extract   re-reads the pages into tools/signal/site-advice.json
                                                       (quoted lines in "…-say", "…-script", "…-copy", "tol-try", <q> and

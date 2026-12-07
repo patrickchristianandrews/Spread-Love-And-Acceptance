@@ -541,7 +541,7 @@
   /* Threats of harm and intimidation, said directly ("I'm going to slap you", "ima beat ur butt"), as an idiom ("you're dead",
      "I'll end you") or veiled ("I know where you live", "keep talking and see what happens", "you've been warned").
      Read flatly, any of these can frighten someone. A game, "lol" or an emoji around it (playful: true) makes it
-     "hard to tell", never "fine". Shared by the Chat analyzer, the pocket checker and the Conversation Reader.
+     "hard to tell", never "fine". Shared by the Message check, the pocket checker and the Conversation Reader.
      harm(text) -> null, or {kind: 'physical'|'idiom'|'veiled', start, end, text, playful, game} (the first one found) */
   var HARM_VERB = "beat(?:s|ing)?(?: (?:the (?:crap|hell|shit|living daylights|snot|stuffing)|seven bells) out of)?|hit|punch|slap+|smack|kick|kik|hurt|choke|strangle|stab|shoot|shank|kill|murder|end|destroy|wreck|smash|crush|break|knock|deck|thump|whack|batter|throttle|drown|bury|burn|belt|whoop|whup|spank|wring|rip|tear|slaughter|bash|pound|clobber|sock|shove|smoke|cream|obliterate|annihilate|demolish|mess|jump|slit|headbutt|stomp|thrash|flatten|own|bitch ?slap|knock out|beat up|fight|drag|clock|bust|slam";
   var HARM_BODY = "butt|but|ass|arse|behind|bum|backside|booty|tail|hiney|face|head|neck|nose|teeth|legs?|arms?|hands?|fingers?|kneecaps?|knees?|skull|brains?|lights|jaw|eyes?|throat|mouth|ribs?|lips?|cheek|chin|ears?|stomach|gut|balls|back|spine|life|car|tires|tyres|windows?|house|kids?|stuff|phone|face in";
@@ -652,7 +652,7 @@
     opts = opts || {};
     var hard = LIST.filter(function (p) { return !p.good; }), good = LIST.filter(function (p) { return p.good; });
     function li(p) { return '<li><b>' + esc(p.name) + '</b>' + (p.ex && p.ex.length ? ' <span class="lf-ex">(' + p.ex.slice(0, 2).map(function (e) { return '“' + esc(e) + '”'; }).join(', ') + ')</span>' : '') + '<br><span class="lf-why">' + esc(p.what) + '</span></li>'; }
-    return '<p>' + esc(opts.intro || 'The Chat analyzer (for one message or a whole conversation) and the Carrier Wave Decoder’s tone check both read wording with this same list, so the same words get the same reading in each. It reads words only, never tone of voice or history, so every mark is a “may land as,” not a verdict.') + '</p>' +
+    return '<p>' + esc(opts.intro || 'The Message check (for one message or a whole conversation) and the Carrier Wave Decoder’s tone check both read wording with this same list, so the same words get the same reading in each. It reads words only, never tone of voice or history, so every mark is a “may land as,” not a verdict.') + '</p>' +
       '<h3 class="lf-h">What may land harder than you mean</h3><ul class="lf-list">' + hard.map(function (p) { return li(p) + (p.alsoAs ? li(p.alsoAs) : ''); }).join('') + '</ul>' +
       '<h3 class="lf-h">What tends to help</h3><ul class="lf-list">' + good.map(li).join('') + '</ul>' +
       '<p class="lf-note">Each tool also has a few checks of its own, like orders, labels, or a question that went unanswered, and it names them where they come up.</p>';

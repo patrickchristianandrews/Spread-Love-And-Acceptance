@@ -125,7 +125,7 @@
   // id: n name · h opens · p pages that count as opened · m minutes · c chip · w who · ty type · al also · o outcomes · u useful · top
   //     i wants · pr promise · a accent · t tint · k text accent · ad added · tm try me until
   var META = {
-    signal: { n: 'Chat analyzer', h: '/signal-translator.html', p: ['/signal-translator.html'], m: 2, w: 'solo', ty: 'talk', al: 'work family', o: 'talk other', u: 10, top: 1, i: 'kind connect',
+    signal: { n: 'Message check', h: '/signal-translator.html', p: ['/signal-translator.html'], m: 2, w: 'solo', ty: 'talk', al: 'work family', o: 'talk other', u: 10, top: 1, i: 'kind connect',
       pr: 'See how a text will land before you send it.', a: '#8B6FC6', t: '#EDE6F8', k: '#5B3F96' },
     write: { n: 'Write it through', h: '/write-it-through.html', p: ['/write-it-through.html'], m: 10, w: 'solo two', ty: 'talk', al: '', o: 'talk', u: 7, top: 0, i: 'kind connect',
       pr: 'Say the big thing in writing, calmly, at your own pace.', a: '#3F9C8C', t: '#DCF2EE', k: '#1D6659' },

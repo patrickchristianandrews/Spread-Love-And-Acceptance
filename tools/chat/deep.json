@@ -470,7 +470,7 @@
      "/library/relationships.html#repair-attempts"
     ],
     [
-     "The Chat analyzer (whole chat)",
+     "The Message check (whole chat)",
      "/signal-translator.html#conversation"
     ],
     [
@@ -684,7 +684,7 @@
    ],
    "links": [
     [
-     "The Chat analyzer",
+     "The Message check",
      "/signal-translator.html"
     ],
     [
@@ -2127,7 +2127,7 @@
    ],
    "links": [
     [
-     "The Chat analyzer",
+     "The Message check",
      "/signal-translator.html"
     ],
     [

@@ -1,4 +1,4 @@
-/* fake-chats.js — made-up chat screenshots for testing the Chat analyzer's screenshot reader.
+/* fake-chats.js — made-up chat screenshots for testing the Message check's screenshot reader.
 
    Each case is HTML that looks like a phone screenshot of a chat app (status bar, header, date line,
    bubbles, timestamps, receipts, the message box, sometimes a keyboard), plus what a careful person would

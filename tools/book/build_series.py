@@ -47,6 +47,10 @@ for _slug, _t in ST.TEXT.get('titles', {}).items():
         B.SHORT[_slug] = _t
 
 ROOT = B.ROOT
+# review (Dec 2026): the worked examples in "How the numbers work" (Book 4 and the workbook) cite the example's own
+# page, so those places get page markers in every run
+B.XREFS.update(['chapter-3--ex-wp02-rosa', 'chapter-2--ex-setup-rosemary-ken', 'chapter-2--balance', 'preface--ex-wp01-marcus-theo',
+                'self-2-now--ex-weather-joel'])
 OUT = os.path.join(ROOT, 'book', 'print')
 SRC = os.path.join(OUT, 'src')
 CFG = series_site.config()
@@ -423,7 +427,7 @@ def logic_box(b):
     s += '<p class="lg-box-k">%s<span>%s</span></p><p class="lg-box-t">%s</p>' % (pocket.puzzle_svg(), esc(LOGIC['kicker']), esc(b['title']))
     s += row('looks', esc(b['looks'])) + row('logic', steps, ' lg-logic') + row('like', esc(b['like'])) + row('fits', esc(b['fits']))
     s += row('other', esc(b['other'])) + row('say', '<em>%s</em>' % esc(b['say']), ' lg-say') + row('step', esc(b['step']))
-    s += ('<p class="lg-box-end">More situations like this one, each in the same six parts, are free online in '
+    s += ('<p class="lg-box-end">More situations like this one, each read the same way, are on the website’s page '
           '<a href="%s%s">The Logic Behind It</a>.</p></aside>') % (SITE, esc(url))
     return s
 
@@ -555,7 +559,7 @@ def copyright_page(book, workbook=False, bw=False):
         s += '<p>%s</p>' % AMAZON_LINE
     s += ('<p>You may copy pages of %s for personal use and for non-commercial teaching, with credit to “%s, spreadloveandacceptance.com.” All other rights reserved.</p>') % (what, esc(SERIES_TITLE))
     s += '<p><strong>Not therapy.</strong> This book is general education about people and relationships. It is not a diagnosis or a treatment, and it can’t know your situation. The author and publisher are not responsible for any loss or harm from the use of this book.</p>'
-    s += '<p><strong>The examples are made up.</strong> %s None of them is a testimonial.</p>' % esc(MADE_UP)
+    s += '<p><strong>The examples are made up.</strong> Any likeness to real people is coincidence, and none of them is a testimonial.</p>'
     if not workbook:
         s += ('<p>The research the chapters mention is listed briefly at the back. The full list, with what each study found and links, is at '
               '<a href="%s/research.html">spreadloveandacceptance.com/go/read</a>.</p>') % SITE
@@ -584,15 +588,15 @@ def meet_page(book, found=()):
         hints.tag('wp', wp), esc(hints.wp_label(wp)), esc(wp['name']), esc(wb), hints.tag('tool'),
         (', such as “Tool: %s”' % esc(tl['name'])) if tl else '')
     s += '<p class="ps-meet-h">Three friends who give hints</p><ul class="bh-friends ps-friends">'
-    s += '<li><span class="bh-badge" aria-hidden="true">%s</span><span><strong>Professor Puddles</strong>, a raindrop in a mortarboard, gives most of the hints, and answers questions on the website.</span></li>' % hints.SVG_PUDDLES
+    s += '<li><span class="bh-badge" aria-hidden="true">%s</span><span><strong>Professor Puddles</strong>, a raindrop in a mortarboard, gives most of the hints and points the way to the right page on the website.</span></li>' % hints.SVG_PUDDLES
     s += '<li><span class="bh-badge" aria-hidden="true">%s</span><span><strong>Tidbit</strong>, the quick, curious pup, points you at something to try.</span></li>' % hints.SVG_TIDBIT
     s += '<li><span class="bh-badge" aria-hidden="true">%s</span><span><strong>Sugarfoot</strong>, the slower, steadier pup, shows up when a page needs a calmer pace.</span></li>' % hints.SVG_SUGARFOOT
     s += '</ul><p class="ps-meet-note">They keep to the lighter pages.</p>'
     # voice17: the maker's own words, quoted exactly from /about.html (nothing here is written for him)
     s += ('<div class="ps-maker"><p class="ps-meet-h">From the person who made this</p>'
-          '<blockquote><p>“I spent my career as a government auditor and audit manager in tax enforcement, internal controls and compliance.” '
-          '“Everyone else seemed to have been handed a set of instructions about being human that nobody ever gave me, so I went looking for them myself.” '
-          '“Everything here exists so that you can do the same thing in far less time than it took me.”</p></blockquote>'
+          '<blockquote><p>“I spent my career as a government auditor and audit manager in tax enforcement, internal controls and compliance. … '
+          'Everyone else seemed to have been handed a set of instructions about being human that nobody ever gave me, so I went looking for them myself. … '
+          'Everything here exists so that you can do the same thing in far less time than it took me.”</p></blockquote>'
           '<p class="ps-meet-note">Patrick Christian Andrews, quoted from the About page at spreadloveandacceptance.com/about. Where the chapters say “I,” '
           'they speak for the website and these books; any fact about the author in them comes from that page.</p></div></section>')
     return s
@@ -603,6 +607,57 @@ CALLOUT_RES = [
     re.compile(r'<ul class="kind-list kind-(?:workpaper|tool)">.*?</ul>', re.S),              # the chapter's own Workpapers / Tools lists
     re.compile(r'<ul class="pe-use">.*?</ul>', re.S),                                          # "Put it to use"
 ]
+
+
+# review (Dec 2026): a tool or workpaper counts for a chapter only when the chapter's printed words name it. Links and
+# margin codes alone credited chapters with tools they never mention (a go/read code is not the handoff bag).
+FOUND_ALIAS = {
+    'wp09': ['say it so it lands'], 'wp11': ['calm-down plan'], 'wp13': ['daily check-in'], 'wp15': ['little rituals'],
+    'suite': ['your worksheets, in order'], 'progress': ['your progress'], 'fill': ['all the workpapers'], 'chart': ['chore chart'],
+    'saynot': ['say no kindly'], 'weekly': ['kitchen-table check-in'], 'flip': ['flip it'], 'bonding': ['stay close'],
+    'care': ['what feels like care'], 'wavelength': ['how you connect'], 'split': ['who does what?'], 'hours': ['who does what?'],
+    'snapshot': ['not sure where to start'], 'breath': ['breathing game'], 'drive': ['re-check drive'], 'handoff': ['handoff bag'],
+    'room': ['room agreement'], 'teamcheck': ['team job list', 'weekly round'], 'connect': ['connect two fields'],
+    'calc02': ['over a month'], 'plans': ['plan it once'], 'explore': ['learn by doing'], 'pauseplay': ['calm games'],
+}
+
+
+def _plain(h):
+    h = re.sub(r'<(script|style)\b.*?</\1>', ' ', h, flags=re.S)
+    h = re.sub(r'<[^>]+>', ' ', h)
+    return re.sub(r'\s+', ' ', html_unescape(h)).replace('­', '').lower()
+
+
+def _terms(k):
+    kind, key = k
+    it = (hints.WP if kind == 'wp' else hints.TL).get(key) or {}
+    t = [(it.get('name') or '').lower()] + FOUND_ALIAS.get(key, [])
+    m = re.match(r'wp(\d\d)$', key)
+    if m:
+        t.append('wp-%s' % m.group(1))
+    return [x for x in t if x]
+
+
+def tidy_found(found, articles):
+    """keep a (kind, key) -> slugs entry only where that page names it, and add every page that names a tool by its full,
+    unique name"""
+    texts = dict((s_, _plain(a_)) for s_, a_ in articles)
+    out = {}
+    for k, slugs in found.items():
+        keep = [s_ for s_ in slugs if s_ not in texts or any(t in texts[s_] for t in _terms(k))]
+        if keep:
+            out[k] = keep
+    names = {}
+    for kind, tbl in (('wp', hints.WP), ('tool', hints.TL)):
+        for key, it in tbl.items():
+            names.setdefault(it['name'].lower(), []).append((kind, key))
+    for nm, ks in names.items():
+        if len(ks) != 1 or len(nm) < 12:
+            continue
+        for s_, tx in texts.items():
+            if nm in tx and s_ not in out.setdefault(ks[0], []):
+                out[ks[0]].append(s_)
+    return dict((k, v) for k, v in out.items() if v)
 
 
 def printed_mentions(articles):
@@ -626,6 +681,7 @@ def printed_mentions(articles):
 
 
 _GO_CACHE = {}
+FOUND_BY_BOOK = {}
 
 
 def go_key(g):
@@ -686,7 +742,7 @@ def about_page(book, namer):
     s += '<p>%s %s %s.</p>' % (ab['series_lead'], others, ab['refs'].replace('{example}', example))
     s += '<p class="ps-about-h">Five big ideas</p><p class="ps-about-small">%s</p><ul class="ps-about-ideas">%s</ul>' % (
         ab['ideas_lead'], ''.join('<li><strong>%s.</strong> %s</li>' % (esc(t), d) for t, d in ab['ideas']))
-    s += '<p class="ps-about-small">%s %s</p></section>' % (ab['program'] if book['n'] == 4 else ab.get('program_other', ab['program']), esc(MADE_UP))
+    s += '<p class="ps-about-small">%s</p></section>' % (ab['program'] if book['n'] == 4 else ab.get('program_other', ab['program']))
     return s
 
 
@@ -755,6 +811,7 @@ def glossary_short(book, chs, printed=None):
          '<h1 class="pe-back-h">Words used in this book</h1><p class="pe-back-lede">The book’s own words, each in one plain sentence. All of them are at '
          'spreadloveandacceptance.com/glossary.</p><dl class="pe-gloss-list">') % (book['color'], book['tint'], mark('glossary'))
     for gid, nm, d, ex, _w in B.glossary_terms(text):
+        d = d.replace(' (Not the same as Drift, the calm-down tool on the website.)', '')  # review: the books don't list that tool
         s += '<div class="pe-gl"><dt id="gl-%s">%s</dt><dd>%s</dd></div>' % (gid, esc(nm), d)
     return s + '</dl></section>'
 
@@ -776,15 +833,15 @@ def logic_free_page(book, epub=False):
     """logicbook14: one short page near the end of each book: the free situations online, and the pocket guide"""
     n = len(POCKET['items'])
     words = ('<p class="pe-back-lede">The “Two ways to read this” boxes in this book use the same six-part lens as a free page on the website. It has more than seventy everyday '
-             'reactions that can look odd or over the top from the outside, each laid out in the same six parts, with the other person’s side and one small step.</p>'
+             'reactions that can look odd or over the top from the outside, each laid out the same way, with the other person’s side and one small step.</p>'
              '<p>You can type what happened in your own words and see the closest situations, pick another picture when the first doesn’t click, and build a card of '
              'your own. It is free, with no account, and what you type stays on your device.</p>'
-             '<p>The pocket guide in this series, <em>%s</em>, collects %d of them, one to a page. It is free to download as a PDF or ebook at %s.</p>') % (esc(POCKET['title']), n, DL_ADDR)
+             '<p>The pocket guide in this series, <em>%s</em>, collects %d of them, one to a page. It is free to download as a PDF or ebook at %s; the code on the series page opens the download.</p>') % (esc(POCKET['title']), n, DL_ADDR)
     if epub:
-        return ('<section class="pe-back ps-logic" id="logic"><h1 class="pe-back-h">The Logic Behind It: more examples, free online</h1>%s'
+        return ('<section class="pe-back ps-logic" id="logic"><h1 class="pe-back-h">The Logic Behind It: more examples on the website</h1>%s'
                 '<p><a href="%s%s">spreadloveandacceptance.com/the-logic-behind-it</a></p></section>') % (words, SITE, LOGIC_PAGE)
-    return ('<section class="pe-back ps-logic no-bubble" data-no-bubble id="logic" style="--pc:%s;--pt:%s">%s<p class="lg-box-k">%s<span>Free online</span></p>'
-            '<h1 class="pe-back-h">The Logic Behind It: more examples, free online</h1>%s'
+    return ('<section class="pe-back ps-logic no-bubble" data-no-bubble id="logic" style="--pc:%s;--pt:%s">%s<p class="lg-box-k">%s<span>On the website</span></p>'
+            '<h1 class="pe-back-h">The Logic Behind It: more examples on the website</h1>%s'
             '<div class="ps-logic-code">%s<p><strong>Scan to open</strong>Or type the address.<span class="ps-addr">spreadloveandacceptance.com/the-logic-behind-it</span></p></div>'
             '</section>') % (book['color'], book['tint'], mark('logic'), __import__('pocket').puzzle_svg(), words, qr(LOGIC_PAGE))
 
@@ -942,7 +999,7 @@ def series_page(book):
     s += '</ol>'
     # listing26 (owner): the books that are free to download, with one code to the download page
     s += ('<div class="ps-copy-dl ps-series-free">%s<p><strong>Free to download:</strong> <em>%s</em> (the pocket guide), <em>%s</em> (the workbook) '
-          'and the two Frequency Buddies books for children with Tidbit and Sugarfoot. Scan the code, or go to '
+          'and The Frequency Buddies Books (two books for children with Tidbit and Sugarfoot). Scan the code, or go to '
           '<span class="ps-addr">%s</span>.</p></div>') % (
         qr('/book/download.html'), esc(POCKET['title']), esc(CFG['workbook']['title']), DL_ADDR)
     s += '</section>'
@@ -1060,8 +1117,8 @@ def _icon(kind, c):
 
 SHOWCASE = [
     # (key, title, words, link, art)
-    ('ask', 'Ask Professor Puddles', 'Tell a cheerful raindrop professor what’s going on and get kind next steps and words to say. His answers come only from what this site already says.', '/ask.html', 'puddles'),
-    ('chat', 'The Chat analyzer', 'Check how a text may land before you send it, read one you got, or look at a whole chat to see where it turned.', '/signal-translator.html', 'chat'),
+    ('ask', 'Ask Professor Puddles', 'A cheerful raindrop professor points you to the pages, next steps and words to say that fit what’s going on.', '/ask.html', 'puddles'),
+    ('chat', 'The Message check', 'Check how a text may land before you send it, read one you got, or look at a whole chat to see where it turned.', '/signal-translator.html', 'chat'),
     ('journeys', 'Guided journeys', 'Three to six small steps for what’s going on, from the same argument again to a new blended family.', '/journeys.html', 'journey'),
     ('forms', 'Every workpaper, free to print', 'All the forms in the series, to print or to fill out on screen and save as a PDF on your own device.', '/workpapers/fill/index.html', 'form'),
     ('tools', 'Tools for one person, or for two', 'Every free tool in one place, starting with the ones you can use on your own.', '/tools.html', 'tools'),
@@ -1085,9 +1142,9 @@ def showcase(book, epub=False):
     """"Free on the website": a two-page spread at the back, left page then right page. Every item has its own code in
     print (and a link in the ebook)."""
     c = book['color']
-    head = ('<p class="ps-sc-k">On the website</p><h1 class="ps-sc-h">Your book has a home online</h1>'
+    head = ('<p class="ps-sc-k">On the website</p><h1 class="ps-sc-h">More help on the website</h1>'
             '<p class="ps-sc-lede">At spreadloveandacceptance.com you’ll find tools that do the math for you, guided journeys, '
-            'a raindrop professor with kind answers and a few cozy games. They are free, with no account.</p>')
+            'a raindrop professor with kind hints and a few cozy games. They are free, with no account.</p>')
     home = ('<div class="ps-sc-home">%s<p><strong>Start here</strong>Scan with your phone’s camera to open the home page.'
             '<span class="ps-addr">spreadloveandacceptance.com</span></p></div>') % ('' if epub else qr('/'))
 
@@ -1236,8 +1293,11 @@ def build_book(book, where):
             if k_ not in found.setdefault(kk, []):
                 found[kk].append(k_)
     # every workpaper and tool a code or a callout in this book opens is in the list: checked, so it can't drift
+    all_arts = arts + [(k_, h_) for k_, _t, h_ in extra + numbers]
+    found = tidy_found(found, all_arts)
+    FOUND_BY_BOOK[book['id']] = found
     wt_html = hints.back_section(mark, found, wt_ref, book['color'])
-    every = printed_mentions(arts + [(k_, h_) for k_, _t, h_ in extra + numbers])
+    every = tidy_found(printed_mentions(all_arts), all_arts)
     for kk in every:
         nm = (hints.WP if kk[0] == 'wp' else hints.TL)[kk[1]]['name']
         if ('>%s</a>' % esc(nm)) not in wt_html:

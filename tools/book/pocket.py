@@ -107,11 +107,11 @@ SEC_INTRO = {
     'plans': 'A plan does more than fix a time. For a lot of people it’s a map of the day, already walked through in their head, and when it changes at short notice the map has to be redrawn on the spot. These pages are about what that costs, and about the friendly plans that were never really meant to happen at all. An economist would say the plan already spent some of the day’s budget; changing it spends more.',
     'energy': 'Noise, crowds, hunger and a long week all draw on the same supply. When it runs low, people leave early, or put their headphones in, or snap at a small question. These pages follow a battery running down, and what helps before it hits empty. Neurobiology’s phrase for it is that your state sets the volume, so start with the body: food, rest and a quieter spot.',
     'talk': 'The same words can carry a plain meaning and a hidden one. Some people say exactly what they mean and hear exactly what’s said. Others hint, soften and tease, and expect the hidden meaning to be picked up. Both are systems. Either can be learned. Or you can just ask. Psychology’s short answer is that intent isn’t impact.',
-    'social': 'Small talk, white lies and “How are you?” can look pointless from the outside. Each one does a quiet job, like showing goodwill or sparing a feeling. These pages set out those jobs plainly, along with what it costs to keep up appearances all day. The art of debating would add: separate the claim from the person.',
-    'work': 'Deadlines, meetings and feedback come with unwritten rules, and people bring different ones into the same room. These pages are about asking for things in writing, starting late, agreeing in the meeting and disagreeing by the elevators, and wrapping criticism in praise. Business and politics agree that every job needs an owner and every group a fair way to decide.',
+    'social': 'Small talk, white lies and “How are you?” can look pointless from the outside. Each one does a quiet job, like showing goodwill or sparing a feeling. These pages set out those jobs plainly, along with what it costs to keep up appearances all day. Underneath each one is a move the art of debating teaches: separate what was said from the person saying it.',
+    'work': 'Deadlines, meetings and feedback come with unwritten rules, and people bring different ones into the same room. These pages are about asking for things in writing, starting late, agreeing in the meeting and disagreeing by the elevators, and wrapping criticism in praise. Business and politics learned the same lesson long ago: when the rules are written down and every job has a named owner, fewer things fall between people.',
     'family': 'Close to home, a reaction lands harder, because it comes from someone who matters. Going quiet, asking again, giving advice nobody asked for. Each has a logic, and each has another side. Finance has a picture for it: a repair adds to a reserve of goodwill.',
-    'feelings': 'Big feelings can come out as a meltdown, a shutdown, a blank face or a fight about a mug. None of these is chosen in the moment. These pages are about what’s going on inside, and what helps afterward. Music explains a lot of it, because tone and tempo carry more than words, and a shared laugh can reset a heavy room (the research on laughter is modest).',
-    'routines': 'Sameness and deep interests are ways of saving energy and finding joy. From outside they can look rigid, or one-sided. These pages show the logic, and a way to meet in the middle. Behavioral science calls these habits that save effort, and the setting matters too: a familiar place or a quieter room can help some people settle.',
+    'feelings': 'Big feelings can come out as a meltdown, a shutdown, a blank face or a fight about a mug. None of these is chosen in the moment. These pages are about what’s going on inside, and what helps afterward. Music offers a way in: tone and tempo carry more than words, so a quieter voice and a slower pace often help more than the right sentence, and a shared laugh can reset a heavy room (the research on laughter is modest).',
+    'routines': 'Sameness and deep interests are ways of saving energy and finding joy. From outside they can look rigid, or one-sided. These pages show the logic, and a way to meet in the middle. Behavioral science would call many of them habits, patterns that save effort so the mind is free for other things. The setting matters too: a familiar place or a quieter room can help some people settle.',
     'rulebooks': 'A lot of friction comes from people following different rulebooks, each sure theirs is normal. What “seven o’clock” means. How loud a family dinner gets. How plainly feedback is given. Whether a period in a text is annoyed. All of it learned in a particular place, family or generation. Philosophy’s habit helps here: separate the fact from the guess.',
 }
 
@@ -153,8 +153,8 @@ LENS = [
 ]
 
 PARTS = [
-    ('What it looks like', 'One line in camera words, what a camera would see or hear. There is no “rude” and no “weird,” because a verdict closes the question before the logic can answer it. Describe what happened instead: plain words, a door closed, a reply that came late.'),
-    ('The logic', 'Three or four short steps, each following from the one before. The chain starts with a plain fact about how things work, such as “Energy works like a budget.”'),
+    ('What it looks like', 'A line or two in camera words, what a camera would see or hear. There is no “rude” and no “weird,” because a verdict closes the question before the logic can answer it. Describe what happened instead: plain words, a door closed, a reply that came late.'),
+    ('The logic', 'Three or four short steps, each following from the one before. The chain starts with a plain fact about how things work, such as “Energy is a budget.”'),
     ('It’s like', 'An everyday picture that works the same way inside. A phone on 3% shuts down the extras to protect the call, which is why it suits low energy so well.'),
     ('Why it fits', 'What makes the reaction reasonable, said fairly and without stretching it. Where research supports a page, the research notes at the back list it.'),
     ('The other side', 'What the other person may have felt or needed. This part keeps the lens fair, so nobody has to be the bad guy.'),
@@ -208,10 +208,10 @@ def sit_html(it, n, S, include_fits=True):
 
 # review fix: each section's line names only what this guide holds (the website's lines cover its longer lists)
 POCKET_BLURB = {
-    'plans': 'Last-minute changes, running late, and what “sometime” and “maybe” mean.',
+    'plans': 'Last-minute changes, running late and what “sometime” and “maybe” mean.',
     'energy': 'Leaving early, headphones, hunger and tiredness, canceled plans and time alone.',
     'talk': 'Blunt words, “I’m fine,” hints, teasing and looking away while listening.',
-    'social': 'Small talk, white lies, “How are you?” long goodbyes and falling apart at home.',
+    'social': 'Small talk, white lies, the passing “How are you?”, long goodbyes and falling apart at home.',
     'work': 'Written instructions, last-minute work, meetings and feedback.',
     'family': 'Love shown in deeds, going quiet, reassurance, “you’d know” and advice.',
     'feelings': 'Meltdowns, shutdowns, not knowing how you feel, and the last straw.',
@@ -304,8 +304,8 @@ def build_html(p, S):
          'It works best on a calm day, and better still with the other person.</p><ol class="pk-parts">%s</ol>'
          '<p class="pk-small"><strong>Watch for verdict words.</strong> “Rude,” “lazy,” “selfish” and “dramatic” are guesses about a person. A late start may be about attention or energy, and blunt words may be a plain, direct style. Swap the verdict for what a camera '
          'would see, describe what happened instead of the label, and the logic has room to show itself. If a step needs “because they’re like that,” keep asking why.</p>'
-         '<p class="pk-small"><strong>Online, it makes a card.</strong> The website’s “Build your own” turns your six parts into a card you can save or share. '
-         'Nothing you type is sent anywhere.</p></section>') % (S.mark('build'), ''.join('<li><strong>%s.</strong> %s</li>' % (esc(t), esc(d)) for t, d in BUILD_PROMPTS))
+         '<p class="pk-small"><strong>Online, it makes a card.</strong> The website’s “Build your own” turns your six parts into a card you can save or share yourself. '
+         'Nothing you type is sent to us.</p></section>') % (S.mark('build'), ''.join('<li><strong>%s.</strong> %s</li>' % (esc(t), esc(d)) for t, d in BUILD_PROMPTS))
     for k in range(p.get('build_cards', 3)):
         rows = ''.join('<div class="pk-card-row"><p class="pk-card-k">%s</p><div class="pk-card-lines">%s</div></div>' % (
             esc(t), '<div></div>' * (4 if t == 'The logic' else 3)) for t, _d in BUILD_PROMPTS)
@@ -335,9 +335,9 @@ def online_html(p, S, epub=False):
           '<li><strong>Find the logic.</strong> Type what happened in your own words, and it shows the closest situations.</li>'
           '<li><strong>Another picture.</strong> Most situations have two or three analogies; one of them may click where another doesn’t.</li>'
           '<li><strong>Build your own.</strong> Fill out the six parts and get a card to save or share.</li>'
-          '<li><strong>The full guide.</strong> How the lens works, the research behind it, and when logic isn’t an excuse.</li>'
+          '<li><strong>The guide online.</strong> How the lens works, the research behind it, and when logic isn’t an excuse.</li>'
           '<li><strong>This guide, free.</strong> Download it as a PDF or ebook at spreadloveandacceptance.com/book/download.</li></ul>'
-          '<p class="pk-small">The website is free, with no account. What you type stays on your own device.</p></section>')
+          '<p class="pk-small">The website is free, with no account (the book download asks for an email once). What you type stays on your own device.</p></section>')
     return s
 
 
@@ -483,6 +483,7 @@ def epub_docs(S, Doc, B):
     docs.append(Doc('copyright.xhtml', 'Copyright and notes', cp))
     docs.append(None)  # nav.xhtml
     how = how_html(S).replace('Use the contents, the section pages or “Find it fast” at the back', 'Use the contents or “Find it fast” at the back')
+    how = how.replace('The blank cards at the back walk you through the six parts', 'The six prompts in “Build your own” at the back walk you through the six parts')
     # voice18 (bookqa18 M9): an ebook has links, not codes
     how = how.replace('<strong>Scan for more.</strong> Each section opens with a code to that section on the website,', '<strong>More online.</strong> Every situation is also on the website,')
     how = how.replace('Each section opens with a code to that section on the website', 'Each page links to the same situation on the website')

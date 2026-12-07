@@ -1,4 +1,4 @@
-/* test-accuracy.js — release gates for the Chat analyzer's one-line verdict: it must never reassure someone about a
+/* test-accuracy.js — release gates for the Message check's one-line verdict: it must never reassure someone about a
    message that could read as a threat, an insult, contempt, intimidation or pressure.
 
      node tools/signal/test-accuracy.js                 # both splits: confusion matrix, gates, exit 1 if a gate fails

@@ -107,7 +107,7 @@
   function nextChapter() { for (var i = 0; i < BOOK.length; i++) if (!S.read[BOOK[i].u]) return BOOK[i]; return null; }
 
   var TOOLS = {
-    '/signal-translator.html': { t: 'Chat analyzer', gain: 'You just found a kinder way to say it, before it was said.',
+    '/signal-translator.html': { t: 'Message check', gain: 'You just found a kinder way to say it, before it was said.',
       result: function () {
         var r = doc.getElementById('results');
         if (r && !r.hidden && !r.hasAttribute('data-no-reward') && r.textContent.trim().length > 20) return r;
@@ -266,7 +266,7 @@
       ],
       5: [
         { t: 'Read the start of ' + nc.code + ': ' + nc.t, u: nc.u, m: 4, why: nc.n, tag: 'book' },
-        { t: 'Run one message through the Chat analyzer', u: '/signal-translator.html', m: 3, why: 'see how it may land before you send it', tag: 'talk' },
+        { t: 'Run one message through the Message check', u: '/signal-translator.html', m: 3, why: 'see how it may land before you send it', tag: 'talk' },
         { t: 'Try a Check yourself moment', u: '/five-pillars.html', m: 4, why: 'a quick question on the Five Pillars, with a petal for you', tag: 'self' },
         { t: 'Watch one chapter of Frequency Buddies with a kid', u: '/frequency-buddies.html?ep=' + ne[0], m: 4, why: ne[1] + ', in short pieces', tag: 'kids' }
       ],
@@ -515,7 +515,7 @@
     wiring: ['/wiring-card.html', 'How I like to be spoken to', 'how you work, in words someone else can read'],
     wavelength: ['/wavelength.html', 'How you connect', 'how you think, talk and listen'],
     selfpath: ['/self-path.html', 'Your self path', 'six small steps on your own, at your own pace'],
-    signal: ['/signal-translator.html', 'The Chat analyzer', 'test one message before you send it'],
+    signal: ['/signal-translator.html', 'The Message check', 'test one message before you send it'],
     notes: ['/signal-translator.html#notes', 'Your talking notes', 'write down what you want to say, before the talk'],
     decoder: ['/carrier-wave-decoder.html', 'Rewind the talk', 'work out what slipped, not who started it'],
     checkins: ['/check-ins.html', 'Check-ins', 'raise one thing at a calm, set time'],

@@ -22,7 +22,7 @@ CATS = [
     ('calm', 'Calm down and play', 'For when you need to settle first: calm pages, sounds and games with no way to lose.'),
     ('ask', 'Ask and practice', 'Ask Professor Puddles, practice on an example, or find the quickest way in.'),
     ('worksheets', 'Worksheets and the six-week program', 'Every worksheet the books mention, ready to fill in on your phone or print, and the six-week program.'),
-    ('read', 'Guides and reading', 'The guides the books point to, the free online chapters and the research behind them.'),
+    ('read', 'Guides and reading', 'The guides the books point to, and the research behind them.'),
 ]
 RULES = [
     ('worksheets', r'^/(workpapers/(?!calculators)|wp-\d|prog-01)'),

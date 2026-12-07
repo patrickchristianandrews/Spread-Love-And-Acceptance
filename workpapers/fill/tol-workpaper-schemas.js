@@ -316,7 +316,7 @@
       },
       {
         id: 'factors', type: 'scale', title: 'The checklist',
-        intro: 'Score each row based on how the last 24–48 hours have actually gone. Living with a long-term illness? Your physical row may always be high. That fills the tank; it isn\u2019t a mood.',
+        intro: 'Score each row based on how the last 24 to 48 hours have actually gone. Living with a long-term illness? Your physical row may always be high. That fills the tank; it isn\u2019t a mood.',
         min: 0, max: 4, anchors: ['Not at all', 'Very true'],
         items: WP02_FACTORS
       },
@@ -638,7 +638,7 @@
       var sat = ctx.value('filter.saturation'), neu = ctx.value('filter.neutral'), pat = ctx.value('filter.pattern'), spec = ctx.value('filter.specific');
       var answered = [spec, sat, neu, pat].filter(Boolean).length, tips = [];
       if (spec === 'No') tips.push(solo ? 'Name one specific task or event first. One thing is much easier to work with than a whole pattern.' : 'Name one specific task or event first. A message about a pattern is much harder to hear than one about a single thing.');
-      if (sat === 'No' || sat === 'Not sure') tips.push('Your own stress tank is part of how this reads. Check it with WP-02, and come back when the number is lower. A few hours, or a night\'s sleep, often changes how it reads.');
+      if (sat === 'No' || sat === 'Not sure') tips.push('Your own stress tank is part of how this reads. Check it with WP-02, and come back when the number is lower. A few hours, or a night\'s sleep, often changes how it lands.');
       if (neu === 'Yes') tips.push(solo ? 'There\'s a kinder reading that also fits. Hold both for a moment before you decide which one is true.' : 'There\'s a kinder reading that also fits. Try asking about it first: "Did you mean ___, or ___?"');
       if (pat === 'A past pattern') tips.push(solo ? 'This may be touching an old pattern, not just what happened now. Name the one event, and leave the history for another day.' : 'This may be touching an older pattern, not just these words. Name the one event, and leave the history for another day.');
       if (!answered) out.push({ label: 'Before you send', value: 'Answer the four checks to see a suggestion.' });
@@ -728,7 +728,7 @@
         text: 'Most of this plan is about you, and it stays yours: each person fills in their own, never someone else\'s, and nobody hands it to the other person. The one part made to agree on and share is "Our pause plan" below: the pause word, the break, and how you come back.'
       },
       {
-        id: 'triggers', type: 'table', title: 'Part A: What tends to start it',
+        id: 'triggers', type: 'table', title: 'Part A1: What tends to start it',
         intro: 'Name the two or three that actually keep coming up for you. Be specific rather than broad. Then note where your body feels it first: jaw, shoulders, shallow breathing, cold hands.',
         addLabel: 'Add a trigger',
         columns: [
@@ -738,7 +738,7 @@
         defaultRows: [{}, {}, {}]
       },
       {
-        id: 'defaults', type: 'fields', title: 'Part A: My two defaults',
+        id: 'defaults', type: 'fields', title: 'Part A2: My two defaults',
         intro: 'Pick two calming steps from the list now, so you don\'t have to choose in the moment.',
         fields: [
           { id: 'first', label: 'First default', type: 'select', options: WP11_TACTICS, labels: WP11_TACTIC_LABELS },
@@ -746,7 +746,7 @@
         ]
       },
       {
-        id: 'lines', type: 'table', title: 'Part A: My pause line',
+        id: 'lines', type: 'table', title: 'Part A3: My pause line',
         intro: 'One sentence, agreed now, so a pause isn\'t mistaken for walking out. Say how you are, how long you need, and when you\'ll be back: "I\'m at capacity. I need twenty minutes. I\'ll be back at 7:25."',
         fixedRows: ['In my words'],
         columns: [
@@ -1381,7 +1381,7 @@
       sections: {
         note: { text: 'This plan is all about you. The pause plan is the one part you might share with someone close.' },
         lines: {
-          title: 'Part A: My pause line',
+          title: 'Part A3: My pause line',
           intro: 'One sentence, ready ahead of time, for when you need a break from a hard moment, so stepping away feels planned instead of like giving up. Say how you are, how long you need, and when you\'ll pick it back up: "I\'m at capacity. I need twenty minutes. I\'ll come back to this at 7:25."',
           columns: [{ id: 'line', label: 'Pause line', type: 'textarea', w: 4 }]
         },

@@ -1,4 +1,4 @@
-/* write-helper.js: "Help me write it", the Chat analyzer's fourth mode (consol12), and the words it shares with two guides.
+/* write-helper.js: "Help me write it", the Message check's fourth mode (consol12), and the words it shares with two guides.
    One copy of:
      - the kind-no script maker's situations and scripts (also used by /refusals.html#make)
      - the Flip it rules: a complaint, a worry, a harsh thought or anger turned into a starting point (also used by
@@ -6,7 +6,7 @@
    and the "Help me write it" view: Ask for a change, Reply to something that stung, Say no kindly. Each one ends in the
    checker (the page's own "A message I'm about to send"), so you see how it may land before you send it.
    Everything is put together on this device. Nothing is stored or sent.
-   The Chat analyzer loads this file only when "Help me write it" opens (or #write is in the address).
+   The Message check loads this file only when "Help me write it" opens (or #write is in the address).
    For other scripts: window.TOLWriteKit = { sayNo: { TYPES, S, ORDER, script(sit, type, tone, when) },
      flip: { CRISIS, DANGER, LABELS, CRISIS_HTML, DANGER_HTML, tidy, complaint, worry, self, anger, run(raw, kind) },
      stingLine(fact, feeling, ask), mount(el, { check(o), sub, onSub(sub) }) } */
@@ -226,7 +226,7 @@
   // No flip here: asking nicely is not the answer to fear or control.
   var DANGER_HTML = '<p><strong>If you feel afraid of someone, or they control you, a kinder request isn’t the answer, and it isn’t your fault.</strong></p>';
 
-  // one say-no script: why it's fair + what you have left + something instead (refusals.html and the Chat analyzer)
+  // one say-no script: why it's fair + what you have left + something instead (refusals.html and the Message check)
   function sayNoScript(k, typeKey, tone, whenText) {
     var d = S[k], t = d[typeKey], firm = tone === 'firmer';
     var when = (whenText || '').replace(/\s+/g, ' ').trim() || d.when;
@@ -235,7 +235,7 @@
     if (firm && d.firm) parts.push(d.firm);
     return parts.join(' ').replace(/\{when\}/g, when);
   }
-  // Flip it: a complaint, a worry, a harsh thought or anger -> a starting point (small-wins.html and the Chat analyzer)
+  // Flip it: a complaint, a worry, a harsh thought or anger -> a starting point (small-wins.html and the Message check)
   // returns { alert: html } when it shouldn't be flipped, else { text, send, why }
   function flip(raw, kind) {
     var t = tidy(raw);
@@ -255,7 +255,7 @@
     return kind === 'worry' ? worryFlip(t) : kind === 'self' ? selfFlip(t) : kind === 'anger' ? angerFlip(t) : complaintFlip(t);
   }
 
-  /* ================= "Help me write it": the Chat analyzer's fourth mode =================
+  /* ================= "Help me write it": the Message check's fourth mode =================
      mount(el, { check(o), sub, onSub(sub) }): draws three ways in. Each one ends in the checker: check({ text, mine:true, before })
      opens "A message I'm about to send" with the words in the box (and what they said as "Replying to"). Nothing is stored. */
   function escH(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
