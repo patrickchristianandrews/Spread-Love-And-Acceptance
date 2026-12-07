@@ -45,10 +45,10 @@ def cost_line(kind, pages):
 TITLES = [
     dict(id='picture-book', name=PB['title'], sub=PB['subtitle'], n=1, ages=(4, 7), grades='Preschool to grade 2', kind='premium_large', paper='premium',
          trim='8.5 x 8.5 in (21.59 x 21.59 cm)', ink='Premium color, white paper', bleed='Bleed', interior='picture-book.pdf', cover='cover-picture-book.pdf', front='cover-picture-book-front.jpg',
-         epub='picture-book.epub', desc=None, back=PB['back_cover']),
+         epub=None, desc=None, back=PB['back_cover']),   # owner, Dec 2026: free to download, so paperback only on Amazon (the EPUB is still built)
     dict(id='chapter-book', name=CB['title'], sub=CB['subtitle'], n=2, ages=(9, 12), grades='Grades 4 to 7', kind='bw_regular', paper='white',
          trim='6 x 9 in (15.24 x 22.86 cm)', ink='Black and white, white paper', bleed='No bleed', interior='chapter-book.pdf', cover='cover-chapter-book.pdf', front='cover-chapter-book-front.jpg',
-         epub='chapter-book.epub', desc=None, back=CB['back_cover']),
+         epub=None, desc=None, back=CB['back_cover']),
 ]
 
 DESC = {
@@ -95,10 +95,9 @@ for _k, _v in LC.KIDS.items():
 
 
 def names(t):
-    """the stable file names in the package (every one starts with kids-, so the package can be merged with the adult one)"""
-    pre = {'picture-book': 'kids-picture-book', 'chapter-book': 'kids-chapter-book'}[t['id']]
-    d = {'dir': pre, 'interior': pre + '-interior.pdf', 'wrap': pre + '-cover-wrap.pdf', 'front': pre + '-cover-front.jpg', 'front_small': pre + '-cover-front-small.jpg',
-         'kindle': pre + '-cover-kindle.jpg', 'epub': (pre + '.epub') if t['epub'] else None, 'screen': (pre + '-screen.pdf') if t['id'] == 'picture-book' else None}
+    """the file names in the package: the same names the build writes, in a folder named for the title"""
+    d = {'dir': t['id'], 'interior': t['interior'], 'wrap': t['cover'], 'front': t['front'], 'front_small': t['front'].replace('-front.jpg', '-front-small.jpg'),
+         'kindle': t['front'].replace('-front.jpg', '-kindle.jpg'), 'epub': t['epub'] or None, 'screen': 'picture-book-screen.pdf' if t['id'] == 'picture-book' else None}
     return d
 
 
@@ -176,7 +175,7 @@ def md_title(t):
     A('| Publication date | Leave blank |')
     A('| Print options | Ink and paper: **%s**. Trim: **%s**. Bleed: **%s**. Cover finish: **Matte**%s. |' % (t['ink'], t['trim'], t['bleed'], ' (calmer, less glare; choose glossy only if the proof looks dull)' if t['id'] != 'picture-book' else ' (glossy is also fine for a picture book; order a proof of each if unsure)'))
     A('| Page count | **%d** (KDP reads it from the file; even, as KDP prints in sheets) |' % pages)
-    A('| Spine width | **%s in** (%s) = %d pages x %s in. Spine text: %s |' % (sp, '%.2f mm' % (sp * 25.4), pages, C.PAPER[t['paper']], ('none (KDP prints spine text only above 79 pages; this book is under, so the spine is plain color)' if pages <= 79 else 'the title, small, centered, at least 0.0625 in clear of each spine edge (KDP allows spine text above 79 pages)')))
+    A('| Spine width | **%s in** (%s) = %d pages x %s in. Spine text: %s |' % (sp, '%.2f mm' % (sp * 25.4), pages, C.PAPER[t['paper']], ('none (KDP prints spine text only above 79 pages; this book is under, so the spine is plain color, and the author is on the title page, copyright page and front cover: owner, December 2026)' if pages <= 79 else 'the title and the author, small, centered, at least 0.0625 in clear of each spine edge (KDP allows spine text above 79 pages)')))
     A('| Manuscript file (upload this) | `%s`%s |' % (N['interior'], ' (page size %.3f x %.3f in: the 8.5 in square plus 0.125 in bleed on the outside, top and bottom)' % (CHK[t['id']]['size_in'][0], CHK[t['id']]['size_in'][1]) if t['bleed'] == 'Bleed' else ' (page size %.1f x %.1f in, no bleed; every line is inside the 0.5 in safe margin)' % tuple(CHK[t['id']]['size_in'])))
     A('| Cover file (upload this, "I have a print-ready PDF cover") | `%s` (full wrap %s x %s in: 0.125 in bleed on all four sides, back, %s in spine, front; the 2 x 1.2 in barcode area at the bottom right of the back is left clear) |' % (N['wrap'], cw, ch, sp))
     A('| Front cover picture (for ads, Author Central, social posts) | `%s` (1600 px wide JPG) |' % N['front'])
@@ -219,7 +218,7 @@ def md_title(t):
             A('| Manuscript (ebook) file | **%s** (EPUB 3, reflowable, %.2f MB, 11 chapters, spot pictures as PNG; EPUBCheck: 0 fatals, 0 errors, 0 warnings, 0 infos). |' % (N['epub'], epub_mb))
             A('| Kindle cover file (upload this) | `%s` (1600 x 2560 px, the 1.6:1 shape KDP prefers; also inside the EPUB) |' % N['kindle'])
         A('| ISBN | Leave blank. Amazon gives the Kindle edition an ASIN. |')
-        A('| Kindle price | **$%.2f**, 70%% royalty (the 70%% band is $2.99 to $12.99 as of July 2026, so check the current band in KDP; a price outside it earns 35%%, so both Kindle prices stay inside it): 70%% x $%.2f = $%.2f, minus delivery (%.2f MB x $0.15 = $%.2f) = **$%.2f** a copy. [OWNER] |' % (kp, kp, round(0.7 * kp, 2), epub_mb, deliv, round(0.7 * kp - deliv, 2)))
+        A('| Kindle price | **$%.2f**, 70%% royalty (the 70%% band is $2.99 to $12.99 as of July 2026, so check the current band in KDP; a price outside it earns 35%%, so both Kindle prices stay inside it): $%.2f, minus delivery (%.2f MB x $0.15 = $%.2f) = $%.2f, x 70%% = **$%.2f** a copy. [OWNER] |' % (kp, kp, epub_mb, deliv, kp - deliv, round(0.7 * (kp - deliv), 2)))
         A('| KDP Select | **No.** Select needs the ebook to be exclusive to Amazon in digital form, and the story\'s characters and the books\' ideas are free on the website. |')
         A('| DRM | **No DRM.** |')
         A('| Categories and keywords | The same as the paperback |')
@@ -235,14 +234,13 @@ def md_title(t):
 
 
 def launch_steps():
-    return ['## Launch steps (the same for each title; the Kindle steps only for the picture book and the chapter book)', '',
+    return ['## Launch steps (the same for each title; paperback only)', '',
             '1. Sign in to KDP (kdp.amazon.com) and choose **Create**, then **Paperback**. Do the titles one at a time, in series order.',
             '2. **Paperback Details:** language English; title, subtitle and series name and number as in the title\'s section below; author **Patrick Christian Andrews**; description (paste the HTML block); the two reading-age numbers; the 7 keywords; the 3 categories; answer the audience questions as shown.',
             '3. **Paperback Content:** choose **Get a free KDP ISBN**; set the print options exactly as in the title\'s table (ink and paper, trim, bleed, matte cover); upload the manuscript PDF; choose the print-ready PDF cover and upload the cover file; open the **Print Previewer** and fix anything it flags (it should flag nothing; the bleed, margins and fonts were checked).',
             '4. **Paperback Rights & Pricing:** all territories; the list price in the title\'s table for Amazon.com, then let KDP suggest the other marketplaces; leave **Expanded distribution** off. Check that KDP\'s printing cost matches the one in the table (if it differs, KDP\'s figure wins and the royalty changes).',
             '5. **Order a proof copy** of the paperback. Check the color (picture book), the edges, the margins, the spine and the barcode corner. Approve it, then **Publish**. Review takes up to a few days.',
-            '6. **Kindle edition (picture book and chapter book only):** from the Bookshelf choose **Create Kindle eBook**, or **Create Kindle eBook edition** on the published paperback. Use the same title, subtitle, series, author, description, keywords and categories. Upload the **EPUB** as the manuscript and the Kindle cover JPG. Open it in **Kindle Previewer** (children\'s book view for the picture book) and check every page. Set the Kindle price from the table, leave **KDP Select** off and **DRM** off, and publish. KDP links the Kindle and paperback editions on one page when the title and author match.',
-            '7. When both editions of a title are live, add the title to the series page (KDP: **Add to series**), and send the links to the lead for the site.',
+            '6. When both titles are live, add each title to the series page (KDP: **Add to series**), and send the links to the lead for the site.',
             '', '---', '']
 
 
@@ -259,12 +257,12 @@ def at_a_glance(totals):
     for t in TITLES:
         i = totals[t['id']]
         out.append('| %d | %s in | $%.2f | $%.2f | $%.2f |' % (t['n'], i['spine'], i['price'], i['cost'], i['royalty']))
-    out += ['', 'Kindle: the picture book and the chapter book each have an EPUB.', '', '---', '']
+    out += ['', 'Kindle: none on Amazon. Both titles are free to download from the website, so they are sold as paperbacks only (owner, December 2026).', '', '---', '']
     return out
 
 
 def upload_names(totals):
-    out = ['## Upload file names (every file is in this package; every name starts with kids-)', '']
+    out = ['## Upload file names (every file is in this package, in a folder named for the title)', '']
     for t in TITLES:
         N = names(t)
         out.append('**%s** (folder `%s/`)' % (t['name'], N['dir']))
@@ -276,7 +274,7 @@ def upload_names(totals):
             out.append('- Kindle manuscript: `%s`' % N['epub'])
             out.append('- Kindle cover: `%s`' % N['kindle'])
         else:
-            out.append('- Kindle manuscript: **none, this title is print only**')
+            out.append('- Kindle manuscript: **none, this title is a paperback only on Amazon** (it is free to download from the website)')
             out.append('- Kindle-shaped cover picture (ads and previews only, not uploaded to KDP): `%s`' % N['kindle'])
         if N['screen']:
             out.append('- Reading copy with no bleed (for the website, not for KDP): `%s`' % N['screen'])
@@ -290,12 +288,12 @@ def listing():
              'Made by tools/kids/make_package.py (kids22) from the built files in book/kids/. Copy each field into KDP as it stands. Anything marked **[OWNER]** is yours to decide or confirm. Page counts, spine widths, cover sizes and costs are the real ones from the built files.', '',
              '## Read this first',
              '- **Two titles, one series.** *The Frequency Buddies Books*: 1. the picture book (ages 4 to 7), 2. the chapter book (ages 9 to 12). They sit beside the adult series (*Spread Love & Acceptance*, Books 1 to 4), and the kids\' pages say so.',
-             '- **Amazon only, free ISBNs, free online.** Same decisions as the adult series: sold on Amazon (KDP) and nowhere else, expanded distribution off, KDP\'s free ISBN (it prints in the barcode; no ISBN line inside), and everything free to read and print on the website. Every PDF on the site asks for an email once, like the adult books. Do **not** enroll the Kindle editions in KDP Select.',
+             '- **Amazon only, free ISBNs, free online.** Same decisions as the adult series: sold on Amazon (KDP) and nowhere else, expanded distribution off, KDP\'s free ISBN (it prints in the barcode; no ISBN line inside), and everything free to read and print on the website. Every PDF on the site asks for an email once, like the adult books. Both titles are free to download from the website, so they are **paperbacks only** on Amazon, with no Kindle edition (owner, December 2026).',
              '- **Order a proof copy of every paperback before you publish.** Check the color (picture book), the bleed edges, the margins, the blank backs and the spine.',
              '- **KDP\'s AI questions (every title asks them, on the Content screen).** KDP asks whether AI-based tools were used to create the texts, the images and any translations, and you answer each one. "AI-generated" means an AI tool made the actual words or pictures, even if you edited them afterward, and it must be disclosed. "AI-assisted" means you made the work yourself and used AI only to brainstorm, edit or check it, and it does not need disclosing. Only you know how each book was made, so answer truthfully for each title, and choose the editing level that is true. The answer goes to Amazon only; it is not shown on the store page.',
              "- **The same pages are free on your website.** KDP can ask a publisher to prove they own the rights to content that is freely available online. If it asks, reply from an email address at your website's domain, point to the copyright page in the book (your name and the year), and to the website itself. Keep that ready before you publish.",
              '- **The picture book needs premium color.** It has 40 pages, and KDP\'s standard color starts at 72. The chapter book is black ink, so its interior is plain grays and black.',
-             '- **Both titles also have Kindle files (EPUB).**',
+             '- **Spines.** The chapter book (92 pages) carries the title and the author on the spine. The picture book has 40 pages, and KDP allows spine text only above 79 pages, so its spine stays blank (owner, December 2026).',
              '- **The text is American English** (checked by tools/kids/lint_kids.py and tools/kids/us_audit.py against the site\'s language rules: no dashes as punctuation, no semicolons, no "not X but Y" frames, no British spellings or words, no hotline, emergency or call-for-help wording, no names of experts, no names in headings).',
              '', '---', '']
     totals, sections = {}, []
@@ -315,7 +313,7 @@ def listing():
         i = totals[t['id']]
         parts.append('| %s | %d | %s, %s | $%.2f | $%.2f | $%.2f |' % (t['name'], i['pages'], t['trim'].split(' (')[0], t['ink'].lower(), i['cost'], i['price'], i['royalty']))
     parts.append('')
-    parts.append('The Amazon.com printing-cost figures are the ones in this build: premium color large trim $1.00 + $0.080 a page; black ink up to 108 pages $2.30 (6 x 9); black ink up to 110 pages $2.84 (8.5 x 11). KDP revises these, and its calculator is the source of record, so check each before publishing.')
+    parts.append('The Amazon.com printing-cost figures are the ones in this build: premium color large trim $1.00 + $0.080 a page; black ink up to 108 pages $2.30 (6 x 9); black ink up to 108 pages $2.84 (8.5 x 11). KDP revises these, and its calculator is the source of record, so check each before publishing.')
     parts.append('')
     parts.append('## Free PDFs on the site')
     parts.append('')

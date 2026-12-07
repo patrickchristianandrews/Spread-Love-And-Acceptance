@@ -2,8 +2,8 @@
 """kdp_steps.py: "Amazon KDP, step by step" for the owner (voice17).
 
 A plain walk-through of every KDP screen, in the order KDP shows them, for each paperback (the books, the pocket guide,
-the recommended black-and-white workbook, with a note for the color workbook) and each Kindle ebook (the books, the
-pocket guide, the Kindle box set). Every value is copied from the same data as book/print/listing-kdp.md (tools/book/listing_kdp.py)
+the recommended black-and-white workbook, with a note for the color workbook) and each Kindle ebook (the books and the
+Kindle box set; the pocket guide is a paperback only, because it is free to download). Every value is copied from the same data as book/print/listing-kdp.md (tools/book/listing_kdp.py)
 and from the built files (book/print/series.json), so page counts, spine widths and prices are the real ones.
 
 Run from the repo root, after the builds and listing_kdp.py:
@@ -82,7 +82,7 @@ def series_line(it, fmt):
     if it['kind'] in ('pocket', 'workbook'):
         # books-final9: the companions carry no series number, the same in print and on Kindle
         return '%s, as a companion with no number: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]' % SERIES
-    return 'Leave it out of the numbered series [OWNER: KDP may not offer a box set a number]'
+    return '%s, with no number: leave the number box empty. If KDP will not take a box set without a number, leave the series box empty [OWNER: check the series page in KDP]' % SERIES
 
 
 def details_rows(it, fmt):
@@ -95,9 +95,9 @@ def details_rows(it, fmt):
         ('Language', 'English'),
         ('Book Title', it['title']),
         ('Subtitle', it['sub']),
-        ('Series', series_line(it, fmt) + '. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series.'),
+        ('Series', series_line(it, fmt) + '. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series.'),
         ('Edition Number', '1'),
-        ('Author (Primary Author or Contributor)', 'First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition.'),
+        ('Author (Primary Author or Contributor)', 'First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition%s.' % ('' if kind == 'boxset' else ', so Amazon links the paperback and the Kindle edition')),
         ('Contributors', 'None. (How the words and pictures were made is answered on the Content screen, not here.)'),
         ('Description', 'Paste the text in the box under this table (%d characters; KDP allows 4,000).' % len(desc)),
         ('Publishing Rights', '“I own the copyright and I hold the necessary publishing rights.”'),
@@ -178,7 +178,7 @@ def kindle_content_rows(it):
         ('Manuscript', 'Upload %s.epub from the package (EPUB 3, %.2f MB). Do not upload the PDF.' % (it['id'], LK.kindle_mb(it['id']))),
         ('Digital Rights Management (DRM)', 'Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER]'),
         ('Kindle eBook Cover', '“Upload a cover you already have,” then upload %s (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator.' % front),
-        ('AI-Generated Content', 'See “The AI questions.” Same honest answers as the paperback.'),
+        ('AI-Generated Content', 'See “The AI questions.” %s' % ('The same honest answers as for the four books.' if it['kind'] == 'boxset' else 'The same honest answers as for the paperback.')),
         ('Kindle eBook Preview', 'Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first.'),
         ('Kindle eBook ISBN (optional)', 'Leave blank. Amazon gives the ebook an ASIN.'),
         ('Publisher (optional)', 'Leave blank (decided).'),
@@ -191,14 +191,14 @@ def kindle_pricing_rows(it):
     k_price = it.get('kindle_price_usd') or LK.KINDLE_PRICE
     mb = LK.kindle_mb(it['id'])
     net, pct = LK.kindle_net(k_price, mb)
-    rec = ' [OWNER: recommended]' if kind in ('boxset', 'pocket') else ' [OWNER]'
+    rec = ' [OWNER: recommended]' if kind == 'boxset' else ' [OWNER]'
     return [
         ('KDP Select Enrollment', 'Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and your website offers a Chapter 1 sample of each book. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself.'),
         ('Territories', '“All territories (worldwide rights)”'),
         ('Primary marketplace', 'Amazon.com'),
         ('Royalty Plan', '70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte.'),
         ('Amazon.com list price', '%s%s: about %s a copy at %d%% (%.2f MB file).' % (money(k_price), rec, money(net), pct, mb)),
-        ('Other marketplaces', 'Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule).'),
+        ('Other marketplaces', 'Let KDP set them “based on Amazon.com,” then round to .99 if you like.' + ('' if kind == 'boxset' else ' Keep each at least 20% below that marketplace’s paperback price (a 70% rule).')),
         ('Book Lending (if shown)', 'Leave lending on. ' + UNVERIFIED),
         ('Terms & Conditions', 'Read, then “Publish Your Kindle eBook.”'),
     ]
@@ -264,7 +264,7 @@ def build():
     body_md, body_h = [], []
     for it in its:
         has_print = it['kind'] != 'boxset'
-        has_kindle = it['kind'] != 'workbook'
+        has_kindle = it['kind'] not in ('workbook', 'pocket')   # owner, Dec 2026: the titles that are free to download are paperback only
         m = MADE.get(it['id'], {})
         sec = label(it)
         toc.append(sec)
@@ -276,6 +276,10 @@ def build():
                 money(m.get('costs', {}).get('list_price', 0))))
         if has_kindle:
             facts.append('Kindle: %s.epub with %s as the cover, %s.' % (it['id'], 'cover-%s-kindle.jpg' % it['id'], money(it.get('kindle_price_usd') or LK.KINDLE_PRICE)))
+        if it['kind'] == 'pocket':
+            facts.append('No Kindle edition: the pocket guide is a paperback only on Amazon, because it is free to download from the website (owner, December 2026). On its paperback page, leave the Kindle edition empty.')
+        if has_print and not m.get('spine_text'):
+            facts.append('Spine: blank. KDP allows spine text only above 79 pages, so this spine stays blank (owner, December 2026); the author is on the title page, copyright page and front cover.')
         if it['kind'] == 'workbook' and not it.get('bw'):
             ck = m.get('costs', {}).get('kdp_amazon', {})
             facts.append('Publish this color edition ONLY if you chose it instead of the black-and-white one. The screens are the same as the black-and-white workbook above, except: Ink and Paper Type “Standard color interior, white paper”; manuscript workbook.pdf; cover cover-workbook.pdf; list price %s, the same short-edition price (printing %s, you keep %s); and Expanded Distribution is not available at that price, so it is Amazon only (KDP would need about %s). It gets its own free KDP ISBN. [OWNER: the recommendation is the black-and-white edition, which earns more per copy at the same price]' % (

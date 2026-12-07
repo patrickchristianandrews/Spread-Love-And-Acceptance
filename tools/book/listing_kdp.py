@@ -10,9 +10,9 @@ the end of the .md file. The Kindle rows name the EPUB files made by tools/book/
 sizes from book/print/epub/epub.json, so run it after build_epub.py too.
 
 logicbook14: the owner sells on Amazon only, so the listing has no other shops, no bookshop distributor and no discount
-codes. It also lists the pocket guide (The Logic Behind It: paperback $9.99 recommended, $8.99 the alternative; Kindle $2.99,
-from tools/book/series-extras.json). The Kindle box set (Books 1 to 4 and the pocket guide in one ebook) is listed too
-(owner, Dec 7 2026).
+codes. It also lists the pocket guide (The Logic Behind It: paperback $9.99 recommended, $8.99 the alternative,
+from tools/book/series-extras.json). The Kindle box set (Books 1 to 4 in one ebook) is listed too
+(owner, Dec 7 2026). Owner, Dec 2026: the pocket guide is a paperback only on Amazon, because it is free to download.
 
 finalfix15: the workbook comes in two editions, built from the same pages: the color edition (workbook.pdf) and a
 black-and-white interior with the same color cover (workbook-bw.pdf, recommended). Both are listed, side by side,
@@ -154,13 +154,13 @@ L[POCKET['id']] = {
            'small talk white lies and hints', 'cross cultural communication differences', 'empathy and seeing the other side', 'why my partner goes quiet in arguments'],
 }
 L[BOXSET['id']] = {
-    'hook': 'The whole series in one Kindle edition: four books and a pocket guide.',
+    'hook': 'The whole series in one Kindle edition: all four books.',
     'body': [
         'Book 1, Know Yourself Kindly, starts with you: where your way of seeing things came from, your wiring, your feelings, your worth and how minds work differently. Book 2, Heal and Steady, is for the heavy days of stress, anger, worry, grief and repair. Book 3, Understanding Each Other, looks at how we hear, see and belong to each other, at home and in every group.',
-        'Book 4, Share the Load, makes the unseen work at home visible and offers a fair, kind way to share it. The Logic Behind It, a pocket guide, lays out the reasoning behind thirty-eight everyday reactions that can look odd or rude from the outside, with the other person’s side and one small step.',
+        'Book 4, Share the Load, makes the unseen work at home visible and offers a fair, kind way to share it.',
     ],
     'inside': ['Book 1: Know Yourself Kindly (7 chapters)', 'Book 2: Heal and Steady (7 chapters)', 'Book 3: Understanding Each Other (7 chapters)',
-               'Book 4: Share the Load (5 chapters and an afterword)', 'The Logic Behind It: a pocket guide to 38 everyday reactions', 'One contents page for all five, and every book’s own contents, notes and research list'],
+               'Book 4: Share the Load (5 chapters and an afterword)', 'One contents page for all four, and every book’s own contents, notes and research list'],
     'cats': ['Kindle Store › Kindle eBooks › Self-Help › Personal Transformation', 'Kindle Store › Kindle eBooks › Parenting & Relationships › Marriage & Adult Relationships',
              'Kindle Store › Kindle eBooks › Self-Help › Communication & Social Skills'],
     'alt': ['Kindle Store › Kindle eBooks › Self-Help › Emotions', 'Kindle Store › Kindle eBooks › Self-Help › Stress Management', 'Kindle Store › Kindle eBooks › Parenting & Relationships › Family Relationships'],
@@ -304,9 +304,8 @@ def workbook_choice():
         '',
         '**Both at %s.** The owner\'s rule puts every paperback under 100 pages in the short line at %s, so both editions cost the reader the same. '
         '**Why (b).** At the same price, black ink keeps **%s** a copy against color\'s **%s**: color printing at this size costs %s, black ink a flat %s. '
-        'The sheets are forms to write on, so color adds little, and the cover stays in color either way. The simulated reader panel put the workbook\'s value at about $8.50, '
-        'so %s is close to what readers expect. Below $9.99 KDP pays 50%% instead of 60%%, so $9.99 is also the lowest price that keeps the higher royalty.\n' % (
-            money(bp), money(bp), money(bc.get('net', 0)), money(cc.get('net', 0)), money(cc.get('print', 0)), money(bc.get('print', 0)), money(bp)),
+        'The sheets are forms to write on, so color adds little, and the cover stays in color either way. Below $9.99 KDP pays 50%% instead of 60%%, so $9.99 is also the lowest price that keeps the higher royalty.\n' % (
+            money(bp), money(bp), money(bc.get('net', 0)), money(cc.get('net', 0)), money(cc.get('print', 0)), money(bc.get('print', 0))),
         'The sources for the printing costs are at the end of this file. KDP\'s own calculator gives the exact figure for each file; check it before you set the price.\n'])
 
 
@@ -324,11 +323,12 @@ def main():
 - **The short editions are listed together**, after the books: the pocket guide, then the two workbook editions. Each keeps its own name.
 - **The workbook: publish one of two editions.** The color edition and a black-and-white interior with the same color cover are both built, both at $9.99, and listed side by side; the black-and-white one is **recommended** because it earns more per copy. At $9.99 the color edition can't use expanded distribution, so it is Amazon only. See "Which workbook edition?". [OWNER]
 - **Order a proof copy of every paperback before you publish.** Check the color, the margins, the QR codes (scan each one) and the spine.
-- **Free online and on Amazon.** KDP accepts content that is free on the web when the copyright owner publishes it, and may ask you to show that you own it. Keep an email from your site's domain ready. Because Chapter 1 of each book is free online in full, **do not enroll any Kindle edition in KDP Select**, the pocket guide and the box set included (see "Kindle extras").
-- **The Kindle editions have their own files.** KDP takes EPUB, DOCX or KPF for ebooks; the PDFs here are for print. Upload **book/print/epub/<book>.epub** as the Kindle manuscript (EPUB 3, reflowable: the same chapters as the paperback, no page numbers, live links instead of QR codes; checked with EPUBCheck) and **book/print/cover-<book>-front.jpg** as the Kindle cover. Open each EPUB in Amazon's free Kindle Previewer before you publish. [OWNER]
+- **Free online and on Amazon.** KDP accepts content that is free on the web when the copyright owner publishes it, and may ask you to show that you own it. Keep an email from your site's domain ready. Because Chapter 1 of each book is free online in full, **do not enroll any Kindle edition in KDP Select**, the box set included (see "Kindle extras").
+- **The Kindle editions have their own files.** KDP takes EPUB, DOCX or KPF for ebooks; the PDFs here are for print. Upload **book/print/epub/<book>.epub** as the Kindle manuscript (EPUB 3, reflowable: the same chapters as the paperback, no page numbers, live links instead of QR codes; checked with EPUBCheck) and **book/print/cover-<book>-kindle.jpg** as the Kindle cover. Open each EPUB in Amazon's free Kindle Previewer before you publish. [OWNER]
 - **The workbook is print only.** Its forms are made to be written in, and every one is already free to print or fill out on the website, so a Kindle edition would only repeat links (and KDP can turn away ebooks that are mostly links or freely available content). Each Kindle book already links every workpaper to its free form. The workbook has no Kindle row to fill in.
-- **The pocket guide** (*%s*, %d pages, 5 × 8 in) is a paperback and a Kindle ebook.
-- **The Kindle box set** (*%s*) is Kindle only: Books 1 to 4 and the pocket guide in one ebook. Publish it last, after the five Kindle editions it contains are live.
+- **The pocket guide** (*%s*, %d pages, 5 × 8 in) is a **paperback only** on Amazon (owner, December 2026). It is free to download from the website as a PDF or ebook, so a paid Kindle edition would sell what is already free, and KDP can turn away an ebook whose content is freely available.
+- **The Kindle box set** (*%s*) is Kindle only: Books 1 to 4 in one ebook. Publish it last, after the four Kindle editions it contains are live.
+- **Spines (owner, December 2026).** Books 1 to 4 carry the title and the author on the spine. KDP allows spine text only above 79 pages, so the pocket guide and both workbook editions keep a blank spine; the author is on their title page, copyright page and front cover.
 - **Series numbers.** The books are numbered in the series in order. The pocket guide and the workbook are companions and carry **no number**, the same in print and on Kindle.
 - **The same answers every time:** the text is in American English; mark the language as English.
 ''' % (POCKET['title'], pk.get('pages', 0), BOXSET['title']))
@@ -350,7 +350,7 @@ def main():
         k_mb = kindle_mb(bid)
         k_net, k_pct = kindle_net(k_price, k_mb)
         has_print = kind != 'boxset'
-        has_kindle = kind != 'workbook'
+        has_kindle = kind not in ('workbook', 'pocket')   # owner, Dec 2026: the titles that are free to download are paperback only on Amazon
         head = ('Book %d: ' % num) if num else ('Pocket guide: ' if kind == 'pocket' else ('Kindle box set: ' if kind == 'boxset' else ''))
         bw = bid == WB_BW['id']
         if bid == POCKET['id']:
@@ -361,7 +361,7 @@ def main():
             head = 'Workbook, %s: ' % ('black-and-white edition (recommended)' if bw else 'color edition')
         md.append('\n---\n\n## %s%s\n' % (head, title))
         if kind == 'boxset':
-            md.append('A Kindle ebook only. There is no print box set: each paperback is listed on its own. The file is **book/print/epub/%s.epub** and the cover **book/print/cover-%s-front.jpg**.\n' % (bid, bid))
+            md.append('A Kindle ebook only. There is no print box set: each paperback is listed on its own. The file is **book/print/epub/%s.epub** and the cover **book/print/cover-%s-kindle.jpg**.\n' % (bid, bid))
         md.append('### Basic details (%s)\n' % ('paperback and Kindle' if has_print and has_kindle else ('paperback' if has_print else 'Kindle')))
         if has_print and has_kindle:
             md.append('| Field | Paperback | Kindle |\n|---|---|---|')
@@ -380,9 +380,9 @@ def main():
         elif kind == 'workbook':
             row('Series', '%s, as a companion with **no number**: add it to the series as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]' % SERIES, 'no Kindle edition (print only)')
         elif kind == 'pocket':
-            row('Series', '%s, as a companion with **no number**: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]' % SERIES, 'the same: the same series, no number')
+            row('Series', '%s, as a companion with **no number**: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]' % SERIES, 'no Kindle edition (paperback only)')
         else:
-            row('Series', '', 'Leave it out of the numbered series, or add it unnumbered if KDP offers that for a box set [OWNER: check the series page in KDP]')
+            row('Series', '', '%s, with **no number**: use the series button, type the series name exactly as here and leave the number empty. If KDP will not take a box set without a number, leave the series box empty [OWNER: check the series page in KDP]' % SERIES)
         row('Edition number', '1', '1')
         row('Author', 'Patrick Christian Andrews (as on the title page and the front cover)', 'Patrick Christian Andrews')
         row('Publisher', 'Nothing to type: with a free KDP ISBN, KDP shows "Independently published"', 'Leave blank (decided)')
@@ -413,7 +413,7 @@ def main():
             md.append('| ISBN | Choose **"Get a free KDP ISBN"**. It can\'t be moved to another publisher, and KDP shows "Independently published" as the imprint. Nothing to paste or rebuild: no ISBN prints inside the book. |')
             md.append('| Publication date | Leave blank (KDP fills in the date it goes live) |')
             md.append('| Print options | Ink and paper: **%s, white paper**. Trim: **%s**. Bleed: **No bleed**. Cover finish: **Matte** (calmer, less glare, hides fingerprints; choose glossy only if the proof looks dull). |' % ('Black & white interior' if bw else 'Standard color', trim))
-            md.append('| Page count | %d (KDP reads it from the file)%s |' % (pages, ' — 72 is KDP\'s minimum for standard color, so the guide is built to 72 to 80 pages' if kind == 'pocket' else ''))
+            md.append('| Page count | %d (KDP reads it from the file)%s |' % (pages, '. 72 is KDP\'s minimum for standard color, so the guide is built to 72 to 80 pages' if kind == 'pocket' else ''))
             md.append('| Spine width | %.4f in (%.2f mm): %d pages × 0.002252 in (white paper; the same for black ink and standard color). Spine text: %s |' % (m.get('spine_in', 0), m.get('spine_mm', 0), pages, 'yes (over 79 pages)' if m.get('spine_text') else 'no (KDP allows it only above 79 pages)'))
             md.append('| Manuscript file | book/print/%s.pdf |' % bid)
             md.append('| Cover file | book/print/cover-%s.pdf (full wrap %.3f × %.2f in, with 0.125 in bleed; the barcode area at the bottom right of the back is left clear for KDP) |' % (bid, m.get('cover_in', [0, 0])[0], m.get('cover_in', [0, 0])[1]))
@@ -441,11 +441,11 @@ def main():
                 pr = kdp.get('print', 0)
                 md.append('\n**Price: $%.2f (the short-edition rule: under 100 pages).** KDP\'s printing cost for a standard-color paperback at regular trim (5 × 8 in counts as regular) '
                           'is $%.2f a book plus $%.4f a page: $%.2f + %d × $%.4f = **%s**. KDP pays 60%% of the list price from $9.99 up, so 60%% × $%.2f = %s, minus printing, '
-                          'leaves **%s a copy**. Below $9.99 it would pay only 50%%, so $9.99 is the lowest price that keeps the higher royalty. The simulated reader panel put its value at about $8.40.\n' % (
+                          'leaves **%s a copy**. Below $9.99 it would pay only 50%%, so $9.99 is the lowest price that keeps the higher royalty.\n' % (
                               price, cost['fixed'], cost['per_page'], cost['fixed'], pages, cost['per_page'], money(pr), price, money(round(0.6 * price, 2)), money(kdp.get('net', 0))))
             elif kind == 'workbook':
                 cost = COSTS['kdp_bw_large'] if bw else COSTS['kdp_large']
-                how = ('black ink, large trim (8.5 × 11 in), 24 to 110 pages: a flat $%.2f a book' % cost['fixed']) if bw else (
+                how = ('black ink, large trim (8.5 × 11 in), 24 to 108 pages: a flat $%.2f a book' % cost['fixed']) if bw else (
                     'standard color, large trim (8.5 × 11 in): $%.2f + %d × $%.4f' % (cost['fixed'], pages, cost['per_page']))
                 md.append('\nPrice: **%s** (the short-edition rule: under 100 pages). Printing: %s = **%s**. Royalty: %d%% × %s − printing = **%s a copy**. %s [OWNER]\n' % (
                     money(price), how, money(kdp.get('print', 0)), int(round(kdp.get('royalty_rate', 0.6) * 100)), money(price), money(kdp.get('net', 0)),
@@ -458,19 +458,19 @@ def main():
             md.append('### Kindle extras\n')
             md.append('| Field | Answer |\n|---|---|')
             ep = EPUB.get(bid, {})
-            what = {'pocket': '%d sections, %d situations' % (ep.get('chapters') or 0, len(POCKET['items'])), 'boxset': '5 books, %d chapters and sections' % (ep.get('chapters') or 0)}.get(kind) or (series_site.chap_label(item) if item.get('chapters') else '0 chapters')
+            what = {'pocket': '%d sections, %d situations' % (ep.get('chapters') or 0, len(POCKET['items'])), 'boxset': '4 books, %d chapters and sections' % (ep.get('chapters') or 0)}.get(kind) or (series_site.chap_label(item) if item.get('chapters') else '0 chapters')
             md.append('| Manuscript (ebook) file | **book/print/epub/%s.epub** (EPUB 3, reflowable, %.2f MB, %s%s). Made by tools/book/build_epub.py. |' % (
                 bid, k_mb, what, ('; EPUBCheck: ' + ep['epubcheck']['summary']) if (ep.get('epubcheck') or {}).get('summary') else ''))
-            md.append('| Kindle cover file | book/print/cover-%s-kindle.jpg (%s, the %s; also inside the EPUB) |' % (
-                bid, '1600 × 2560 px, the 1.6:1 shape KDP prefers', 'front of the box set, made for Kindle only' if kind == 'boxset' else 'the paperback front, trimmed slightly at the sides'))
+            md.append('| Kindle cover file | book/print/cover-%s-kindle.jpg (%s, %s; also inside the EPUB) |' % (
+                bid, '1600 × 2560 px, the 1.6:1 shape KDP prefers', 'the front of the box set, made for Kindle only' if kind == 'boxset' else 'the paperback front, trimmed slightly at the sides'))
             md.append('| ISBN | Leave blank. Amazon gives the Kindle edition an ASIN. |')
             md.append('| Publisher | Leave blank (decided). |')
             if kind == 'boxset':
                 low = 0.35 * 14.99
                 md.append('| Kindle price | **$%.2f** with the **70%%** royalty [OWNER: recommended]. About **%s a copy** after delivery (%.2f MB × $0.15 = %s). |' % (k_price, money(k_net), k_mb, money(0.15 * k_mb)))
                 md.append('| Why not $14.99 | Amazon.com pays 70%% only from $2.99 to $12.99 (the top of the band rose from $9.99 to $12.99 on 7 July 2026). At $14.99 the royalty drops to 35%%: %s a copy, '
-                          'about %s less than at $%.2f. $%.2f is also well under the price of the four Kindle books and the pocket guide bought one by one (%s). If you prefer a round "$14.99" '
-                          'box set, it pays less. [OWNER] |' % (money(low), money(k_net - low), k_price, k_price, money(4 * KINDLE_PRICE + POCKET['kindle_price_usd'])))
+                          'about %s less than at $%.2f. $%.2f is also well under the price of the four Kindle books bought one by one (%s). If you prefer a round "$14.99" '
+                          'box set, it pays less. [OWNER] |' % (money(low), money(k_net - low), k_price, k_price, money(4 * KINDLE_PRICE)))
             elif kind == 'pocket':
                 md.append('| Kindle price | **$%.2f** with the **70%%** royalty: 70%% × ($%.2f − delivery of %.2f MB × $0.15 = %s) = about **%s a copy**. The owner\'s range is $0.99 to $2.99; '
                           'below $2.99 KDP pays only 35%% (at $0.99, about $0.35 a copy), so $2.99 is the one price in that range that earns 70%%. It is also at least 20%% below the paperback (%s), '
@@ -481,7 +481,10 @@ def main():
             md.append('| DRM | %s |' % DRM_NO)
             md.append('| Kindle categories and keywords | %s |' % ('as above' if kind == 'boxset' else 'the same as the paperback'))
         else:
-            md.append('### Kindle\n**No Kindle edition: the workbook is print only.** It is made to be written in, and every form is already free to print or fill out at spreadloveandacceptance.com/workpapers/fill. A companion ebook would only repeat those links, so there is no file to upload. On the paperback\'s page, leave the Kindle edition empty. Each Kindle book in the series links every workpaper to its free form instead.\n')
+            if kind == 'pocket':
+                md.append('### Kindle\n**No Kindle edition: the pocket guide is a paperback only on Amazon** (owner, December 2026). It is free to download from the website as a PDF or ebook, so there is no Kindle file to upload. On the paperback\'s page, leave the Kindle edition empty.\n')
+            else:
+                md.append('### Kindle\n**No Kindle edition: the workbook is print only.** It is made to be written in, and every form is already free to print or fill out at spreadloveandacceptance.com/workpapers/fill. A companion ebook would only repeat those links, so there is no file to upload. On the paperback\'s page, leave the Kindle edition empty. Each Kindle book in the series links every workpaper to its free form instead.\n')
         md.append('### Taglines for ads (short and true)\n')
         md.append('\n'.join('- %s' % t for t in TAGLINES[bid]))
         base = {
@@ -507,9 +510,9 @@ def main():
                              royalty_usd='%.2f' % k_net, kdp_select='No', drm='No'))
         else:
             rows.append(dict({k: '' for k in base}, id=bid, format='kindle', title=title, subtitle=sub, series=SERIES,
-                             interior_file='None: print only (the forms are free to print online)', cover_file='', isbn='', price_usd=''))
+                             interior_file='None: paperback only (free to download online)' if kind == 'pocket' else 'None: print only (the forms are free to print online)', cover_file='', isbn='', price_usd=''))
     md.append('\n---\n\n## A+ content ideas (for each book\'s product page)\n')
-    md.append('''- **Module 1, the series banner:** the six front covers side by side, with one line under each ("Start with yourself", "For the heavy days", "Between people", "The work nobody sees", "Every form, all in one", "The logic behind a reaction").
+    md.append('''- **Module 1, the series banner:** the six paperback front covers side by side, with one line under each ("Start with yourself", "For the heavy days", "Between people", "The work nobody sees", "Every form, all in one", "The logic behind a reaction").
 - **Module 2, what a chapter looks like:** three panels: a short made-up scene, "Words you could use", and a "Two ways to read this" box, each as a cropped page image.
 - **Module 3, meet the three friends:** Professor Puddles, Tidbit and Sugarfoot, with one gentle hint each.
 - **Module 4, the free tools:** "Every workpaper and tool the books mention is free on the website, with no account." (Words only; KDP doesn't allow web addresses in A+ content.)
@@ -531,7 +534,7 @@ Keep every image free of prices, review quotes and claims like "bestseller". [OW
 ''')
     md.append('## Sources (looked up October 2026)\n')
     md.append('''- KDP printing cost, standard color regular trim $1.00 + $0.0255 a page (72 to 600 pages; 72 is the minimum for standard color), large trim $1.00 + $0.0402: [KDP help, printing costs](https://kdp.amazon.com/en_US/help/topic/G201834340); [Cambric KDP printing cost guide](https://cambric.pub/guides/kdp-printing-cost-guide/).
-- KDP printing cost, black ink on Amazon.com: a flat $2.30 a book at regular trim and **$2.84 a book at large trim** (8.5 × 11 in) for 24 to 110 pages, with a per-page charge only above that: [KDP help, printing costs](https://kdp.amazon.com/en_US/help/topic/G201834340) (looked up October 18, 2026).
+- KDP printing cost, black ink on Amazon.com: a flat $2.30 a book at regular trim and **$2.84 a book at large trim** (8.5 × 11 in) for 24 to 108 pages, with a per-page charge only above that: [KDP help, printing costs](https://kdp.amazon.com/en_US/help/topic/G201834340) (looked up October 18, 2026).
 - Paperback royalty 60% at $9.99 and up, 50% below (since June 10, 2025), 40% expanded distribution: [KDP help](https://kdp.amazon.com/help/topic/G201834330); [Writem on the 2025 change](https://writem.substack.com/p/what-the-new-amazon-print-royalty); UK £7.99 and EU €9.99 thresholds: [Cartmango](https://cartmango.com/kdp-royalties/).
 - Spine: standard color 0.002252 in a page: [KDP help, cover calculator](https://kdp.amazon.com/help/topic/G201953020).
 - 70% Kindle band $2.99 to $12.99 from July 7, 2026 (35% outside it), delivery fee: [KDP eBook list price requirements](https://kdp.amazon.com/en_US/help/topic/G200634560); [Authors Guild statement](https://authorsguild.org/news/statement-on-amazon-kdp-raising-70-percent-royalty-ceiling/); [Publishers Lunch](https://lunch.publishersmarketplace.com/2026/07/kdp-raises-price-ceiling-for-70-percent-royalty-rate-for-the-first-time/).
@@ -572,7 +575,7 @@ TAGLINES = {
     'workbook': ['Every form, all in one place.', 'Room to write, and spare copies for the weeks ahead.', 'Fill it out on your own or together.', 'The same forms are free online; this one is for your shelf.'],
     POCKET['id']: ['Why did they react like that?', 'Thirty-eight everyday reactions, and the logic behind each one.', 'Both sides of the story, on a single page.', 'Small enough for a pocket. Kind enough to hand over.'],
     'workbook-bw': ['Every form, all in one place.', 'Room to write, and spare copies for the weeks ahead.', 'Fill it out on your own or together.', 'The same forms are free online; this one is for your shelf.'],
-    BOXSET['id']: ['The whole series in one Kindle edition.', 'Four books and a pocket guide.', 'Know yourself, steady yourself, understand each other, share the load.', 'Every workpaper and tool it mentions is free on the website.'],
+    BOXSET['id']: ['The whole series in one Kindle edition.', 'Four books in one.', 'Know yourself, steady yourself, understand each other, share the load.', 'Every workpaper and tool it mentions is free on the website.'],
 }
 
 if __name__ == '__main__':

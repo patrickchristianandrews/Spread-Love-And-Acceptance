@@ -147,11 +147,11 @@ def illustration(kind):
         g.append(puzzle_piece(119, 104, 34, 'sky', False))
         g.append(hands([(66, 97, 4.6), (134, 97, 4.6)], 'peach'))
         g.append(heart(100, 30, 22) + spark(24, 26, 11) + spark(178, 28, 9) + spark(100, 8, 6, '#EE8FA6'))
-    elif kind == 'boxset':  # logicbook14: the Kindle box set (five books on a shelf, in the series' colours, two buddies)
-        cols = ['#3E6B4C', '#6A52A0', '#2B5B8C', '#96412B', '#9C3D5A']
+    elif kind == 'boxset':  # logicbook14: the Kindle box set (Books 1 to 4 on a shelf, in the series' colors, two buddies)
+        cols = ['#3E6B4C', '#6A52A0', '#2B5B8C', '#96412B']
         for i, c in enumerate(cols):
-            x = 52 + i * 20
-            hgt = 62 if i < 4 else 46
+            x = 62 + i * 20
+            hgt = 62
             g.append('<rect x="%d" y="%d" width="17" height="%d" rx="2.4" fill="%s" stroke="%s" stroke-width="1.4"/>' % (x, 112 - hgt, hgt, c, INK))
             g.append('<path d="M%d %dh9M%d %dh9" stroke="#FFF8EC" stroke-width="1.6" stroke-linecap="round"/>' % (x + 4, 112 - hgt + 9, x + 4, 112 - hgt + 13))
         g.append('<path d="M30 113H170" stroke="%s" stroke-width="2.6" stroke-linecap="round"/>' % BRASS)

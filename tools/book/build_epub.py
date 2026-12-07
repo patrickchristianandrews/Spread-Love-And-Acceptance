@@ -512,7 +512,7 @@ def book_docs(book, where):
     # then the three friends
     # printfix13: "About this book, and how to use it", as in print but with links in place of page numbers and codes
     namer = S.namer_for(book)
-    ebook_ref = lambda s_: (namer.ref(s_)[0], None)
+    ebook_ref = lambda s_, sec=None: (namer.ref(s_)[0], None)
     about = S.about_page(book, namer).replace('<section class="ps-about pe-only"', '<section class="ps-about"', 1)
     about = re.sub(r'<span class="ps-addr ps-about-u" data-full="([^"]+)">[^<]*</span>', r'<span class="ps-addr">\1</span>', about)
     about, n_ = re.subn(r'it gives the book, the chapter and the page in that book, as in “(Book \d, Chapter 1)(?: \(page \d+\)|, page \d+)?([.,]?)”', r'it gives the book and the chapter, as in “\1\2”', about)
@@ -551,7 +551,7 @@ def book_docs(book, where):
     found = dict((k_, [x for x in v_ if x in chs]) for k_, v_ in found.items())
     found = dict((k_, v_) for k_, v_ in found.items() if v_)
     for d_ in docs:
-        if d_.fname == 'meet.xhtml':  # its sample workpaper and tool are ones this book uses, as in print
+        if d_ is not None and d_.fname == 'meet.xhtml':  # its sample workpaper and tool are ones this book uses, as in print
             m_ = swap(S.meet_page(book, list(found)), 'Every workpaper is free to print or to fill out on the website. ', 'Every workpaper is free to print or to fill out on the website, and the book links to each one. ', 'meet page')
             d_.html = re.sub(r'<p class="ps-meet-codes">.*?</p>', '', m_, flags=re.S)
     wt_ref = lambda s_: '<a href="#%s">%s</a>' % (s_, B.esc(B.SHORT[s_]))
@@ -572,9 +572,9 @@ def book_docs(book, where):
     docs.append(Doc('logic.xhtml', 'The Logic Behind It: more examples', S.logic_free_page(book, epub=True)))
     # review (Dec 2026): the back of the book in the same order as print
     order = ['wp-tools.xhtml', 'alltools.xhtml', 'numbers.xhtml', 'glossary.xhtml', 'ideas.xhtml', 'notes.xhtml', 'free.xhtml', 'logic.xhtml', 'series.xhtml']
-    tail = [d_ for d_ in docs if d_.fname in order]
+    tail = [d_ for d_ in docs if d_ is not None and d_.fname in order]
     first = docs.index(tail[0])
-    rest = [d_ for d_ in docs if d_.fname not in order]
+    rest = [d_ for d_ in docs if d_ is None or d_.fname not in order]
     docs = rest[:first] + sorted(tail, key=lambda d_: order.index(d_.fname)) + rest[first:]
     return docs, figs, exs
 
@@ -1194,19 +1194,21 @@ def build_boxset(built, images):
         B.esc(SERIES_TITLE), B.esc(bx['short_title']), B.esc(bx['sub']), bx['art'], B.AUTHOR, SITE)))
     cp = ('<section class="ps-copy" epub:type="copyright-page"><h1 class="ps-copy-h">Copyright and notes</h1>'
           '<p><em>%s</em>. %s, in one ebook.<br/>By %s. Independently published.</p>'
-          '<p>Text and pictures © 2026 %s. First ebook edition, %s.</p>'
-          '<p><strong>More on the website.</strong> Every situation in <em>%s</em>, and more, is at spreadloveandacceptance.com/the-logic-behind-it, '
-          'and every workpaper and tool the books mention is on the website too. The series and other great books can be found on Amazon.</p>'
+          '<p>Copyright © 2026 %s. Text and pictures by the author. First ebook edition, %s. All rights reserved.</p>'
+          '<p><strong>More on the website.</strong> Every workpaper and tool the books mention is on the website at spreadloveandacceptance.com. '
+          'The series and other great books can be found on Amazon.</p>'
           '<p><strong>Not therapy.</strong> These books are general education about people and relationships. They are not a diagnosis or a treatment, and they can’t know your situation.</p>'
           '<p><strong>The examples are made up.</strong> The people in these books’ examples are made up; any likeness to real people is coincidence. None of them is a testimonial.</p>'
           '<p>Each book that follows keeps its own title page and copyright page.</p></section>') % (
-        B.esc(bx['title']), B.esc(bx['sub']), B.AUTHOR, B.AUTHOR, B.UPDATED, B.esc(S.POCKET['title']))
+        B.esc(bx['title']), B.esc(bx['sub']), B.AUTHOR, B.AUTHOR, B.UPDATED)
     docs.append(Doc('copyright.xhtml', 'Copyright and notes', cp))
     for d in docs:
         d.root = transform(parse(pre(d.html)), images, set(), d.heading_shift)
     nav_at = len(docs)
     used, chapters, groups, extra = {'art-' + bx['art']}, [], [], {}
     for b, bdocs, _nav, bused, _f, _x in built:
+        if b['id'] == S.POCKET['id']:
+            continue   # owner, Dec 2026: the box set is Books 1 to 4; the pocket guide is free to download and stays out
         pre_ = BOX_PREFIX(b)
         used |= bused | {'art-' + b['art']}
         small = os.path.join(ROOT, 'book', 'print', 'cover-%s-front-small.jpg' % b['id'])
