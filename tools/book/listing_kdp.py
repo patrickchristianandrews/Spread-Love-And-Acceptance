@@ -317,7 +317,7 @@ BW_LARGE_PER_PAGE = 0.017
 
 import build_omnibus as _OM  # noqa: E402
 L[OMNIBUS_ID] = {
-    'hook': 'All four books in one paperback: for yourself and the people you share a life with.',
+    'hook': 'All four books in one paperback: for yourself and the people in your life, from partners and family to roommates and coworkers.',
     'body': [_OM.BLURB.split('. ', 1)[1]],
     'inside': ['Book 1: Know Yourself Kindly (7 chapters)', 'Book 2: Heal and Steady (7 chapters)', 'Book 3: Understanding Each Other (7 chapters)',
                'Book 4: Share the Load (5 chapters and an afterword)',

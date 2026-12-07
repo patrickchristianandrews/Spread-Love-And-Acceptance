@@ -132,7 +132,7 @@ SERIES = {
                'when someone shuts down or goes quiet in a fight'],
     },
     'boxset': {
-        'hook': 'The whole series in one Kindle edition: all four books, for yourself and the people you share a life with.',
+        'hook': 'The whole series in one Kindle edition: all four books, for yourself and the people in your life, from partners and family to roommates and coworkers.',
         'different': ['Four books that each stand on their own, with one contents page for all of them.'] + [
             x.replace('and workpapers to fill out.', 'and links to every workpaper to fill out.') for x in SERIES_DIFFERENT[:6]],
         'kw': ['self help box set for adults', 'relationship guides for couples and families', 'emotional intelligence and self compassion',

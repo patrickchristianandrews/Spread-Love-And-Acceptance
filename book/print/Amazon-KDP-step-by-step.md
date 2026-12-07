@@ -12,6 +12,7 @@ Field names were checked in October 2026 against KDP’s help pages, through web
 2. Publish the paperbacks first, one at a time, and order a proof of each. Publish only after the proof is right.
 3. Prices follow the owner’s rule: a paperback under 100 pages is a short edition at $9.99, anything longer is $14.99. The short editions (the pocket guide and the workbook) come after the books here, each under its own name. At $9.99 the color workbook can’t use Expanded Distribution, so it is Amazon only; every other book is Amazon only by choice.
 4. Then the Kindle editions. Use exactly the same title, subtitle and author, so Amazon links each Kindle edition to its paperback.
+5. Last, the combined paperback (Books 1 to 4 in one 7 x 10 in volume), once its ink and price are decided.
 
 ## The AI questions (every book asks them)
 
@@ -41,6 +42,7 @@ KDP asks, on the Content screen of every book, whether you used AI-based tools t
 - Short edition, workbook (black-and-white, recommended): The Workpapers: The Bound Edition
 - Short edition, workbook (color, the alternative): The Workpapers: The Bound Edition
 - Box set (Kindle only): Spread Love & Acceptance: The Complete Series
+- Combined paperback (Books 1 to 4, 7 x 10 in): Spread Love & Acceptance: The Complete Series
 
 ---
 
@@ -59,7 +61,7 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Language | English |
 | Book Title | Know Yourself Kindly |
 | Subtitle | Where your lens came from, who you are now, and who you are becoming |
-| Series | Spread Love & Acceptance, number 1. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Series | Spread Love & Acceptance, number 1. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
@@ -126,7 +128,7 @@ On your Bookshelf, next to this book’s paperback, use the link to create the K
 | Language | English |
 | Book Title | Know Yourself Kindly |
 | Subtitle | Where your lens came from, who you are now, and who you are becoming |
-| Series | Spread Love & Acceptance, number 1. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Series | Spread Love & Acceptance, number 1. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
@@ -151,10 +153,10 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload book-1-know-yourself-kindly.epub from the package (EPUB 3, 1.23 MB). Do not upload the PDF. |
+| Manuscript | Upload book-1-know-yourself-kindly.epub from the package (EPUB 3, 1.24 MB). Do not upload the PDF. |
 | Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-1-know-yourself-kindly-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
-| AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
+| AI-Generated Content | See “The AI questions.” The same honest answers as for the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
 | Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
 | Publisher (optional) | Leave blank (decided). |
@@ -170,8 +172,8 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $5.99 [OWNER]: about $4.06 a copy at 70% (1.23 MB file). |
-| Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
+| Amazon.com list price | $5.99 [OWNER]: about $4.06 a copy at 70% (1.24 MB file). |
+| Other marketplaces | Let KDP set them “based on Amazon.com,” then round to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
 
@@ -192,7 +194,7 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Language | English |
 | Book Title | Heal and Steady |
 | Subtitle | Stress, anger, worry, loss and repair, and finding your footing again |
-| Series | Spread Love & Acceptance, number 2. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Series | Spread Love & Acceptance, number 2. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
@@ -259,7 +261,7 @@ On your Bookshelf, next to this book’s paperback, use the link to create the K
 | Language | English |
 | Book Title | Heal and Steady |
 | Subtitle | Stress, anger, worry, loss and repair, and finding your footing again |
-| Series | Spread Love & Acceptance, number 2. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Series | Spread Love & Acceptance, number 2. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
@@ -287,7 +289,7 @@ Click “Save and Continue” to get here.
 | Manuscript | Upload book-2-heal-and-steady.epub from the package (EPUB 3, 1.10 MB). Do not upload the PDF. |
 | Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-2-heal-and-steady-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
-| AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
+| AI-Generated Content | See “The AI questions.” The same honest answers as for the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
 | Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
 | Publisher (optional) | Leave blank (decided). |
@@ -304,7 +306,7 @@ Click “Save and Continue” to get here.
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
 | Amazon.com list price | $5.99 [OWNER]: about $4.08 a copy at 70% (1.10 MB file). |
-| Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
+| Other marketplaces | Let KDP set them “based on Amazon.com,” then round to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
 
@@ -325,7 +327,7 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Language | English |
 | Book Title | Understanding Each Other |
 | Subtitle | How we hear, see and belong to each other, at home and in every group |
-| Series | Spread Love & Acceptance, number 3. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Series | Spread Love & Acceptance, number 3. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
@@ -392,7 +394,7 @@ On your Bookshelf, next to this book’s paperback, use the link to create the K
 | Language | English |
 | Book Title | Understanding Each Other |
 | Subtitle | How we hear, see and belong to each other, at home and in every group |
-| Series | Spread Love & Acceptance, number 3. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Series | Spread Love & Acceptance, number 3. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
@@ -420,7 +422,7 @@ Click “Save and Continue” to get here.
 | Manuscript | Upload book-3-understanding-each-other.epub from the package (EPUB 3, 1.11 MB). Do not upload the PDF. |
 | Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-3-understanding-each-other-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
-| AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
+| AI-Generated Content | See “The AI questions.” The same honest answers as for the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
 | Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
 | Publisher (optional) | Leave blank (decided). |
@@ -437,7 +439,7 @@ Click “Save and Continue” to get here.
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
 | Amazon.com list price | $5.99 [OWNER]: about $4.08 a copy at 70% (1.11 MB file). |
-| Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
+| Other marketplaces | Let KDP set them “based on Amazon.com,” then round to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
 
@@ -458,7 +460,7 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Language | English |
 | Book Title | Share the Load |
 | Subtitle | The work nobody sees, and a fair, kind way to share it |
-| Series | Spread Love & Acceptance, number 4. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Series | Spread Love & Acceptance, number 4. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
@@ -525,7 +527,7 @@ On your Bookshelf, next to this book’s paperback, use the link to create the K
 | Language | English |
 | Book Title | Share the Load |
 | Subtitle | The work nobody sees, and a fair, kind way to share it |
-| Series | Spread Love & Acceptance, number 4. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Series | Spread Love & Acceptance, number 4. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
@@ -553,7 +555,7 @@ Click “Save and Continue” to get here.
 | Manuscript | Upload book-4-share-the-load.epub from the package (EPUB 3, 1.08 MB). Do not upload the PDF. |
 | Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-4-share-the-load-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
-| AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
+| AI-Generated Content | See “The AI questions.” The same honest answers as for the paperback. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
 | Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
 | Publisher (optional) | Leave blank (decided). |
@@ -570,7 +572,7 @@ Click “Save and Continue” to get here.
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
 | Amazon.com list price | $5.99 [OWNER]: about $4.08 a copy at 70% (1.08 MB file). |
-| Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
+| Other marketplaces | Let KDP set them “based on Amazon.com,” then round to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
 
@@ -580,7 +582,9 @@ Click “Save and Continue” to get here.
 
 Paperback: 74 pages, 5 x 8 in, spine 0.1666 in (4.23 mm), list price $9.99.
 
-Kindle: pocket-the-logic-behind-it.epub with cover-pocket-the-logic-behind-it-kindle.jpg as the cover, $2.99.
+No Kindle edition: the pocket guide is a paperback only on Amazon, because it is free to download from the website (owner, December 2026). On its paperback page, leave the Kindle edition empty.
+
+Spine: blank. KDP allows spine text only above 79 pages, so this spine stays blank (owner, December 2026); the author is on the title page, copyright page and front cover.
 
 ### Paperback, screen 1 of 3: Paperback Details
 
@@ -591,7 +595,7 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Language | English |
 | Book Title | The Logic Behind It |
 | Subtitle | A Pocket Guide to Why People React the Way They Do |
-| Series | Spread Love & Acceptance, as a companion with no number: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Series | Spread Love & Acceptance, as a companion with no number: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
@@ -649,69 +653,13 @@ Click “Save and Continue” to get here.
 | Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
 | Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
 
-### Kindle, screen 1 of 3: Kindle eBook Details
-
-On your Bookshelf, next to this book’s paperback, use the link to create the Kindle eBook (KDP copies the details across; the exact link name was not confirmed), or “+ Create” then “Kindle eBook.” Check every box against this table.
-
-| Box on the screen | What to type or choose |
-|---|---|
-| Language | English |
-| Book Title | The Logic Behind It |
-| Subtitle | A Pocket Guide to Why People React the Way They Do |
-| Series | Spread Love & Acceptance, as a companion with no number: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
-| Edition Number | 1 |
-| Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
-| Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (2494 characters; KDP allows 4,000). |
-| Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
-| Primary Audience: Sexually Explicit Images or Title | No |
-| Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
-| Primary marketplace | Amazon.com |
-| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Communication & Social Skills; 2. Books › Health, Fitness & Dieting › Psychology & Counseling › Social Psychology & Interactions; 3. Books › Self-Help › Relationships › Interpersonal Relations. If one is missing in the picker, use the alternate in the same position: Books › Health, Fitness & Dieting › Mental Health › Neuropsychology; Books › Parenting & Relationships › Family Relationships; Books › Self-Help › Emotions. [OWNER: confirm in the picker] |
-| Keywords (7 boxes) | 1. understanding autistic adults and neurodiversity / 2. unwritten social rules and hidden expectations / 3. adhd and autism in relationships and friendship / 4. small talk white lies and hints explained / 5. cross cultural communication differences / 6. empathy and perspective taking for adults / 7. when someone shuts down or goes quiet in a fight |
-| Pre-order | “I am ready to release my book now.” (A pre-order is possible but not needed.) |
-
-Description to paste (KDP accepts these tags):
-
-```html
-<p><b>Why did they react like that? Most reactions that look odd, rude or over the top make sense once you can see the logic behind them.</b></p><p>A friend leaves the party without a goodbye. A colleague’s feedback lands like a slap. Someone says “I’m fine” when they plainly aren’t. This pocket guide takes thirty-eight everyday reactions like these and lays out the reasoning behind each one, step by step, on a single page.</p><p>Some pages explain neurodivergent logic for people who don’t share it, such as headphones at dinner or a long talk about one interest. Some explain common social habits in plain logic for anyone who finds them baffling, such as small talk, white lies, hints and “Let’s get coffee sometime.” Many cover things anyone does, like snapping when hungry or going quiet in an argument. A short section on “different rulebooks” looks at habits learned in a particular family, place or generation.</p><p><b>Inside</b></p><ul><li>38 situations, one to a page, in nine short sections</li><li>On every page: what it looks like, the logic in steps, an everyday picture, why it fits, the other side, one sentence and one small step</li><li>“With care” notes where a reaction can land hard on someone else</li><li>A short introduction to the six-part lens, and why logic explains but never excuses</li><li>Blank cards to work out a reaction of your own</li><li>A code on each section’s opening page (a link on every page in the ebook) that opens the section online</li><li>A closing “All the free tools” spread: every free tool and workpaper on the website, grouped on seven pages with one code each</li></ul><p><b>What makes this book different</b></p><ul><li>It runs both ways. Neurodivergent logic is explained for people who don’t share it, and common social habits are explained for people who find them baffling.</li><li>One situation per page, always in the same order, so it is quick to look something up in the moment.</li><li>Every page shows the other person’s side too, with one sentence you could say and one small step.</li><li>Logic explains a reaction. It never excuses harm, and the pages say so where it matters.</li><li>Small enough to keep in a bag or by the bed.</li></ul><p>No page labels or diagnoses anyone, and the situations are made up from common patterns.</p><p><b>Part of a series.</b> This pocket guide goes with the Spread Love &amp; Acceptance books, or on its own.</p><p><i>This book is general education, not therapy or a diagnosis.</i></p>
-```
-
-### Kindle, screen 2 of 3: Kindle eBook Content
-
-Click “Save and Continue” to get here.
-
-| Box on the screen | What to type or choose |
-|---|---|
-| Manuscript | Upload pocket-the-logic-behind-it.epub from the package (EPUB 3, 0.31 MB). Do not upload the PDF. |
-| Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
-| Kindle eBook Cover | “Upload a cover you already have,” then upload cover-pocket-the-logic-behind-it-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
-| AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
-| Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
-| Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
-| Publisher (optional) | Leave blank (decided). |
-| EPUBCheck result (for you, not KDP) | run epubcheck on the file before uploading |
-
-### Kindle, screen 3 of 3: Kindle eBook Pricing
-
-Click “Save and Continue” to get here.
-
-| Box on the screen | What to type or choose |
-|---|---|
-| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and your website offers a Chapter 1 sample of each book. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
-| Territories | “All territories (worldwide rights)” |
-| Primary marketplace | Amazon.com |
-| Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $2.99 [OWNER: recommended]: about $2.06 a copy at 70% (0.31 MB file). |
-| Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
-| Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
-
 ---
 
 ## Short edition, workbook (black-and-white, recommended): The Workpapers: The Bound Edition
 
 Paperback: 78 pages, 8.5 x 11 in, spine 0.1757 in (4.46 mm), list price $9.99.
+
+Spine: blank. KDP allows spine text only above 79 pages, so this spine stays blank (owner, December 2026); the author is on the title page, copyright page and front cover.
 
 ### Paperback, screen 1 of 3: Paperback Details
 
@@ -722,7 +670,7 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 | Language | English |
 | Book Title | The Workpapers: The Bound Edition |
 | Subtitle | Every form from the series in one book, on big pages, with room to write |
-| Series | Spread Love & Acceptance, as a companion with no number: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Series | Spread Love & Acceptance, as a companion with no number: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
@@ -786,6 +734,8 @@ Click “Save and Continue” to get here.
 
 Paperback: 78 pages, 8.5 x 11 in, spine 0.1757 in (4.46 mm), list price $9.99.
 
+Spine: blank. KDP allows spine text only above 79 pages, so this spine stays blank (owner, December 2026); the author is on the title page, copyright page and front cover.
+
 Publish this color edition ONLY if you chose it instead of the black-and-white one. The screens are the same as the black-and-white workbook above, except: Ink and Paper Type “Standard color interior, white paper”; manuscript workbook.pdf; cover cover-workbook.pdf; list price $9.99, the same short-edition price (printing $4.14, you keep $1.85); and Expanded Distribution is not available at that price, so it is Amazon only (KDP would need about $10.35). It gets its own free KDP ISBN. [OWNER: the recommendation is the black-and-white edition, which earns more per copy at the same price]
 
 ---
@@ -802,12 +752,12 @@ From your Bookshelf click “+ Create,” then “Kindle eBook.”
 |---|---|
 | Language | English |
 | Book Title | Spread Love & Acceptance: The Complete Series |
-| Subtitle | Books 1–4 and The Logic Behind It |
-| Series | Leave it out of the numbered series [OWNER: KDP may not offer a box set a number]. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Subtitle | Books 1 to 4 |
+| Series | Spread Love & Acceptance, with no number: leave the number box empty. If KDP will not take a box set without a number, leave the series box empty [OWNER: check the series page in KDP]. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
-| Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
+| Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (2207 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (1989 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
@@ -819,7 +769,7 @@ From your Bookshelf click “+ Create,” then “Kindle eBook.”
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>The whole series in one Kindle edition: four books and a pocket guide, for yourself and the people you share a life with.</b></p><p>Book 1, Know Yourself Kindly, starts with you: where your way of seeing things came from, your wiring, your feelings, your worth and how minds work differently. Book 2, Heal and Steady, is for the heavy days of stress, anger, worry, grief and repair. Book 3, Understanding Each Other, looks at how we hear, see and belong to each other, at home and in every group.</p><p>Book 4, Share the Load, makes the unseen work at home visible and offers a fair, kind way to share it. The Logic Behind It, a pocket guide, lays out the reasoning behind thirty-eight everyday reactions that can look odd or rude from the outside, with the other person’s side and one small step.</p><p><b>Inside</b></p><ul><li>Book 1: Know Yourself Kindly (7 chapters)</li><li>Book 2: Heal and Steady (7 chapters)</li><li>Book 3: Understanding Each Other (7 chapters)</li><li>Book 4: Share the Load (5 chapters and an afterword)</li><li>The Logic Behind It: a pocket guide to 38 everyday reactions</li><li>One contents page for all five, and every book’s own contents, notes and research list</li></ul><p><b>What makes this collection different</b></p><ul><li>Five books that each stand on their own, with one contents page for all of them.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><i>These books are general education, not therapy or a diagnosis.</i></p>
+<p><b>The whole series in one Kindle edition: all four books, for yourself and the people in your life, from partners and family to roommates and coworkers.</b></p><p>Book 1, Know Yourself Kindly, starts with you: where your way of seeing things came from, your wiring, your feelings, your worth and how minds work differently. Book 2, Heal and Steady, is for the heavy days of stress, anger, worry, grief and repair. Book 3, Understanding Each Other, looks at how we hear, see and belong to each other, at home and in every group.</p><p>Book 4, Share the Load, makes the unseen work at home visible and offers a fair, kind way to share it.</p><p><b>Inside</b></p><ul><li>Book 1: Know Yourself Kindly (7 chapters)</li><li>Book 2: Heal and Steady (7 chapters)</li><li>Book 3: Understanding Each Other (7 chapters)</li><li>Book 4: Share the Load (5 chapters and an afterword)</li><li>One contents page for all four, and every book’s own contents, notes and research list</li></ul><p><b>What makes this collection different</b></p><ul><li>Four books that each stand on their own, with one contents page for all of them.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and links to every workpaper to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><i>These books are general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Kindle, screen 2 of 3: Kindle eBook Content
@@ -828,10 +778,10 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload boxset-complete-series.epub from the package (EPUB 3, 3.87 MB). Do not upload the PDF. |
+| Manuscript | Upload boxset-complete-series.epub from the package (EPUB 3, 3.75 MB). Do not upload the PDF. |
 | Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-boxset-complete-series-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
-| AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
+| AI-Generated Content | See “The AI questions.” The same honest answers as for the four books. |
 | Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
 | Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
 | Publisher (optional) | Leave blank (decided). |
@@ -847,10 +797,85 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $9.99 [OWNER: recommended]: about $6.59 a copy at 70% (3.87 MB file). |
-| Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
+| Amazon.com list price | $9.99 [OWNER: recommended]: about $6.60 a copy at 70% (3.75 MB file). |
+| Other marketplaces | Let KDP set them “based on Amazon.com,” then round to .99 if you like. |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
+
+---
+
+## Combined paperback (Books 1 to 4, 7 x 10 in): Spread Love & Acceptance: The Complete Series
+
+Paperback: 502 pages, 7 x 10 in, spine 1.1305 in (28.71 mm), list price $39.99.
+
+Paperback only: the Kindle box set is the ebook of the same four books. It gets its own free KDP ISBN. Publish it after the four single paperbacks. In standard color it keeps only $2.81 a copy at $39.99; decide the ink and price first (listing-kdp.md, “The combined paperback”). [OWNER]
+
+### Paperback, screen 1 of 3: Paperback Details
+
+From your Bookshelf click “+ Create,” then “Paperback.”
+
+| Box on the screen | What to type or choose |
+|---|---|
+| Language | English |
+| Book Title | Spread Love & Acceptance: The Complete Series |
+| Subtitle | Four books on understanding yourself and the people in your life: partners, family, friends, roommates and coworkers |
+| Series | Spread Love & Acceptance, as a companion with no number: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
+| Edition Number | 1 |
+| Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition. |
+| Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
+| Description | Paste the text in the box under this table (1981 characters; KDP allows 4,000). |
+| Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
+| Primary Audience: Sexually Explicit Images or Title | No |
+| Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
+| Primary marketplace | Amazon.com |
+| Categories | Click “Choose categories” and pick these three: 1. Books › Self-Help › Personal Transformation; 2. Books › Parenting & Relationships › Marriage & Adult Relationships; 3. Books › Self-Help › Communication & Social Skills. If one is missing in the picker, use the alternate in the same position: Books › Self-Help › Emotions; Books › Self-Help › Stress Management; Books › Parenting & Relationships › Family Relationships. [OWNER: confirm in the picker] |
+| Keywords (7 boxes) | 1. self help book collection for adults / 2. relationship guides for couples and families / 3. emotional intelligence and self compassion / 4. mental load and household chores / 5. communication skills and listening / 6. neurodiversity adhd and autism at home / 7. stress anger anxiety and grief |
+| Large-print book / Low-content book (if shown) | Leave both unticked. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
+
+Description to paste (KDP accepts these tags):
+
+```html
+<p><b>All four books in one paperback: for yourself and the people in your life, from partners and family to roommates and coworkers.</b></p><p>Book 1, Know Yourself Kindly, starts with you: where your way of seeing things came from, your wiring, your feelings and your worth. Book 2, Heal and Steady, is for the heavy days of stress, anger, worry, grief and repair. Book 3, Understanding Each Other, looks at how we hear, see and belong to each other. Book 4, Share the Load, makes the unseen work at home visible and offers a fair, kind way to share it.</p><p><b>Inside this volume</b></p><ul><li>Book 1: Know Yourself Kindly (7 chapters)</li><li>Book 2: Heal and Steady (7 chapters)</li><li>Book 3: Understanding Each Other (7 chapters)</li><li>Book 4: Share the Load (5 chapters and an afterword)</li><li>One contents page for the whole volume, and each book’s own contents, notes and research list</li><li>Page references between the books point to pages in this volume</li></ul><p><b>What makes this collection different</b></p><ul><li>Four books that each stand on their own, with one contents page for all of them.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><i>These books are general education, not therapy or a diagnosis.</i></p>
+```
+
+### Paperback, screen 2 of 3: Paperback Content
+
+Click “Save and Continue” at the bottom of screen 1 to get here.
+
+| Box on the screen | What to type or choose |
+|---|---|
+| Print ISBN | Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book. |
+| Imprint | Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say. |
+| Publication Date | Leave empty. KDP adds it when the book goes live. |
+| Print Options: Ink and Paper Type | Standard color interior, white paper [OWNER: the file is built in color; see the pricing table in listing-kdp.md for the black-ink option] |
+| Print Options: Trim Size | 7 x 10 in (17.78 x 25.4 cm), under “Select a different size” |
+| Print Options: Bleed Settings | No Bleed |
+| Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
+| Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
+| Manuscript | Upload omnibus-complete-series.pdf from the package (502 pages; KDP reads the count from the file). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-omnibus-complete-series.pdf (full wrap 15.3805 x 10.25 in, spine 1.1305 in = 502 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
+| AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
+| Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
+| Summary | KDP shows the printing cost. It should be $21.18 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
+
+### Paperback, screen 3 of 3: Paperback Rights & Pricing
+
+Click “Save and Continue” to get here.
+
+| Box on the screen | What to type or choose |
+|---|---|
+| Territories | “All territories (worldwide rights)” |
+| Primary marketplace | Amazon.com |
+| Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
+| Amazon.com list price | $39.99 [OWNER: the four paperbacks cost $59.96 bought one by one]. Printing $21.18, so you keep about $2.81 a copy (60% x $39.99 - ($1.00 + 502 x $0.0402)). |
+| Amazon.co.uk | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER: KDP shows the exact royalty] |
+| Amazon.de, .fr, .es, .it, .nl, .ie, .be | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER] |
+| Amazon.ca | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER] |
+| Amazon.com.au | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER] |
+| Other marketplaces (.co.jp, .pl, .se and so on) | Leave them “based on Amazon.com.” KDP converts the price. |
+| Expanded Distribution | Leave it unticked: this edition is Amazon only. At $39.99 KDP can’t offer expanded distribution at all (40% of $39.99 is less than the $21.18 printing cost; it would need a list price of about $52.95 or more). |
+| Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
+| Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
 
 ---
 
