@@ -3,7 +3,7 @@
 
 A plain walk-through of every KDP screen, in the order KDP shows them, for each paperback (the books, the pocket guide,
 the recommended black-and-white workbook, with a note for the color workbook) and each Kindle ebook (the books, the
-pocket guide; the Kindle box set is held back for the second wave). Every value is copied from the same data as book/print/listing-kdp.md (tools/book/listing_kdp.py)
+pocket guide, the Kindle box set). Every value is copied from the same data as book/print/listing-kdp.md (tools/book/listing_kdp.py)
 and from the built files (book/print/series.json), so page counts, spine widths and prices are the real ones.
 
 Run from the repo root, after the builds and listing_kdp.py:

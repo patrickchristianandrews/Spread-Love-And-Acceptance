@@ -11,8 +11,8 @@ sizes from book/print/epub/epub.json, so run it after build_epub.py too.
 
 logicbook14: the owner sells on Amazon only, so the listing has no other shops, no bookshop distributor and no discount
 codes. It also lists the pocket guide (The Logic Behind It: paperback $9.99 recommended, $8.99 the alternative; Kindle $2.99,
-from tools/book/series-extras.json). books-final9: the Kindle box set is held back for the second wave, with Book 5; its
-listing words stay here (L[BOXSET]) but it is left out of this wave's listing.
+from tools/book/series-extras.json). The Kindle box set (Books 1 to 4 and the pocket guide in one ebook) is listed too
+(owner, Dec 7 2026).
 
 finalfix15: the workbook comes in two editions, built from the same pages: the color edition (workbook.pdf) and a
 black-and-white interior with the same color cover (workbook-bw.pdf, recommended). Both are listed, side by side,
