@@ -61,7 +61,7 @@ def items():
     out.append(dict(pocket, kind='pocket'))
     out.append(dict(wbbw, kind='workbook', bw=True))
     out.append(dict(wb, kind='workbook', bw=False))
-    # books-final9: the Kindle box set is held back for the second wave, with Book 5
+    out.append(dict(box, kind='boxset'))  # owner, Dec 7 2026: the Kindle box set is published in this wave
     return out
 
 

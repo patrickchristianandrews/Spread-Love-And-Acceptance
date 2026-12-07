@@ -40,6 +40,7 @@ KDP asks, on the Content screen of every book, whether you used AI-based tools t
 - Short edition, pocket guide: The Logic Behind It
 - Short edition, workbook (black-and-white, recommended): The Workpapers: The Bound Edition
 - Short edition, workbook (color, the alternative): The Workpapers: The Bound Edition
+- Box set (Kindle only): Spread Love & Acceptance: The Complete Series
 
 ---
 
@@ -786,6 +787,70 @@ Click “Save and Continue” to get here.
 Paperback: 78 pages, 8.5 x 11 in, spine 0.1757 in (4.46 mm), list price $9.99.
 
 Publish this color edition ONLY if you chose it instead of the black-and-white one. The screens are the same as the black-and-white workbook above, except: Ink and Paper Type “Standard color interior, white paper”; manuscript workbook.pdf; cover cover-workbook.pdf; list price $9.99, the same short-edition price (printing $4.14, you keep $1.85); and Expanded Distribution is not available at that price, so it is Amazon only (KDP would need about $10.35). It gets its own free KDP ISBN. [OWNER: the recommendation is the black-and-white edition, which earns more per copy at the same price]
+
+---
+
+## Box set (Kindle only): Spread Love & Acceptance: The Complete Series
+
+Kindle: boxset-complete-series.epub with cover-boxset-complete-series-kindle.jpg as the cover, $9.99.
+
+### Kindle, screen 1 of 3: Kindle eBook Details
+
+From your Bookshelf click “+ Create,” then “Kindle eBook.”
+
+| Box on the screen | What to type or choose |
+|---|---|
+| Language | English |
+| Book Title | Spread Love & Acceptance: The Complete Series |
+| Subtitle | Books 1–4 and The Logic Behind It |
+| Series | Leave it out of the numbered series [OWNER: KDP may not offer a box set a number]. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion with no number gets none). The other books join the same series. |
+| Edition Number | 1 |
+| Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition, so Amazon links the paperback and the Kindle edition. |
+| Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
+| Description | Paste the text in the box under this table (2207 characters; KDP allows 4,000). |
+| Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
+| Primary Audience: Sexually Explicit Images or Title | No |
+| Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
+| Primary marketplace | Amazon.com |
+| Categories | Click “Choose categories” and pick these three: 1. Kindle Store › Kindle eBooks › Self-Help › Personal Transformation; 2. Kindle Store › Kindle eBooks › Parenting & Relationships › Marriage & Adult Relationships; 3. Kindle Store › Kindle eBooks › Self-Help › Communication & Social Skills. If one is missing in the picker, use the alternate in the same position: Kindle Store › Kindle eBooks › Self-Help › Emotions; Kindle Store › Kindle eBooks › Self-Help › Stress Management; Kindle Store › Kindle eBooks › Parenting & Relationships › Family Relationships. [OWNER: confirm in the picker] |
+| Keywords (7 boxes) | 1. self help box set for adults / 2. relationship guides for couples and families / 3. emotional intelligence and self compassion / 4. mental load and household chores / 5. communication skills and listening / 6. neurodiversity adhd and autism at home / 7. stress anger anxiety and grief |
+| Pre-order | “I am ready to release my book now.” (A pre-order is possible but not needed.) |
+
+Description to paste (KDP accepts these tags):
+
+```html
+<p><b>The whole series in one Kindle edition: four books and a pocket guide, for yourself and the people you share a life with.</b></p><p>Book 1, Know Yourself Kindly, starts with you: where your way of seeing things came from, your wiring, your feelings, your worth and how minds work differently. Book 2, Heal and Steady, is for the heavy days of stress, anger, worry, grief and repair. Book 3, Understanding Each Other, looks at how we hear, see and belong to each other, at home and in every group.</p><p>Book 4, Share the Load, makes the unseen work at home visible and offers a fair, kind way to share it. The Logic Behind It, a pocket guide, lays out the reasoning behind thirty-eight everyday reactions that can look odd or rude from the outside, with the other person’s side and one small step.</p><p><b>Inside</b></p><ul><li>Book 1: Know Yourself Kindly (7 chapters)</li><li>Book 2: Heal and Steady (7 chapters)</li><li>Book 3: Understanding Each Other (7 chapters)</li><li>Book 4: Share the Load (5 chapters and an afterword)</li><li>The Logic Behind It: a pocket guide to 38 everyday reactions</li><li>One contents page for all five, and every book’s own contents, notes and research list</li></ul><p><b>What makes this collection different</b></p><ul><li>Five books that each stand on their own, with one contents page for all of them.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><i>These books are general education, not therapy or a diagnosis.</i></p>
+```
+
+### Kindle, screen 2 of 3: Kindle eBook Content
+
+Click “Save and Continue” to get here.
+
+| Box on the screen | What to type or choose |
+|---|---|
+| Manuscript | Upload boxset-complete-series.epub from the package (EPUB 3, 3.87 MB). Do not upload the PDF. |
+| Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
+| Kindle eBook Cover | “Upload a cover you already have,” then upload cover-boxset-complete-series-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
+| AI-Generated Content | See “The AI questions.” Same honest answers as the paperback. |
+| Kindle eBook Preview | Click “Launch Previewer.” Check on the phone, tablet and Kindle views: the contents page works, the links open, the pictures show, nothing is cut off. Then “Approve.” You can also open the EPUB in the free Kindle Previewer app on your computer first. |
+| Kindle eBook ISBN (optional) | Leave blank. Amazon gives the ebook an ASIN. |
+| Publisher (optional) | Leave blank (decided). |
+| EPUBCheck result (for you, not KDP) | run epubcheck on the file before uploading |
+
+### Kindle, screen 3 of 3: Kindle eBook Pricing
+
+Click “Save and Continue” to get here.
+
+| Box on the screen | What to type or choose |
+|---|---|
+| KDP Select Enrollment | Leave it unticked. Select needs the ebook to be exclusive to Amazon in digital form, and your website offers a Chapter 1 sample of each book. You give up Kindle Unlimited reads and the free-promotion days; you avoid a 90-day exclusivity that renews by itself. |
+| Territories | “All territories (worldwide rights)” |
+| Primary marketplace | Amazon.com |
+| Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
+| Amazon.com list price | $9.99 [OWNER: recommended]: about $6.59 a copy at 70% (3.87 MB file). |
+| Other marketplaces | Let KDP set them “based on Amazon.com,” then around to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
+| Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
+| Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
 
 ---
 

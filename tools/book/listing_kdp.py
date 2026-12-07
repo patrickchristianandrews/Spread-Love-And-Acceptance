@@ -311,7 +311,7 @@ def workbook_choice():
 
 
 def main():
-    items = CFG['books'] + [POCKET, CFG['workbook'], WB_BW]  # books-final9: the box set waits for Book 5 (second wave)
+    items = CFG['books'] + [POCKET, CFG['workbook'], WB_BW, BOXSET]  # owner, Dec 7 2026: the Kindle box set is published in this wave
     md, rows = [], []
     md.append('# Amazon KDP listing: %s print series and Kindle editions\n' % SERIES)
     md.append('Made by tools/book/listing_kdp.py (print12, logicbook14) from tools/book/series.json, tools/book/series-extras.json and the built books in book/print/. '
@@ -328,10 +328,10 @@ def main():
 - **The Kindle editions have their own files.** KDP takes EPUB, DOCX or KPF for ebooks; the PDFs here are for print. Upload **book/print/epub/<book>.epub** as the Kindle manuscript (EPUB 3, reflowable: the same chapters as the paperback, no page numbers, live links instead of QR codes; checked with EPUBCheck) and **book/print/cover-<book>-front.jpg** as the Kindle cover. Open each EPUB in Amazon's free Kindle Previewer before you publish. [OWNER]
 - **The workbook is print only.** Its forms are made to be written in, and every one is already free to print or fill out on the website, so a Kindle edition would only repeat links (and KDP can turn away ebooks that are mostly links or freely available content). Each Kindle book already links every workpaper to its free form. The workbook has no Kindle row to fill in.
 - **The pocket guide** (*%s*, %d pages, 5 × 8 in) is a paperback and a Kindle ebook.
-- **No box set in this wave.** The Kindle box set is held back and comes with Book 5, in the second wave, so it is published once with every book in it.
+- **The Kindle box set** (*%s*) is Kindle only: Books 1 to 4 and the pocket guide in one ebook. Publish it last, after the five Kindle editions it contains are live.
 - **Series numbers.** The books are numbered in the series in order. The pocket guide and the workbook are companions and carry **no number**, the same in print and on Kindle.
 - **The same answers every time:** the text is in American English; mark the language as English.
-''' % (POCKET['title'], pk.get('pages', 0)))
+''' % (POCKET['title'], pk.get('pages', 0), BOXSET['title']))
     for item in items:
         bid = item['id']
         kind = 'workbook' if bid in ('workbook', WB_BW['id']) else ('pocket' if bid == POCKET['id'] else ('boxset' if bid == BOXSET['id'] else 'book'))
@@ -469,8 +469,8 @@ def main():
                 low = 0.35 * 14.99
                 md.append('| Kindle price | **$%.2f** with the **70%%** royalty [OWNER: recommended]. About **%s a copy** after delivery (%.2f MB × $0.15 = %s). |' % (k_price, money(k_net), k_mb, money(0.15 * k_mb)))
                 md.append('| Why not $14.99 | Amazon.com pays 70%% only from $2.99 to $12.99 (the top of the band rose from $9.99 to $12.99 on 7 July 2026). At $14.99 the royalty drops to 35%%: %s a copy, '
-                          'about %s less than at $12.99. $12.99 is also about half the price of the four Kindle books and the pocket guide bought one by one (%s). If you prefer a round "$14.99" '
-                          'box set, it pays less. [OWNER] |' % (money(low), money(k_net - low), money(4 * KINDLE_PRICE + POCKET['kindle_price_usd'])))
+                          'about %s less than at $%.2f. $%.2f is also well under the price of the four Kindle books and the pocket guide bought one by one (%s). If you prefer a round "$14.99" '
+                          'box set, it pays less. [OWNER] |' % (money(low), money(k_net - low), k_price, k_price, money(4 * KINDLE_PRICE + POCKET['kindle_price_usd'])))
             elif kind == 'pocket':
                 md.append('| Kindle price | **$%.2f** with the **70%%** royalty: 70%% × ($%.2f − delivery of %.2f MB × $0.15 = %s) = about **%s a copy**. The owner\'s range is $0.99 to $2.99; '
                           'below $2.99 KDP pays only 35%% (at $0.99, about $0.35 a copy), so $2.99 is the one price in that range that earns 70%%. It is also at least 20%% below the paperback (%s), '
@@ -553,7 +553,7 @@ Keep every image free of prices, review quotes and claims like "bestseller". [OW
         w.writerows(rows)
     for bid, d in L.items():
         if not any(i['id'] == bid for i in items):
-            continue  # books-final9: the box set waits for the second wave
+            continue
         for k, n, bad in kw_ok(next(i for i in items if i['id'] == bid), d):
             if n > 50 or bad:
                 print('listing: WARNING keyword', bid, k, n, bad)
