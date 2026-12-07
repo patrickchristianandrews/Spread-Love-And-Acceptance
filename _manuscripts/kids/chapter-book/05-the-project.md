@@ -71,7 +71,7 @@ It was so fast and so loud. It was like standing in a room with all the radios o
 
 *Static,* she thought, suddenly. *This is what Theo means.*
 
-She looked at her hands. She could almost see Grumble floating over her head, gray and fuming, and Fuzz prickling on her shoulder, and Mumble in the shadows, wanting to run away. Not a real thing. But a good name for a real feeling.
+She looked at her hands. She could almost see Grumble floating over her head, gray and fuming, and Fuzz prickling on her shoulder, and Mumble in the shadows, wanting to hide. Not a real thing. But a good name for a real feeling.
 
 *What does it want?* she asked herself, as if Theo were asking. Slowly, her breathing came up from the floor of her chest. She pressed her palms against her knees. *To be heard.*
 

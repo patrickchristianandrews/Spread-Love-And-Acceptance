@@ -17,12 +17,12 @@
     "picture-book": {
      "pdf": "picture-book.pdf",
      "pages": 40,
-     "bytes": 23869894
+     "bytes": 23845927
     },
     "picture-book-screen": {
      "pdf": "picture-book-screen.pdf",
      "pages": 40,
-     "bytes": 5859634
+     "bytes": 5861180
     }
    },
    "pages_printed": 40
@@ -39,7 +39,7 @@
     "chapter-book": {
      "pdf": "chapter-book.pdf",
      "pages": 92,
-     "bytes": 5612709
+     "bytes": 5637833
     }
    },
    "pages_printed": 92,

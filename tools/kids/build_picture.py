@@ -131,6 +131,16 @@ def crumb_bag(P, x, y):
           '<circle cx="-6" cy="6" r="3" fill="#C99A55"/><circle cx="5" cy="12" r="2.5" fill="#C99A55"/><circle cx="3" cy="1" r="2" fill="#C99A55"/></g>' % (f(x), f(y)))
 
 
+def cake(P, x, y, s=1.0):
+    """a little round cake with pink frosting and a cherry"""
+    P.at(x, y, s)
+    P.rect(-10, -3, 20, 13, '#F6D7A7', r=2)
+    P.path('M-10 -3 Q-10 -9 0 -9 Q10 -9 10 -3 L10 1 Q8 4 6 1 Q4 4 2 1 Q0 4 -2 1 Q-4 4 -6 1 Q-8 4 -10 1Z', '#F2A3B6')
+    P.rect(-10, 4, 20, 2.2, '#F2A3B6', r=1)
+    P.circ(0, -11, 2.4, '#C0392B')
+    P.close()
+
+
 # ------------------------------------------------------------------ the thirteen spreads (spread units: 1725 x 875, gutter at x = 862.5)
 def s_zoom(P):
     sky(P, '#BFE4F7', '#FFEBC9')
@@ -174,11 +184,12 @@ def s_pack(P):
     P.raw('<rect x="0" y="620" width="%s" height="%s" fill="#E3B98A"/>' % (SW * U, SH * U - 620))
     P.raw('<rect x="0" y="600" width="%s" height="26" fill="#C99A68"/>' % (SW * U))
     # the heap of food on the left
+    # what the words name: apples, pie, pickles (the jars), sandwiches, crackers, cups, cheese and cake
     heap = [('apple', 130, 700, 3.0), ('apple', 200, 720, 3.2), ('pie', 320, 700, 3.4), ('jar', 430, 690, 3.4), ('cheese', 540, 710, 3.4),
-            ('cupcake', 640, 700, 3.4), ('cup', 740, 715, 3.2), ('apple', 260, 650, 3.0), ('jar', 380, 620, 3.2), ('cupcake', 500, 635, 3.2), ('pie', 610, 640, 3.0),
-            ('apple', 330, 580, 2.8), ('cheese', 460, 570, 3.0), ('jar', 560, 560, 2.8)]
+            ('cake', 700, 700, 3.4), ('cup', 795, 718, 3.0), ('sandwich', 255, 650, 2.6), ('jar', 380, 620, 3.2), ('sandwich', 500, 640, 2.6), ('pie', 610, 640, 3.0),
+            ('cracker', 330, 585, 2.8), ('cheese', 460, 570, 3.0), ('cracker', 560, 565, 2.8), ('cup', 690, 600, 2.8)]
     for kind, x, y, s in heap:
-        getattr(A, kind)(P, x, y, s)
+        (cake if kind == 'cake' else getattr(A, kind))(P, x, y, s)
     A.basket(P, 1060, 735, 4.4, full=True)
     A.pup_side(P, 'tidbit', 1335, 735, 5.2, 'run', 'cross', flip=True, mouth_='frown', tilt=0)   # leaning into the basket, tugging
 
@@ -188,9 +199,13 @@ def s_static(P):
     P.raw('<rect x="0" y="650" width="%s" height="%s" fill="#E3B98A"/>' % (SW * U, SH * U - 650))
     A.tidbit_front(P, 420, 745, 5.6, 'cross', 'yell', view='front')
     A.fizz_marks(P, 420, 480, 150, 12, 1.0)
-    A.static_cloud(P, 'grumble', 1280, 440, 9.0)
-    for (x, y, s) in ((1060, 520, 1.5), (1520, 560, 1.8)):
-        A.static_cloud(P, 'grumble', x, y, s * 1.0, fizz=False)
+    # the open door, and one little gray cloud floating in through it
+    P.raw('<rect x="1440" y="250" width="230" height="400" rx="14" fill="#B98A57"/>'
+          '<rect x="1462" y="272" width="186" height="378" rx="8" fill="#CFE9F8"/>'
+          '<path d="M1462 560 Q1555 520 1648 550 V650 H1462Z" fill="#A9DB84"/>'
+          '<path d="M1462 272 L1400 300 V680 L1462 650Z" fill="#D7A86E" stroke="#B98A57" stroke-width="6" stroke-linejoin="round"/>'
+          '<circle cx="1418" cy="480" r="9" fill="#8E6A3E"/>')
+    A.static_cloud(P, 'grumble', 1290, 440, 6.0)
 
 
 def s_puddles(P):
@@ -241,14 +256,17 @@ def s_calm(P):
     label(P, 640, 410, 'in', 28); label(P, 1585, 560, 'out', 28)
 
 
+HUG_T, HUG_S = 395, 610
+
+
 def s_ask(P):
     sky(P, '#CFE6FA', '#FFF1D8')
     rolling(P, 600, [('#BFE6A0', -10, 30), ('#A9DB84', 55, 26)])
     A.basket(P, 140, 745, 3.6, full=True)
     # the hug: Tidbit and Sugarfoot side by side, cheek to cheek, a heart above them
-    A.pup_side(P, 'tidbit', 335, 750, 4.6, 'stand', 'happy-closed')
-    A.pup_side(P, 'sugarfoot', 675, 752, 4.4, 'stand', 'happy-closed', flip=True)   # close, but the cap brims never touch
-    A.heart(P, 505, 400, 1.6, '#F08DA8', '#D2668A')
+    A.pup_side(P, 'tidbit', HUG_T, 750, 4.6, 'stand', 'happy-closed')
+    A.pup_side(P, 'sugarfoot', HUG_S, 752, 4.4, 'stand', 'happy-closed', flip=True)   # snuggled close: a hug
+    A.heart(P, (HUG_T + HUG_S) / 2, 380, 1.6, '#F08DA8', '#D2668A')
     # the friends, all facing the basket
     A.hopper(P, 1010, 748, 3.1, flip=True, expr='happy')
     A.nutmeg(P, 1110, 748, 3.0, flip=True, expr='happy')
@@ -409,7 +427,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
 .trim { position: absolute; top: %(B)sin; width: %(T)sin; height: %(T)sin; }
 .pg.v .trim { left: %(B)sin; }
 .pg.r .trim { left: 0; }
-.tx { position: absolute; background: rgba(255,252,243,.93); border: 2.5px solid #E8D5A2; border-radius: .32in; padding: .2in .3in; font-size: 19pt; line-height: 1.38; text-align: center; box-shadow: 0 2px 0 rgba(160,130,60,.15); }
+.tx { position: absolute; background: #FFFCF3; border: 2.5px solid #E8D5A2; border-radius: .32in; padding: .2in .3in; font-size: 19pt; line-height: 1.38; text-align: center; box-shadow: 0 2px 0 rgba(160,130,60,.15); }
 .pg.r .tx { left: .62in; right: .6in; }
 .pg.v .tx { left: .6in; right: .62in; }
 .tx.top { top: .42in; }
@@ -510,9 +528,9 @@ def pg_copyright():
         '<em>%s</em>, Book %d: <em>%s</em>.<br>By %s. Independently published.' % (C.esc(BOOK['series']), BOOK['series_no'], C.esc(BOOK['title']), C.esc(C.AUTHOR)),
         'Copyright © 2026 %s. Text and pictures by %s. First print edition, %s. Printed on demand.' % (C.esc(C.AUTHOR), C.esc(C.AUTHOR), C.UPDATED),
         FD.block('picture-book', size_in=0.8) + 'Tidbit, Sugarfoot and their friends have games, videos and more at %s. You may copy pages of this book for personal use and for non-commercial teaching, with credit to “%s.” All other rights reserved.' % (C.SITE, C.SITE),
-        'The characters and the story are original to this book.',
+        'The characters and the story are original to the Frequency Buddies books.',
         'This is a story for sharing. It is general education about feelings and getting along, not a diagnosis or treatment, and it cannot know your child.',
-        'Set in Andika, Fraunces and Lora (SIL Open Font License).',
+        'Set in Andika and Fraunces (SIL Open Font License).',
     ]
     inner = '<div class="center small" style="top:1.6in;text-align:left;font-size:10.5pt">%s</div>' % ''.join('<p style="margin:0 0 .14in">%s</p>' % x for x in p)
     return pagebox(4, inner, '')
@@ -712,8 +730,9 @@ def cover(pages=PAGES):
              ) % (C.esc(BOOK['ages'].upper()), "Tidbit and Sugarfoot&rsquo;s<br>Big Picnic", C.esc(BOOK['subtitle']), C.esc(C.AUTHOR))   # owner, Dec 2026: the author's name on the cover
     back = ('<div style="position:absolute;left:.7in;right:.7in;top:.55in;font-size:13.5pt;line-height:1.45;background:#FFFDF5;border-radius:.25in;padding:.22in .3in;border:2.5px solid #E8D5A2">'
             '<div style="font:800 17pt Fraunces,serif;margin-bottom:.1in;color:#3A3350">Zoom. Slow. Together.</div>%s'
-            '<p style="margin:.12in 0 0;font-size:11pt;color:#4A4033">%s &middot; Free to download at %s/book/download</p></div>') % (
-        ''.join('<p style="margin:0 0 .09in">%s</p>' % C.esc(x) for x in BOOK['back_cover']), C.esc(BOOK['ages']), C.SITE)
+            '<div style="display:flex;gap:.14in;align-items:center;margin:.12in 0 0"><span style="flex:none;display:block;width:.75in;height:.75in">%s</span>'
+            '<p style="margin:0;font-size:11pt;color:#4A4033">%s &middot; Free to download at %s/book/download. Scan the code to go straight to it.</p></div></div>') % (
+        ''.join('<p style="margin:0 0 .09in">%s</p>' % C.esc(x) for x in BOOK['back_cover']), FD.qr_svg(FD.url('picture-book')), C.esc(BOOK['ages']), C.SITE)
     html, info = C.cover_doc(BOOK['title'], (TRIM, TRIM), pages, 'premium', bg, front, back, '')
     return html, info
 

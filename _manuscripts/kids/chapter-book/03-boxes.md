@@ -73,7 +73,7 @@ She stayed crouched there, with the tablecloth hanging over her shoulder and her
 
 "Do you want me to go?" she asked.
 
-Theo opened his eyes. "I don't know. I'm still counting."
+Theo looked at her. "I don't know. I'm still counting."
 
 "Okay. I'll stay, but I won't talk."
 

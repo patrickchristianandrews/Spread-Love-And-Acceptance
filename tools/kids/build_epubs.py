@@ -50,16 +50,16 @@ def art_sheet():
 ART_ALT = {
     'zoom': 'Tidbit runs across the yard. Sugarfoot stands smiling beside the cottage.',
     'plan': 'Tidbit stands in a pantry full of jars and pies. Sugarfoot waits calmly by an empty basket.',
-    'pack': 'A heap of food on the floor, and Tidbit leaning into a basket stuffed full.',
-    'static': 'Tidbit with buzzing paws, and the gray cloud Grumble floating in with a frown.',
+    'pack': 'A heap of food on the floor, and Tidbit tugging at a basket stuffed full.',
+    'static': 'Tidbit with buzzing paws, and the little gray cloud Grumble floating in through the door with a frown.',
     'puddles': 'Professor Puddles, a raindrop in glasses and a graduation cap, and Tidbit pointing out her buzzy paws, hot ears and tight tummy.',
-    'room': 'Sugarfoot rests with her eyes closed inside a ring of room, with shy Mumble behind a bush and Tidbit waiting at a distance.',
+    'room': 'Sugarfoot lies quietly inside a ring of room, with shy Mumble behind a bush and Tidbit waiting at a distance.',
     'calm': 'Tidbit smells a flower, then blows out a candle, while Grumble shrinks.',
     'ask': 'Tidbit and Sugarfoot share a hug beside the basket, and Hopper, Nutmeg, Beep, Lumi, Dot, the ducklings and Ollie gather around.',
-    'jobs': 'The friends set off, each carrying one thing: Beep the blanket, Hopper the apples, Nutmeg a nut, the ducklings a napkin each and Dot a bag of crumbs. The basket rides light in a wagon.',
+    'jobs': 'The friends set off, each carrying one thing: Beep the blanket, Hopper the apples, Nutmeg a nut, the ducklings a napkin each and Dot a bag of crackers. The basket rides light in a wagon, with Tidbit and Sugarfoot walking beside it.',
     'oops': 'Tidbit leaps after a butterfly and the basket tips, apples and a pie flying.',
     'sorry': 'Tidbit says sorry to Sugarfoot, and the friends catch the apples.',
-    'clouds': 'The four clouds of Static, Grumble, Fuzz, Mumble and Drift, join the picnic, and the cracker sits in the middle of the blanket.',
+    'clouds': 'Grumble smiles, and Fuzz zips around with a cracker. On the blanket, Tidbit, Beep and Professor Puddles share the picnic with two more friendly clouds, and a cracker sits in the middle.',
     'night': 'Tidbit and Sugarfoot walk home under the Moon, past the cottage, with fireflies.',
 }
 
@@ -71,7 +71,7 @@ def pb_pages():
     t[1] = '%s. Half title, with Tidbit and Sugarfoot under a heart.' % B['title']
     t[2] = 'This book belongs to. A line to write your name. Professor Puddles and Tidbit wave from a green hill.'
     t[3] = '%s. %s. By %s. Tidbit and Sugarfoot with a picnic basket.' % (B['title'], B['subtitle'], B['author'])
-    t[4] = 'Copyright © 2026 %s. Independently published. The characters and the story are original to this book.' % C.AUTHOR
+    t[4] = 'Copyright © 2026 %s. Independently published. The characters and the story are original to the Frequency Buddies books. Free to download at spreadloveandacceptance.com/book/download, with a code to scan.' % C.AUTHOR
     t[5] = 'Who is in this story: Tidbit, Sugarfoot, Professor Puddles, Ollie, Dot, Hopper, Nutmeg, Lumi, Beep, the ducklings, the Moon and the Static clouds.'
     for i, sp in enumerate(B['spreads']):
         n = 6 + 2 * i
@@ -126,7 +126,7 @@ def build_picture_epub():
         spine.append('<itemref idref="p%02d" properties="rendition:page-spread-%s"/>' % (n, side))
     toc = [(1, 'Half title'), (3, 'Title page'), (5, 'Who is in this story'), (6, 'The story'), (32, 'Smell the flower, blow the candle'), (34, 'For grown-ups'), (35, 'Talk about it'), (36, 'Words to try'), (37, 'Find and count'), (38, 'About this book'), (39, 'The End')]
     nav = ('<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en-US" xml:lang="en-US"><head><meta charset="utf-8"/><title>Contents</title></head>\n'
-           '<body><nav epub:type="toc" id="toc"><h1>Contents</h1><ol>%s</ol></nav><nav epub:type="landmarks" hidden="hidden"><ol><li><a epub:type="cover" href="page-03.xhtml">Cover and title</a></li><li><a epub:type="bodymatter" href="page-06.xhtml">Start of the story</a></li></ol></nav></body></html>\n') % ''.join(
+           '<body><nav epub:type="toc" id="toc"><h1>Contents</h1><ol>%s</ol></nav><nav epub:type="landmarks" hidden="hidden"><ol><li><a epub:type="titlepage" href="page-03.xhtml">Title page</a></li><li><a epub:type="bodymatter" href="page-06.xhtml">Start of the story</a></li></ol></nav></body></html>\n') % ''.join(
         '<li><a href="page-%02d.xhtml">%s</a></li>' % (n, xesc(t)) for n, t in toc)
     files.append(('OEBPS/nav.xhtml', nav))
     manifest.insert(0, '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>')
@@ -192,7 +192,7 @@ def chapter_xhtml(n, ch):
                 rows.append('<p><b>%s</b> %s</p>' % (xesc(who), ep_inline(msg)))
             out.append('<div class="chat">%s</div>' % ''.join(rows))
         elif kind == 'rules':
-            out.append('<div class="rules"><p class="h">The seven rules</p><ol>%s</ol></div>' % ''.join('<li>%s</li>' % ep_inline(x) for x in body))
+            out.append('<div class="rules"><p class="h">The eight rules</p><ol>%s</ol></div>' % ''.join('<li>%s</li>' % ep_inline(x) for x in body))
         elif kind == 'try':
             out.append('<div class="try"><p class="h"><img src="images/badge.png" width="160" height="168" alt="Professor Puddles"/>%s</p><ul>%s</ul></div>' % (xesc(BC.BOOK['try_label']), ''.join('<li>%s</li>' % ep_inline(x) for x in body)))
     out.append('</section>')
@@ -224,7 +224,7 @@ def build_chapter_epub():
                  '<p>Text and pictures &#169; 2026 %s. First edition, %s.</p>'
                  '<p><strong>Free to download.</strong> This book is free to download (the site asks for an email address once) at <a href="https://spreadloveandacceptance.com/book/download.html#kids-chapter-book">spreadloveandacceptance.com/book/download</a>. The characters in this book have games, videos and more at %s. You may copy pages for personal use and for non-commercial teaching, with credit to &#8220;%s.&#8221;</p>'
                  '<p>All other rights reserved.</p>'
-                 '<p><strong>Made up.</strong> Wren, Theo and their family and friends are made up. Nobody in this book is a real person. The story and characters are original to this book.</p>'
+                 '<p><strong>Made up.</strong> Wren, Theo and their family and friends are made up. Nobody in this book is a real person. The story and characters are original to the Frequency Buddies books.</p>'
                  '<p>This is a story. It is general education about feelings and getting along, not a diagnosis or treatment, and it cannot know your family.</p></div>' % (
                      xesc(B['series']), B['series_no'], xesc(B['title']), xesc(C.AUTHOR), xesc(C.AUTHOR), C.UPDATED, C.SITE, C.SITE))
     docs.append(('copyright', 'copyright.xhtml', 'Copyright', copy))
@@ -237,12 +237,12 @@ def build_chapter_epub():
     words = xhtml('Words to keep', '<h2>Words to keep</h2>'
                   '<div class="box"><p><b>Three things for an apology</b></p><ol><li>Say sorry.</li><li>Say exactly what you did, in plain words.</li><li>Ask what would help. Then give it room.</li></ol></div>'
                   '<div class="box"><p><b>A pause with a name and a time</b></p><p>&#8220;I need twenty minutes. I&#8217;ll come back at eight.&#8221; Without the time, a pause can feel like a door slamming.</p></div>'
-                  '<div class="box"><p><b>Sentences from this book</b></p><ul><li>&#8220;I need a minute.&#8221;</li><li>&#8220;Fine, or need a minute?&#8221;</li><li>&#8220;I&#8217;m mad, and it&#8217;s not about you.&#8221;</li><li>&#8220;Did you mean it like that?&#8221;</li><li>&#8220;Do you want room, or do you want me close?&#8221;</li><li>&#8220;Can I be the model person?&#8221;</li></ul></div>')
+                  '<div class="box"><p><b>Sentences from this book</b></p><ul><li>&#8220;I need a minute.&#8221;</li><li>&#8220;Fine, or need a minute?&#8221;</li><li>&#8220;I&#8217;m mad, and it&#8217;s not you.&#8221;</li><li>&#8220;Did you mean it like that?&#8221;</li><li>&#8220;Do you want room, or do you want me close?&#8221;</li><li>&#8220;Can I be the model person?&#8221;</li></ul></div>')
     docs.append(('words', 'words.xhtml', 'Words to keep', words))
     gu = xhtml('For grown-ups', '<h2>For grown-ups</h2>'
                '<p>This story follows one eleven-year-old through a crowded few months: a room that stops being hers, a group chat that goes wrong, a project that goes sideways, and a sentence she wishes she could take back. Each chapter ends with a short box of things to try.</p>'
-               '<p>The ideas underneath come from the free site at %s. The ladder (calm and connected, revved up, running on empty) is a simple way to notice where the body is. A message has only half its meaning in the words. A job has the doing and the noticing. A pause needs a time to come back. An apology is three things, and the other person sets the pace. Theo and Wren are wired differently, and each one has to learn the other&#8217;s language. Neither is wrong.</p>'
-               '<p>Some questions to talk about together: Where was each character on the ladder in the group chat chapter? What did &#8220;k&#8221; mean to Imani, and what did it mean to Wren? Which job on your own list is invisible?</p>' % C.SITE)
+               '<p>The ideas underneath come from the site at %s. The ladder (calm and connected, revved up, running on empty) is a simple way to notice where the body is. A message has only half its meaning in the words. A job has the doing and the noticing. A pause needs a time to come back. An apology is three things, and the other person sets the pace. Theo and Wren are wired differently, and each one has to learn the other&#8217;s language. Neither is wrong.</p>'
+               '<p>Some questions to talk about together: Where was each character on the ladder in the group chat chapter? What did &#8220;fine&#8221; mean to Imani, and what did it mean to Wren? Which job on your own list is invisible?</p>' % C.SITE)
     docs.append(('grownups', 'grownups.xhtml', 'For grown-ups', gu))
     about = xhtml('About this book', '<h2>About this book</h2>%s' % ''.join('<p>%s</p>' % xesc(p) for p in B['about_paras']))
     docs.append(('about', 'about.xhtml', 'About this book', about))

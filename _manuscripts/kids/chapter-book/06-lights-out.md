@@ -51,7 +51,7 @@ It was 8:19. In the dark, Theo's bed gave a small creak as he sat up. He had his
 
 He lay back down.
 
-She typed. *hey. i'm sorry about today. i was having a really*
+She typed. *hey. i'm sorry about today. i was having a really…*
 
 Buzz. Josie had sent a heart.
 
@@ -67,7 +67,7 @@ From across the room, Theo spoke again. His voice was higher.
 
 "Theo, please. I'm trying."
 
-"Lights out was eight thirty. It's eight thirty-four. The phone is still on. The rule says eight." He was breathing fast now. "I can't go to sleep with it on. I have to go to sleep at eight thirty. If I don't, tomorrow is wrong. And it's still buzzing."
+"Lights out was eight-thirty. It's eight thirty-four. The phone is still on. The rule says eight." He was breathing fast now. "I can't go to sleep with it on. I have to go to sleep at eight-thirty. If I don't, tomorrow is wrong. And it's still buzzing."
 
 "I KNOW," said Wren, much louder than she meant to. "Just give me a second!"
 
@@ -75,7 +75,7 @@ Silence.
 
 Then, in a very small voice: "It's been fifteen minutes of seconds."
 
-And there it was. Something in her went off like a firecracker. The heat that had been building since Monday, since the kitchen, since the pancakes, all of it rose up in one huge, hot wave. She couldn't hold it in. She did not even try.
+And there it was. Something in her went off like a firecracker. The heat that had been building since that Sunday in the kitchen, since the pancakes, all of it rose up in one huge, hot wave. She couldn't hold it in. She did not even try.
 
 "You are SO annoying!" she said, sitting bolt upright. "Do you know that? Everything has to be your way! Your rules! Your times! Your headphones! You make everybody else's life harder, and then you act like you're the one who's suffering! No wonder nobody gets you! No wonder the dogs are the only ones who want to be around you!"
 

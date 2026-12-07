@@ -20,7 +20,7 @@
     {
       "id": "plan",
       "left": "\"Today is picnic day!\" said Tidbit.\n\"The whole Hollow is coming. I will pack EVERYTHING!\"",
-      "right": "\"Everything is a lot,\" said Sugarfoot kindly.\n\"Can we pack it together?\"\nBut Tidbit was already zooming off to the pantry."
+      "right": "\"Everything is a lot,\" said Sugarfoot kindly.\n\"Can we pack it together?\"\nBut Tidbit was already zooming around the pantry."
     },
     {
       "id": "pack",
@@ -54,7 +54,7 @@
     },
     {
       "id": "jobs",
-      "left": "One job each. That is how it goes.\nBeep took the blanket. Hopper took the cheese.\nNutmeg took the cake. The ducklings took the cups.\nSugarfoot took the pickles. Lumi took the lantern\nto light the path.\nTidbit packed the basket,\nwith the apples, the pie and the sandwiches.",
+      "left": "One job each. That is how it goes.\nBeep took the blanket. Hopper took the apples.\nNutmeg took a nut, just in case. The ducklings took the napkins.\nSugarfoot took the pickles. Lumi took the lantern\nto light the path.\nTidbit packed the basket\nwith the cheese, the pie and the sandwiches.",
       "right": "The basket was light as a dandelion.\nDot had the slowest job, the bag of crackers,\nand nobody hurried her.\nSlow is a speed too."
     },
     {
@@ -69,12 +69,12 @@
     },
     {
       "id": "clouds",
-      "left": "The clouds of Static drifted over to see.\nGrumble grumbled a little less.\nFuzz grabbed a cracker and zipped away.\nThen both of them smiled at Tidbit.",
-      "right": "\"Static is just loud feelings looking for a friend,\"\nsaid Professor Puddles.\nFuzz tiptoed back and put the cracker in the middle\nas if nothing had happened.\nEverybody laughed, even Grumble."
+      "left": "The clouds of Static drifted over to see.\nGrumble grumbled a little less.\nFuzz grabbed a cracker and zipped around and around.\nThen both of them smiled at Tidbit.",
+      "right": "\"Static is just loud feelings looking for a friend,\"\nsaid Professor Puddles.\nFuzz tiptoed over and put the cracker in the middle\nas if nothing had happened.\nEverybody laughed, even Grumble."
     },
     {
       "id": "night",
-      "left": "When the sun got low and the sky turned pink,\nTidbit gave a great big yawn.\n\"Can we walk home slow?\" she asked.\n\"My legs want a slow walk.\"",
+      "left": "When the stars came out over the Hollow,\nTidbit gave a great big yawn.\n\"Can we walk home slow?\" she asked.\n\"My legs want a slow walk.\"",
       "right": "\"Yes,\" said Sugarfoot. \"Slow it is.\"\nFast and slow, side by side,\nthey walked home under the Moon.\n\"Goodnight, Tidbit. Goodnight, Sugarfoot.\"\n\"Goodnight, sky. Goodnight, everyone.\nGoodnight, Static.\""
     }
   ],
@@ -94,7 +94,7 @@
     ],
     [
       "Ask your body",
-      "What is my body telling me? Buzzy, heavy, or calm?"
+      "What is my body telling me? Buzzy, heavy or calm?"
     ]
   ],
   "grownups": {
@@ -140,7 +140,7 @@
     "2 pups"
   ],
   "about_paras": [
-    "Tidbit and Sugarfoot live at spreadloveandacceptance.com, where they star in the Frequency Buddies cartoon, play games, and keep company in the Night Garden. Everything on the site is free to read and use.",
-    "There is also a chapter book for ages 9 to 12 with the same friends."
+    "Tidbit and Sugarfoot live at spreadloveandacceptance.com, where they star in the Frequency Buddies cartoon, play games and keep company in the Night Garden. The games, videos and the Night Garden on the site are free.",
+    "The Frequency Buddies Books: Book 1, Tidbit and Sugarfoot's Big Picnic (ages 4 to 7), and Book 2, Turn Down the Static (ages 9 to 12), with Wren, Theo and the same friends."
   ]
 }

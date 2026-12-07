@@ -91,7 +91,7 @@ He opened the door and stayed in the doorway, one foot on the hall carpet and on
 
 "Grumble. From the Static." He held out the paper. It was a drawing, done in careful gray pencil: a cloud with a frown and two angry eyebrows and little zigzags around it. Underneath, in his small square handwriting, he had written: GRUMBLE. WHAT HE WANTS: TO BE HEARD. WHAT HELPS: A MINUTE.
 
-Wren looked at it for a long time. Theo's whole shelf was full of the Frequency Buddies, the cartoon he watched every day at exactly four-thirty. Tidbit and Sugarfoot were named after the two pups in it, and so were half the stuffed animals on his shelf. The rest were Ollie the owl, Dot the snail, Hopper the frog, Nutmeg the squirrel, Lumi the red panda and Beep the robot, lined up on his shelf by height, with three yellow ducklings at the end because they were the shortest. In the cartoon, the clouds of Static were what floated in when feelings got too loud. There was Grumble, who was gray and grumpy, and Fuzz, who was purple and prickly, and Mumble, who was shy and peach-colored and hid in corners, and Drift, who was green and wandered off whenever things got hard.
+Wren looked at it for a long time. Theo watched the Frequency Buddies every day at exactly four-thirty, and Tidbit and Sugarfoot were named after the two pups in it. His shelf held the whole cast in stuffed animals, lined up by height: the two pups, Ollie the owl, Dot the snail, Hopper the frog, Nutmeg the squirrel, Lumi the red panda and Beep the robot, with three yellow ducklings at the end because they were the shortest. In the cartoon, the clouds of Static were what floated in when feelings got too loud. There was Grumble, who was gray and grumpy, and Fuzz, who was purple and prickly, and Mumble, who was shy and peach-colored and hid in corners, and Drift, who was green and wandered off whenever things got hard.
 
 "I don't look like that," Wren said.
 
@@ -115,7 +115,7 @@ Wren laughed, a short surprised laugh, and some of the heat went out of her ears
 
 "The real ones?"
 
-"Cumulus. Stratus. Nimbus." Theo smiled, and it was the smile he gave only to facts he was really fond of. "He told me on the phone. He says there are ten kinds."
+"Cumulus. Stratus. Cirrus." Theo smiled, and it was the smile he gave only to facts he was really fond of. "He told me on the phone. He says there are ten kinds."
 
 In the kitchen, a pan clattered. Somebody turned off the radio. Through the wall came the low sound of their parents talking, and Wren thought: *they are probably worried about me.* The knot in her chest stayed the same size. It felt a little less lonely, though.
 

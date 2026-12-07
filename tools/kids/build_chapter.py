@@ -444,7 +444,7 @@ def front_html():
             '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s. Printed on demand, with a black-and-white interior.</p>'
             '%s'
             '<p>The characters in this book have games, videos and more at %s. You may copy pages of this book for personal use and for non-commercial teaching, with credit to “%s.” All other rights reserved.</p>'
-            '<p><strong>Made up.</strong> Wren, Theo and their family and friends are made up. Nobody in this book is a real person. The story and characters are original to this book.</p>'
+            '<p><strong>Made up.</strong> Wren, Theo and their family and friends are made up. Nobody in this book is a real person. The story and characters are original to the Frequency Buddies books.</p>'
             '<p>This is a story. It is general education about feelings and getting along, not a diagnosis or treatment, and it cannot know your family.</p>'
             '<p>Set in Lora, Fraunces and Andika (SIL Open Font License).</p></section>') % (
         C.esc(BOOK['series']), BOOK['series_no'], C.esc(t), C.esc(C.AUTHOR), C.esc(C.AUTHOR), C.UPDATED, FD.block('chapter-book', size_in=0.8), C.SITE, C.SITE)
@@ -460,7 +460,7 @@ def back_html():
          '<li>“Did you mean it like that?”</li><li>“Do you want room, or do you want me close?”</li><li>“Can I be the model person?”</li></ul></div></section>']
     s.append('<section class="back rt"><h2>For grown-ups</h2>'
              '<p>This story follows one eleven-year-old through a crowded few months: a room that stops being hers, a group chat that goes wrong, a project that goes sideways, and a sentence she wishes she could take back. Each chapter ends with a short box of things to try.</p>'
-             '<p>The ideas underneath come from the free site at %s. The ladder (calm and connected, revved up, running on empty) is a simple way to notice where the body is. A message has only half its meaning in the words. A job has the doing and the noticing. A pause needs a time to come back. An apology is three things, and the other person sets the pace. Theo and Wren are wired differently, and each one has to learn the other’s language. Neither is wrong.</p>'
+             '<p>The ideas underneath come from the site at %s. The ladder (calm and connected, revved up, running on empty) is a simple way to notice where the body is. A message has only half its meaning in the words. A job has the doing and the noticing. A pause needs a time to come back. An apology is three things, and the other person sets the pace. Theo and Wren are wired differently, and each one has to learn the other’s language. Neither is wrong.</p>'
              '<p>Some questions to talk about together: Where was each character on the ladder in the group chat chapter? What did “fine” mean to Imani, and what did it mean to Wren? Which job on your own list is invisible?</p></section>' % C.SITE)
     s.append('<section class="back"><h2>About this book</h2>%s</section>' % ''.join('<p>%s</p>' % C.esc(p) for p in BOOK['about_paras']))
     return '\n'.join(s)
@@ -521,11 +521,12 @@ def make_cover(pages):
              ) % (C.esc(BOOK['ages'].upper()), C.esc(BOOK['subtitle']), C.esc(C.AUTHOR))   # owner, Dec 2026: the author's name on the cover
     back = ('<div style="position:absolute;left:.5in;right:.5in;top:.55in;color:#FFFDF5;font-size:10.4pt;line-height:1.45">'
             '<div style="font:800 15pt Fraunces,serif;margin-bottom:.1in;color:#FFF4DC">One word. One very crowded house.</div>%s'
-            '<p style="margin:.12in 0 0;font-size:9.5pt;color:#FFF4DC">%s &middot; Free to download at %s/book/download</p></div>') % (
-        ''.join('<p style="margin:0 0 .09in">%s</p>' % C.esc(x) for x in BOOK['back_cover']), C.esc(BOOK['ages']), C.SITE)
+            '<div style="display:flex;gap:.14in;align-items:center;margin:.12in 0 0"><span style="flex:none;display:block;width:.75in;height:.75in">%s</span>'
+            '<p style="margin:0;font-size:9.5pt;color:#FFF4DC">%s &middot; Free to download at %s/book/download. Scan the code to go straight to it.</p></div></div>') % (
+        ''.join('<p style="margin:0 0 .09in">%s</p>' % C.esc(x) for x in BOOK['back_cover']), FD.qr_svg(FD.url('chapter-book')), C.esc(BOOK['ages']), C.SITE)
     spine = ''
-    if pages > 79:   # KDP allows spine text above 79 pages; small enough to keep 1/16 in clear on each side of a thin spine
-        spine = '<p class="cv-spine-t" style="font-size:%spt">Turn Down the Static<span style="font-family:Lora,serif;font-weight:400;font-style:italic;margin-left:.18in">%s</span></p>' % ('5.9' if sp < 0.25 else '9', C.esc(C.AUTHOR))   # owner, Dec 2026: the author on the spine
+    if pages > 79:   # KDP allows spine text above 79 pages; small enough to keep 1/16 in clear on each side of a thin spine (the nudge centers the letters, not the line box)
+        spine = '<p class="cv-spine-t" style="font-size:%spt;transform:translate(-50%%,-50%%) rotate(90deg) translateY(.28pt)">Turn Down the Static<span style="font-family:Lora,serif;font-weight:400;font-style:italic;margin-left:.18in">%s</span></p>' % ('4.6' if sp < 0.25 else '9', C.esc(C.AUTHOR))   # owner, Dec 2026: the author on the spine
     html, info = C.cover_doc(BOOK['title'], TRIM, pages, 'white', bg, front, back, spine)
     C.write(os.path.join(C.SRC, 'cover-chapter-book.html'), html)
     meta = C.load_json(os.path.join(C.OUT, 'kids.json'), {}) or {}

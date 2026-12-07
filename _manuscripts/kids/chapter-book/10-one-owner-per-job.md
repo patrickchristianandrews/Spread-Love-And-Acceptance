@@ -119,7 +119,7 @@ That afternoon, when Wren got home, Grandpa Lou was at the kitchen table with hi
 
 "There's always a forecast. It's just written in the way people walk in." He put down his pencil. "Come here. Look at this."
 
-On the whiteboard, under *Who does it* and *Who steps in,* there was a new row at the bottom, in Mom's handwriting. It said: *Noticing, remembering, planning.* In the first column, it said *Wren.* In the second, *Everybody.* And under that, in Theo's careful capitals: *WITH A CARD.*
+On the whiteboard, under *Who does it* and *Who steps in,* there was a new row at the bottom, in Mom's handwriting. It said: *The pile and the dates.* In the first column, it said *Wren.* In the second, *Dad.* And under that, in Theo's careful capitals: *WITH A CARD.*
 
 "Your mother added it this morning," said Grandpa Lou. "Said she wanted to say thank you for the pile."
 

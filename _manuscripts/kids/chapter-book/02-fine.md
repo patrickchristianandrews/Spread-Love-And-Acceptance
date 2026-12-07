@@ -70,7 +70,7 @@ Wren's first thought was *Yes.* Her second thought was *Why?* because she could 
 
 "I'm fine," she said.
 
-Imani's face did something small and closed up. "Okay," she said. She picked up her sandwich. She put it down again. "You said fine like four times this morning."
+Imani's face did something small and closed up. "Okay," she said. She picked up her sandwich. She put it down again. "You keep saying fine."
 
 "Because I'm fine."
 

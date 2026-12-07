@@ -5,7 +5,7 @@ On Thursday morning, Wren's science museum permission slip was missing.
 
 It had been in her backpack on Monday. She was almost sure. Then Grandpa Lou's boxes had happened, and Theo's schedule had happened, and the slip had gone wherever things go when you aren't looking at them.
 
-"It's due today," Wren said, tipping her backpack upside down on the kitchen floor. Out fell three pencils, a granola bar with a bite out of it, and a sock that was not hers. "Mrs. Okafor said no slip, no museum."
+"It's due today," Wren said, tipping her backpack upside down on the kitchen floor. Out fell three pencils, a granola bar with a bite out of it and a sock that was not hers. "Mrs. Okafor said no slip, no museum."
 
 "Where did you last see it?" said Dad, who was pouring cereal with the dazed look of a man who had been awake since five.
 
@@ -109,7 +109,7 @@ They all turned.
 
 "Then he's my kind of man."
 
-So they did it. It took an hour. Every job on the list got one owner and one backup, written in two columns: *Who does it* and *Who steps in.* Wren took lunches (hers and Theo's) and the dishes on weeknights. Dad took the laundry and the Tuesday dinner. Grandpa Lou took the plants, the fix-it list, and Wednesday dinner, which he announced would be "mostly soup." Theo, who had gone very quiet and then very focused, said he wanted to feed the dogs.
+So they did it. It took an hour. Every job on the list got one owner and one backup, written in two columns: *Who does it* and *Who steps in.* Wren took lunches (hers and Theo's) and the dishes on weeknights. Dad took the laundry and the Tuesday dinner. Grandpa Lou took the plants, the fix-it list and Wednesday dinner, which he announced would be "mostly soup." Theo, who had gone very quiet and then very focused, said he wanted to feed the dogs.
 
 "At 5:30," said Wren, smiling.
 

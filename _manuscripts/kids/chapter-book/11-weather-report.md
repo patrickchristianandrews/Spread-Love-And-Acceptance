@@ -17,7 +17,7 @@ Then Theo said, very clearly: "That's a number."
 
 "I started counting on Tuesday. When he said he was looking."
 
-Mom laughed, and wiped her eyes with a napkin, and said, "Oh, Lou." Dad got up and hugged his father around the shoulders, which almost knocked over the pancakes. Tidbit jumped up to see what the excitement was. Sugarfoot lay across the doorway, where she had lain every morning for ten weeks, and sighed in a way that sounded a lot like *finally, some news.*
+Mom laughed, and wiped her eyes with a napkin, and said, "Oh, Lou." Dad got up and hugged his father around the shoulders, which almost knocked over the pancakes. Tidbit jumped up to see what the excitement was. Sugarfoot lay across the doorway, where she lay every morning, and sighed in a way that sounded a lot like *finally, some news.*
 
 Wren sat very still.
 
@@ -61,7 +61,7 @@ It was too quiet.
 
 There was no rain sound. No tiny creak of Theo's bed. No small breaths. She lay there for ten minutes, staring at the ceiling, hearing the house tick, and she thought, *This is what I wanted. This is my room. I have my door.* And she did. And it was fine. And it was also, in some small way, not.
 
-She picked up her phone. It was 8:12, which meant technically it was already in the wrong place. She took it to the hall drawer and put it in. Then she climbed the stairs in the dark and stood outside the closed door of Theo's room.
+She picked up her phone. It was 8:28, which meant technically it was already in the wrong place. She took it to the hall drawer and put it in. Then she climbed the stairs in the dark and stood outside the closed door of Theo's room.
 
 *Rough day,* she had typed to the group chat earlier. *Not about you. Need an hour.* And Imani had written back: *fine. (not worried fine. fine fine.) want cobbler after?* And Wren had laughed so hard she'd had to sit down on the stairs.
 
