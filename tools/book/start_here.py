@@ -3,7 +3,7 @@
 
     NODE_PATH=$(npm root -g) python3 tools/book/start_here.py <packages dir>
 
-Reads the built files' numbers (book/kids/kids.json, book/print/series.json, book/adult/adult.json) and writes
+Reads the built files' numbers (book/kids/kids.json, book/print/series.json) and writes
 <packages dir>/START-HERE-Amazon-listing-guide.html and .pdf. The full listing words for each title (description,
 keywords, categories, ages) stay in each package's own listing file; this page says what to do, in what order, and
 where each answer is.
@@ -19,9 +19,6 @@ DEST = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
 K = J('book/kids/kids.json')['books']
 S = J('book/print/series.json')['books']
-AD = J('book/adult/adult.json')
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'kids'))
-import coloring_text as CT  # noqa: E402
 
 
 def pages(pdf):
@@ -39,9 +36,6 @@ rows = []
 kp = lambda f: pages(os.path.join(ROOT, 'book', 'kids', f))
 rows.append(('Kids package', '1', PB['title'], PB['subtitle'], 'The Frequency Buddies Books', '8.5 x 8.5 in, bleed', 'Premium color, white paper', kp('picture-book.pdf'), 'Paperback + Kindle (EPUB)'))
 rows.append(('Kids package', '2', CB['title'], CB['subtitle'], 'The Frequency Buddies Books', '6 x 9 in, no bleed', 'Black ink, white paper', kp('chapter-book.pdf'), 'Paperback + Kindle (EPUB)'))
-rows.append(('Kids package', '3', CT.YOUNGER['title'], CT.YOUNGER['subtitle'], 'The Frequency Buddies Books', '8.5 x 11 in, no bleed', 'Black ink, white paper', kp('coloring-younger.pdf'), 'Paperback only'))
-rows.append(('Kids package', '4', CT.OLDER['title'], CT.OLDER['subtitle'], 'The Frequency Buddies Books', '8.5 x 11 in, no bleed', 'Black ink, white paper', kp('coloring-older.pdf'), 'Paperback only'))
-rows.append(('Grown-up coloring package', '', AD['title'], AD['subtitle'], 'Spread Love & Acceptance (companion)', '8.5 x 11 in, no bleed', 'Black ink, white paper', pages(os.path.join(ROOT, 'book', 'adult', 'coloring-adult.pdf')), 'Paperback only'))
 SER = json.load(open(os.path.join(ROOT, 'tools', 'book', 'series.json')))
 subs = {b['id']: b.get('sub', '') for b in SER.get('books', [])}
 subs[SER['workbook']['id']] = SER['workbook'].get('sub', '')
@@ -73,7 +67,7 @@ th { text-align: left; background: #F2EBDD; } td, th { border: 1px solid #DDD3BF
 .box { border: 1.5px solid #C9B98F; border-radius: 6pt; padding: 6pt 10pt; margin: 6pt 0; background: #FFFCF4; }
 </style></head><body>
 <h1>Start Here: Listing the Books on Amazon</h1>
-<p class="k">Twelve paperbacks (and five Kindle editions) in three packages. Print on demand through Amazon KDP.</p>
+<p class="k">Nine paperbacks (and seven Kindle editions) in two packages. Print on demand through Amazon KDP.</p>
 
 <div class="box"><b>What only you can do.</b> Amazon publishing needs your own KDP account, so the clicks are yours. Every answer you will type is ready in the packages. Plan about 20 to 30 minutes a title, plus a few days for each proof copy to arrive.</div>
 
@@ -82,7 +76,7 @@ th { text-align: left; background: #F2EBDD; } td, th { border: 1px solid #DDD3BF
 <li>Go to <b>kdp.amazon.com</b> and sign in with an Amazon account (or create one). Use your legal name.</li>
 <li>Finish the <b>Account</b> page: your author/publisher name, your address, your <b>bank account</b> for royalties and the <b>tax interview</b> (W-9 for US persons). KDP will not publish until these are done.</li>
 <li>Open <b>Amazon-listings-all-titles.pdf</b> (in every package). It has each title&rsquo;s description, 7 keywords and 3 categories in one place, ready to paste, and explains how they help shoppers find the books.</li>
-<li>Unzip the three packages. Each also has its own listing file (<b>kids-listing-kdp.pdf</b>, <b>adultcolor-listing-kdp.pdf</b>, <b>listing-kdp.md</b> with <b>Amazon-KDP-step-by-step</b> for the series) with every field for every title.</li>
+<li>Unzip the two packages. Each also has its own listing file (<b>kids-listing-kdp.pdf</b>, <b>listing-kdp.md</b> with <b>Amazon-KDP-step-by-step</b> for the series) with every field for every title.</li>
 </ol>
 
 <h2>2. For each title (the same every time)</h2>

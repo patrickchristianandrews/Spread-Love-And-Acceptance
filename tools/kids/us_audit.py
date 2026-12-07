@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.join(C.ROOT, 'tools', 'book'))
 
 CHARACTERS = ['Tidbit', 'Sugarfoot', 'Puddles', 'Wren', 'Theo', 'Grandpa Lou', 'Lou', 'Imani', 'Mateo', 'Josie', 'Okafor', 'Park', 'Ollie', 'Dot', 'Hopper', 'Nutmeg',
               'Lumi', 'Beep', 'Grumble', 'Fuzz', 'Mumble', 'Drift', 'Peach', 'Lilac', 'Alvarez', 'Dana', 'Sam', 'Christian', 'Moon']
-BOOK_TITLES = ["Tidbit and Sugarfoot's Big Picnic", 'Tidbit and Sugarfoot’s Big Picnic', 'Turn Down the Static', 'Color with Tidbit and Sugarfoot', 'Color and Calm with Tidbit and Sugarfoot']
+BOOK_TITLES = ["Tidbit and Sugarfoot's Big Picnic", 'Tidbit and Sugarfoot’s Big Picnic', 'Turn Down the Static']
 
 # ---- rules that fail the build
 FAIL = [

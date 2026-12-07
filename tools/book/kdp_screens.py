@@ -4,13 +4,12 @@
     NODE_PATH=$(npm root -g) python3 tools/book/kdp_screens.py <dest dir>
 
 Writes <dest>/Amazon-KDP-screen-by-screen.html and .pdf: for each title, in publishing order (the four main books,
-then the pocket guide and the workbook, then the Frequency Buddies books, then Color and Breathe), exactly what to
+then the pocket guide and the workbook, then the Frequency Buddies books), exactly what to
 choose and type on each KDP screen, with the description, the 7 keywords, the 3 categories, the files to upload,
 the price and the Kindle steps. The words come from tools/book/listing_copy.py through the package builders, and the
 pages, costs and prices from the built books, so this guide matches the packages.
 """
 import html
-import importlib.util
 import json
 import os
 import re
@@ -25,9 +24,6 @@ sys.path.insert(0, HERE)
 import listing_kdp as S  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'kids'))
 import make_package as K  # noqa: E402
-_spec = importlib.util.spec_from_file_location('adult_pkg', os.path.join(ROOT, 'tools', 'adultcolor', 'make_package.py'))
-A = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(A)
 
 e = html.escape
 B = lambda s: '<b>%s</b>' % e(s)
@@ -74,7 +70,7 @@ for item in SER_ORDER:
     ))
 
 # ------------------------------------------------------------------ the Frequency Buddies books
-KF = {'picture-book': 'kids-picture-book', 'chapter-book': 'kids-chapter-book', 'coloring-younger': 'kids-coloring-book-younger', 'coloring-older': 'kids-coloring-book-older'}
+KF = {'picture-book': 'kids-picture-book', 'chapter-book': 'kids-chapter-book'}
 for t in K.TITLES:
     folder = KF[t['id']]
     pages = pdfpages(os.path.join(ROOT, 'book', 'kids', t['interior']))
@@ -93,18 +89,6 @@ for t in K.TITLES:
         note='This one needs <b>Premium color</b>: KDP&rsquo;s standard color starts at 72 pages.' if t['id'] == 'picture-book' else '',
     ))
 
-# ------------------------------------------------------------------ Color and Breathe
-AD = json.load(open(os.path.join(ROOT, 'book', 'adult', 'adult.json')))
-ap = pdfpages(os.path.join(ROOT, 'book', 'adult', 'coloring-adult.pdf'))
-acost = K.C.print_cost('bw_large', ap)
-T.append(dict(
-    group='For grown-ups', head=AD['title'], title=AD['title'], sub=AD['subtitle'],
-    series='Pick the series <b>Spread Love &amp; Acceptance</b> and add it as a companion with <b>no number</b> (or leave Series blank).',
-    audience='Sexually explicit: <b>No</b>. Reading age: leave blank (if KDP asks, choose 18 and up).',
-    desc=A.description(ap), kw=A.KEYWORDS, cats=[a for a, b in A.CATS], alt=[b for a, b in A.CATS],
-    ink='Black and white, white paper', trim='8.5 x 11 in', bleed='No bleed', finish='Matte', pages=ap,
-    interior='adultcolor-coloring-book/adultcolor-coloring-book-interior.pdf', cover='adultcolor-coloring-book/adultcolor-coloring-book-cover-wrap.pdf', pkg='grown-up coloring package',
-    price=9.99, print=acost, net=round(0.6 * 9.99 - acost, 2), kindle=None, note=''))
 
 
 def block(n, x):

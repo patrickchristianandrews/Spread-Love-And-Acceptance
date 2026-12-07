@@ -63,10 +63,6 @@ def texts():
     for fp in sorted(glob.glob(os.path.join(C.MS, 'chapter-book', '*.md'))):
         out.append(('chapter-book:' + os.path.basename(fp), open(fp, encoding='utf-8').read()))
     walk(C.load_json(os.path.join(C.MS, 'chapter-book', '00-book.json')), 'chapter-book-meta')
-    for name in ('coloring-younger', 'coloring-older'):
-        p = os.path.join(C.MS, name + '.json')
-        if os.path.exists(p):
-            walk(C.load_json(p), name)
     return out
 
 

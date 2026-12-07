@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build_epubs.py: the two Kindle files (kids22). The coloring books are print only.
+"""build_epubs.py: the two Kindle files (kids22).
 
     python3 tools/kids/build_epubs.py art        writes book/kids/src/chapter-art-sheet.html (the spot pictures to shoot as PNG)
     (then) NODE_PATH=$(npm root -g) node tools/kids/print_kids.js shots chapter-art-sheet ".art-item" epub-cb 920 png

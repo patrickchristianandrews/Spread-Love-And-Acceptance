@@ -20,7 +20,7 @@
    "Fraunces-Bold",
    "Fraunces-ExtraBold"
   ],
-  "bytes": 23869938,
+  "bytes": 23869894,
   "cover": {
    "size_in": [
     17.347,
@@ -75,85 +75,6 @@
    "size_ok": true,
    "spine_in": 0.2072,
    "spine_formula": "92 pages x 0.002252 in (white paper)",
-   "fonts_embedded": true,
-   "pages": 1
-  },
-  "british_ok": true
- },
- "coloring-younger": {
-  "pages": 70,
-  "even": true,
-  "in_range": true,
-  "size_in": [
-   8.5,
-   11.0
-  ],
-  "expected_in": [
-   8.5,
-   11.0
-  ],
-  "size_ok": true,
-  "fonts_embedded": true,
-  "fonts": [
-   "Andika",
-   "Andika-Bold",
-   "Andika-Italic",
-   "Fraunces-ExtraBold"
-  ],
-  "bytes": 3426984,
-  "gray_only": true,
-  "cover": {
-   "size_in": [
-    17.403,
-    11.25
-   ],
-   "expected_in": [
-    17.408,
-    11.25
-   ],
-   "size_ok": true,
-   "spine_in": 0.1576,
-   "spine_formula": "70 pages x 0.002252 in (white paper)",
-   "fonts_embedded": true,
-   "pages": 1
-  },
-  "british_ok": true
- },
- "coloring-older": {
-  "pages": 70,
-  "even": true,
-  "in_range": true,
-  "size_in": [
-   8.5,
-   11.0
-  ],
-  "expected_in": [
-   8.5,
-   11.0
-  ],
-  "size_ok": true,
-  "fonts_embedded": true,
-  "fonts": [
-   "Andika",
-   "Andika-Bold",
-   "Andika-Italic",
-   "Fraunces-ExtraBold",
-   "Lora-Italic"
-  ],
-  "bytes": 8282993,
-  "gray_only": true,
-  "cover": {
-   "size_in": [
-    17.403,
-    11.25
-   ],
-   "expected_in": [
-    17.408,
-    11.25
-   ],
-   "size_ok": true,
-   "spine_in": 0.1576,
-   "spine_formula": "70 pages x 0.002252 in (white paper)",
    "fonts_embedded": true,
    "pages": 1
   },

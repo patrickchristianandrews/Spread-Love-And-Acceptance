@@ -11,13 +11,10 @@ pages() { pdfinfo "$1" | awk '/^Pages:/{print $2}'; }
 
 python3 $P/lint_kids.py >/dev/null || { python3 $P/lint_kids.py; echo "language lint found problems"; exit 1; }
 python3 $P/build_picture.py
-python3 $P/build_coloring.py
 python3 $P/build_chapter.py >/dev/null
 
 node $P/print_kids.js interior picture-book
 node $P/print_kids.js interior picture-book-screen picture-book-screen picture-book
-node $P/print_kids.js interior coloring-younger
-node $P/print_kids.js interior coloring-older
 node $P/print_kids.js interior chapter-book
 if [ $(( $(pages book/kids/chapter-book.pdf) % 2 )) -eq 1 ]; then
   export PAD_BLANK=1
@@ -26,7 +23,7 @@ if [ $(( $(pages book/kids/chapter-book.pdf) % 2 )) -eq 1 ]; then
 fi
 python3 $P/build_chapter.py          # again: the cover takes its spine from the final page count
 
-for b in picture-book chapter-book coloring-younger coloring-older; do node $P/print_kids.js cover $b; done
+for b in picture-book chapter-book; do node $P/print_kids.js cover $b; done
 
 # the Kindle files
 python3 $P/build_epubs.py art

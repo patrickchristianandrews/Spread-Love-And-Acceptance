@@ -585,7 +585,7 @@ def series_page(book):
             'is-this' if this else '', k, B.esc(b['title']), ' <em>(this book)</em>' if this else '', B.esc(b['line']), ' · '.join(links))
     s += ('</ol><p class="ps-series-note">The series and other great books can be found on Amazon. '
           'The workbook is free to download and print, and every form can be filled out on the website.</p>'
-          '<p class="ps-series-note"><strong>Free to download:</strong> %s, %s, The Frequency Buddies Books (four books for children with Tidbit and Sugarfoot) and Color and Breathe, a coloring book for grown-ups, at <a href="%s/book/download.html">spreadloveandacceptance.com/book/download</a>.</p></section>') % (B.esc(S.POCKET['title']), B.esc(S.CFG['workbook']['title']), SITE)
+          '<p class="ps-series-note"><strong>Free to download:</strong> %s, %s, and The Frequency Buddies Books (two books for children with Tidbit and Sugarfoot), at <a href="%s/book/download.html">spreadloveandacceptance.com/book/download</a>.</p></section>') % (B.esc(S.POCKET['title']), B.esc(S.CFG['workbook']['title']), SITE)
     return s
 
 

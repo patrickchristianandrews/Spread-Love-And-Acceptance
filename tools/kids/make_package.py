@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""make_package.py: the KDP listing, the preview pictures and the zip for the four kids titles (kids22).
+"""make_package.py: the KDP listing, the preview pictures and the zip for the two kids titles (kids22).
 
     python3 tools/kids/make_package.py <scratchpad kids-final dir>
 
@@ -28,9 +28,6 @@ K = C.load_json(os.path.join(C.OUT, 'kids.json'), {})['books']
 CHK = C.load_json(os.path.join(C.OUT, 'checks.json'), {})
 PB = C.load_json(os.path.join(C.MS, 'picture-book.json'))
 CB = C.load_json(os.path.join(C.MS, 'chapter-book', '00-book.json'))
-import coloring_text as CT  # noqa: E402  (the coloring books' own words, kids29: both books star only Tidbit and Sugarfoot)
-CY = dict(C.load_json(os.path.join(C.MS, 'coloring-younger.json')) or {}, title=CT.YOUNGER['title'], subtitle=CT.YOUNGER['subtitle'], back_cover=CT.YOUNGER['back_cover'])
-CO = dict(C.load_json(os.path.join(C.MS, 'coloring-older.json')) or {}, title=CT.OLDER['title'], subtitle=CT.OLDER['subtitle'], back_cover=CT.OLDER['back_cover'])
 
 # the owner's price rule: $9.99 under 100 pages, $14.99 from 100 pages (unless printing cost needs more)
 def price_for(pages, cost):
@@ -52,12 +49,6 @@ TITLES = [
     dict(id='chapter-book', name=CB['title'], sub=CB['subtitle'], n=2, ages=(9, 12), grades='Grades 4 to 7', kind='bw_regular', paper='white',
          trim='6 x 9 in (15.24 x 22.86 cm)', ink='Black and white, white paper', bleed='No bleed', interior='chapter-book.pdf', cover='cover-chapter-book.pdf', front='cover-chapter-book-front.jpg',
          epub='chapter-book.epub', desc=None, back=CB['back_cover']),
-    dict(id='coloring-younger', name=CY['title'], sub=CY['subtitle'], n=3, ages=(3, 7), grades='Preschool to grade 2', kind='bw_large', paper='white',
-         trim='8.5 x 11 in (21.59 x 27.94 cm)', ink='Black and white, white paper', bleed='No bleed', interior='coloring-younger.pdf', cover='cover-coloring-younger.pdf', front='cover-coloring-younger-front.jpg',
-         epub=None, desc=None, back=CY['back_cover']),
-    dict(id='coloring-older', name=CO['title'], sub=CO['subtitle'], n=4, ages=(8, 12), grades='Grades 3 to 7', kind='bw_large', paper='white',
-         trim='8.5 x 11 in (21.59 x 27.94 cm)', ink='Black and white, white paper', bleed='No bleed', interior='coloring-older.pdf', cover='cover-coloring-older.pdf', front='cover-coloring-older-front.jpg',
-         epub=None, desc=None, back=CO['back_cover']),
 ]
 
 DESC = {
@@ -66,31 +57,19 @@ DESC = {
                      '<p>A warm, funny read-aloud with rhymes, repeating lines and a calm-down trick children can copy: smell the flower, blow the candle.</p>'
                      '<p><b>Inside this book</b></p><ul><li>Noticing what your body is telling you (buzzy paws, heavy paws, calm)</li><li>Asking for what you need: \"room first, then a hug\"</li><li>One job each, so the basket gets light</li><li>Saying sorry in three steps and making it right</li><li>Gentle, funny clouds of Static that only want a friend</li><li>A calm-down breathing page, a find-and-count page, and a page of questions and words for grown-ups</li></ul>'
                      '<p>40 full-color pages, 8.5 x 8.5 inches. For ages 4 to 7, and for anyone who reads aloud.</p>'
-                     '<p><b>Part of The Frequency Buddies Books.</b> Tidbit and Sugarfoot also star in a chapter book for ages 9 to 12 and two coloring books.</p>'),
+                     '<p><b>Part of The Frequency Buddies Books.</b> Tidbit and Sugarfoot also star in a chapter book for ages 9 to 12.</p>'),
     'chapter-book': ('<p><b>Wren Alvarez has one rule about her bedroom, written in glitter pen on the door: KNOCK FIRST.</b></p>'
                      '<p>Then Grandpa Lou moves in, her room becomes his, and Wren ends up sharing with her little brother Theo, who wears headphones at dinner, counts ceiling tiles when things get loud, and takes everything exactly the way it is said.</p>'
                      '<p>At the same time, the group chat blows up. One word, \"fine,\" lands like a slap. A group project turns into a shouting match. And the one person Wren needs to say sorry to may need some room first.</p>'
                      '<p>Funny, warm and honest, with two dogs named Tidbit and Sugarfoot, a grandfather who has opinions about weather, and a ladder for the days when your body is loud and your words come out wrong.</p>'
                      '<p><b>Inside this book</b></p><ul><li>Eleven short chapters, about 16,000 words, with a picture at the start of each</li><li>Misread messages, and how to ask \"did you mean it like that?\"</li><li>Fair shares at home, including the invisible work of remembering</li><li>Feelings and what to do with them: the ladder of calm, revved up and running on empty</li><li>Apology and repair, with three things to say and time to let it land</li><li>Two ways of being wired, and two people learning each other’s language</li><li>A short \"Try this\" box at the end of every chapter, and a page for grown-ups</li></ul>'
                      '<p>For ages 9 to 12, with no scary parts.</p><p><b>Part of The Frequency Buddies Books.</b></p>'),
-    'coloring-younger': ('<p><b>Thirty-two big, bright pictures of Tidbit and Sugarfoot, the two best friends from the Frequency Buddies books.</b></p>'
-                         '<p>Zoom across a hill with Tidbit, give Sugarfoot a free hug, splash in a puddle, fly a kite, blast off in a rocket, build a pillow fort and tuck in for the night. Every page is two pups and one big, joyful scene, with thick, clear lines and plenty of room for crayons and chunky markers.</p>'
-                         '<p><b>Inside this book</b></p><ul><li>32 pictures to color, each with a short, funny line from the pups</li><li>A meet-the-friends page, a color-test page and a note for grown-ups</li><li>Find-it games on some pages: find the hearts, the bones, the ball, the stars and more</li><li>A blank page behind every picture, so markers do not soak through to the next one</li><li>A Great job certificate to sign at the end</li></ul>'
-                         '<p>70 pages, 8.5 x 11 inches, black and white. For ages 3 to 7. A good companion to the read-aloud story <i>Tidbit and Sugarfoot’s Big Picnic</i>.</p><p><b>Part of The Frequency Buddies Books.</b></p>'),
-    'coloring-older': ('<p><b>Thirty-two detailed, calming scenes of Tidbit and Sugarfoot, with patterns to fill and a short calm prompt on every page.</b></p>'
-                       '<p>Visit a lighthouse, a treehouse, a rainy window, a night garden, a sleepy town, a carnival and a snow globe, each one drawn in layers with fine lines, mandalas, tangle patterns and tiny hidden hearts and paw prints to find.</p>'
-                       '<p><b>Inside this book</b></p><ul><li>32 detailed scenes with decorative borders and plenty of open space to color</li><li>A short, plain calm prompt on every page, such as \"Breathe in while the light turns. Breathe out as it passes.\"</li><li>A meet-the-friends page, a color-test page and a note before you begin</li><li>A blank page behind every picture, so markers do not soak through</li><li>A certificate to sign at the end</li></ul>'
-                       '<p>70 pages, 8.5 x 11 inches, black and white. A calm, screen-free break for ages 8 to 12, and a good companion to the chapter book <i>Turn Down the Static</i>.</p><p><b>Part of The Frequency Buddies Books.</b></p>'),
 }
 KEYWORDS = {
     'picture-book': ['read aloud story about feelings for kids', 'social emotional learning picture book', 'calm down breathing for children', 'sharing and taking turns story',
                      'saying sorry and making it right', 'dog friends bedtime story ages 4 to 7', 'big feelings anger and worry kids book'],
     'chapter-book': ['middle grade novel about feelings and friends', 'group chat misunderstandings for kids', 'grandparent moves in family story', 'story about brothers and sisters getting along',
                      'coping with change realistic fiction kids', 'tween book kindness and apology', 'books for ages 9 to 12 about emotions'],
-    'coloring-younger': ['coloring book for toddlers and preschoolers', 'dog coloring book for kids', 'cute puppy coloring pages ages 3 to 7', 'big simple pictures coloring kids',
-                         'find it games coloring book', 'crayon coloring book blank back pages', 'coloring book gift for little kids'],
-    'coloring-older': ['coloring book with calming prompts for kids', 'mindful coloring for tweens', 'detailed dog coloring pages ages 8 to 12', 'tangle patterns and mandalas for kids',
-                       'hidden objects coloring book kids', 'relaxation activity for kids screen free', 'cozy scenes coloring book tween'],
 }
 CATS = {
     'picture-book': [('Children\'s Books > Growing Up & Facts of Life > Emotions & Feelings', 'Children\'s Books > Literature & Fiction > Animal Fiction'),
@@ -99,18 +78,10 @@ CATS = {
     'chapter-book': [('Children\'s Books > Growing Up & Facts of Life > Friendship, Social Skills & School Life', 'Children\'s Books > Growing Up & Facts of Life > Emotions & Feelings'),
                      ('Children\'s Books > Growing Up & Facts of Life > Family Life', 'Children\'s Books > Literature & Fiction > Contemporary Fiction (if offered)'),
                      ('Children\'s Books > Growing Up & Facts of Life > Emotions & Feelings', 'Children\'s Books > Growing Up & Facts of Life > Siblings')],
-    'coloring-younger': [('Children\'s Books > Activities, Crafts & Games > Coloring Books', 'Children\'s Books > Activities, Crafts & Games > Drawing'),
-                         ('Children\'s Books > Animals > Dogs', 'Children\'s Books > Animals > Pets'),
-                         ('Children\'s Books > Activities, Crafts & Games > Activity Books', 'Children\'s Books > Early Learning')],
-    'coloring-older': [('Children\'s Books > Activities, Crafts & Games > Coloring Books', 'Children\'s Books > Activities, Crafts & Games > Drawing'),
-                       ('Children\'s Books > Growing Up & Facts of Life > Emotions & Feelings', 'Children\'s Books > Activities, Crafts & Games > Activity Books'),
-                       ('Children\'s Books > Activities, Crafts & Games > Activity Books', 'Children\'s Books > Animals > Dogs')],
 }
 TAGS = {
     'picture-book': ['Zoom. Slow. Together.', 'A calm-down trick kids can copy.', 'Big feelings, small clouds, one very big picnic.', 'Read it slowly. Stop where it helps.'],
     'chapter-book': ['One word can sound like a slap. Wren is about to find out.', 'Two kids, two dogs, one crowded house.', 'For the days when your body is loud and your words come out wrong.'],
-    'coloring-younger': ['Thirty-two joyful pictures of two best friends.', 'A blank page behind every picture.', 'Big lines for little hands.'],
-    'coloring-older': ['Color a calm minute.', 'Detailed scenes, patterns and a calm prompt on every page.', 'A screen-free break for ages 8 to 12.'],
 }
 KINDLE = {'picture-book': 4.99, 'chapter-book': 4.99}
 # listing26: the store words now live in tools/book/listing_copy.py (one place for every title's description, keywords and categories)
@@ -125,7 +96,7 @@ for _k, _v in LC.KIDS.items():
 
 def names(t):
     """the stable file names in the package (every one starts with kids-, so the package can be merged with the adult one)"""
-    pre = {'picture-book': 'kids-picture-book', 'chapter-book': 'kids-chapter-book', 'coloring-younger': 'kids-coloring-book-younger', 'coloring-older': 'kids-coloring-book-older'}[t['id']]
+    pre = {'picture-book': 'kids-picture-book', 'chapter-book': 'kids-chapter-book'}[t['id']]
     d = {'dir': pre, 'interior': pre + '-interior.pdf', 'wrap': pre + '-cover-wrap.pdf', 'front': pre + '-cover-front.jpg', 'front_small': pre + '-cover-front-small.jpg',
          'kindle': pre + '-cover-kindle.jpg', 'epub': (pre + '.epub') if t['epub'] else None, 'screen': (pre + '-screen.pdf') if t['id'] == 'picture-book' else None}
     return d
@@ -164,7 +135,7 @@ def md_title(t):
     row('Language', 'English')
     row('Book title', t['name'])
     row('Subtitle', t['sub'])
-    row('Series', 'The Frequency Buddies Books, number %d (use "Add to series" so all four show together)' % t['n'], 'the same series, the same number')
+    row('Series', 'The Frequency Buddies Books, number %d (use "Add to series" so both show together)' % t['n'], 'the same series, the same number')
     row('Edition number', '1')
     row('Author', 'Patrick Christian Andrews (as on the title page and the front cover)', 'Patrick Christian Andrews')
     row('Publisher / imprint', 'Nothing to type: with a free KDP ISBN, KDP shows "Independently published"', 'Leave blank')
@@ -209,7 +180,7 @@ def md_title(t):
     A('| Manuscript file (upload this) | `%s`%s |' % (N['interior'], ' (page size %.3f x %.3f in: the 8.5 in square plus 0.125 in bleed on the outside, top and bottom)' % (CHK[t['id']]['size_in'][0], CHK[t['id']]['size_in'][1]) if t['bleed'] == 'Bleed' else ' (page size %.1f x %.1f in, no bleed; every line is inside the 0.5 in safe margin)' % tuple(CHK[t['id']]['size_in'])))
     A('| Cover file (upload this, "I have a print-ready PDF cover") | `%s` (full wrap %s x %s in: 0.125 in bleed on all four sides, back, %s in spine, front; the 2 x 1.2 in barcode area at the bottom right of the back is left clear) |' % (N['wrap'], cw, ch, sp))
     A('| Front cover picture (for ads, Author Central, social posts) | `%s` (1600 px wide JPG) |' % N['front'])
-    LC = {'picture-book': 'Every page is original artwork, and the story has words on every spread.', 'chapter-book': 'It is a full story of about 16,000 words.', 'coloring-younger': 'Every picture page is original artwork, with a blank page behind it so markers do not soak through.', 'coloring-older': 'Every picture page is original artwork, with a blank page behind it so markers do not soak through.'}
+    LC = {'picture-book': 'Every page is original artwork, and the story has words on every spread.', 'chapter-book': 'It is a full story of about 16,000 words.'}
     A('| Is this a low-content book? | **No.** ' + LC[t['id']] + ' Check KDP\'s current definition on the Paperback Content screen and answer as it defines the term. [OWNER] |')
     A('| Large-print book? | No |')
     A('| Fonts | All embedded (checked with pdffonts): %s |' % ', '.join(CHK[t['id']]['fonts']))
@@ -228,9 +199,7 @@ def md_title(t):
     A('')
     A('Printing cost on Amazon.com: **%s**. %s' % (cost_line(t['kind'], pages), {
         'picture-book': 'Premium color is the only color option for a book under 72 pages (KDP\'s standard color needs 72 or more), and premium color is the better print for illustrations. The rate comes from KDP\'s printing-cost table as published by KDP and quoted by publishing guides in October 2026; KDP\'s own calculator was not reachable from this build, so **check the figure in KDP\'s calculator before you publish**. The lowest list price that still pays a royalty at 60%% is $%.2f ($%.2f / 0.6). At $12.99 the royalty would be $%.2f, and at $14.99 $%.2f. [OWNER]' % (round(cost / 0.6 + 0.005, 2), cost, C.royalty(12.99, cost)[0], C.royalty(14.99, cost)[0]),
-        'chapter-book': 'The black-ink rate for a 6 x 9 paperback of up to 108 pages, as KDP\'s table is quoted in publishing guides (October 2026). It is the safe figure: if KDP charges $1.00 + $0.012 a page instead, the cost is lower and the royalty is higher. **Check KDP\'s calculator before you publish.** The book is kept under 100 pages on purpose, so it prices at $9.99. [OWNER]',
-        'coloring-younger': 'The black-ink rate for a large trim (8.5 x 11) paperback of 24 to 110 pages, the figure already used for the workbook in tools/book/build_series.py (KDP help topic G201834340, looked up 18 October 2026). [OWNER: confirm in KDP\'s calculator]',
-        'coloring-older': 'The same black-ink, large-trim rate as the younger coloring book. [OWNER: confirm in KDP\'s calculator]'}[t['id']]))
+        'chapter-book': 'The black-ink rate for a 6 x 9 paperback of up to 108 pages, as KDP\'s table is quoted in publishing guides (October 2026). It is the safe figure: if KDP charges $1.00 + $0.012 a page instead, the cost is lower and the royalty is higher. **Check KDP\'s calculator before you publish.** The book is kept under 100 pages on purpose, so it prices at $9.99. [OWNER]'}[t['id']]))
     A('')
     A('Spine and cover math: spine = pages x paper thickness. %s paper is %s in a page (KDP\'s paperback cover calculator), so %d x %s = %s in. Full-wrap width = 0.125 + trim width + spine + trim width + 0.125 = %s in; height = trim height + 0.25 = %s in.' % ('Premium color' if t['paper'] == 'premium' else 'White (black ink)', C.PAPER[t['paper']], pages, C.PAPER[t['paper']], sp, cover['width_in'], cover['height_in']))
     A('')
@@ -255,11 +224,6 @@ def md_title(t):
         A('| DRM | **No DRM.** |')
         A('| Categories and keywords | The same as the paperback |')
         A('')
-    else:
-        A('### Kindle')
-        A('')
-        A('**This title is print only: there is no Kindle edition and no EPUB.** A coloring book is made to be written in. Its pictures are art on a page, not text that can reflow, and KDP can turn away ebooks that are mostly images with nothing to read. The free PDF on the website is the way to print it at home. A Kindle-shaped cover picture (`%s`, 1600 x 2560 px) is in the package for ads and previews only; you do not upload it to KDP.' % N['kindle'])
-        A('')
     A('### Taglines for ads (short and true)')
     A('')
     for x in TAGS[t['id']]:
@@ -276,16 +240,15 @@ def launch_steps():
             '2. **Paperback Details:** language English; title, subtitle and series name and number as in the title\'s section below; author **Patrick Christian Andrews**; description (paste the HTML block); the two reading-age numbers; the 7 keywords; the 3 categories; answer the audience questions as shown.',
             '3. **Paperback Content:** choose **Get a free KDP ISBN**; set the print options exactly as in the title\'s table (ink and paper, trim, bleed, matte cover); upload the manuscript PDF; choose the print-ready PDF cover and upload the cover file; open the **Print Previewer** and fix anything it flags (it should flag nothing; the bleed, margins and fonts were checked).',
             '4. **Paperback Rights & Pricing:** all territories; the list price in the title\'s table for Amazon.com, then let KDP suggest the other marketplaces; leave **Expanded distribution** off. Check that KDP\'s printing cost matches the one in the table (if it differs, KDP\'s figure wins and the royalty changes).',
-            '5. **Order a proof copy** of the paperback. Check the color (picture book), the edges, the margins, the blank backs (coloring books), the spine and the barcode corner. Approve it, then **Publish**. Review takes up to a few days.',
+            '5. **Order a proof copy** of the paperback. Check the color (picture book), the edges, the margins, the spine and the barcode corner. Approve it, then **Publish**. Review takes up to a few days.',
             '6. **Kindle edition (picture book and chapter book only):** from the Bookshelf choose **Create Kindle eBook**, or **Create Kindle eBook edition** on the published paperback. Use the same title, subtitle, series, author, description, keywords and categories. Upload the **EPUB** as the manuscript and the Kindle cover JPG. Open it in **Kindle Previewer** (children\'s book view for the picture book) and check every page. Set the Kindle price from the table, leave **KDP Select** off and **DRM** off, and publish. KDP links the Kindle and paperback editions on one page when the title and author match.',
-            '7. **The coloring books are print only.** There is no Kindle step and no EPUB for them.',
-            '8. When both editions of a title are live, add the title to the series page (KDP: **Add to series**), and send the links to the lead for the site.',
+            '7. When both editions of a title are live, add the title to the series page (KDP: **Add to series**), and send the links to the lead for the site.',
             '', '---', '']
 
 
 def at_a_glance(totals):
     out = ['## At a glance', '',
-           'Series for all four: **The Frequency Buddies Books**. Author for all four: **Patrick Christian Andrews**.', '', '| # | Title | Subtitle | Series no. |', '|---|---|---|---|']
+           'Series for both: **The Frequency Buddies Books**. Author for both: **Patrick Christian Andrews**.', '', '| # | Title | Subtitle | Series no. |', '|---|---|---|---|']
     for t in TITLES:
         out.append('| %d | %s | %s | %d |' % (t['n'], t['name'], t['sub'], t['n']))
     out += ['', '| # | Reading age | Grade range | Trim | Ink and paper | Bleed | Pages (from pdfinfo) |', '|---|---|---|---|---|---|---|']
@@ -296,7 +259,7 @@ def at_a_glance(totals):
     for t in TITLES:
         i = totals[t['id']]
         out.append('| %d | %s in | $%.2f | $%.2f | $%.2f |' % (t['n'], i['spine'], i['price'], i['cost'], i['royalty']))
-    out += ['', 'Kindle: the picture book and the chapter book have an EPUB; **the two coloring books are print only.**', '', '---', '']
+    out += ['', 'Kindle: the picture book and the chapter book each have an EPUB.', '', '---', '']
     return out
 
 
@@ -326,13 +289,13 @@ def listing():
     parts = ['# Amazon KDP listing: The Frequency Buddies Books (the kids titles)', '',
              'Made by tools/kids/make_package.py (kids22) from the built files in book/kids/. Copy each field into KDP as it stands. Anything marked **[OWNER]** is yours to decide or confirm. Page counts, spine widths, cover sizes and costs are the real ones from the built files.', '',
              '## Read this first',
-             '- **Four titles, one series.** *The Frequency Buddies Books*: 1. the picture book (ages 4 to 7), 2. the chapter book (ages 9 to 12), 3. the younger coloring book (ages 3 to 7), 4. the older coloring book (ages 8 to 12). They sit beside the adult series (*Spread Love & Acceptance*, Books 1 to 4), and the kids\' pages say so.',
+             '- **Two titles, one series.** *The Frequency Buddies Books*: 1. the picture book (ages 4 to 7), 2. the chapter book (ages 9 to 12). They sit beside the adult series (*Spread Love & Acceptance*, Books 1 to 4), and the kids\' pages say so.',
              '- **Amazon only, free ISBNs, free online.** Same decisions as the adult series: sold on Amazon (KDP) and nowhere else, expanded distribution off, KDP\'s free ISBN (it prints in the barcode; no ISBN line inside), and everything free to read and print on the website. Every PDF on the site asks for an email once, like the adult books. Do **not** enroll the Kindle editions in KDP Select.',
              '- **Order a proof copy of every paperback before you publish.** Check the color (picture book), the bleed edges, the margins, the blank backs and the spine.',
              '- **KDP\'s AI questions (every title asks them, on the Content screen).** KDP asks whether AI-based tools were used to create the texts, the images and any translations, and you answer each one. "AI-generated" means an AI tool made the actual words or pictures, even if you edited them afterward, and it must be disclosed. "AI-assisted" means you made the work yourself and used AI only to brainstorm, edit or check it, and it does not need disclosing. Only you know how each book was made, so answer truthfully for each title, and choose the editing level that is true. The answer goes to Amazon only; it is not shown on the store page.',
              "- **The same pages are free on your website.** KDP can ask a publisher to prove they own the rights to content that is freely available online. If it asks, reply from an email address at your website's domain, point to the copyright page in the book (your name and the year), and to the website itself. Keep that ready before you publish.",
-             '- **The picture book needs premium color.** It has 40 pages, and KDP\'s standard color starts at 72. The other three are black ink, so the interiors are plain grays and black.',
-             '- **The coloring books are print only.** The picture book and the chapter book also have Kindle files (EPUB).',
+             '- **The picture book needs premium color.** It has 40 pages, and KDP\'s standard color starts at 72. The chapter book is black ink, so its interior is plain grays and black.',
+             '- **Both titles also have Kindle files (EPUB).**',
              '- **The text is American English** (checked by tools/kids/lint_kids.py and tools/kids/us_audit.py against the site\'s language rules: no dashes as punctuation, no semicolons, no "not X but Y" frames, no British spellings or words, no hotline, emergency or call-for-help wording, no names of experts, no names in headings).',
              '', '---', '']
     totals, sections = {}, []
@@ -356,13 +319,13 @@ def listing():
     parts.append('')
     parts.append('## Free PDFs on the site')
     parts.append('')
-    parts.append('The website is free, so each title can be a free PDF on /book/download.html behind the same one-time email step as the adult books (the lead has the exact HTML). Recommended: **offer all four**. The picture book and the chapter book are stories families will read aloud together, the coloring books are made to be printed at home, and none of it takes sales from a paperback buyer who wants the bound, proofed book. If you prefer to keep the picture book print-only, remove its list item; nothing else changes.')
+    parts.append('The website is free, so each title can be a free PDF on /book/download.html behind the same one-time email step as the adult books (the lead has the exact HTML). Recommended: **offer both**. The picture book and the chapter book are stories families will read aloud together, and none of it takes sales from a paperback buyer who wants the bound, proofed book. If you prefer to keep the picture book print-only, remove its list item; nothing else changes.')
     parts.append('')
     return '\n'.join(parts), totals
 
 
 def previews():
-    """PNG pictures of the books: spreads of the picture book, pages of the chapter book, pictures of the coloring books, the four covers"""
+    """PNG pictures of the books: spreads of the picture book, pages of the chapter book, the two covers"""
     pdir = os.path.join(STAGE, 'previews')
     os.makedirs(pdir, exist_ok=True)
     tmp = os.path.join(DEST, 'tmp-previews')
@@ -399,18 +362,8 @@ def previews():
     for i, im in enumerate(ims):
         S.paste(im, (i * w, 0))
     S.save(os.path.join(pdir, 'chapter-book-sample-pages.png'), optimize=True)
-    # coloring books
-    for b in ('younger', 'older'):
-        render('coloring-%s.pdf' % b, 40, 'co-' + b)
-        ids = [1, 3, 9, 15, 25, 43, 61]
-        ims = [Image.open(os.path.join(tmp, 'co-%s-%02d.png' % (b, i))) for i in ids]
-        w, h = ims[0].size
-        S = Image.new('RGB', (w * len(ims), h), '#888')
-        for i, im in enumerate(ims):
-            S.paste(im, (i * w, 0))
-        S.save(os.path.join(pdir, 'coloring-%s-sample-pages.png' % b), optimize=True)
     # covers (the whole wrap)
-    for bid in ('picture-book', 'chapter-book', 'coloring-younger', 'coloring-older'):
+    for bid in ('picture-book', 'chapter-book'):
         subprocess.run(['pdftoppm', '-r', '60', '-png', '-singlefile', os.path.join(C.OUT, 'cover-%s.pdf' % bid), os.path.join(pdir, 'cover-%s-full-wrap' % bid)], check=True)
     shutil.rmtree(tmp)
 
@@ -443,7 +396,7 @@ def stage():
     # the files the website uses (replace these in book/kids/ on the site)
     site = os.path.join(STAGE, 'kids-site-files', 'book', 'kids')
     os.makedirs(site)
-    for f in ('picture-book-screen.pdf', 'chapter-book.pdf', 'coloring-younger.pdf', 'coloring-older.pdf', 'cover-picture-book-front-small.jpg', 'cover-chapter-book-front-small.jpg', 'cover-coloring-younger-front-small.jpg', 'cover-coloring-older-front-small.jpg'):
+    for f in ('picture-book-screen.pdf', 'chapter-book.pdf', 'cover-picture-book-front-small.jpg', 'cover-chapter-book-front-small.jpg'):
         shutil.copy(os.path.join(C.OUT, f), os.path.join(site, f))
     # sources
     src = os.path.join(STAGE, 'kids-sources')
@@ -481,21 +434,21 @@ hr{border:0;border-top:1px solid #d9d1bd;margin:14px 0} li{margin:2px 0}
 def readme(totals):
     lines = ['Spread Love & Acceptance: the kids titles, KDP package', '=' * 62, '',
              'Read kids-CHANGES.md first: it lists what changed in this version.', '',
-             'Everything here is for four titles (The Frequency Buddies Books). Every file name starts with kids-.', '',
+             'Everything here is for two titles (The Frequency Buddies Books). Every file name starts with kids-.', '',
              'Start with the listing: kids-listing-kdp.pdf (or the same text as kids-listing-kdp.md). It has the launch steps, every KDP field, the prices and the upload file names.', '',
              'Folders (one per title):']
     for t in TITLES:
         N = names(t)
         lines.append('  %s/   %s, %s, %s, %s, %s%s' % (N['dir'], N['interior'], N['wrap'], N['front'], N['kindle'], (N['epub'] + ', ') if N['epub'] else '', 'EPUB: none (print only)' if not N['epub'] else ''))
-    lines += ['  kids-previews/   PNG pictures of the books and the four full-wrap covers',
-              '  kids-site-files/book/kids/   the eight files the website uses (copy them over book/kids/ on the site)',
+    lines += ['  kids-previews/   PNG pictures of the books and the two full-wrap covers',
+              '  kids-site-files/book/kids/   the four files the website uses (copy them over book/kids/ on the site)',
               '  kids-sources/   the manuscripts and the builders, with the fonts (SIL Open Font License)',
               '  kids-build-info.json, kids-pdf-checks.json   page counts, spines and the readiness checks',
               '', 'The numbers (page counts are read from the PDFs with pdfinfo):']
     for t in TITLES:
         i = totals[t['id']]
         lines.append('  %-42s %3d pages, spine %.4f in, printing $%.2f, list $%.2f, royalty $%.2f' % (t['name'], i['pages'], i['spine'], i['cost'], i['price'], i['royalty']))
-    lines += ['', 'The two coloring books are print only (no Kindle edition, no EPUB). The picture book and the chapter book each have an EPUB.',
+    lines += ['', 'The picture book and the chapter book each have an EPUB.',
               'Order a proof copy of each paperback before you publish.',
               '', 'To rebuild: start a local server on port 8673 from the repo root and run  bash tools/kids/run_all.sh  then  python3 tools/kids/make_package.py <folder> --changes <CHANGES.md>.']
     return '\n'.join(lines) + '\n'

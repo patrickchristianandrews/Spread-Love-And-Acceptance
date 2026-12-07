@@ -20,12 +20,9 @@ for k, b in ser.items():
     color = 'colour' in b.get('ink', '') or 'color' in b.get('ink', '')
     TITLES.append(dict(id=k, title=b['title'], pdf='book/print/' + b['pdf'], cover='book/print/' + b['cover_pdf'] if b.get('cover_pdf') else None,
                        trim=tuple(b['trim_in']), paper='white', gray=not color, src='book/print/src/%s.html' % k, csrc='book/print/src/cover-%s.html' % k))
-for k, t, trim, color in (('picture-book', 'Tidbit and Sugarfoot’s Big Picnic', (8.5, 8.5), True), ('chapter-book', 'Turn Down the Static', (6, 9), False),
-                          ('coloring-younger', 'Color with Tidbit and Sugarfoot', (8.5, 11), False), ('coloring-older', 'Color and Calm with Tidbit and Sugarfoot', (8.5, 11), False)):
+for k, t, trim, color in (('picture-book', 'Tidbit and Sugarfoot’s Big Picnic', (8.5, 8.5), True), ('chapter-book', 'Turn Down the Static', (6, 9), False)):
     TITLES.append(dict(id=k, title=t, pdf='book/kids/%s.pdf' % k, cover='book/kids/cover-%s.pdf' % k, trim=trim, paper='color' if color else 'white', gray=not color,
                        bleed=k == 'picture-book', src='book/kids/src/%s.html' % k, csrc='book/kids/src/cover-%s.html' % k))
-TITLES.append(dict(id='coloring-adult', title='Color and Breathe', pdf='book/adult/coloring-adult.pdf', cover='book/adult/cover-coloring-adult.pdf', trim=(8.5, 11),
-                   paper='white', gray=True, src='book/adult/src/coloring-adult.html', csrc='book/adult/src/cover-coloring-adult.html'))
 
 
 def run(*a):

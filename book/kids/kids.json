@@ -17,12 +17,12 @@
     "picture-book": {
      "pdf": "picture-book.pdf",
      "pages": 40,
-     "bytes": 23869938
+     "bytes": 23869894
     },
     "picture-book-screen": {
      "pdf": "picture-book-screen.pdf",
      "pages": 40,
-     "bytes": 5859675
+     "bytes": 5859634
     }
    },
    "pages_printed": 40
@@ -47,52 +47,6 @@
     "width_in": 12.4572,
     "height_in": 9.25,
     "spine_in": 0.2072
-   }
-  },
-  "coloring-younger": {
-   "title": "Color with Tidbit and Sugarfoot",
-   "trim_in": [
-    8.5,
-    11
-   ],
-   "paper": "white",
-   "pictures": 32,
-   "pages_planned": 70,
-   "files": {
-    "coloring-younger": {
-     "pdf": "coloring-younger.pdf",
-     "pages": 70,
-     "bytes": 3426984
-    }
-   },
-   "pages_printed": 70,
-   "cover": {
-    "width_in": 17.4076,
-    "height_in": 11.25,
-    "spine_in": 0.1576
-   }
-  },
-  "coloring-older": {
-   "title": "Color and Calm with Tidbit and Sugarfoot",
-   "trim_in": [
-    8.5,
-    11
-   ],
-   "paper": "white",
-   "pictures": 32,
-   "pages_planned": 70,
-   "files": {
-    "coloring-older": {
-     "pdf": "coloring-older.pdf",
-     "pages": 70,
-     "bytes": 8282993
-    }
-   },
-   "pages_printed": 70,
-   "cover": {
-    "width_in": 17.4076,
-    "height_in": 11.25,
-    "spine_in": 0.1576
    }
   },
   "picture-book-screen": {

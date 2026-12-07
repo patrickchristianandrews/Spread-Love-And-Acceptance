@@ -8,7 +8,7 @@ How the codes stay alive: a printed code never points at a tool's own page. It o
 tool. When a tool moves or is renamed, only the card changes, never the printed book. This check makes sure of it:
   1. every card on every /go/ page opens a page that exists (and the #part of it, if it names one);
   2. every entry in tools/go/map.json (what the book builders use) points at a /go/ page and card that exist;
-  3. every code printed in a book (book/print/src, book/kids/src, book/adult/src) opens a /go/ card that exists,
+  3. every code printed in a book (book/print/src, book/kids/src) opens a /go/ card that exists,
      or another page of the site that exists.
 It runs on every change to the site (.github/workflows/qr-links.yml) and once a week, so a broken code is caught the
 day it happens, and GitHub emails the owner when it fails.
@@ -91,8 +91,7 @@ def main():
         elif card and card not in cards[p]:
             bad.append('map: %s -> %s: no such card' % (old, go))
     # 3. every code printed in a book
-    srcs = glob.glob(os.path.join(ROOT, 'book', 'print', 'src', '*.html')) + glob.glob(os.path.join(ROOT, 'book', 'kids', 'src', '*.html')) + \
-        glob.glob(os.path.join(ROOT, 'book', 'adult', 'src', '*.html'))
+    srcs = glob.glob(os.path.join(ROOT, 'book', 'print', 'src', '*.html')) + glob.glob(os.path.join(ROOT, 'book', 'kids', 'src', '*.html'))
     # the codes in Books 1 to 4: their source pages are built for the Amazon files and not published (listing26), so
     # when they are here the list of their codes is saved (tools/go/printed-codes.json), and checked from that list
     rec = os.path.join(ROOT, 'tools', 'go', 'printed-codes.json')

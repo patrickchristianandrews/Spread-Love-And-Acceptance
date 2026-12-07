@@ -23,15 +23,12 @@ FILES = [
     ('book/kids/epub/picture-book.epub', '01 Tidbit and Sugarfoot\'s Big Picnic (picture book).epub'),
     ('book/kids/picture-book-screen.pdf', '01 Tidbit and Sugarfoot\'s Big Picnic (picture book, every page as printed).pdf'),
     ('book/kids/epub/chapter-book.epub', '02 Turn Down the Static (chapter book).epub'),
-    ('book/kids/coloring-younger-home.pdf', '03 Color with Tidbit and Sugarfoot (coloring book, ages 3 to 7).pdf'),
-    ('book/kids/coloring-older-home.pdf', '04 Color and Calm with Tidbit and Sugarfoot (coloring book, ages 8 to 12).pdf'),
-    ('book/adult/coloring-adult-home.pdf', '05 Color and Breathe (coloring book for grown-ups).pdf'),
-    ('book/print/epub/book-1-know-yourself-kindly.epub', '06 Book 1 - Know Yourself Kindly.epub'),
-    ('book/print/epub/book-2-heal-and-steady.epub', '07 Book 2 - Heal and Steady.epub'),
-    ('book/print/epub/book-3-understanding-each-other.epub', '08 Book 3 - Understanding Each Other.epub'),
-    ('book/print/epub/book-4-share-the-load.epub', '09 Book 4 - Share the Load.epub'),
-    ('book/print/epub/pocket-the-logic-behind-it.epub', '10 The Logic Behind It (pocket guide).epub'),
-    ('book/print/epub/boxset-complete-series.epub', '11 The Complete Series (Books 1 to 4 in one).epub'),
+    ('book/print/epub/book-1-know-yourself-kindly.epub', '03 Book 1 - Know Yourself Kindly.epub'),
+    ('book/print/epub/book-2-heal-and-steady.epub', '04 Book 2 - Heal and Steady.epub'),
+    ('book/print/epub/book-3-understanding-each-other.epub', '05 Book 3 - Understanding Each Other.epub'),
+    ('book/print/epub/book-4-share-the-load.epub', '06 Book 4 - Share the Load.epub'),
+    ('book/print/epub/pocket-the-logic-behind-it.epub', '07 The Logic Behind It (pocket guide).epub'),
+    ('book/print/epub/boxset-complete-series.epub', '08 The Complete Series (Books 1 to 4 in one).epub'),
 ]
 
 HOWTO_IPAD = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>How to Read These on Your iPad</title>
@@ -57,18 +54,9 @@ table { border-collapse: collapse; width: 100%%; font-size: 11pt; } td { border-
 <h2>Which file to open</h2>
 <table>
 <tr><td><b>.epub</b></td><td>Story books. The words resize to fit the screen, and you can make the text bigger, change the font or turn on night mode with the <b>Aa</b> button.</td></tr>
-<tr><td><b>.pdf</b></td><td>Picture and coloring books. Every page looks exactly like the printed book. Turn the iPad sideways to see the picture book in two-page spreads.</td></tr>
+<tr><td><b>.pdf</b></td><td>The picture book. Every page looks exactly like the printed book. Turn the iPad sideways to see the picture book in two-page spreads.</td></tr>
 </table>
 <p>The picture book comes both ways. The EPUB is the easiest to read. The PDF shows each page exactly as it is printed.</p>
-
-<h2>Coloring on the iPad</h2>
-<ol>
-<li>Open a coloring book PDF in the Files app (not Books).</li>
-<li>Tap the pen icon at the top to turn on Markup. Pick a marker and a color and color with your finger or an Apple Pencil.</li>
-<li>Tap Done. Your coloring is saved right in the file.</li>
-</ol>
-<p>Want more brushes and an eraser that only erases your coloring? Free and paid drawing apps such as Procreate, GoodNotes or Notability can import a PDF page and let you color on its own layer.</p>
-<p>Prefer paper? The coloring PDFs print on regular letter paper. Print one page at a time, as many times as you like.</p>
 
 <h2>What is in the folder</h2>
 <ul>%s</ul>
@@ -99,17 +87,9 @@ table { border-collapse: collapse; width: 100%%; font-size: 11pt; } td { border-
 <h2>Which file to open</h2>
 <table>
 <tr><td><b>.epub</b></td><td>Story books. The words resize to fit the screen, and you can make the text bigger, change the font or switch to a dark page with the <b>Aa</b> button.</td></tr>
-<tr><td><b>.pdf</b></td><td>Picture and coloring books. Every page looks exactly like the printed book. Turn a tablet sideways to see the picture book in two-page spreads.</td></tr>
+<tr><td><b>.pdf</b></td><td>The picture book. Every page looks exactly like the printed book. Turn a tablet sideways to see the picture book in two-page spreads.</td></tr>
 </table>
 <p>The picture book comes both ways. The EPUB is the easiest to read. The PDF shows each page exactly as it is printed.</p>
-
-<h2>Coloring on the phone or tablet</h2>
-<ol>
-<li>Open a coloring book PDF in a free PDF app with a pen tool, such as <b>Adobe Acrobat Reader</b> or <b>Xodo</b>. On a Samsung tablet, <b>Samsung Notes</b> can import a PDF too.</li>
-<li>Choose the pen or highlighter, pick a color and color with your finger or a stylus.</li>
-<li>Save. Your coloring is kept right in the file.</li>
-</ol>
-<p>Prefer paper? The coloring PDFs print on regular letter paper. Print one page at a time, as many times as you like.</p>
 
 <h2>What is in the folder</h2>
 <ul>%s</ul>

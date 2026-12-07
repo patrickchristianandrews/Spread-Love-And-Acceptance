@@ -4,7 +4,7 @@
     python3 tools/book/device_links.py        adds the rows to book/download.html (safe to run again)
 
 build_book.py calls add() on the page it writes, so a rebuild keeps them. Each book gets its own file for each device:
-the free story books as EPUB (Books 1 to 4 offer only a Chapter 1 sample, so they get no row) (it fits any screen and remembers your page), the picture and coloring books as PDF (page for
+the free story books as EPUB (Books 1 to 4 offer only a Chapter 1 sample, so they get no row) (it fits any screen and remembers your page), the picture book as PDF (page for
 page). The picture book is a fixed-layout EPUB, which Apple Books and Google Play Books show well, so iPad and Android
 get the EPUB and Kindle gets the PDF. Tapping a button downloads the file (behind the same one-time email step as the
 books) and shows a few lines on how to open it on that device (assets/js/book-download.js).
@@ -22,9 +22,6 @@ BOOKS = {
     'pocket': ('The Logic Behind It', 'The-Logic-Behind-It', E('pocket-the-logic-behind-it'), None, None),
     'kids-picture-book': ('Tidbit and Sugarfoot’s Big Picnic', 'Tidbit-and-Sugarfoots-Big-Picnic', '/book/kids/epub/picture-book.epub', None, '/book/kids/picture-book-screen.pdf'),
     'kids-chapter-book': ('Turn Down the Static', 'Turn-Down-the-Static', '/book/kids/epub/chapter-book.epub', None, None),
-    'kids-coloring-younger': ('Color with Tidbit and Sugarfoot', 'Color-with-Tidbit-and-Sugarfoot', '/book/kids/coloring-younger-home.pdf', None, None),
-    'kids-coloring-older': ('Color and Calm with Tidbit and Sugarfoot', 'Color-and-Calm-with-Tidbit-and-Sugarfoot', '/book/kids/coloring-older-home.pdf', None, None),
-    'adult-coloring-book': ('Color and Breathe', 'Color-and-Breathe', '/book/adult/coloring-adult-home.pdf', None, None),
 }
 DEV = (('ipad', 'iPad'), ('android', 'Android'), ('kindle', 'Kindle'))
 START, END = '<!-- devices:start -->', '<!-- devices:end -->'

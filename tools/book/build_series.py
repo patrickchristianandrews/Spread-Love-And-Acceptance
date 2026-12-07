@@ -941,16 +941,15 @@ def series_page(book):
             'is-this' if this else '', b['color'], k, esc(b['title']), ' <em>(this book)</em>' if this else '', esc(b['line']))
     s += '</ol>'
     # listing26 (owner): the books that are free to download, with one code to the download page
-    s += ('<div class="ps-copy-dl ps-series-free">%s<p><strong>Free to download:</strong> <em>%s</em> (the pocket guide), <em>%s</em> (the workbook), '
-          'the four Frequency Buddies books for children with Tidbit and Sugarfoot, and <em>%s</em>, a coloring book for grown-ups. Scan the code, or go to '
+    s += ('<div class="ps-copy-dl ps-series-free">%s<p><strong>Free to download:</strong> <em>%s</em> (the pocket guide), <em>%s</em> (the workbook) '
+          'and the two Frequency Buddies books for children with Tidbit and Sugarfoot. Scan the code, or go to '
           '<span class="ps-addr">%s</span>.</p></div>') % (
-        qr('/book/download.html'), esc(POCKET['title']), esc(CFG['workbook']['title']), FREE_ADULT, DL_ADDR)
+        qr('/book/download.html'), esc(POCKET['title']), esc(CFG['workbook']['title']), DL_ADDR)
     s += '</section>'
     return s
 
 
 FREE_KIDS = 'The Frequency Buddies Books'
-FREE_ADULT = 'Color and Breathe'
 
 
 FREE_LINKS = [

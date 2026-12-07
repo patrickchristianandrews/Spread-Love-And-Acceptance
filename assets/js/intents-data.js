@@ -143,8 +143,6 @@
           why: 'Tell it how you feel, put on headphones, and slow colors move with soft tones. You get to see sound.' },
         { href: '/soundscapes.html#brain-breakers', title: 'Brain Breakers', time: 'A few minutes', cta: 'See and feel it',
           why: 'Four instrumental pieces with a visualizer and, on a phone, a little vibration, so you feel the music as well as hear it.' },
-        { href: '/coloring-page.html', title: 'A coloring page to print', time: 'One tap, then as long as you like', cta: 'Give me a page',
-          why: 'For hands that need something to do. One tap picks a picture from the coloring books: Tidbit and Sugarfoot for kids, mandalas and quiet scenes for grown-ups. The whole books are free too.' },
         { href: '/sleeping-pals-cam.html', title: 'Sleeping Pals Cam', time: 'As long as you like', cta: 'Add your pets',
           why: 'Add your fur babies to the sleeping room, then layer soft sounds. Your own pets, in the picture.' },
         { href: '/wiring-card.html', title: 'A card on how to talk to you', time: '5 min', cta: 'Make my card',

@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """listing_copy.py: the Amazon store words for every title, in one place (listing26).
 
-The three package builders read their descriptions, keywords and categories from here:
-tools/book/listing_kdp.py (the series), tools/kids/make_package.py (the Frequency Buddies books) and
-tools/adultcolor/make_package.py (Color and Breathe). tools/book/listing_guide.py prints all of it as one guide.
+The two package builders read their descriptions, keywords and categories from here:
+tools/book/listing_kdp.py (the series) and tools/kids/make_package.py (the Frequency Buddies books).
+tools/book/listing_guide.py prints all of it as one guide.
 
 How the words are chosen, so shoppers who search for books like these find them:
 - Amazon's search reads the title, the subtitle, the 7 keyword boxes and the categories most. The keywords use the
-  phrases people type for this kind of book (for example "mental load", "social emotional learning", "mindfulness
-  coloring"), never another author's name, a brand or a trademark, and never a word that is already in the title,
+  phrases people type for this kind of book (for example "mental load", "social emotional learning"),, never another author's name, a brand or a trademark, and never a word that is already in the title,
   subtitle or series name (Amazon counts those already, so repeating them wastes a box).
 - Each box holds one natural phrase of up to 50 characters, with as many different useful words as fit.
 - The description opens with the moment the book is about, then says plainly what is inside and what makes the book
@@ -156,7 +155,7 @@ KIDS = {
             '<li>The last pages give grown-ups a breathing page to do together, a find-and-count page, and simple questions and words to use after the story.</li>'
             '</ul>'
             '<p>40 full-color pages, 8.5 x 8.5 inches. For ages 4 to 7, preschool through second grade, at home, at bedtime or in the classroom.</p>'
-            '<p><b>Part of The Frequency Buddies Books.</b> Tidbit and Sugarfoot also star in a chapter book for ages 9 to 12 and two coloring books, and they drop in on a series of books for grown-ups, so a whole family can share the same calm words.</p>'),
+            '<p><b>Part of The Frequency Buddies Books.</b> Tidbit and Sugarfoot also star in a chapter book for ages 9 to 12, and they drop in on a series of books for grown-ups, so a whole family can share the same calm words.</p>'),
         'kw': ['social emotional learning picture book preschool', 'calm down breathing for kids anger and worry', 'teamwork taking turns and asking for help',
                'apologizing and making amends kindergarten', 'puppy dog friends picture book ages 4 5 6 7', 'emotional regulation body signals children',
                'kindness friendship bedtime book for kids'],
@@ -175,7 +174,7 @@ KIDS = {
             '<li>A short “Try this” box ends every chapter, and a page for grown-ups closes the book, so it works for a reader alone, a parent and child, or a class.</li>'
             '</ul>'
             '<p>Eleven short chapters, about 16,000 words, with a picture at the start of each. For ages 9 to 12, grades 4 to 7, with no scary parts.</p>'
-            '<p><b>Part of The Frequency Buddies Books.</b> Tidbit and Sugarfoot also star in a read-aloud picture book and two coloring books.</p>'),
+            '<p><b>Part of The Frequency Buddies Books.</b> Tidbit and Sugarfoot also star in a read-aloud picture book.</p>'),
         'kw': ['middle grade realistic fiction family friendship', 'texting misunderstandings online drama tweens', 'grandparent moves in multigenerational family',
                'neurodivergent sibling sharing a bedroom', 'apology repair conflict resolution kids 9 12', 'emotions coping skills and anger for tweens',
                'social emotional learning novel grades 4 to 7'],
@@ -183,67 +182,6 @@ KIDS = {
                  ('Children\'s Books > Growing Up & Facts of Life > Family Life > Multigenerational', 'Children\'s Books > Growing Up & Facts of Life > Family Life'),
                  ('Children\'s Books > Growing Up & Facts of Life > Family Life > Siblings', 'Children\'s Books > Literature & Fiction > Social & Family Issues')],
     },
-    'coloring-younger': {
-        'html': (
-            '<p><b>Thirty-two big, joyful pictures of Tidbit and Sugarfoot, two puppy best friends, for little hands and chunky crayons.</b></p>'
-            '<p>Zoom across a hill, give a free hug, splash in a puddle, fly a kite, blast off in a rocket, build a pillow fort and tuck in for the night. Every page is one happy scene with thick, clear lines and big open areas, so young children can stay inside the lines and feel proud of what they made.</p>'
-            '<p><b>What makes this book different</b></p><ul>'
-            '<li>A blank page behind every picture, so markers do not soak through onto the next one, and every finished page can go on the fridge.</li>'
-            '<li>A short, funny line from the pups on each page, for a grown-up to read aloud.</li>'
-            '<li>Find-it games on some pages: find the hearts, the bones, the ball, the stars and more.</li>'
-            '<li>A meet-the-friends page and a color-test page at the start, and a Great Job certificate to sign at the end.</li>'
-            '<li>The same pups star in a read-aloud story about big feelings, so coloring can lead into talking.</li>'
-            '</ul>'
-            '<p>70 pages, 8.5 x 11 inches, black-and-white line art. For ages 3 to 7, preschool through second grade.</p>'
-            '<p><b>Part of The Frequency Buddies Books.</b></p>'),
-        'kw': ['coloring book for toddlers and preschoolers', 'puppy dog coloring book kids ages 3 to 7', 'easy thick lines crayons kindergarten',
-               'single sided coloring sheets no bleed through', 'hidden objects search activity for kids', 'cute animals best friends gift for girls boys',
-               'unplugged quiet time activity for preschool'],
-    },
-    'coloring-older': {
-        'html': (
-            '<p><b>Thirty-two detailed, cozy scenes to color slowly, with a short calm prompt on every page.</b></p>'
-            '<p>Visit a lighthouse, a treehouse, a rainy window, a night garden, a sleepy town, a carnival and a snow globe with Tidbit and Sugarfoot. Each scene is drawn in layers, with fine lines, mandalas, tangle patterns, decorative borders and tiny hidden hearts and paw prints to spot as you go.</p>'
-            '<p>Made for kids who have outgrown simple coloring books and want something that takes time, focus and fine-tipped pens.</p>'
-            '<p><b>What makes this book different</b></p><ul>'
-            '<li>A calm prompt on every page ties the picture to one small, calming step, such as “Breathe in while the light turns. Breathe out as it passes.” It turns coloring into a simple, screen-free way to settle down.</li>'
-            '<li>Intricate areas sit beside open ones, so every page stays relaxing to finish.</li>'
-            '<li>A blank page behind every picture, so markers do not soak through.</li>'
-            '<li>A meet-the-friends page, a color-test page, a note before you begin and a certificate at the end.</li>'
-            '<li>A companion to <i>Turn Down the Static</i>, a chapter book for ages 9 to 12.</li>'
-            '</ul>'
-            '<p>70 pages, 8.5 x 11 inches, black-and-white line art. For ages 8 to 12, grades 3 to 7.</p>'
-            '<p><b>Part of The Frequency Buddies Books.</b></p>'),
-        'kw': ['mindfulness coloring book for tweens', 'calm down relaxation activity kids 8 to 12', 'mandalas and tangle doodle art for kids',
-               'dog and puppy coloring for older kids', 'hidden pictures search and seek activity', 'unplugged stress relief gift for girls and boys',
-               'cozy lighthouse treehouse night garden art'],
-    },
-}
-
-# ------------------------------------------------------------------ Color and Breathe (grown-ups)
-ADULT = {
-    'html': (
-        '<p><b>Forty original designs to color at your own pace, with no timer, no rules and no wrong colors.</b></p>'
-        '<p>Color and Breathe is for anyone who wants a quiet, screen-free way to slow down at the end of the day. Choose a mandala built from layered rings of petals and paisleys, a wreath of ferns, a rainy window with a mug of tea, a lighthouse at dusk, a night sky of constellations, or a single quiet word to fill out. Some pages are intricate and some are simple, so you can pick the one that matches your energy tonight.</p>'
-        '<p><b>What is inside</b></p>'
-        '<ul>'
-        '<li>%(mandala)d mandalas, each built from layered rings</li>'
-        '<li>%(botanical)d botanical pages: a wreath, ferns, wildflowers, a garden gate, herbs, a bouquet, a butterfly garden and lavender</li>'
-        '<li>%(scene)d cozy scenes: a reading nook, a tea table, a kitchen shelf, a porch at dusk, a greenhouse, a stone bridge and more</li>'
-        '<li>%(pattern)d pattern pages to fill with woven fields and tiles</li>'
-        '<li>%(word)d calm word pages: Breathe, You are enough, Soft, Begin again and Room for everyone</li>'
-        '</ul>'
-        '<p><b>What makes it different</b></p>'
-        '<ul>'
-        '<li>A real mix in one book, arranged so no two pages in a row feel the same.</li>'
-        '<li>Every design is printed on one side only, with a blank page behind it, so markers and gel pens will not bleed into the next design, and finished pages can be removed or framed.</li>'
-        '<li>Clean, fine lines and generous open areas, made for colored pencils, gel pens and fine-tip markers, with a color-test page at the front.</li>'
-        '<li>Two small pups hide in a few of the pictures, a quiet nod to the Spread Love &amp; Acceptance books.</li>'
-        '</ul>'
-        '<p>%(pages)d pages, 8.5 x 11 inches. A thoughtful gift for a friend, a parent or yourself. This book is a pastime. It is not therapy and not a diagnosis.</p>'),
-    'kw': ['stress relief and relaxation for women and men', 'mindfulness and relaxing art for beginners', 'botanical flowers leaves and nature pages',
-           'cozy cottage lighthouse tea and reading nook', 'single sided pages no bleed through markers', 'gel pens colored pencils intricate patterns',
-           'gift for mom grandma friends retirement'],
 }
 
 

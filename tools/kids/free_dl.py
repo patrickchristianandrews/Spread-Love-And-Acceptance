@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """free_dl.py: "Free to download", with a QR code, for the books that are free (listing26, the owner's choice).
 
-The pocket guide, the workbook, the four Frequency Buddies books and Color and Breathe are free to download from
+The pocket guide, the workbook and the two Frequency Buddies books are free to download from
 the site's download page; each code opens that book's own place on the page. (Books 1 to 4 are never described as
 free; their wording lives in tools/book/build_series.py.)
 """
@@ -12,8 +12,7 @@ import subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE = 'https://spreadloveandacceptance.com'
 ADDR = 'spreadloveandacceptance.com/book/download'
-ANCHOR = {'picture-book': 'kids-picture-book', 'chapter-book': 'kids-chapter-book', 'coloring-younger': 'kids-coloring-younger',
-          'coloring-older': 'kids-coloring-older', 'adult': 'adult-coloring-book', 'pocket': 'pocket', 'workbook': 'workbook'}
+ANCHOR = {'picture-book': 'kids-picture-book', 'chapter-book': 'kids-chapter-book', 'pocket': 'pocket', 'workbook': 'workbook'}
 _CACHE = {}
 
 

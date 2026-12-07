@@ -19,8 +19,6 @@ SPEC = {
     # id: (interior file, trim w, h, bleed on interior, paper, ink, min pages, max pages)
     'picture-book': ('picture-book.pdf', 8.5, 8.5, True, 'premium', 'color', 24, 828),
     'chapter-book': ('chapter-book.pdf', 6.0, 9.0, False, 'white', 'black', 24, 828),
-    'coloring-younger': ('coloring-younger.pdf', 8.5, 11.0, False, 'white', 'black', 24, 828),
-    'coloring-older': ('coloring-older.pdf', 8.5, 11.0, False, 'white', 'black', 24, 828),
 }
 
 

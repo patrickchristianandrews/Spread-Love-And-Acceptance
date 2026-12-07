@@ -21,11 +21,6 @@ sys.argv = sys.argv[:1]
 import listing_kdp as S  # noqa: E402  (the series: titles, categories and the description builder)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'kids'))
 import make_package as K  # noqa: E402
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'adultcolor'))
-import importlib.util  # noqa: E402
-_spec = importlib.util.spec_from_file_location('adult_pkg', os.path.join(ROOT, 'tools', 'adultcolor', 'make_package.py'))
-A = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(A)
 import json  # noqa: E402
 
 e = html.escape
@@ -36,10 +31,6 @@ for t in K.TITLES:
     ENTRIES.append(dict(group='The Frequency Buddies Books (children)', title=t['name'], sub=t['sub'], series='The Frequency Buddies Books, number %d' % t['n'],
                         who='Reading age %d to %d (%s)' % (t['ages'][0], t['ages'][1], t['grades']), formats='Paperback and Kindle' if t.get('epub') else 'Paperback only',
                         desc=K.DESC[t['id']], kw=K.KEYWORDS[t['id']], cats=[a for a, b in K.CATS[t['id']]], alt=[b for a, b in K.CATS[t['id']]]))
-# the grown-up coloring book
-AD = json.load(open(os.path.join(ROOT, 'book', 'adult', 'adult.json')))
-ENTRIES.append(dict(group='For grown-ups', title=AD['title'], sub=AD['subtitle'], series='Spread Love & Acceptance (a companion, no number)', who='Adults',
-                    formats='Paperback only', desc=A.description(AD.get('pages') or 88), kw=A.KEYWORDS, cats=[a for a, b in A.CATS], alt=[b for a, b in A.CATS]))
 # the series
 for item in S.CFG['books'] + [S.POCKET, S.CFG['workbook'], S.WB_BW]:
     bid = item['id']
