@@ -445,7 +445,10 @@
     A.head = function (i) { return headPos(i); };
     A.mouth = function (i) { var h = headPos(i), sc = S * R[i].scale; return { x: h.x + h.face * 12 * sc, y: h.y + 7 * sc, face: h.face }; };
     A.rpose = function (i) { return R[i].pose; };
-    A.headL = function (i) { var p = R[i].pose; return p === 'sit' ? { x: 18, y: -38 } : p === 'bow' ? { x: 22, y: -14 } : p === 'lie' ? { x: 19, y: -19 } : { x: 21, y: LEAN[i] ? -33 : -30.5 }; };
+    A.headL = function (i) {
+      var P = window.TOLPups, r = R[i]; // painted pups: her own head, as the music video does, so a hat sits on top of it
+      if (P && P.painted && P.headPos) { var hp = P.headPos(P.looks[LOOKS[i]], r.pose, r.ph); return { x: hp.x, y: hp.y - 2 }; }
+      var p = r.pose; return p === 'sit' ? { x: 18, y: -38 } : p === 'bow' ? { x: 22, y: -14 } : p === 'lie' ? { x: 19, y: -19 } : { x: 21, y: LEAN[i] ? -33 : -30.5 }; };
     A.pos = function (i) { var r = R[i]; return { x: r.x, y: G + r.dy - r.lift, face: sgn(r.face) }; };
     A.pup = function (g2, key, x, y, s, face, pose, wag) { U.pup(g2, key, x, y, s, face, pose, clock, wag); };
     return A;
@@ -630,13 +633,13 @@
     },
     // a different outfit pair for every break: [Tidbit's, Sugarfoot's], drawn in each pal's own frame (over), plus capes
     fits: [
-      { name: 'top hats and bow ties', over: [function (g, A2, i) { var h = A2.headL(i); A2.U.hat(g, h.x - 1, h.y - 8, 0.6); ADfit.bow(g, h, '#E4566E'); }, function (g, A2, i) { var h = A2.headL(i); A2.U.hat(g, h.x - 1, h.y - 8, 0.6, '#5B3F8C'); ADfit.bow(g, h, '#7FB8F0'); }] },
-      { name: 'sunglasses and star headbands', over: [function (g, A2, i) { var h = A2.headL(i); ADfit.shades(g, h); ADfit.stars(g, h, A2.now, '#F8D76A'); }, function (g, A2, i) { var h = A2.headL(i); ADfit.shades(g, h); ADfit.stars(g, h, A2.now, '#F7A8C2'); }] },
-      { name: 'superstar capes', cape: ['#7C97E8', '#E4566E'], over: [function (g, A2, i) { ADfit.stars(g, A2.headL(i), A2.now, '#FFFFFF'); }, function (g, A2, i) { ADfit.stars(g, A2.headL(i), A2.now, '#FFFFFF'); }] },
-      { name: 'sparkly vests', over: [function (g, A2, i) { ADfit.vest(g, A2.headL(i), '#E4566E', A2.now); }, function (g, A2, i) { ADfit.vest(g, A2.headL(i), '#7FB8F0', A2.now); }] },
-      { name: 'band hats', over: [function (g, A2, i) { ADfit.shako(g, A2.headL(i), '#C93F57'); ADfit.bow(g, A2.headL(i), '#F6CB4C'); }, function (g, A2, i) { ADfit.shako(g, A2.headL(i), '#3E5BB0'); ADfit.bow(g, A2.headL(i), '#F6CB4C'); }] },
-      { name: 'crowns and capes', cape: ['#B79CEB', '#F6B26B'], over: [function (g, A2, i) { var h = A2.headL(i); A2.U.crown(g, h.x - 1, h.y - 9, 0.75); }, function (g, A2, i) { var h = A2.headL(i); A2.U.crown(g, h.x - 1, h.y - 9, 0.75); }] },
-      { name: 'bow ties and flower crowns', over: [function (g, A2, i) { var h = A2.headL(i); ADfit.flowers(g, h, ['#F7A8C2', '#F7DC6F', '#FFFFFF']); ADfit.bow(g, h, '#8FD694'); }, function (g, A2, i) { var h = A2.headL(i); ADfit.flowers(g, h, ['#B79CEB', '#7FB8F0', '#FFFFFF']); ADfit.bow(g, h, '#F7A8C2'); }] }
+      { name: 'top hats', head: true, over: [function (g, A2, i) { var h = A2.headL(i); ADfit.topHat(g, h, '#8A5CD0'); }, function (g, A2, i) { var h = A2.headL(i); ADfit.topHat(g, h, '#F0739F'); }] },
+      { name: 'sunglasses and star headbands', head: true, over: [function (g, A2, i) { var h = A2.headL(i); ADfit.shades(g, h); ADfit.stars(g, h, A2.now, '#A57BE6'); }, function (g, A2, i) { var h = A2.headL(i); ADfit.shades(g, h); ADfit.stars(g, h, A2.now, '#F7A8C2'); }] },
+      { name: 'superstar capes', head: true, cape: ['#8A5CD0', '#F0739F'], over: [function (g, A2, i) { ADfit.stars(g, A2.headL(i), A2.now, '#FFFFFF'); }, function (g, A2, i) { ADfit.stars(g, A2.headL(i), A2.now, '#FFFFFF'); }] },
+      { name: 'sparkly vests', over: [function (g, A2, i) { ADfit.vest(g, A2.headL(i), '#7C4FC0', A2.now, i); }, function (g, A2, i) { ADfit.vest(g, A2.headL(i), '#F0739F', A2.now, i); }] },
+      { name: 'band hats', head: true, over: [function (g, A2, i) { ADfit.shako(g, A2.headL(i), '#6A3FB0'); }, function (g, A2, i) { ADfit.shako(g, A2.headL(i), '#E25A8E'); }] },
+      { name: 'crowns and capes', head: true, cape: ['#7C4FC0', '#F0739F'], over: [function (g, A2, i) { var h = A2.headL(i); A2.U.crown(g, h.x - 1, h.y - 9, 0.75); }, function (g, A2, i) { var h = A2.headL(i); A2.U.crown(g, h.x - 1, h.y - 9, 0.75); }] },
+      { name: 'flower crowns', head: true, over: [function (g, A2, i) { ADfit.flowers(g, A2.headL(i), ['#B79CEB', '#8A5CD0', '#FFFFFF']); }, function (g, A2, i) { ADfit.flowers(g, A2.headL(i), ['#F7A8C2', '#F0739F', '#FFFFFF']); }] }
     ], fit: -1,
     begin: function () { var n = AD.fits.length; AD.fit = AD.forceFit != null ? AD.forceFit % n : AD.fit < 0 ? Math.floor(Math.random() * n) : (AD.fit + 1 + Math.floor(Math.random() * (n - 1))) % n; AD.on = true; if (MUS()) MUS().pause(); if (AMB() && AMB().duck) AMB().duck(true); AD.play(0); },
     end: function () { AD.on = false; AD.stop(); if (AMB() && AMB().duck) AMB().duck(false); if (MUS() && isOpen) MUS().resume(); if (capPunch) capPunch.textContent = ''; },
@@ -648,7 +651,7 @@
       if (A.t > 1300) { T.x = A.cx - 58; S.x = A.cx + 58; T.face = 1; S.face = -1; T.pose = S.pose = 'wiggle'; T.wag = S.wag = 3; }
       // dressed up for the show
       var fit = AD.fits[AD.fit < 0 ? 0 : AD.fit];
-      if (A.t > 300) { T.over = fit.over[0]; S.over = fit.over[1]; if (fit.cape) { T.cape = fit.cape[0]; S.cape = fit.cape[1]; T.capeFly = S.capeFly = true; } }
+      if (A.t > 300) { T.over = fit.over[0]; S.over = fit.over[1]; T.hat = S.hat = !!fit.head; if (fit.cape) { T.cape = fit.cape[0]; S.cape = fit.cape[1]; T.capeFly = S.capeFly = true; } }
       // dancing all around the stage, in time with the song: places at moments in the song (offsets from the middle)
       if (A.t > 1300) {
         var fs = Math.min(1, (A.span - 12) / 96), kf = ADfit.keys, ki = 0;
@@ -715,10 +718,23 @@
   var ADfit = {
     // [song seconds, Tidbit's place, Sugarfoot's place] (offsets from the middle of the stage)
     keys: [[0, -58, 58], [8.5, -58, 58], [9.4, -14, 84], [16.1, -14, 84], [17.1, -84, 14], [24.0, -84, 14], [25.6, 72, -72], [27.0, 72, -72], [28.6, -24, 24], [41.0, -24, 24], [46.2, -24, 24], [51.5, -24, 24], [52.8, -58, 58], [999, -58, 58]],
+    topHat: function (g, h, band) { g.save(); g.translate(h.x - 1, h.y - 8); g.rotate(-0.12); g.scale(0.62, 0.62); U.rr(g, -9, -17, 18, 17, 2, '#2C2638'); U.rr(g, -14, -2.5, 28, 4.5, 2, '#2C2638'); U.rr(g, -9, -6.5, 18, 3.5, 0, band); U.ell(g, -4, -12, 1.6, 4, 'rgba(255,255,255,.18)'); g.restore(); },
     bow: function (g, h, col) { var x = h.x - 5, y = h.y + 13; g.fillStyle = col; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 5, y - 3.4); g.lineTo(x - 5, y + 3.4); g.closePath(); g.fill(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 5, y - 3.4); g.lineTo(x + 5, y + 3.4); g.closePath(); g.fill(); U.circle(g, x, y, 1.6, col); },
     shades: function (g, h) { U.rr(g, h.x + 1, h.y - 4, 7, 4, 2, '#2C2638'); U.rr(g, h.x + 9, h.y - 4, 5, 4, 2, '#2C2638'); U.line(g, h.x - 4, h.y - 3, h.x + 1, h.y - 3, '#2C2638', 1); U.circle(g, h.x + 3, h.y - 3.4, 0.8, 'rgba(255,255,255,.7)'); },
     stars: function (g, h, t, col) { g.strokeStyle = '#2C2638'; g.lineWidth = 1; for (var k = -1; k <= 1; k += 2) { var bx = h.x - 2 + k * 5 + Math.sin(t / 180 + k) * 1.5, by = h.y - 22; g.beginPath(); g.moveTo(h.x - 2 + k * 3, h.y - 10); g.lineTo(bx, by); g.stroke(); U.star(g, bx, by, 3.4, col, t / 600); } },
-    vest: function (g, h, col, t) { var x = h.x - 12, y = h.y + 17; U.ell(g, x, y, 9, 7, col); U.ell(g, x + 4, y - 1, 3, 5, 'rgba(255,255,255,.25)'); for (var k = 0; k < 4; k++) { var a = t / 250 + k * 1.7; U.star(g, x - 5 + k * 3.4, y - 2 + (k % 2) * 4, 1.2 + 0.6 * Math.max(0, Math.sin(a)), '#FFF6C9', a); } },
+    vest: function (g, h, col, t, i) {
+      // painted pups: the vest is painted onto her body (as in the music video), so it fits her shape in every frame
+      var P = window.TOLPups;
+      if (i != null && P && P.painted && P.fitBody && P.headPos) {
+        var L = P.looks[LOOKS[i]], r = R[i];
+        P.fitBody(g, L, function (o) {
+          var hp = P.headPos(L, r.pose, r.ph), fx = hp.x >= 0 ? 1 : -1, RR = Math.max(40, Math.abs(hp.y) * 1.6), chestX = hp.x * 0.62;
+          o.fillStyle = col; o.fillRect(-RR * 1.5, hp.y * 2, RR * 3, RR * 2.2);
+          for (var k = 0; k < 40; k++) { var a = t / 330 + k * 1.7; U.star(o, -RR + (k % 8) * RR / 4 + (Math.floor(k / 8) % 2) * RR / 8, hp.y * 1.1 + Math.floor(k / 8) * RR / 6, 1.3 + 0.8 * Math.max(0, Math.sin(a)), '#FFF6C9', a * 0.3); }
+          U.line(o, chestX - fx * 3, hp.y, chestX - fx * 3, RR, '#F6CB4C', 1.8);   // the gold edge of the vest
+        });
+        return;
+      } var x = h.x - 12, y = h.y + 17; U.ell(g, x, y, 9, 7, col); U.ell(g, x + 4, y - 1, 3, 5, 'rgba(255,255,255,.25)'); for (var k = 0; k < 4; k++) { var a = t / 250 + k * 1.7; U.star(g, x - 5 + k * 3.4, y - 2 + (k % 2) * 4, 1.2 + 0.6 * Math.max(0, Math.sin(a)), '#FFF6C9', a); } },
     shako: function (g, h, col) { var x = h.x - 1, y = h.y - 8; U.rr(g, x - 6, y - 14, 12, 14, 2, col); U.rr(g, x - 7, y - 2, 14, 3, 1, '#2C2638'); U.rr(g, x - 6, y - 9, 12, 2, 0, '#F6CB4C'); U.ell(g, x, y - 18, 2.4, 5, '#FFFFFF'); },
     flowers: function (g, h, cols) { for (var k = 0; k < 5; k++) { var x = h.x - 9 + k * 4.4, y = h.y - 10 - Math.sin(k / 4 * Math.PI) * 3; U.circle(g, x, y, 2.4, cols[k % cols.length]); U.circle(g, x, y, 0.9, '#F8D76A'); } },
     stage: function (g, A, st) {
@@ -1051,7 +1067,7 @@
       if (d.ph != null) r.ph = d.ph;
       else if (r.pose === 'run' && moved > dt * 0.004) r.ph += moved * 0.2 / (S * r.scale);
       else { var tgt = Math.round(r.ph / Math.PI) * Math.PI; r.ph += (tgt - r.ph) * ex(120); }
-      r.blink = d.blink; r.pivot = d.pivot; r.cape = d.cape; r.capeFly = d.capeFly; r.under = d.under; r.over = d.over; r.noEar = d.noEar; r.z = d.z;
+      r.blink = d.blink; r.pivot = d.pivot; r.cape = d.cape; r.capeFly = d.capeFly; r.under = d.under; r.over = d.over; r.noEar = d.noEar; r.hat = d.hat; r.z = d.z;
       r.overPrev = d.overPrev; r.underPrev = d.underPrev; r.capePrev = d.capePrev; r.prevA = d.prevA || 0; r.hide = d.hide;
     }
   }
@@ -1072,7 +1088,7 @@
     if (r.under) safeCall(r.under, i);
     if (r.cape) P.cape(g, L, clock, r.cape, r.capeFly);
     else if (r.capePrev && r.prevA > 0) { g.save(); g.globalAlpha *= r.prevA; P.cape(g, L, clock, r.capePrev, false); g.restore(); }
-    P.draw(g, L, r.pose, r.ph, Math.sin(r.wph) * (i ? 0.4 : 0.55), /* Sugarfoot's wag is gentler */ !!r.blink, clock, r.tilt, { ear: r.ear, noEar: r.noEar });
+    P.draw(g, L, r.pose, r.ph, Math.sin(r.wph) * (i ? 0.4 : 0.55), /* Sugarfoot's wag is gentler */ !!r.blink, clock, r.tilt, { ear: r.ear, noEar: r.noEar, hat: !!r.hat });
     var hl = A.headL(i); r.headM = g.getTransform().translate(hl.x, hl.y); // where her head is (for the test pages)
     if (r.over) safeCall(r.over, i);
     if (r.overPrev && r.prevA > 0) { g.save(); g.globalAlpha *= r.prevA; safeCall(r.overPrev, i); g.restore(); }
