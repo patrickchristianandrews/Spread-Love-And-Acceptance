@@ -303,7 +303,8 @@ async function makeBook(ctx, file, opts = {}) {
     document.querySelectorAll('a[href^="/"]').forEach(a => a.setAttribute('href', SITE + a.getAttribute('href')));
     // markers for figures and filled-in examples
     document.querySelectorAll('figure.book-fig').forEach(f => {
-      const n = (f.querySelector('.book-fig-n') || {}).textContent || '';
+      // build_omnibus.py numbers each book's figures apart (101, 201, ...) for the print run; the printed number stays
+      const n = f.getAttribute('data-fig-n') || (f.querySelector('.book-fig-n') || {}).textContent || '';
       const m = /(\d+)/.exec(n); if (!m) return;
       const s = document.createElement('span'); s.className = 'pe-mark'; s.textContent = 'zqfigx' + m[1] + 'qz'; f.prepend(s);
     });

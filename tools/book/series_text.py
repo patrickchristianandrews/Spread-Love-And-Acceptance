@@ -47,6 +47,11 @@ PAGEMAPS = printed_pagemaps()
 MISSING_PAGES = []
 
 
+# the combined print volume (tools/book/build_omnibus.py): every book is in the same print, so a page in another book is a slot
+OMNIBUS = False
+XREF_ADD = lambda key: None
+
+
 class Namer(object):
     """Names chapters for one book of the series."""
 
@@ -79,6 +84,8 @@ class Namer(object):
         b = self.where.get(slug)
         if not b or b is self.book:
             return ''
+        if OMNIBUS:   # the four books in one volume: the other book is in the same print, so its page is a slot too
+            return self.pg(slug)
         p = PAGEMAPS.get(b['id'], {}).get(slug)
         if not p:
             MISSING_PAGES.append('%s in %s' % (slug, b['id']))
@@ -97,6 +104,9 @@ class Namer(object):
         lab = self.label(slug)
         lab = lab[0].upper() + lab[1:] if lab else slug
         b = self.where.get(slug)
+        if sec and b and b is not self.book and OMNIBUS:
+            XREF_ADD('%s--%s' % (slug, sec))
+            return lab, self.pg('a-%s--%s' % (slug, sec))
         if sec and b and b is not self.book:
             p = PAGEMAPS.get(b['id'], {}).get('a-%s--%s' % (slug, sec))
             if p:

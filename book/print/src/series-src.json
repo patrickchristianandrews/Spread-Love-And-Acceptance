@@ -169,6 +169,23 @@
    ],
    "colPx": 409,
    "only_when_named": true
+  },
+  {
+   "id": "omnibus-complete-series",
+   "kind": "book",
+   "trim": [
+    7,
+    10
+   ],
+   "colPx": 490,
+   "paper_in": 0.002252,
+   "price": 39.99,
+   "cost": "kdp_large",
+   "cover": "cover-omnibus-complete-series",
+   "title": "Spread Love & Acceptance: The Complete Series",
+   "n": 0,
+   "chapters": 27,
+   "only_when_named": true
   }
  ],
  "costs": {
