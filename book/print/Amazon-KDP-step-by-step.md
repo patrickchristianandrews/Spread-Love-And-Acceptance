@@ -806,9 +806,9 @@ Click “Save and Continue” to get here.
 
 ## Combined paperback (Books 1 to 4, 7 x 10 in): Spread Love & Acceptance: The Complete Series
 
-Paperback: 502 pages, 7 x 10 in, spine 1.1305 in (28.71 mm), list price $39.99.
+Paperback: 508 pages, 7 x 10 in, spine 1.1440 in (29.06 mm), list price $39.99.
 
-Paperback only: the Kindle box set is the ebook of the same four books. It gets its own free KDP ISBN. Publish it after the four single paperbacks. In standard color it keeps only $2.81 a copy at $39.99; decide the ink and price first (listing-kdp.md, “The combined paperback”). [OWNER]
+Paperback only: the Kindle box set is the ebook of the same four books. It gets its own free KDP ISBN. Publish it after the four single paperbacks. In standard color it keeps only $2.57 a copy at $39.99; decide the ink and price first (listing-kdp.md, “The combined paperback”). [OWNER]
 
 ### Paperback, screen 1 of 3: Paperback Details
 
@@ -818,12 +818,12 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 |---|---|
 | Language | English |
 | Book Title | Spread Love & Acceptance: The Complete Series |
-| Subtitle | Four books on understanding yourself and the people in your life: partners, family, friends, roommates and coworkers |
+| Subtitle | Four books on understanding yourself, growing together and building healthy, resilient bonds with partners, family, friends, roommates and coworkers |
 | Series | Spread Love & Acceptance, as a companion with no number: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series. |
 | Edition Number | 1 |
 | Author (Primary Author or Contributor) | First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition. |
 | Contributors | None. (How the words and pictures were made is answered on the Content screen, not here.) |
-| Description | Paste the text in the box under this table (1981 characters; KDP allows 4,000). |
+| Description | Paste the text in the box under this table (2051 characters; KDP allows 4,000). |
 | Publishing Rights | “I own the copyright and I hold the necessary publishing rights.” |
 | Primary Audience: Sexually Explicit Images or Title | No |
 | Primary Audience: Reading age | Leave both boxes empty (the books are for adults). |
@@ -835,7 +835,7 @@ From your Bookshelf click “+ Create,” then “Paperback.”
 Description to paste (KDP accepts these tags):
 
 ```html
-<p><b>All four books in one paperback: for yourself and the people in your life, from partners and family to roommates and coworkers.</b></p><p>Book 1, Know Yourself Kindly, starts with you: where your way of seeing things came from, your wiring, your feelings and your worth. Book 2, Heal and Steady, is for the heavy days of stress, anger, worry, grief and repair. Book 3, Understanding Each Other, looks at how we hear, see and belong to each other. Book 4, Share the Load, makes the unseen work at home visible and offers a fair, kind way to share it.</p><p><b>Inside this volume</b></p><ul><li>Book 1: Know Yourself Kindly (7 chapters)</li><li>Book 2: Heal and Steady (7 chapters)</li><li>Book 3: Understanding Each Other (7 chapters)</li><li>Book 4: Share the Load (5 chapters and an afterword)</li><li>One contents page for the whole volume, and each book’s own contents, notes and research list</li><li>Page references between the books point to pages in this volume</li></ul><p><b>What makes this collection different</b></p><ul><li>Four books that each stand on their own, with one contents page for all of them.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><i>These books are general education, not therapy or a diagnosis.</i></p>
+<p><b>All four books in one paperback: for yourself and the people in your life, from partners and family to roommates and coworkers.</b></p><p>Book 1, Know Yourself Kindly, starts with you: where your way of seeing things came from, your wiring, your feelings and your worth. Book 2, Heal and Steady, is for the heavy days of stress, anger, worry, grief and repair. Book 3, Understanding Each Other, looks at how we hear, see and belong to each other. Book 4, Share the Load, makes the unseen work at home visible and offers a fair, kind way to share it.</p><p><b>Inside this volume</b></p><ul><li>Book 1: Know Yourself Kindly (7 chapters)</li><li>Book 2: Heal and Steady (7 chapters)</li><li>Book 3: Understanding Each Other (7 chapters)</li><li>Book 4: Share the Load (5 chapters and an afterword)</li><li>A short guide at the front to every chapter in all four books</li><li>One contents page for the whole volume, and each book’s own contents, notes and research list</li><li>Page references between the books point to pages in this volume</li></ul><p><b>What makes this collection different</b></p><ul><li>Four books that each stand on their own, with one contents page for all of them.</li><li>Plain words and everyday scenes. Every idea is shown in an ordinary moment you will recognize, then explained in language anyone can follow.</li><li>It looks at the setup, never at the person. Nobody is cast as the villain, and nothing labels or diagnoses anyone.</li><li>Ready to use the same day: words you could say, common mix-ups, one small thing to try this week, and workpapers to fill out.</li><li>Room for everyone. Neurodivergent minds and the different rules people learn from family, faith and culture are part of the picture throughout.</li><li>Three friendly characters, Professor Puddles, Tidbit and Sugarfoot, drop in with hints on the lighter pages. The pups also star in a set of children’s books, so a whole family can share the same calm words.</li></ul><p><i>These books are general education, not therapy or a diagnosis.</i></p>
 ```
 
 ### Paperback, screen 2 of 3: Paperback Content
@@ -852,11 +852,11 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Print Options: Bleed Settings | No Bleed |
 | Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
 | Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Manuscript | Upload omnibus-complete-series.pdf from the package (502 pages; KDP reads the count from the file). |
-| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-omnibus-complete-series.pdf (full wrap 15.3805 x 10.25 in, spine 1.1305 in = 502 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
+| Manuscript | Upload omnibus-complete-series.pdf from the package (508 pages; KDP reads the count from the file). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-omnibus-complete-series.pdf (full wrap 15.3940 x 10.25 in, spine 1.1440 in = 508 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
 | Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
-| Summary | KDP shows the printing cost. It should be $21.18 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
+| Summary | KDP shows the printing cost. It should be $21.42 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
 
@@ -867,13 +867,13 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
-| Amazon.com list price | $39.99 [OWNER: the four paperbacks cost $59.96 bought one by one]. Printing $21.18, so you keep about $2.81 a copy (60% x $39.99 - ($1.00 + 502 x $0.0402)). |
+| Amazon.com list price | $39.99 [OWNER: the four paperbacks cost $59.96 bought one by one]. Printing $21.42, so you keep about $2.57 a copy (60% x $39.99 - ($1.00 + 508 x $0.0402)). |
 | Amazon.co.uk | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER: KDP shows the exact royalty] |
 | Amazon.de, .fr, .es, .it, .nl, .ie, .be | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER] |
 | Amazon.ca | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER] |
 | Amazon.com.au | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER] |
 | Other marketplaces (.co.jp, .pl, .se and so on) | Leave them “based on Amazon.com.” KDP converts the price. |
-| Expanded Distribution | Leave it unticked: this edition is Amazon only. At $39.99 KDP can’t offer expanded distribution at all (40% of $39.99 is less than the $21.18 printing cost; it would need a list price of about $52.95 or more). |
+| Expanded Distribution | Leave it unticked: this edition is Amazon only. At $39.99 KDP can’t offer expanded distribution at all (40% of $39.99 is less than the $21.42 printing cost; it would need a list price of about $53.55 or more). |
 | Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
 | Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
 

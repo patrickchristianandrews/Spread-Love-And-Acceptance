@@ -321,6 +321,7 @@ L[OMNIBUS_ID] = {
     'body': [_OM.BLURB.split('. ', 1)[1]],
     'inside': ['Book 1: Know Yourself Kindly (7 chapters)', 'Book 2: Heal and Steady (7 chapters)', 'Book 3: Understanding Each Other (7 chapters)',
                'Book 4: Share the Load (5 chapters and an afterword)',
+               'A short guide at the front to every chapter in all four books',
                'One contents page for the whole volume, and each book’s own contents, notes and research list',
                'Page references between the books point to pages in this volume'],
     'different': LC.SERIES['boxset']['different'][:1] + LC.SERIES_DIFFERENT[:6],
