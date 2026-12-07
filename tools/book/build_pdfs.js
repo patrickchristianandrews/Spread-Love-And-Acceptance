@@ -685,7 +685,7 @@ async function runSeries(browser, ctx) {
     const f = JSON.parse(execFileSync('python3', [path.join(__dirname, 'pdf_finish.py'), jf]).toString().trim().split('\n').pop());
     const pages = f.interior_pages;
     const cov = job.cover ? await makeCover(browser, job, pages) : {};
-    made.books[job.id] = Object.assign({ n: job.n, title: job.title, kind: job.kind, edition: job.edition || '', ink: job.gray ? 'black' : 'standard colour', trim_in: job.trim, pages, blank_pages: r.blanks + f.padded,
+    made.books[job.id] = Object.assign({ n: job.n, title: job.title, kind: job.kind, edition: job.edition || '', ink: job.gray ? 'black' : 'standard color', trim_in: job.trim, pages, blank_pages: r.blanks + f.padded,
       bytes: fs.statSync(out).size, pdf: job.id + '.pdf', cover_pdf: job.cover + '.pdf', front_jpg: job.cover + '-front.jpg' }, cov,
       { costs: seriesCosts(job, pages, src.costs), pagemap: r.pagemap });
     if (r.overlay) made.books[job.id].margin_codes = r.overlay.codes.length;

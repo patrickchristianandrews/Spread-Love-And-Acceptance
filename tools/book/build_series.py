@@ -60,7 +60,7 @@ esc = B.esc
 mark = B.mark
 pg = B.pg
 
-# KDP's paper thickness for standard colour (white paper): 0.002252 in a page (KDP help, "Paperback cover
+# KDP's paper thickness for standard color (white paper): 0.002252 in a page (KDP help, "Paperback cover
 # calculator / spine width": kdp.amazon.com/help/topic/G201953020). The same factor for the 8.5 x 11 workbook.
 PAPER_IN = 0.002252
 # column widths in CSS pixels (96 a inch), for build_pdfs.js's "wider than the text column" check

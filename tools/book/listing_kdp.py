@@ -309,6 +309,102 @@ def workbook_choice():
         'The sources for the printing costs are at the end of this file. KDP\'s own calculator gives the exact figure for each file; check it before you set the price.\n'])
 
 
+OMNIBUS_ID = 'omnibus-complete-series'
+# KDP black ink above 108 pages: $1.00 a book plus a per-page charge, as KDP's table is quoted in publishing guides
+# (regular trim $0.012 a page, large trim $0.017). Not built yet: the owner decides the ink first.
+BW_LARGE_PER_PAGE = 0.017
+
+
+import build_omnibus as _OM  # noqa: E402
+L[OMNIBUS_ID] = {
+    'hook': 'All four books in one paperback: for yourself and the people you share a life with.',
+    'body': [_OM.BLURB.split('. ', 1)[1]],
+    'inside': ['Book 1: Know Yourself Kindly (7 chapters)', 'Book 2: Heal and Steady (7 chapters)', 'Book 3: Understanding Each Other (7 chapters)',
+               'Book 4: Share the Load (5 chapters and an afterword)',
+               'One contents page for the whole volume, and each book’s own contents, notes and research list',
+               'Page references between the books point to pages in this volume'],
+    'different': LC.SERIES['boxset']['different'][:1] + LC.SERIES_DIFFERENT[:6],
+    'cats': ['Books › Self-Help › Personal Transformation', 'Books › Parenting & Relationships › Marriage & Adult Relationships', 'Books › Self-Help › Communication & Social Skills'],
+    'alt': ['Books › Self-Help › Emotions', 'Books › Self-Help › Stress Management', 'Books › Parenting & Relationships › Family Relationships'],
+    'kw': ['self help book collection for adults', 'relationship guides for couples and families', 'emotional intelligence and self compassion',
+           'mental load and household chores', 'communication skills and listening', 'neurodiversity adhd and autism at home', 'stress anger anxiety and grief'],
+}
+
+
+def omnibus_description():
+    item = {'id': OMNIBUS_ID, 'title': _OM.S.SERIES_TITLE + ': ' + _OM.TITLE, 'sub': _OM.SUB}
+    return description(item, L[OMNIBUS_ID], 'boxset').replace('<p><b>Inside</b></p>', '<p><b>Inside this volume</b></p>')
+
+
+def omnibus_section():
+    """the combined paperback: Books 1 to 4 in one 7 x 10 in volume (owner, December 2026). Paperback only:
+    the Kindle box set already covers the ebook."""
+    m = MADE.get(OMNIBUS_ID)
+    if not m:
+        return [], []
+    OM = _OM
+    c = m.get('costs', {})
+    kdp = c.get('kdp_amazon', {})
+    pages, price = m.get('pages', 0), c.get('list_price') or OM.PRICE
+    cost = COSTS['kdp_large']
+    bw_print = 1.00 + BW_LARGE_PER_PAGE * pages
+    four = 4 * RULE['regular_usd']
+    keep = lambda x: money(x) if x >= 0 else 'nothing: each copy loses %s' % money(-x)
+    d = L[OMNIBUS_ID]
+    item = {'id': OMNIBUS_ID, 'title': OM.S.SERIES_TITLE + ': ' + OM.TITLE, 'sub': OM.SUB}
+    desc = omnibus_description()
+    md = ['\n---\n\n## The combined paperback: %s\n' % item['title'],
+          'Books 1 to 4 in one paperback at **7 × 10 in** (owner, December 2026). The pocket guide and the workbook are not in it. It is a **paperback only**: '
+          'the Kindle box set above is the ebook of the same four books. Publish it after the four single paperbacks are live, so the series page can show all of them.\n',
+          '### Basic details (paperback)\n', '| Field | Paperback |', '|---|---|',
+          '| Language | English |', '| Book title | %s |' % item['title'], '| Subtitle | %s |' % OM.SUB,
+          '| Series | %s, with **no number**: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP] |' % SERIES,
+          '| Edition number | 1 |', '| Author | Patrick Christian Andrews (as on the title page and the front cover) |',
+          '| Publisher | Nothing to type: with a free KDP ISBN, KDP shows "Independently published" |', '| Contributors | None. [OWNER] |',
+          '| Publishing rights | "I own the copyright and I hold the necessary publishing rights." |',
+          '| Primary audience | Sexually explicit images or title: **No**. Reading age: leave blank (adults). |', '| Primary marketplace | Amazon.com |',
+          '| Description | below (%d characters of 4,000) |' % len(desc),
+          '\n**Description** (paste into the description box):\n', '```html\n%s\n```\n' % desc,
+          '### Categories (pick 3)\n', '| | Best 3 | Alternates |', '|---|---|---|']
+    md += ['| %d | %s | %s |' % (i + 1, d['cats'][i], d['alt'][i]) for i in range(3)]
+    md += ['\n### Keywords (the 7 boxes)\n', '| Box | Keyword phrase | Characters |', '|---|---|---|']
+    md += ['| %d | %s | %d%s |' % (i, k, n, (' (repeats: %s)' % ', '.join(bad)) if bad else '') for i, (k, n, bad) in enumerate(kw_ok(item, d), 1)]
+    md += ['\n### Print details (7 × 10 in, large trim)\n', '| Field | Answer |', '|---|---|',
+           '| ISBN | Choose **"Get a free KDP ISBN"** (its own, separate from the four single paperbacks). Nothing prints inside the book. |',
+           '| Publication date | Leave blank |',
+           '| Print options | Ink and paper: **Standard color, white paper** [OWNER: or black ink, see below]. Trim: **7 × 10 in (17.78 × 25.4 cm)**; KDP counts it as large trim. Bleed: **No bleed**. Cover finish: **Matte**. |',
+           '| Page count | %d (KDP reads it from the file; the limit for standard color is 600) |' % pages,
+           '| Spine width | %.4f in (%.2f mm): %d pages × 0.002252 in. Spine text: yes |' % (m.get('spine_in', 0), m.get('spine_mm', 0), pages),
+           '| Manuscript file | book/print/%s.pdf |' % OMNIBUS_ID,
+           '| Cover file | book/print/cover-%s.pdf (full wrap %.4f × %.2f in, with 0.125 in bleed; the barcode area at the bottom right of the back is left clear) |' % (OMNIBUS_ID, m.get('cover_in', [0, 0])[0], m.get('cover_in', [0, 0])[1]),
+           '| Is this a low-content book? | **No** |', '| Large-print book? | No |',
+           '\n### Pricing and ink [OWNER: decide]\n',
+           'Large trim in standard color costs a lot to print at this length, so the ink matters more here than anywhere else in the series.\n',
+           '| | Standard color (built) | Black ink (not built yet) |', '|---|---|---|',
+           '| Printing (Amazon.com) | $%.2f + %d × $%.4f = **%s** | about $1.00 + %d × $%.3f = **%s** (estimate) |' % (cost['fixed'], pages, cost['per_page'], money(kdp.get('print', 0)), pages, BW_LARGE_PER_PAGE, money(bw_print)),
+           '| You keep at %s | **%s** (60%% × %s − printing) | about **%s** |' % (money(price), money(kdp.get('net', 0)), money(price), money(0.6 * price - bw_print)),
+           '| You keep at $29.99 | %s | about %s |' % (keep(0.6 * 29.99 - kdp.get('print', 0)), money(0.6 * 29.99 - bw_print)),
+           '| Lowest price that pays anything | about %s | about %s |' % (money(kdp.get('print', 0) / 0.6), money(bw_print / 0.6)),
+           '| Expanded distribution | Off (Amazon only); KDP would need at least %s | Off (Amazon only) |' % money(c.get('kdp_expanded', {}).get('min_price') or 0),
+           '',
+           '**Price: %s [OWNER].** The four paperbacks bought one by one cost %s, so the volume saves the reader %s. In standard color it keeps only %s a copy, '
+           'less than a single book at $14.99. A black-ink edition (the drawings and tints in grays, the cover still in color) would keep about %s at the same price, '
+           'or let the price come down to $29.99 and still keep about %s. The black-ink figure is the rate as publishing guides quote KDP\'s table; '
+           'KDP\'s calculator gives the exact figure. Say the word and the black-ink interior can be built the same way as the black-and-white workbook.\n' % (
+               money(price), money(four), money(four - price), money(kdp.get('net', 0)), money(0.6 * price - bw_print), money(0.6 * 29.99 - bw_print)),
+           '### Kindle\n**No Kindle edition of this volume.** The Kindle box set is the ebook of the same four books; leave the Kindle edition empty on this paperback\'s page.\n',
+           '### Taglines for ads (short and true)\n', '- Four books, one shelf.\n- All four books in one paperback.\n- Know yourself, steady yourself, understand each other, share the load.\n- Every workpaper and tool it mentions is free on the website.']
+    row = {'id': OMNIBUS_ID, 'format': 'paperback', 'title': item['title'], 'subtitle': OM.SUB, 'series': SERIES, 'series_number': '', 'edition': 1,
+           'author': 'Patrick Christian Andrews', 'publisher': PUBLISHER, 'imprint': IMPRINT, 'description_html': desc,
+           'category_1': d['cats'][0], 'category_2': d['cats'][1], 'category_3': d['cats'][2], 'alt_category_1': d['alt'][0], 'alt_category_2': d['alt'][1], 'alt_category_3': d['alt'][2],
+           **{'keyword_%d' % (i + 1): k for i, k in enumerate(d['kw'])},
+           'isbn': 'Get a free KDP ISBN', 'ink_paper': 'Standard color, white', 'trim': '7 x 10 in', 'bleed': 'No bleed', 'cover_finish': 'Matte', 'pages': pages,
+           'interior_file': 'book/print/%s.pdf' % OMNIBUS_ID, 'cover_file': 'book/print/cover-%s.pdf' % OMNIBUS_ID, 'low_content': 'No', 'price_usd': '%.2f' % price,
+           'price_gbp': '', 'price_eur': '', 'price_cad': '', 'price_aud': '', 'expanded_distribution': 'No (Amazon only)', 'printing_cost_usd': kdp.get('print', ''),
+           'royalty_rate': '60%', 'royalty_usd': kdp.get('net', ''), 'kdp_select': '', 'drm': ''}
+    return md, [row]
+
+
 def main():
     items = CFG['books'] + [POCKET, CFG['workbook'], WB_BW, BOXSET]  # owner, Dec 7 2026: the Kindle box set is published in this wave
     md, rows = [], []
@@ -328,6 +424,7 @@ def main():
 - **The workbook is print only.** Its forms are made to be written in, and every one is already free to print or fill out on the website, so a Kindle edition would only repeat links (and KDP can turn away ebooks that are mostly links or freely available content). Each Kindle book already links every workpaper to its free form. The workbook has no Kindle row to fill in.
 - **The pocket guide** (*%s*, %d pages, 5 × 8 in) is a **paperback only** on Amazon (owner, December 2026). It is free to download from the website as a PDF or ebook, so a paid Kindle edition would sell what is already free, and KDP can turn away an ebook whose content is freely available.
 - **The Kindle box set** (*%s*) is Kindle only: Books 1 to 4 in one ebook. Publish it last, after the four Kindle editions it contains are live.
+- **The combined paperback** (*The Complete Series*, Books 1 to 4 in one 7 × 10 in volume) is a paperback only, listed after the box set. Its ink and price are yours to decide; see its pricing table. [OWNER]
 - **Spines (owner, December 2026).** Books 1 to 4 carry the title and the author on the spine. KDP allows spine text only above 79 pages, so the pocket guide and both workbook editions keep a blank spine; the author is on their title page, copyright page and front cover.
 - **Series numbers.** The books are numbered in the series in order. The pocket guide and the workbook are companions and carry **no number**, the same in print and on Kindle.
 - **The same answers every time:** the text is in American English; mark the language as English.
@@ -511,6 +608,9 @@ def main():
         else:
             rows.append(dict({k: '' for k in base}, id=bid, format='kindle', title=title, subtitle=sub, series=SERIES,
                              interior_file='None: paperback only (free to download online)' if kind == 'pocket' else 'None: print only (the forms are free to print online)', cover_file='', isbn='', price_usd=''))
+    om_md, om_rows = omnibus_section()
+    md += om_md
+    rows += om_rows
     md.append('\n---\n\n## A+ content ideas (for each book\'s product page)\n')
     md.append('''- **Module 1, the series banner:** the six paperback front covers side by side, with one line under each ("Start with yourself", "For the heavy days", "Between people", "The work nobody sees", "Every form, all in one", "The logic behind a reaction").
 - **Module 2, what a chapter looks like:** three panels: a short made-up scene, "Words you could use", and a "Two ways to read this" box, each as a cropped page image.

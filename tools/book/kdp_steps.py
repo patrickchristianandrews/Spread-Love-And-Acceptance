@@ -62,6 +62,8 @@ def items():
     out.append(dict(wbbw, kind='workbook', bw=True))
     out.append(dict(wb, kind='workbook', bw=False))
     out.append(dict(box, kind='boxset'))  # owner, Dec 7 2026: the Kindle box set is published in this wave
+    if LK.OMNIBUS_ID in MADE:   # owner, December 2026: Books 1 to 4 in one 7 x 10 in paperback
+        out.append({'id': LK.OMNIBUS_ID, 'title': LK._OM.S.SERIES_TITLE + ': ' + LK._OM.TITLE, 'sub': LK._OM.SUB, 'kind': 'omnibus'})
     return out
 
 
@@ -73,13 +75,15 @@ def label(it):
         return 'Short edition, pocket guide: %s' % it['title']
     if it['kind'] == 'workbook':
         return 'Short edition, workbook (%s): %s' % ('black-and-white, recommended' if it.get('bw') else 'color, the alternative', it['title'])
+    if it['kind'] == 'omnibus':
+        return 'Combined paperback (Books 1 to 4, 7 x 10 in): %s' % it['title']
     return 'Box set (Kindle only): %s' % it['title']
 
 
 def series_line(it, fmt):
     if it['kind'] == 'book':
         return '%s, number %d' % (SERIES, it['n'])
-    if it['kind'] in ('pocket', 'workbook'):
+    if it['kind'] in ('pocket', 'workbook', 'omnibus'):
         # books-final9: the companions carry no series number, the same in print and on Kindle
         return '%s, as a companion with no number: add it as related (unnumbered) content if KDP offers that; otherwise leave the series box empty [OWNER: check the series page in KDP]' % SERIES
     return '%s, with no number: leave the number box empty. If KDP will not take a box set without a number, leave the series box empty [OWNER: check the series page in KDP]' % SERIES
@@ -88,7 +92,7 @@ def series_line(it, fmt):
 def details_rows(it, fmt):
     d = LK.L[it['id']]
     kind = it['kind']
-    desc = LK.description(it, d, 'book' if kind == 'book' else kind)
+    desc = LK.omnibus_description() if kind == 'omnibus' else LK.description(it, d, 'book' if kind == 'book' else kind)
     if fmt == 'kindle' and kind != 'boxset':
         desc = desc.replace('The print and Kindle editions are for readers who prefer a book in hand.', 'The paperback has the same %s.' % ('pages' if kind == 'pocket' else 'chapters'))
     rows = [
@@ -97,7 +101,7 @@ def details_rows(it, fmt):
         ('Subtitle', it['sub']),
         ('Series', series_line(it, fmt) + '. Use the series button (“Add series details” in the guides; the name was not confirmed), type the series name exactly as here, and give the number if this row shows one (a companion or the box set gets none). The other books join the same series.'),
         ('Edition Number', '1'),
-        ('Author (Primary Author or Contributor)', 'First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition%s.' % ('' if kind == 'boxset' else ', so Amazon links the paperback and the Kindle edition')),
+        ('Author (Primary Author or Contributor)', 'First name: Patrick Christian. Last name: Andrews. It must match the title page and be the same on every edition%s.' % ('' if kind in ('boxset', 'omnibus') else ', so Amazon links the paperback and the Kindle edition')),
         ('Contributors', 'None. (How the words and pictures were made is answered on the Content screen, not here.)'),
         ('Description', 'Paste the text in the box under this table (%d characters; KDP allows 4,000).' % len(desc)),
         ('Publishing Rights', '“I own the copyright and I hold the necessary publishing rights.”'),
@@ -119,12 +123,13 @@ def paperback_content_rows(it):
     m = MADE.get(it['id'], {})
     kind = it['kind']
     bw = it.get('bw')
-    trim = {'workbook': '8.5 x 11 in (21.59 x 27.94 cm)', 'pocket': '5 x 8 in (12.7 x 20.32 cm)'}.get(kind, '6 x 9 in (15.24 x 22.86 cm)')
+    trim = {'workbook': '8.5 x 11 in (21.59 x 27.94 cm)', 'pocket': '5 x 8 in (12.7 x 20.32 cm)', 'omnibus': '7 x 10 in (17.78 x 25.4 cm), under “Select a different size”'}.get(kind, '6 x 9 in (15.24 x 22.86 cm)')
     return [
         ('Print ISBN', 'Choose “Get a free KDP ISBN” (decided). KDP assigns the number and prints it in the barcode on the back cover. A free KDP ISBN can’t be moved to another publisher, and KDP shows “Independently published” as the imprint. Nothing to paste and nothing to rebuild: no ISBN prints inside the book.'),
         ('Imprint', 'Nothing to type: KDP sets it to “Independently published,” which is what the title and copyright pages already say.'),
         ('Publication Date', 'Leave empty. KDP adds it when the book goes live.'),
-        ('Print Options: Ink and Paper Type', '%s, white paper' % ('Black & white interior' if bw else 'Standard color interior')),
+        ('Print Options: Ink and Paper Type', '%s, white paper%s' % ('Black & white interior' if bw else 'Standard color interior',
+                                                                   ' [OWNER: the file is built in color; see the pricing table in listing-kdp.md for the black-ink option]' if kind == 'omnibus' else '')),
         ('Print Options: Trim Size', trim),
         ('Print Options: Bleed Settings', 'No Bleed'),
         ('Print Options: Paperback cover finish', 'Matte [OWNER: choose Glossy only if the proof looks dull]'),
@@ -149,6 +154,10 @@ def paperback_pricing_rows(it):
     uk, eu, ca, au = (LK.PK_UK, LK.PK_EU, LK.PK_CA, LK.PK_AU) if cheap else (LK.UK_PRICE, LK.EU_PRICE, LK.CA_PRICE, LK.AU_PRICE)
     rec = (' (the owner’s rule: under %d pages is a short edition at %s)' % (LK.RULE['short_under_pages'], money(LK.RULE['short_usd']))) if cheap else (
         ' (the owner’s rule: %d pages or more is %s)' % (LK.RULE['short_under_pages'], money(LK.RULE['regular_usd'])))
+    if kind == 'omnibus':
+        eu = ca = au = 'Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER]'
+        uk = 'Let KDP fill it “based on Amazon.com,” then round to .99.'
+        rec = ' [OWNER: the four paperbacks cost %s bought one by one]' % money(4 * LK.RULE['regular_usd'])
     ex = c.get('kdp_expanded', {})
     if ex.get('net', 0) <= 0:
         exp = ('Leave it unticked: this edition is Amazon only. At %s KDP can’t offer expanded distribution at all (40%% of %s is less than the %s printing cost; '
@@ -256,7 +265,7 @@ def build():
         'Publish the paperbacks first, one at a time, and order a proof of each. Publish only after the proof is right.',
         'Prices follow the owner’s rule: a paperback under 100 pages is a short edition at $9.99, anything longer is $14.99. The short editions (the pocket guide and the workbook) come after the books here, each under its own name. At $9.99 the color workbook can’t use Expanded Distribution, so it is Amazon only; every other book is Amazon only by choice.',
         'Then the Kindle editions. Use exactly the same title, subtitle and author, so Amazon links each Kindle edition to its paperback.',
-    ]
+    ] + (['Last, the combined paperback (Books 1 to 4 in one 7 x 10 in volume), once its ink and price are decided.'] if LK.OMNIBUS_ID in MADE else [])
     md += ['# ' + title, '', '\n\n'.join(intro), '', '## The order to do things in', ''] + ['%d. %s' % (i + 1, x) for i, x in enumerate(order)]
     md += ['', '## The AI questions (every book asks them)', '', '\n\n'.join(ai_section())]
     md += ['', '## If the previewer complains', ''] + ['- ' + x for x in previewer_section()]
@@ -264,7 +273,7 @@ def build():
     body_md, body_h = [], []
     for it in its:
         has_print = it['kind'] != 'boxset'
-        has_kindle = it['kind'] not in ('workbook', 'pocket')   # owner, Dec 2026: the titles that are free to download are paperback only
+        has_kindle = it['kind'] not in ('workbook', 'pocket', 'omnibus')   # owner, Dec 2026: the titles that are free to download are paperback only
         m = MADE.get(it['id'], {})
         sec = label(it)
         toc.append(sec)
@@ -272,12 +281,15 @@ def build():
         facts = []
         if has_print:
             facts.append('Paperback: %d pages, %s, spine %.4f in (%.2f mm), list price %s.' % (
-                m.get('pages', 0), {'workbook': '8.5 x 11 in', 'pocket': '5 x 8 in'}.get(it['kind'], '6 x 9 in'), m.get('spine_in', 0), m.get('spine_mm', 0),
+                m.get('pages', 0), {'workbook': '8.5 x 11 in', 'pocket': '5 x 8 in', 'omnibus': '7 x 10 in'}.get(it['kind'], '6 x 9 in'), m.get('spine_in', 0), m.get('spine_mm', 0),
                 money(m.get('costs', {}).get('list_price', 0))))
         if has_kindle:
             facts.append('Kindle: %s.epub with %s as the cover, %s.' % (it['id'], 'cover-%s-kindle.jpg' % it['id'], money(it.get('kindle_price_usd') or LK.KINDLE_PRICE)))
         if it['kind'] == 'pocket':
             facts.append('No Kindle edition: the pocket guide is a paperback only on Amazon, because it is free to download from the website (owner, December 2026). On its paperback page, leave the Kindle edition empty.')
+        if it['kind'] == 'omnibus':
+            facts.append('Paperback only: the Kindle box set is the ebook of the same four books. It gets its own free KDP ISBN. Publish it after the four single paperbacks. In standard color it keeps only %s a copy at %s; decide the ink and price first (listing-kdp.md, “The combined paperback”). [OWNER]' % (
+                money(m.get('costs', {}).get('kdp_amazon', {}).get('net', 0)), money(m.get('costs', {}).get('list_price', 0))))
         if has_print and not m.get('spine_text'):
             facts.append('Spine: blank. KDP allows spine text only above 79 pages, so this spine stays blank (owner, December 2026); the author is on the title page, copyright page and front cover.')
         if it['kind'] == 'workbook' and not it.get('bw'):
