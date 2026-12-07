@@ -724,7 +724,7 @@
     } });
 
   add({ id: 'talentshow', name: 'Talent show', kind: 'cool', dur: 9600,
-    cap: 'Talent show night! First up: Tidbit and her lightning card trick', punch: [5000, 'Next: Sugarfoot… hugs the judge. Top marks! A trophy for two.'],
+    cap: 'Talent show time! First up: Tidbit and her lightning card trick', punch: [5000, 'Next: Sugarfoot… hugs the judge. Top marks! A trophy for two.'],
     at: function (A) { return [A.cx - 10, A.cx + A.span - 8]; },
     run: function (A, T, S) {
       var c = A.cx;
@@ -783,7 +783,7 @@
       A.say(S, 'Ta-da!', 5600, 6600); if (A.t > 6400) laugh(A, T, S, 6600);
     } });
 
-  add({ id: 'waltz', name: 'Garden waltz', kind: 'sweet', dur: 8200,
+  add({ id: 'waltz', name: 'Waltz for two', kind: 'sweet', dur: 8200,
     cap: 'One, two, three, one, two, three… a waltz for two', punch: [6200, 'And a graceful dip to finish.'],
     run: function (A, T, S) {
       var th = A.e(600, 6200) * TAU * 2, r = 30;
@@ -886,7 +886,7 @@
     } });
 
   add({ id: 'piggyback', name: 'Piggyback ride', kind: 'sweet', dur: 7600,
-    cap: 'Sugarfoot gives Tidbit a piggyback ride', punch: [3600, '“Giddy-up!” A slow, happy lap of the garden.'],
+    cap: 'Sugarfoot gives Tidbit a piggyback ride', punch: [3600, '“Giddy-up!” A slow, happy lap, all the way around.'],
     run: function (A, T, S) {
       if (A.in(300, 1400)) S.pose = 'bow';
       if (A.t < 1400) { T.x = mix(A.x0, A.x1 - 4, A.e(700, 1400)); A.hop(T, 800, 600, 50); T.lift += 34 * A.e(800, 1400); }
@@ -1270,7 +1270,7 @@
     } });
 
   add({ id: 'starcatch', name: 'Catching a falling star', kind: 'surprising', time: 'night', dur: 8400,
-    cap: 'A shooting star is heading right for the garden…', punch: [3600, 'Sugarfoot catches it, gently. It’s a tiny, glowing, giggling star.'],
+    cap: 'A shooting star is heading right for them…', punch: [3600, 'Sugarfoot catches it, gently. It’s a tiny, glowing, giggling star.'],
     run: function (A, T, S) {
       A.say(T, '!!', 800, 1600); T.tilt = S.tilt = A.in(600, 3200) ? -0.35 : 0;
       A.walk(S, A.x1, A.cx + 10, 2000, 3000); if (A.in(3000, 3600)) { S.pivot = 'hind'; S.rot = -0.3 * A.bump(3000, 3600); }

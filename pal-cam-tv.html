@@ -237,7 +237,7 @@
   ctl.querySelector('.tv-exit').addEventListener('click', function () { end(); });
   function styleCam() {
     var o = ov(); if (!o) return;
-    o.classList.add('is-tv');
+    if (!o.classList.contains('is-tv')) { o.classList.add('is-tv'); setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 0); } // the cam lays its stage out again for the TV
     if (ctl.parentNode !== o) o.appendChild(ctl);
     if (hint.parentNode !== o) o.appendChild(hint);
     syncCtl();

@@ -457,11 +457,15 @@
   function syncA(a) { a.W = LW; a.H = LH; a.G = G; a.cx = cx(); a.span = span(); a.x0 = home(0); a.x1 = home(1); a.S = S; a.now = clock; a.dark = isDark(hour); a.hour = hour; a.setting = setting.id; a.water = !!setting.water; a.snow = !!setting.snow; }
 
   function headPos(i) {
-    var r = R[i], sc = S * r.scale, f = sgn(r.face), hx = r.pose === 'sit' ? 18 : r.pose === 'bow' ? 22 : r.pose === 'lie' ? 19 : 21, hy = r.pose === 'sit' ? -38 : r.pose === 'bow' ? -14 : r.pose === 'lie' ? -19 : (LEAN[i] ? -33 : -30.5);
-    var fa = clamp(Math.abs(r.face), 0.15, 1), sx = r.x + f * hx * sc * fa * r.sx, sy = G + r.dy - r.lift + hy * sc * r.sy;
-    if (r.rot) { var px = r.pivot === 'hind' ? r.x - f * 12 * sc : r.x, py = r.pivot === 'hind' ? G + r.dy - r.lift : G + r.dy - r.lift - 22 * sc, a = r.rot * f, dx = sx - px, dy = sy - py;
-      sx = px + dx * Math.cos(a) - dy * Math.sin(a); sy = py + dx * Math.sin(a) + dy * Math.cos(a); }
-    return { x: sx, y: sy, face: f };
+    // where her head is on the stage: the painted pup's own head when the pups are painted (the same point
+    // headL gives in her own frame), so a leaf, a butterfly or a hat finds her real nose, not the old drawing's
+    var r = R[i], sc = S * r.scale, f = sgn(r.face), fa = clamp(Math.abs(r.face), 0.15, 1), P = window.TOLPups, hx, hy;
+    if (P && P.painted && P.headPos) { var hp = P.headPos(P.looks[LOOKS[i]], r.pose, r.ph); hx = hp.x; hy = hp.y; }
+    else { hx = r.pose === 'sit' ? 18 : r.pose === 'bow' ? 22 : r.pose === 'lie' ? 19 : 21; hy = r.pose === 'sit' ? -38 : r.pose === 'bow' ? -14 : r.pose === 'lie' ? -19 : (LEAN[i] ? -33 : -30.5); }
+    var lx = hx * fa * sc * r.sx, ly = hy * sc * r.sy;
+    if (r.rot) { var px = r.pivot === 'hind' ? -12 * sc : 0, py = r.pivot === 'hind' ? 0 : -22 * sc, c = Math.cos(r.rot), sn = Math.sin(r.rot), dx = lx - px, dy = ly - py;
+      lx = px + dx * c - dy * sn; ly = py + dx * sn + dy * c; }
+    return { x: r.x + f * lx, y: G + r.dy - r.lift + ly, face: f };
   }
 
   // ---------- particles (capped) ----------
@@ -504,11 +508,38 @@
   }
 
   // ---------- choosing what's next: a shuffled bag, no repeats until all are seen ----------
+  // Moments without their own list of places: indoors (the library, the bakery, the cabin…) and in the two dreams
+  // (underwater, the space station) only the ones that make sense there; outdoors, all but the few that don't fit a place.
+  var INSIDE = {}, DREAMY = {}, AVOID = {}, ONLY = {};
+  ('noodle sockshow copycat pancakes dance limbo pizza hula tooslow moonwalk share boop photo gift party dj magic paint disco piano drums juggle ' +
+   'pawprints shrink teleport balloondog popcorn scheme jigsaw detective launcher dominoes checkers robot fiveline cookiecode bearhug mouseride ' +
+   'blanketfort teaparty jokes sillywalks talentshow handshake waltz mirror sandwich sculpt pillowfight cheer bubblebath bubblewrap leanarch ' +
+   'tailchase piggyback bowling jumprope shadowpuppets x-note x-bracelets x-crowns x-scrapbook x-snowglobe x-stickers m-nicethings m-blocks ' +
+   'm-puzzle m-glasses m-cards m-cafe m-weather m-yawn m-hum m-lullaby m-freeze m-dance m-phone m-thankyou m-boost ' +
+   'i-zoom i-sniff i-lean i-wags i-stretch').split(' ').forEach(function (id) { INSIDE[id] = 1; });
+  ('dance copycat boop handshake waltz tooslow bearhug leanarch jokes sillywalks mirror magic teleport moonwalk photo m-nicethings m-hum ' +
+   'm-dance m-freeze m-thankyou x-note i-zoom i-sniff i-lean i-wags i-stretch').split(' ').forEach(function (id) { DREAMY[id] = 1; });
+  var NOT_GREEN = ['snow', 'cabin', 'beach', 'bonfire', 'lighthouse', 'dock'];
+  AVOID = {
+    leafpile: NOT_GREEN, sunflower: NOT_GREEN, 'x-dandelion': NOT_GREEN, 'x-seeds': NOT_GREEN, 'ev-autumn': NOT_GREEN, lemonade: ['snow', 'cabin'],
+    flowercrown: ['snow', 'cabin'], butterfly: ['snow', 'cabin'], critternap: ['snow', 'cabin'], fireflies: ['snow', 'cabin'], sneeze: ['snow', 'cabin'],
+    'ev-blossom': ['snow', 'cabin'], 'ev-bud': ['snow', 'cabin'], 'ev-firstsnow': ['snow', 'cabin'], 'rare-summersnow': ['snow', 'cabin'],
+    'ev-sprinkler': ['snow', 'cabin', 'beach', 'bonfire', 'lighthouse', 'dock'], 'x-chalk': ['snow', 'cabin', 'beach', 'bonfire'], hopscotch: ['snow', 'cabin', 'beach', 'bonfire']
+  };
+  ONLY = { sandcastle: ['beach', 'bonfire', 'lighthouse'] };
+  function placeOk(a) {
+    var id = setting.id;
+    if (setting.indoor) return !!(a.inside || INSIDE[a.id]);
+    if (setting.dream) return !!(a.dreamy || DREAMY[a.id]);
+    if (ONLY[a.id]) return ONLY[a.id].indexOf(id) >= 0;
+    return !(AVOID[a.id] && AVOID[a.id].indexOf(id) >= 0);
+  }
   function fits(a) {
     if (!a) return false; if (a.broken) return false;
     if (a.time === 'night' && !isDark(hour)) return false;
     if (a.time === 'day' && isDark(hour)) return false;
     if (a.where && a.where.indexOf(setting.id) < 0) return false;
+    if (!a.where && !placeOk(a)) return false;
     if (a.event && !(EVENT && (a.event === EVENT.season || a.event === EVENT.special))) return false;
     return true;
   }
@@ -1135,7 +1166,10 @@
     // TV sticks (Chromecast) draw at plain resolution
     DPR = window.__pcLite ? 1 : Math.min(2, window.devicePixelRatio || 1); CW = Math.max(200, Math.round(r.width)); CH = Math.max(180, Math.round(r.height));
     cv.width = Math.round(CW * DPR); cv.height = Math.round(CH * DPR); cv.style.width = CW + 'px'; cv.style.height = CH + 'px';
-    LW = clamp(CW / CH * LH, LW_MIN, LW_MAX); K = Math.min(CW / LW, CH / LH); OX = (CW - LW * K) / 2; OY = (CH - LH * K) * 0.62;
+    // on the TV the captions sit over the bottom of the picture, so the stage keeps a strip of open ground below it
+    // (nothing on the ground, a puddle or a pair of paws, ever hides behind the words)
+    var foot = ov && ov.classList.contains('is-tv') ? 44 : 0;
+    LW = clamp(CW / CH * (LH + foot), LW_MIN, LW_MAX); K = Math.min(CW / LW, CH / (LH + foot)); OX = (CW - LW * K) / 2; OY = foot ? 0 : (CH - LH * K) * 0.62;
     bgKey = ''; // the backdrop is redrawn to fit
   }
   function envBox() { return { x0: -OX / K - 4, x1: (CW - OX) / K + 4, y0: -OY / K - 4, y1: (CH - OY) / K + 4, dark: clamp(1 - skyAt(hour).light * 1.6, 0, 1), phase: phaseOf(hour), reduced: RM }; }
@@ -1719,7 +1753,7 @@
     adBreak: function (fit) { if (!isOpen || MB.prev || setting.id === 'theater') return false; AD.forceFit = fit == null ? null : Math.max(0, Math.floor(+fit) || 0); AD.load(); var go = function () { AD.last = clock; AD.dur = 58500 * SPEED; startTravel(AD, {}); }; if (AD.buf) go(); else { var n = 0, w = setInterval(function () { if (AD.buf || ++n > 40) { clearInterval(w); go(); } }, 150); } return true; },
     movieBreak: function () { if (!isOpen || MB.prev || setting.id === 'theater' || !BYID[MOVIE.id]) return false; MB.prev = setting; MB.last = clock; TH.clip = null; toSetting(SETTINGS.filter(function (x) { return x.id === 'theater'; })[0]); startTravel(BYID[MOVIE.id], {}); return true; },
     // for testing: play one activity now (moving to a place it belongs, if it has one)
-    playAct: function (id) { var a = BYID[id]; if (!isOpen || !a || MB.prev || a.ad) return false; if (a.where && a.where.indexOf(setting.id) < 0) { var st = settingById(a.where[0]); if (st) toSetting(st); } startTravel(a, {}); return true; },
+    playAct: function (id, place) { var a = BYID[id]; if (!isOpen || !a || MB.prev || a.ad) return false; var st = place ? settingById(place) : null; if (st && st !== setting) toSetting(st); else if (a.where && a.where.indexOf(setting.id) < 0) { st = settingById(a.where[0]); if (st) toSetting(st); } startTravel(a, {}); return true; },
     settingId: function () { return setting && setting.id; }, soundNote: function () { return noteOpen(); }, hideSoundNote: function () { hideNote(false); },
     frames: function () { return frames.slice(); }, resetFrames: function () { frames.length = 0; },
     heads: function () { return R.map(function (r) { return r.hide || r.alpha < 0.3 ? null : r.headM || null; }); }, // for testing: each pal's head (canvas transform)

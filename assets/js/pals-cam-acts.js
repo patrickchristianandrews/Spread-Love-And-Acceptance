@@ -159,7 +159,7 @@
     } });
 
   add({ id: 'tailchase', name: 'Tail chase', kind: 'silly', dur: 6800,
-    cap: 'Tidbit chases her own tail… around and around', punch: [3800, 'Got it! Now the whole garden is spinning.'],
+    cap: 'Tidbit chases her own tail… around and around', punch: [3800, 'Got it! Now the whole world is spinning.'],
     run: function (A, T, S) {
       A.say(T, '?', 100, 700); T.tilt = A.t < 600 ? 0.3 : 0;
       if (A.t > 600 && A.t < 3800) { var p = eio(A.p(600, 3800)); T.face = Math.cos(TAU * 3 * p); T.x = A.x0 + Math.sin(TAU * 3 * p) * 8; T.pose = 'run'; T.ph = A.t / 40; T.wag = 4; }
@@ -564,10 +564,10 @@
     },
     front: function (g, A) {
       var x, y, t = A.t;
-      if (t < 2200) { var p = t / 2200; x = mix(A.cx + A.span, A.mouth(0).x, eio(p)) + Math.sin(t / 200) * 20 * (1 - p); y = mix(40, A.mouth(0).y - 10, eio(p)) + Math.cos(t / 170) * 12 * (1 - p); }
-      else if (t < 4000) { x = A.mouth(0).x; y = A.mouth(0).y - 10; }
-      else if (t < 5200) { var q = A.e(4000, 4600); x = mix(A.mouth(0).x, A.mouth(1).x, q); y = mix(A.mouth(0).y - 10, A.mouth(1).y - 10, q) - Math.sin(q * PI) * 30; }
-      else { var r = A.p(5200, 7200); x = A.cx + Math.cos(r * 12) * 40 * (1 - r); y = A.mouth(1).y - 10 - r * 200; }
+      if (t < 2200) { var p = t / 2200; x = mix(A.cx + A.span, A.mouth(0).x, eio(p)) + Math.sin(t / 200) * 20 * (1 - p); y = mix(40, A.mouth(0).y - 5, eio(p)) + Math.cos(t / 170) * 12 * (1 - p); }
+      else if (t < 4000) { x = A.mouth(0).x; y = A.mouth(0).y - 5; }
+      else if (t < 5200) { var q = A.e(4000, 4600); x = mix(A.mouth(0).x, A.mouth(1).x, q); y = mix(A.mouth(0).y - 5, A.mouth(1).y - 5, q) - Math.sin(q * PI) * 30; }
+      else { var r = A.p(5200, 7200); x = A.cx + Math.cos(r * 12) * 40 * (1 - r); y = A.mouth(1).y - 5 - r * 200; }
       var flap = Math.abs(Math.sin(t / (t > 2200 && t < 5200 ? 300 : 60)));
       g.save(); g.translate(x, y); A.U.ell(g, -4 * flap, -3, 5 * flap + 1, 4, '#F6A04D'); A.U.ell(g, 4 * flap, -3, 5 * flap + 1, 4, '#F6A04D'); A.U.ell(g, -3 * flap, 2, 3 * flap + 1, 3, '#F7DC6F'); A.U.ell(g, 3 * flap, 2, 3 * flap + 1, 3, '#F7DC6F'); A.U.ell(g, 0, 0, 1.2, 4, '#3C3350'); g.restore();
     } });
@@ -629,7 +629,7 @@
     } });
 
   add({ id: 'clouds', name: 'Cloud shapes', kind: 'sweet', time: 'day', dur: 8400,
-    cap: 'Lying in the grass, finding shapes in the clouds', punch: [3000, 'That one’s a bone! And that one… is smiling back.'],
+    cap: 'Lying back, finding shapes in the clouds', punch: [3000, 'That one’s a bone! And that one… is smiling back.'],
     run: function (A, T, S) {
       T.x = A.cx - 30; S.x = A.cx + 30; T.pose = S.pose = 'lie'; T.tilt = S.tilt = -0.35;
       A.say(T, 'A bone!', 2600, 3600); A.say(S, '<3', 5000, 5900); A.say(T, 'Ha!', 7000, 7900); A.say(S, 'Ha!', 7200, 8100);
@@ -893,7 +893,7 @@
     } });
 
   add({ id: 'jetpack', name: 'Jetpack flight', kind: 'cool', dur: 8200,
-    cap: 'Tidbit straps on a jetpack. Sugarfoot does the countdown', punch: [2000, 'Liftoff! A figure-eight over the treetops.'],
+    cap: 'Tidbit straps on a jetpack. Sugarfoot does the countdown', punch: [2000, 'Liftoff! A figure-eight, high in the sky.'],
     run: function (A, T, S) {
       var c = A.cx, t = A.t, fire = t > 1900 && t < 7000;
       T.over = function (g, A2) { A2.U.rr(g, -14, -34, 10, 16, 3, '#9AA3B8'); A2.U.rr(g, -16, -20, 5, 6, 1, '#6B7388'); A2.U.rr(g, -9, -20, 5, 6, 1, '#6B7388'); if (fire) { g.save(); g.rotate(0); A2.U.flame(g, -13.5, -14, 0.7, A2.now); A2.U.flame(g, -6.5, -14, 0.7, A2.now + 30); g.restore(); } };
@@ -1039,7 +1039,7 @@
     } });
 
   add({ id: 'ninja', name: 'Ninja cartwheels', kind: 'cool', dur: 7800,
-    cap: 'Ninja Sugarfoot bows… then cartwheels across the garden', punch: [3800, 'Hi-yah! One falling leaf, two neat halves.'],
+    cap: 'Ninja Sugarfoot bows… then cartwheels all the way across', punch: [3800, 'Hi-yah! One falling leaf, two neat halves.'],
     at: function (A) { return [A.cx - A.span + 8, A.cx + A.span - 8]; },
     run: function (A, T, S) {
       var c = A.cx; T.x = c - A.span + 8; T.face = 1;
@@ -1358,7 +1358,7 @@
     } });
 
   add({ id: 'leapfrog', name: 'Leapfrog', kind: 'silly', dur: 7400,
-    cap: 'Leapfrog across the garden!', punch: [4400, 'Boing! They leapfrog into each other. Giggles.'],
+    cap: 'Leapfrog, all the way across!', punch: [4400, 'Boing! They leapfrog into each other. Giggles.'],
     at: function (A) { return [A.cx - A.span + 8, A.cx - A.span + 52]; },
     run: function (A, T, S) {
       var a = A.cx - A.span + 8;
@@ -1446,25 +1446,46 @@
   add({ id: 'shrink', name: 'The shrinking cookie', kind: 'surprising', dur: 8400,
     cap: 'A sparkly cookie! Tidbit takes a bite…', punch: [1800, 'She’s TINY! So she rides on Sugarfoot’s head.'],
     run: function (A, T, S) {
-      var sm = 0.42, t = A.t;
-      if (A.in(900, 1300)) T.pose = 'bow';
+      var sm = 0.42, t = A.t, k = A.S;
+      // where Sugarfoot's head really is (the painted pup), so tiny Tidbit lands right on top of it
+      function onHead() { var hl = A.headL(1), sc = k * (S.scale || 1); return { x: S.x + S.face * hl.x * sc, y: -hl.y * sc }; }
+      A.say(T, 'Ooh, a cookie!', 300, 1000);
+      if (A.in(900, 1450)) T.pose = 'bow';
       var sc = t < 1500 ? 1 : t < 6800 ? mix(1, sm, A.back(1500, 2000)) : mix(sm, 1, A.back(6800, 7300));
       T.scale = sc; A.say(T, 'Eep!', 1800, 2600); A.say(S, '?!', 2000, 2800); if (A.in(2400, 3000)) S.pose = 'bow';
       if (t > 3000 && t < 5200) {
         S.x = mix(A.x1, A.cx + 20, A.e(3600, 4600)); S.face = -1; if (A.in(3600, 4600)) S.pose = 'run';
-        var up = A.e(3000, 3500); T.x = mix(A.x0, S.x - 14, up); T.lift = up * 44 + 30 * Math.sin(up * PI); T.face = up < 1 ? 1 : -1; if (up >= 1) T.pose = 'sit';
+        var h = onHead(), up = A.e(3000, 3500); T.x = mix(A.x0, h.x, up); T.lift = up * h.y + 30 * Math.sin(up * PI); T.face = up < 1 ? 1 : -1; T.z = 2; if (up >= 1) T.pose = 'sit';
         A.say(T, 'Wheee!', 3800, 4800);
       }
-      if (t >= 5200) { var dn = A.e(5200, 5700); T.x = mix(A.cx + 20 - 12, A.cx - 20, dn); T.lift = mix(44, 0, dn) + 20 * Math.sin(dn * PI); S.x = A.cx + 20; S.face = -1; T.face = 1; }
+      if (t >= 5200) { S.x = A.cx + 20; S.face = -1; var h2 = onHead(), dn = A.e(5200, 5700); T.x = mix(h2.x, A.cx - 20, dn); T.lift = mix(h2.y, 0, dn) + 20 * Math.sin(dn * PI); T.face = 1; if (dn < 1) T.z = 2; }
+      A.say(S, 'My turn!', 5000, 5800);
+      if (A.in(5500, 5800)) S.pose = 'bow';
       if (t > 5800) { S.scale = t < 6800 ? mix(1, sm, A.back(5800, 6200)) : mix(sm, 1, A.back(6800, 7300)); if (A.in(6200, 6700)) { T.pivot = S.pivot = 'hind'; T.rot = S.rot = -0.5 * A.bump(6200, 6700); } }
+      if (A.once(1150) || A.once(5650)) A.burst(t < 3000 ? A.x0 + 34 * k : A.cx + 20 - 30 * k, A.G - 10, 8, 'puff', { col: '#E6B878', spread: 2.2, speed: 0.06, size: 0.3 });
       if (A.once(1500) || A.once(5800)) A.burst(t < 3000 ? A.pos(0).x : A.pos(1).x, A.G - 20, 12, 'spark', { spread: TAU, speed: 0.08 });
       if (A.once(6800)) A.burst(A.cx, A.G - 40, 20, 'spark', { spread: TAU, speed: 0.12 });
       if (t > 7400) laugh(A, T, S, 7500);
     },
-    back: function (g, A) {
-      var U = A.U, t = A.t, m = A.mouth(0);
-      if (t < 1500) { var y = t < 600 ? mix(-40, A.G - 8, A.e(0, 600)) : A.G - 8, x = A.x0 + 40; U.circle(g, x, y, 8 * (t > 1100 ? 1 - A.e(1100, 1400) * 0.5 : 1), '#E6B878'); U.star(g, x + 6, y - 7, 3 + Math.sin(t / 120), '#F8D76A'); U.circle(g, x - 2, y, 1.2, '#E4566E'); U.circle(g, x + 3, y + 2, 1.2, '#7FB8F0'); }
-      if (A.in(5400, 5800)) { var s = A.mouth(1); U.circle(g, s.x, s.y + 2, 5, '#E6B878'); }
+    // the cookies are drawn in front of the pals, big enough to see, with a bite out of them once bitten
+    front: function (g, A) {
+      var U = A.U, t = A.t, k = A.S;
+      function cookie(x, y, r, bitten) {
+        g.save();
+        if (bitten) { g.beginPath(); g.rect(x - r * 2, y - r * 2, r * 4, r * 4); g.arc(x - r * 0.9, y - r * 0.5, r * 0.62, 0, TAU, true); g.clip('evenodd'); }
+        U.circle(g, x, y, r, '#D9A55F'); U.circle(g, x, y, r * 0.82, '#E9BC78');
+        [[-0.35, -0.3, '#5A3A28'], [0.3, -0.25, '#E4566E'], [0.05, 0.3, '#5A3A28'], [-0.3, 0.35, '#7FB8F0'], [0.42, 0.25, '#5A3A28']].forEach(function (c) { U.circle(g, x + c[0] * r, y + c[1] * r, r * 0.13, c[2]); });
+        g.restore();
+        U.star(g, x + r * 0.7, y - r * 0.8, r * 0.32 + Math.sin(t / 120) * 1.2, '#F8D76A');
+      }
+      if (t < 1500) {
+        var x = A.x0 + 34 * k, y = t < 700 ? mix(A.G - 120, A.G - 9, A.out(0, 700)) : A.G - 9;
+        g.save(); g.globalAlpha *= 1 - A.e(1380, 1500); cookie(x, y, 9 * k, t > 1150); g.restore();
+      }
+      if (t > 5000 && t < 5950) {
+        var x2 = A.cx + 20 - 30 * k, y2 = t < 5500 ? mix(A.G - 130, A.G - 9, A.out(5000, 5500)) : A.G - 9;
+        g.save(); g.globalAlpha *= 1 - A.e(5820, 5950); cookie(x2, y2, 9 * k, t > 5650); g.restore();
+      }
     } });
 
   add({ id: 'spout', name: 'A whale in a puddle', kind: 'surprising', dur: 8600,
@@ -1534,7 +1555,7 @@
     } });
 
   add({ id: 'rainbowslide', name: 'Rainbow slide', kind: 'surprising', dur: 8600,
-    cap: 'A rainbow arches right over the garden. Is that… a slide?', punch: [4300, 'Wheee! All the way down the rainbow!'],
+    cap: 'A rainbow arches right over them. Is that… a slide?', punch: [4300, 'Wheee! All the way down the rainbow!'],
     at: function (A) { return [A.cx - A.span + 6, A.cx - A.span + 40]; },
     run: function (A, T, S) {
       var c = A.cx, R = A.span - 6, H = 110;
