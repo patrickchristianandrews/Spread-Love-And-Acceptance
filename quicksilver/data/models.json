@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "note": "Model picks that update Quicksilver when online: add new models (same fields as the built-in catalog), mark featured picks, map an older model to the newer one that replaces it, and set the ladders stack recipes choose from (strongest first). \"liquid\" names the Liquid Edition's core models (uncensored): set brain/eyes to a newer catalog or added model and every Quicksilver updates its built-in model to it. \"recipes\" adds new ready-made stacks: {id, name, icon, group, mode (blend/debate/consensus/auto/vote/redteam/plan/panel), parts: [{model, role, ladder}], lead, instructions, why, added (YYYY-MM-DD), uncensored}.",
   "models": [
     {
@@ -383,38 +383,14 @@
       "open": true
     },
     {
-      "id": "minicpm5-15b-a2.5b",
-      "name": "MiniCPM5 15B A2.5B",
-      "maker": "bartowski",
-      "params": "15B",
-      "category": "general",
-      "repo": "bartowski/MiniCPM5-15B-A2.5B-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 9.78,
-      "jobs": {
-        "general": 7,
-        "office": 6,
-        "research": 6,
-        "coding": 6,
-        "vision": 0,
-        "fast": 4
-      },
-      "judge": 6,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-04 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "activeGB": 1.5,
-      "auto": true,
-      "added": "2026-12-04",
-      "license": "apache-2.0"
-    },
-    {
-      "id": "gemma-4-26b-a4b-it",
-      "name": "gemma 4 26B A4B it",
-      "maker": "unsloth",
-      "params": "26B",
+      "id": "qwen4-35b-a3b-gguf-old",
+      "name": "Qwen4 35B A3B GGUF old",
+      "maker": "ggml-org",
+      "params": "35B",
       "category": "vision",
-      "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF-old",
       "quant": "Q4_K_M",
-      "sizeGB": 16.95,
+      "sizeGB": 36.01,
       "jobs": {
         "general": 8,
         "office": 7,
@@ -424,37 +400,12 @@
         "fast": 4
       },
       "judge": 7,
-      "blurb": "New on Hugging Face, added automatically on 2026-11-12 (apache-2.0 licence). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
       "vision": true,
-      "mmprojGB": 1.19,
-      "activeGB": 2.4,
+      "mmprojGB": 0.9,
+      "activeGB": 1.8,
       "auto": true,
-      "added": "2026-11-12",
-      "license": "apache-2.0"
-    },
-    {
-      "id": "qwen3.5-9b",
-      "name": "Qwen3.5 9B",
-      "maker": "unsloth",
-      "params": "9B",
-      "category": "vision",
-      "repo": "unsloth/Qwen3.5-9B-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 5.68,
-      "jobs": {
-        "general": 6,
-        "office": 5,
-        "research": 5,
-        "coding": 5,
-        "vision": 5,
-        "fast": 6
-      },
-      "judge": 5,
-      "blurb": "New on Hugging Face, added automatically on 2026-11-12 (apache-2.0 licence). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.92,
-      "auto": true,
-      "added": "2026-11-12",
+      "added": "2026-12-08",
       "license": "apache-2.0"
     },
     {
@@ -483,14 +434,63 @@
       "license": "apache-2.0"
     },
     {
-      "id": "qwen4-35b-a3b-gguf-old",
-      "name": "Qwen4 35B A3B GGUF old",
-      "maker": "ggml-org",
-      "params": "35B",
-      "category": "vision",
-      "repo": "ggml-org/Qwen4-35B-A3B-GGUF-old",
+      "id": "minicpm5-15b-a2.5b",
+      "name": "MiniCPM5 15B A2.5B",
+      "maker": "bartowski",
+      "params": "15B",
+      "category": "general",
+      "repo": "bartowski/MiniCPM5-15B-A2.5B-GGUF",
       "quant": "Q4_K_M",
-      "sizeGB": 36.01,
+      "sizeGB": 9.78,
+      "jobs": {
+        "general": 7,
+        "office": 6,
+        "research": 6,
+        "coding": 6,
+        "vision": 0,
+        "fast": 4
+      },
+      "judge": 6,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-04 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "activeGB": 1.5,
+      "auto": true,
+      "added": "2026-12-04",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "qwen3.5-9b",
+      "name": "Qwen3.5 9B",
+      "maker": "unsloth",
+      "params": "9B",
+      "category": "vision",
+      "repo": "unsloth/Qwen3.5-9B-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 5.68,
+      "jobs": {
+        "general": 6,
+        "office": 5,
+        "research": 5,
+        "coding": 5,
+        "vision": 5,
+        "fast": 6
+      },
+      "judge": 5,
+      "blurb": "New on Hugging Face, added automatically on 2026-11-12 (apache-2.0 licence). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.92,
+      "auto": true,
+      "added": "2026-11-12",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "gemma-4-26b-a4b-it",
+      "name": "gemma 4 26B A4B it",
+      "maker": "unsloth",
+      "params": "26B",
+      "category": "vision",
+      "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 16.95,
       "jobs": {
         "general": 8,
         "office": 7,
@@ -500,12 +500,12 @@
         "fast": 4
       },
       "judge": 7,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "blurb": "New on Hugging Face, added automatically on 2026-11-12 (apache-2.0 licence). Not tested by Quicksilver yet: its ratings are estimates from its size.",
       "vision": true,
-      "mmprojGB": 0.9,
-      "activeGB": 1.8,
+      "mmprojGB": 1.19,
+      "activeGB": 2.4,
       "auto": true,
-      "added": "2026-12-08",
+      "added": "2026-11-12",
       "license": "apache-2.0"
     },
     {
@@ -557,6 +557,31 @@
       "vision": true,
       "mmprojGB": 0.9,
       "activeGB": 1.8,
+      "auto": true,
+      "added": "2026-11-12",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "gemma-4-12b-it",
+      "name": "gemma 4 12b it",
+      "maker": "unsloth",
+      "params": "12B",
+      "category": "vision",
+      "repo": "unsloth/gemma-4-12b-it-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 7.12,
+      "jobs": {
+        "general": 7,
+        "office": 6,
+        "research": 6,
+        "coding": 6,
+        "vision": 6,
+        "fast": 4
+      },
+      "judge": 6,
+      "blurb": "New on Hugging Face, added automatically on 2026-11-12 (apache-2.0 licence). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.18,
       "auto": true,
       "added": "2026-11-12",
       "license": "apache-2.0"
@@ -614,31 +639,6 @@
       "license": "apache-2.0"
     },
     {
-      "id": "designworld-35b-rl",
-      "name": "DesignWorld 35B RL",
-      "maker": "bartowski",
-      "params": "35B",
-      "category": "vision",
-      "repo": "bartowski/FineEnvs_DesignWorld-35B-RL-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 22.32,
-      "jobs": {
-        "general": 8,
-        "office": 7,
-        "research": 7,
-        "coding": 7,
-        "vision": 7,
-        "fast": 4
-      },
-      "judge": 7,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-03 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.9,
-      "auto": true,
-      "added": "2026-12-03",
-      "license": "apache-2.0"
-    },
-    {
       "id": "sage-evolve-35b",
       "name": "Sage Evolve 35B",
       "maker": "bartowski",
@@ -662,54 +662,6 @@
       "auto": true,
       "added": "2026-12-08",
       "license": "mit"
-    },
-    {
-      "id": "gemma-4-12b-it",
-      "name": "gemma 4 12b it",
-      "maker": "unsloth",
-      "params": "12B",
-      "category": "vision",
-      "repo": "unsloth/gemma-4-12b-it-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 7.12,
-      "jobs": {
-        "general": 7,
-        "office": 6,
-        "research": 6,
-        "coding": 6,
-        "vision": 6,
-        "fast": 4
-      },
-      "judge": 6,
-      "blurb": "New on Hugging Face, added automatically on 2026-11-12 (apache-2.0 licence). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.18,
-      "auto": true,
-      "added": "2026-11-12",
-      "license": "apache-2.0"
-    },
-    {
-      "id": "dr-tulu2-4b",
-      "name": "DR Tulu2 4B",
-      "maker": "bartowski",
-      "params": "4B",
-      "category": "small",
-      "repo": "bartowski/allenai_DR-Tulu2-4B-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 2.74,
-      "jobs": {
-        "general": 5,
-        "office": 4,
-        "research": 4,
-        "coding": 4,
-        "vision": 0,
-        "fast": 8
-      },
-      "judge": 4,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-01 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "auto": true,
-      "added": "2026-12-01",
-      "license": "apache-2.0"
     },
     {
       "id": "ministral-3-14b-instruct-2512",
@@ -737,29 +689,53 @@
       "license": "apache-2.0"
     },
     {
-      "id": "qwen3-vl-8b-instruct-abliterated",
-      "name": "Qwen3 VL 8B Instruct abliterated",
-      "maker": "mradermacher",
-      "params": "8B",
-      "category": "open",
-      "repo": "mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF",
+      "id": "gemma-4-31b-it",
+      "name": "gemma 4 31B it",
+      "maker": "unsloth",
+      "params": "31B",
+      "category": "vision",
+      "repo": "unsloth/gemma-4-31B-it-GGUF",
       "quant": "Q4_K_M",
-      "sizeGB": 5.03,
+      "sizeGB": 18.32,
       "jobs": {
-        "general": 6,
-        "office": 5,
-        "research": 5,
-        "coding": 5,
-        "vision": 5,
-        "fast": 6
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 7,
+        "fast": 4
       },
-      "judge": 5,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "judge": 7,
+      "blurb": "New on Hugging Face, added automatically on 2026-11-12 (apache-2.0 licence). Not tested by Quicksilver yet: its ratings are estimates from its size.",
       "vision": true,
-      "mmprojGB": 0.75,
-      "open": true,
+      "mmprojGB": 1.2,
       "auto": true,
-      "added": "2026-12-08",
+      "added": "2026-11-12",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "qwen3.5-2b",
+      "name": "Qwen3.5 2B",
+      "maker": "bartowski",
+      "params": "2B",
+      "category": "vision",
+      "repo": "bartowski/Qwen_Qwen3.5-2B-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 1.4,
+      "jobs": {
+        "general": 4,
+        "office": 3,
+        "research": 3,
+        "coding": 3,
+        "vision": 4,
+        "fast": 8
+      },
+      "judge": 3,
+      "blurb": "Found on Hugging Face, added automatically on 2026-11-12 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.67,
+      "auto": true,
+      "added": "2026-11-12",
       "license": "apache-2.0"
     },
     {
@@ -813,6 +789,54 @@
       "license": "mit"
     },
     {
+      "id": "designworld-35b-rl",
+      "name": "DesignWorld 35B RL",
+      "maker": "bartowski",
+      "params": "35B",
+      "category": "vision",
+      "repo": "bartowski/FineEnvs_DesignWorld-35B-RL-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 22.32,
+      "jobs": {
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 7,
+        "fast": 4
+      },
+      "judge": 7,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-03 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.9,
+      "auto": true,
+      "added": "2026-12-03",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "spark-x2.6-4b",
+      "name": "Spark X2.6 4B",
+      "maker": "bartowski",
+      "params": "4B",
+      "category": "small",
+      "repo": "bartowski/Spark-X2.6-4B-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 2.62,
+      "jobs": {
+        "general": 5,
+        "office": 4,
+        "research": 4,
+        "coding": 4,
+        "vision": 0,
+        "fast": 8
+      },
+      "judge": 4,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-01 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "auto": true,
+      "added": "2026-12-01",
+      "license": "apache-2.0"
+    },
+    {
       "id": "k2-horizon-7b",
       "name": "K2 Horizon 7B",
       "maker": "bartowski",
@@ -833,6 +857,29 @@
       "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
       "auto": true,
       "added": "2026-12-08",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "smollm3-3b-128k",
+      "name": "SmolLM3 3B 128K",
+      "maker": "unsloth",
+      "params": "3B",
+      "category": "small",
+      "repo": "unsloth/SmolLM3-3B-128K-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 1.92,
+      "jobs": {
+        "general": 5,
+        "office": 4,
+        "research": 4,
+        "coding": 4,
+        "vision": 0,
+        "fast": 8
+      },
+      "judge": 4,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-09 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "auto": true,
+      "added": "2026-12-09",
       "license": "apache-2.0"
     },
     {
@@ -861,6 +908,58 @@
       "license": "mit"
     },
     {
+      "id": "zgcm-1.5-27b",
+      "name": "ZGCM 1.5 27B",
+      "maker": "bartowski",
+      "params": "27B",
+      "category": "vision",
+      "repo": "bartowski/zgcagi_ZGCM-1.5-27B-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 17.14,
+      "jobs": {
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 7,
+        "fast": 4
+      },
+      "judge": 7,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.93,
+      "auto": true,
+      "added": "2026-12-08",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "thinkingcap-qwen4-35b-a3b",
+      "name": "ThinkingCap Qwen4 35B A3B",
+      "maker": "bartowski",
+      "params": "35B",
+      "category": "vision",
+      "repo": "bartowski/bottlecapai_ThinkingCap-Qwen4-35B-A3B-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 36.13,
+      "jobs": {
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 7,
+        "fast": 4
+      },
+      "judge": 7,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-10 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.9,
+      "activeGB": 1.8,
+      "reasoning": true,
+      "auto": true,
+      "added": "2026-12-10",
+      "license": "apache-2.0"
+    },
+    {
       "id": "huihui-qwen3.5-4b-abliterated",
       "name": "Huihui Qwen3.5 4B abliterated",
       "maker": "mradermacher",
@@ -887,6 +986,32 @@
       "license": "apache-2.0"
     },
     {
+      "id": "qwen3-vl-8b-instruct-abliterated",
+      "name": "Qwen3 VL 8B Instruct abliterated",
+      "maker": "mradermacher",
+      "params": "8B",
+      "category": "open",
+      "repo": "mradermacher/Qwen3-VL-8B-Instruct-abliterated-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 5.03,
+      "jobs": {
+        "general": 6,
+        "office": 5,
+        "research": 5,
+        "coding": 5,
+        "vision": 5,
+        "fast": 6
+      },
+      "judge": 5,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.75,
+      "open": true,
+      "auto": true,
+      "added": "2026-12-08",
+      "license": "apache-2.0"
+    },
+    {
       "id": "huihui-qwen3.5-2b-abliterated",
       "name": "Huihui Qwen3.5 2B abliterated",
       "maker": "mradermacher",
@@ -910,6 +1035,30 @@
       "open": true,
       "auto": true,
       "added": "2026-11-26",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "gpt-oss-20b-heretic",
+      "name": "gpt oss 20b heretic",
+      "maker": "bartowski",
+      "params": "20B",
+      "category": "open",
+      "repo": "bartowski/p-e-w_gpt-oss-20b-heretic-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 15.85,
+      "jobs": {
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 0,
+        "fast": 4
+      },
+      "judge": 7,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "open": true,
+      "auto": true,
+      "added": "2026-12-08",
       "license": "apache-2.0"
     },
     {
@@ -989,55 +1138,6 @@
       "license": "apache-2.0"
     },
     {
-      "id": "gemma-4-31b-it",
-      "name": "gemma 4 31B it",
-      "maker": "unsloth",
-      "params": "31B",
-      "category": "vision",
-      "repo": "unsloth/gemma-4-31B-it-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 18.32,
-      "jobs": {
-        "general": 8,
-        "office": 7,
-        "research": 7,
-        "coding": 7,
-        "vision": 7,
-        "fast": 4
-      },
-      "judge": 7,
-      "blurb": "New on Hugging Face, added automatically on 2026-11-12 (apache-2.0 licence). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 1.2,
-      "auto": true,
-      "added": "2026-11-12",
-      "license": "apache-2.0"
-    },
-    {
-      "id": "gpt-oss-20b-heretic",
-      "name": "gpt oss 20b heretic",
-      "maker": "bartowski",
-      "params": "20B",
-      "category": "open",
-      "repo": "bartowski/p-e-w_gpt-oss-20b-heretic-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 15.85,
-      "jobs": {
-        "general": 8,
-        "office": 7,
-        "research": 7,
-        "coding": 7,
-        "vision": 0,
-        "fast": 4
-      },
-      "judge": 7,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "open": true,
-      "auto": true,
-      "added": "2026-12-08",
-      "license": "apache-2.0"
-    },
-    {
       "id": "qwen3.6-27b",
       "name": "Qwen3.6 27B",
       "maker": "unsloth",
@@ -1085,31 +1185,6 @@
       "mmprojGB": 0.67,
       "auto": true,
       "added": "2026-12-04",
-      "license": "apache-2.0"
-    },
-    {
-      "id": "qwen3.5-2b-moe-a1.3b-abliterated",
-      "name": "Qwen3.5 2B MoE A1.3B abliterated",
-      "maker": "mradermacher",
-      "params": "2B",
-      "category": "open",
-      "repo": "mradermacher/Qwen3.5-2B-MoE-A1.3B-abliterated-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 1.34,
-      "jobs": {
-        "general": 4,
-        "office": 3,
-        "research": 3,
-        "coding": 3,
-        "vision": 0,
-        "fast": 8
-      },
-      "judge": 3,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "activeGB": 0.8,
-      "open": true,
-      "auto": true,
-      "added": "2026-12-08",
       "license": "apache-2.0"
     },
     {
@@ -1164,31 +1239,6 @@
       "license": "mit"
     },
     {
-      "id": "daisyrose-27b",
-      "name": "DaisyRose 27B",
-      "maker": "bartowski",
-      "params": "27B",
-      "category": "vision",
-      "repo": "bartowski/RadixArk_DaisyRose-27B-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 17.33,
-      "jobs": {
-        "general": 8,
-        "office": 7,
-        "research": 7,
-        "coding": 7,
-        "vision": 7,
-        "fast": 4
-      },
-      "judge": 7,
-      "blurb": "Found on Hugging Face, added automatically on 2026-11-19 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.93,
-      "auto": true,
-      "added": "2026-11-19",
-      "license": "apache-2.0"
-    },
-    {
       "id": "molmoweb2-27b",
       "name": "molmoweb2 27B",
       "maker": "bartowski",
@@ -1238,14 +1288,14 @@
       "license": "apache-2.0"
     },
     {
-      "id": "spark-x2.6-4b",
-      "name": "Spark X2.6 4B",
+      "id": "dr-tulu2-4b",
+      "name": "DR Tulu2 4B",
       "maker": "bartowski",
       "params": "4B",
       "category": "small",
-      "repo": "bartowski/Spark-X2.6-4B-GGUF",
+      "repo": "bartowski/allenai_DR-Tulu2-4B-GGUF",
       "quant": "Q4_K_M",
-      "sizeGB": 2.62,
+      "sizeGB": 2.74,
       "jobs": {
         "general": 5,
         "office": 4,
@@ -1357,31 +1407,6 @@
       "license": "apache-2.0"
     },
     {
-      "id": "occ-4b",
-      "name": "OCC 4B",
-      "maker": "bartowski",
-      "params": "4B",
-      "category": "vision",
-      "repo": "bartowski/occ-ai_OCC-4B-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 2.8,
-      "jobs": {
-        "general": 5,
-        "office": 4,
-        "research": 4,
-        "coding": 4,
-        "vision": 4,
-        "fast": 8
-      },
-      "judge": 4,
-      "blurb": "Found on Hugging Face, added automatically on 2026-11-29 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.67,
-      "auto": true,
-      "added": "2026-11-29",
-      "license": "apache-2.0"
-    },
-    {
       "id": "molmoweb2-4b",
       "name": "molmoweb2 4B",
       "maker": "bartowski",
@@ -1407,26 +1432,29 @@
       "license": "apache-2.0"
     },
     {
-      "id": "smollm3-3b-128k",
-      "name": "SmolLM3 3B 128K",
-      "maker": "unsloth",
-      "params": "3B",
-      "category": "small",
-      "repo": "unsloth/SmolLM3-3B-128K-GGUF",
+      "id": "qwen3.8-27b-uncensored",
+      "name": "Qwen3.8 27B Uncensored",
+      "maker": "bartowski",
+      "params": "27B",
+      "category": "open",
+      "repo": "bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF",
       "quant": "Q4_K_M",
-      "sizeGB": 1.92,
+      "sizeGB": 17.77,
       "jobs": {
-        "general": 5,
-        "office": 4,
-        "research": 4,
-        "coding": 4,
-        "vision": 0,
-        "fast": 8
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 7,
+        "fast": 4
       },
-      "judge": 4,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-09 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "judge": 7,
+      "blurb": "Found on Hugging Face, added automatically on 2026-11-12 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.93,
+      "open": true,
       "auto": true,
-      "added": "2026-12-09",
+      "added": "2026-11-12",
       "license": "apache-2.0"
     },
     {
@@ -1508,26 +1536,26 @@
       "license": "apache-2.0"
     },
     {
-      "id": "actuate-spark-x2.6-4b",
-      "name": "Actuate Spark X2.6 4B",
+      "id": "spark-x2.6-1.7b",
+      "name": "Spark X2.6 1.7B",
       "maker": "bartowski",
-      "params": "4B",
+      "params": "1.7B",
       "category": "small",
-      "repo": "bartowski/srinath-exe_Actuate-Spark-X2.6-4B-GGUF",
+      "repo": "bartowski/Spark-X2.6-1.7B-GGUF",
       "quant": "Q4_K_M",
-      "sizeGB": 2.63,
+      "sizeGB": 1.09,
       "jobs": {
-        "general": 5,
-        "office": 4,
-        "research": 4,
-        "coding": 4,
+        "general": 4,
+        "office": 3,
+        "research": 3,
+        "coding": 3,
         "vision": 0,
         "fast": 8
       },
-      "judge": 4,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-04 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "judge": 3,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-10 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
       "auto": true,
-      "added": "2026-12-04",
+      "added": "2026-12-10",
       "license": "apache-2.0"
     },
     {
@@ -1605,6 +1633,30 @@
       "license": "llama3.1"
     },
     {
+      "id": "llama-3.1-8b-instruct-heretic",
+      "name": "Llama 3.1 8B Instruct heretic",
+      "maker": "bartowski",
+      "params": "8B",
+      "category": "open",
+      "repo": "bartowski/p-e-w_Llama-3.1-8B-Instruct-heretic-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 4.92,
+      "jobs": {
+        "general": 6,
+        "office": 5,
+        "research": 5,
+        "coding": 5,
+        "vision": 0,
+        "fast": 6
+      },
+      "judge": 5,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-10 (llama3.1 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "open": true,
+      "auto": true,
+      "added": "2026-12-10",
+      "license": "llama3.1"
+    },
+    {
       "id": "ornith-1.0-9b",
       "name": "Ornith 1.0 9B",
       "maker": "unsloth",
@@ -1650,57 +1702,6 @@
       "blurb": "New on Hugging Face, added automatically on 2026-11-12 (apache-2.0 licence). Not tested by Quicksilver yet: its ratings are estimates from its size.",
       "vision": true,
       "mmprojGB": 0.81,
-      "open": true,
-      "auto": true,
-      "added": "2026-11-12",
-      "license": "apache-2.0"
-    },
-    {
-      "id": "arete-27b",
-      "name": "Arete 27B",
-      "maker": "bartowski",
-      "params": "27B",
-      "category": "vision",
-      "repo": "bartowski/NousResearch_Arete-27B-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 17.2,
-      "jobs": {
-        "general": 8,
-        "office": 7,
-        "research": 7,
-        "coding": 7,
-        "vision": 7,
-        "fast": 4
-      },
-      "judge": 7,
-      "blurb": "Found on Hugging Face, added automatically on 2026-11-12 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.93,
-      "auto": true,
-      "added": "2026-11-12",
-      "license": "apache-2.0"
-    },
-    {
-      "id": "qwen3.8-27b-uncensored",
-      "name": "Qwen3.8 27B Uncensored",
-      "maker": "bartowski",
-      "params": "27B",
-      "category": "open",
-      "repo": "bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 17.77,
-      "jobs": {
-        "general": 8,
-        "office": 7,
-        "research": 7,
-        "coding": 7,
-        "vision": 7,
-        "fast": 4
-      },
-      "judge": 7,
-      "blurb": "Found on Hugging Face, added automatically on 2026-11-12 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.93,
       "open": true,
       "auto": true,
       "added": "2026-11-12",
@@ -1773,31 +1774,6 @@
       "blurb": "Found on Hugging Face, added automatically on 2026-11-12 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
       "vision": true,
       "mmprojGB": 0.88,
-      "auto": true,
-      "added": "2026-11-12",
-      "license": "apache-2.0"
-    },
-    {
-      "id": "qwen3.5-2b",
-      "name": "Qwen3.5 2B",
-      "maker": "bartowski",
-      "params": "2B",
-      "category": "vision",
-      "repo": "bartowski/Qwen_Qwen3.5-2B-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 1.4,
-      "jobs": {
-        "general": 4,
-        "office": 3,
-        "research": 3,
-        "coding": 3,
-        "vision": 4,
-        "fast": 8
-      },
-      "judge": 3,
-      "blurb": "Found on Hugging Face, added automatically on 2026-11-12 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.67,
       "auto": true,
       "added": "2026-11-12",
       "license": "apache-2.0"
@@ -1881,6 +1857,31 @@
       "license": "apache-2.0"
     },
     {
+      "id": "darwin-35b-ztc-coldweight",
+      "name": "Darwin 35B ZTC ColdWeight",
+      "maker": "bartowski",
+      "params": "35B",
+      "category": "vision",
+      "repo": "bartowski/FINAL-Bench_Darwin-35B-ZTC-ColdWeight-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 36.13,
+      "jobs": {
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 7,
+        "fast": 4
+      },
+      "judge": 7,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-10 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.9,
+      "auto": true,
+      "added": "2026-12-10",
+      "license": "apache-2.0"
+    },
+    {
       "id": "phai-a1-35b-1m",
       "name": "Phai A1 35B 1M",
       "maker": "bartowski",
@@ -1903,6 +1904,56 @@
       "mmprojGB": 0.9,
       "auto": true,
       "added": "2026-11-22",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "daisyrose-27b",
+      "name": "DaisyRose 27B",
+      "maker": "bartowski",
+      "params": "27B",
+      "category": "vision",
+      "repo": "bartowski/RadixArk_DaisyRose-27B-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 17.33,
+      "jobs": {
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 7,
+        "fast": 4
+      },
+      "judge": 7,
+      "blurb": "Found on Hugging Face, added automatically on 2026-11-19 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.93,
+      "auto": true,
+      "added": "2026-11-19",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "arete-27b",
+      "name": "Arete 27B",
+      "maker": "bartowski",
+      "params": "27B",
+      "category": "vision",
+      "repo": "bartowski/NousResearch_Arete-27B-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 17.2,
+      "jobs": {
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 7,
+        "fast": 4
+      },
+      "judge": 7,
+      "blurb": "Found on Hugging Face, added automatically on 2026-11-12 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.93,
+      "auto": true,
+      "added": "2026-11-12",
       "license": "apache-2.0"
     },
     {
@@ -2180,6 +2231,32 @@
       "license": "apache-2.0"
     },
     {
+      "id": "kvark-sparkle-2.0-35b-a3b",
+      "name": "Kvark Sparkle 2.0 35B A3B",
+      "maker": "bartowski",
+      "params": "35B",
+      "category": "vision",
+      "repo": "bartowski/Egzakta_Kvark-Sparkle-2.0-35B-A3B-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 36.13,
+      "jobs": {
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 7,
+        "fast": 4
+      },
+      "judge": 7,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-10 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.9,
+      "activeGB": 1.8,
+      "auto": true,
+      "added": "2026-12-10",
+      "license": "apache-2.0"
+    },
+    {
       "id": "molmoweb2-9b",
       "name": "molmoweb2 9B",
       "maker": "bartowski",
@@ -2225,6 +2302,31 @@
       "blurb": "Found on Hugging Face, added automatically on 2026-12-01 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
       "auto": true,
       "added": "2026-12-01",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "occ-4b",
+      "name": "OCC 4B",
+      "maker": "bartowski",
+      "params": "4B",
+      "category": "vision",
+      "repo": "bartowski/occ-ai_OCC-4B-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 2.8,
+      "jobs": {
+        "general": 5,
+        "office": 4,
+        "research": 4,
+        "coding": 4,
+        "vision": 4,
+        "fast": 8
+      },
+      "judge": 4,
+      "blurb": "Found on Hugging Face, added automatically on 2026-11-29 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.67,
+      "auto": true,
+      "added": "2026-11-29",
       "license": "apache-2.0"
     },
     {
@@ -2353,30 +2455,6 @@
       "license": "apache-2.0"
     },
     {
-      "id": "xing4.0-29b-a4b",
-      "name": "Xing4.0 29B A4B",
-      "maker": "bartowski",
-      "params": "29B",
-      "category": "large",
-      "repo": "bartowski/XingChen-AGI_Xing4.0-29B-A4B-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 20.06,
-      "jobs": {
-        "general": 8,
-        "office": 7,
-        "research": 7,
-        "coding": 7,
-        "vision": 0,
-        "fast": 4
-      },
-      "judge": 7,
-      "blurb": "Found on Hugging Face, added automatically on 2026-11-12 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "activeGB": 2.4,
-      "auto": true,
-      "added": "2026-11-12",
-      "license": "apache-2.0"
-    },
-    {
       "id": "qwen2.5-vl-7b-nsfw-caption-v3",
       "name": "Qwen2.5 VL 7B NSFW Caption V3",
       "maker": "bartowski",
@@ -2451,32 +2529,6 @@
       "license": "apache-2.0"
     },
     {
-      "id": "qwen3-vl-32b-thinking",
-      "name": "Qwen3 VL 32B Thinking",
-      "maker": "Qwen",
-      "params": "32B",
-      "category": "vision",
-      "repo": "Qwen/Qwen3-VL-32B-Thinking-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 19.76,
-      "jobs": {
-        "general": 8,
-        "office": 7,
-        "research": 7,
-        "coding": 7,
-        "vision": 7,
-        "fast": 4
-      },
-      "judge": 7,
-      "blurb": "Found on Hugging Face, added automatically on 2026-11-12 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.77,
-      "reasoning": true,
-      "auto": true,
-      "added": "2026-11-12",
-      "license": "apache-2.0"
-    },
-    {
       "id": "ministral-3-8b-reasoning-2512",
       "name": "Ministral 3 8B Reasoning 2512",
       "maker": "mistralai",
@@ -2500,6 +2552,32 @@
       "reasoning": true,
       "auto": true,
       "added": "2026-11-12",
+      "license": "apache-2.0"
+    },
+    {
+      "id": "openthai2.2-qwen4-35b-a3b",
+      "name": "OpenThai2.2 Qwen4 35b a3b",
+      "maker": "bartowski",
+      "params": "35B",
+      "category": "vision",
+      "repo": "bartowski/iapp_OpenThai2.2-Qwen4-35b-a3b-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 36.13,
+      "jobs": {
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 7,
+        "fast": 4
+      },
+      "judge": 7,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.9,
+      "activeGB": 1.8,
+      "auto": true,
+      "added": "2026-12-08",
       "license": "apache-2.0"
     },
     {
@@ -2553,6 +2631,31 @@
       "license": "apache-2.0"
     },
     {
+      "id": "sico-gui-4b",
+      "name": "Sico GUI 4B",
+      "maker": "bartowski",
+      "params": "4B",
+      "category": "vision",
+      "repo": "bartowski/Sico-GUI-4B-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 2.74,
+      "jobs": {
+        "general": 5,
+        "office": 4,
+        "research": 4,
+        "coding": 4,
+        "vision": 4,
+        "fast": 8
+      },
+      "judge": 4,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-05 (mit license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.67,
+      "auto": true,
+      "added": "2026-12-05",
+      "license": "mit"
+    },
+    {
       "id": "sico-gui-0.8b",
       "name": "Sico GUI 0.8B",
       "maker": "bartowski",
@@ -2576,6 +2679,29 @@
       "auto": true,
       "added": "2026-12-05",
       "license": "mit"
+    },
+    {
+      "id": "actuate-spark-x2.6-4b",
+      "name": "Actuate Spark X2.6 4B",
+      "maker": "bartowski",
+      "params": "4B",
+      "category": "small",
+      "repo": "bartowski/srinath-exe_Actuate-Spark-X2.6-4B-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 2.63,
+      "jobs": {
+        "general": 5,
+        "office": 4,
+        "research": 4,
+        "coding": 4,
+        "vision": 0,
+        "fast": 8
+      },
+      "judge": 4,
+      "blurb": "Found on Hugging Face, added automatically on 2026-12-04 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "auto": true,
+      "added": "2026-12-04",
+      "license": "apache-2.0"
     },
     {
       "id": "pictor-27b",
@@ -2772,6 +2898,32 @@
       "license": "apache-2.0"
     },
     {
+      "id": "qwen3-vl-32b-thinking",
+      "name": "Qwen3 VL 32B Thinking",
+      "maker": "Qwen",
+      "params": "32B",
+      "category": "vision",
+      "repo": "Qwen/Qwen3-VL-32B-Thinking-GGUF",
+      "quant": "Q4_K_M",
+      "sizeGB": 19.76,
+      "jobs": {
+        "general": 8,
+        "office": 7,
+        "research": 7,
+        "coding": 7,
+        "vision": 7,
+        "fast": 4
+      },
+      "judge": 7,
+      "blurb": "Found on Hugging Face, added automatically on 2026-11-12 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
+      "vision": true,
+      "mmprojGB": 0.77,
+      "reasoning": true,
+      "auto": true,
+      "added": "2026-11-12",
+      "license": "apache-2.0"
+    },
+    {
       "id": "qwen3-vl-30b-a3b-thinking",
       "name": "Qwen3 VL 30B A3B Thinking",
       "maker": "Qwen",
@@ -2822,82 +2974,6 @@
       "license": "apache-2.0"
     },
     {
-      "id": "zgcm-1.5-27b",
-      "name": "ZGCM 1.5 27B",
-      "maker": "bartowski",
-      "params": "27B",
-      "category": "vision",
-      "repo": "bartowski/zgcagi_ZGCM-1.5-27B-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 17.14,
-      "jobs": {
-        "general": 8,
-        "office": 7,
-        "research": 7,
-        "coding": 7,
-        "vision": 7,
-        "fast": 4
-      },
-      "judge": 7,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.93,
-      "auto": true,
-      "added": "2026-12-08",
-      "license": "apache-2.0"
-    },
-    {
-      "id": "openthai2.2-qwen4-35b-a3b",
-      "name": "OpenThai2.2 Qwen4 35b a3b",
-      "maker": "bartowski",
-      "params": "35B",
-      "category": "vision",
-      "repo": "bartowski/iapp_OpenThai2.2-Qwen4-35b-a3b-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 36.13,
-      "jobs": {
-        "general": 8,
-        "office": 7,
-        "research": 7,
-        "coding": 7,
-        "vision": 7,
-        "fast": 4
-      },
-      "judge": 7,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-08 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.9,
-      "activeGB": 1.8,
-      "auto": true,
-      "added": "2026-12-08",
-      "license": "apache-2.0"
-    },
-    {
-      "id": "sico-gui-4b",
-      "name": "Sico GUI 4B",
-      "maker": "bartowski",
-      "params": "4B",
-      "category": "vision",
-      "repo": "bartowski/Sico-GUI-4B-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 2.74,
-      "jobs": {
-        "general": 5,
-        "office": 4,
-        "research": 4,
-        "coding": 4,
-        "vision": 4,
-        "fast": 8
-      },
-      "judge": 4,
-      "blurb": "Found on Hugging Face, added automatically on 2026-12-05 (mit license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "vision": true,
-      "mmprojGB": 0.67,
-      "auto": true,
-      "added": "2026-12-05",
-      "license": "mit"
-    },
-    {
       "id": "axonmed-7b-thinking",
       "name": "AxonMed 7B Thinking",
       "maker": "bartowski",
@@ -2919,29 +2995,6 @@
       "reasoning": true,
       "auto": true,
       "added": "2026-11-22",
-      "license": "apache-2.0"
-    },
-    {
-      "id": "lythri-tada-4b",
-      "name": "Lythri Tada 4B",
-      "maker": "bartowski",
-      "params": "4B",
-      "category": "general",
-      "repo": "bartowski/Lythri_Lythri-Tada-4B-GGUF",
-      "quant": "Q4_K_M",
-      "sizeGB": 3.17,
-      "jobs": {
-        "general": 5,
-        "office": 4,
-        "research": 4,
-        "coding": 4,
-        "vision": 0,
-        "fast": 8
-      },
-      "judge": 4,
-      "blurb": "Found on Hugging Face, added automatically on 2026-11-12 (apache-2.0 license). Not tested by Quicksilver yet: its ratings are estimates from its size.",
-      "auto": true,
-      "added": "2026-11-12",
       "license": "apache-2.0"
     },
     {
@@ -2992,12 +3045,12 @@
     }
   ],
   "successors": {
-    "gemma-3-27b": "gemma-4-31b-it",
     "qwen3-vl-8b": "qwen3.5-9b",
+    "gemma-3-27b": "gemma-4-31b-it",
     "gemma-3-12b": "gemma-4-12b-it",
+    "qwen3-vl-2b": "qwen3.5-2b",
     "qwen3-vl-4b": "qwen3.5-4b",
     "gemma-3-27b-uncensored": "gemma-4-26b-a4b-heretic",
-    "qwen3-vl-2b": "qwen3.5-2b",
     "qwen2.5-3b": "qwen3-4b",
     "phi-3.5-mini": "qwen3-4b",
     "qwen2.5-7b": "qwen3-8b",
@@ -3050,11 +3103,11 @@
   },
   "recipes": [],
   "autoSuccessors": [
-    "gemma-3-27b",
     "qwen3-vl-8b",
+    "gemma-3-27b",
     "gemma-3-12b",
+    "qwen3-vl-2b",
     "qwen3-vl-4b",
-    "gemma-3-27b-uncensored",
-    "qwen3-vl-2b"
+    "gemma-3-27b-uncensored"
   ]
 }
