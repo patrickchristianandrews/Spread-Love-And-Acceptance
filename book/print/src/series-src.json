@@ -194,6 +194,46 @@
    ],
    "colPx": 409,
    "only_when_named": true
+  },
+  {
+   "id": "omnibus-complete-series",
+   "kind": "book",
+   "edition": "bw",
+   "gray": true,
+   "trim": [
+    7,
+    10
+   ],
+   "colPx": 490,
+   "paper_in": 0.002252,
+   "price": 29.99,
+   "cost": "kdp_bw_large_long",
+   "cover": "cover-omnibus-complete-series",
+   "title": "Spread Love & Acceptance: The Complete Series",
+   "n": 0,
+   "chapters": 27,
+   "only_when_named": true
+  },
+  {
+   "id": "omnibus-complete-series-hardcover",
+   "kind": "case",
+   "of": "omnibus-complete-series",
+   "edition": "bw",
+   "gray": true,
+   "trim": [
+    7,
+    10
+   ],
+   "paper_in": 0.002252,
+   "price": 39.99,
+   "cost": "kdp_hc_bw",
+   "cover": "cover-omnibus-complete-series-hardcover",
+   "title": "Spread Love & Acceptance: The Complete Series (hardcover)",
+   "n": 0,
+   "only_when_named": true,
+   "edge_x": 0.787,
+   "edge_y": 0.7085,
+   "spine_add": 0.189
   }
  ],
  "costs": {
