@@ -73,6 +73,8 @@ def main():
     for f in sorted(glob.glob(os.path.join(ROOT, 'go', '*.html'))):
         page = '/go/' + os.path.basename(f)[:-5]
         s = open(f, encoding='utf-8').read()
+        # owner, Dec 2026: the code at the end of each chapter opens that chapter's section of the book's page (go/book1#ch-...)
+        cards.setdefault(page, set()).update(re.findall(r'<section class="gc-sec gb-sec" id="([^"]+)"', s))
         for m in re.finditer(r'<li class="go-card" id="([^"]+)">(.*?)</li>', s, re.S):
             cards.setdefault(page, set()).add(m.group(1))
             a = re.search(r'<a class="go-open" href="([^"]+)"', m.group(2))

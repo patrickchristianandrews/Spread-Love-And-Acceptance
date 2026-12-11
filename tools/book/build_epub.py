@@ -254,7 +254,7 @@ def unwrap(el):
 
 
 # ---------- what print shows and an ebook doesn't ----------
-DROP_CLASSES = {'pe-qr', 'pe-mark', 'pk-puzzle', 'pk-sec-art', 'lg-box-qr', 'pe-recto-pad', 'no-print', 'dig', 'pillar-line', 'depth-bar', 'pe-noprint', 'nine-more', 'pe-th-opt',
+DROP_CLASSES = {'pe-qr', 'pe-end-go', 'pe-mark', 'pk-puzzle', 'pk-sec-art', 'lg-box-qr', 'pe-recto-pad', 'no-print', 'dig', 'pillar-line', 'depth-bar', 'pe-noprint', 'nine-more', 'pe-th-opt',
                 'gl-dive', 'bt-switch', 'book-end', 'book-open', 'ch-num', 'bh-u', 'wt-u', 'pe-use-u', 'pe-u', 'pe-xref', 'tsk-line', 'tsk-line-btn'}
 DROP_TAGS = {'script', 'style', 'button', 'form', 'input', 'select', 'textarea', 'noscript', 'iframe', 'object', 'video', 'audio', 'canvas', 'template'}
 KEEP_ATTRS = {'id', 'class', 'href', 'src', 'alt', 'title', 'lang', 'scope', 'colspan', 'rowspan', 'start', 'reversed', 'role', 'width', 'height',

@@ -64,7 +64,7 @@ pg = B.pg
 # calculator / spine width": kdp.amazon.com/help/topic/G201953020). The same factor for the 8.5 x 11 workbook.
 PAPER_IN = 0.002252
 # column widths in CSS pixels (96 a inch), for build_pdfs.js's "wider than the text column" check
-COL_PX = {'book': round((6 - 15.24 / 25.4 - 29 / 25.4) * 96), 'workbook': round((8.5 - 0.75 - 0.5) * 96), 'pocket': round((5 - 15 / 25.4 - 11 / 25.4) * 96)}
+COL_PX = {'book': round((6 - 15.24 / 25.4 - 12.7 / 25.4) * 96), 'workbook': round((8.5 - 0.75 - 0.5) * 96), 'pocket': round((5 - 15 / 25.4 - 11 / 25.4) * 96)}
 
 # printing cost and royalty on Amazon (US, looked up October 2026). logicbook14: the owner sells on Amazon only, so the
 # cost model has Amazon's own channel and nothing else. KDP pays 60% at a list price of $9.99 and up and 50% below it
@@ -193,6 +193,26 @@ def qr(url):
     url = go_url(url)
     QRS.append(url)
     return B.qr_slot(url)
+
+
+# owner, Dec 2026 ("Page 6 + chapter ends"): Books 1 to 4 print one code on page 6 (the book's page, go/book1 to go/book4)
+# and one at the end of each chapter (that chapter's part of the same page). The margin codes and the back-page codes are
+# gone; their names stay in bold and their addresses stay printed.
+BACK_CODES = False
+MC.PRINT_CODES = False
+
+
+def bq(url):
+    return qr(url) if BACK_CODES else ''
+
+
+def chapter_code(book, slug, coded):
+    """the code at the end of a chapter: this book's page on the website, opened at the chapter (tools/go/build_book_pages.py)"""
+    # a chapter that names only whole sections of the site (Book 4's afterword) has no list of its own on that page
+    if not book.get('n') or not any('#' in g for g in coded):
+        return ''
+    return ('<div class="pe-end-go ps-copy-dl">%s<p><strong>Everything this chapter names, in one list.</strong> Scan the code, or go to '
+            '<span class="ps-addr">spreadloveandacceptance.com/go/book%d</span>.</p></div>') % (qr(SITE + '/go/book%d#ch-%s' % (book['n'], slug)), book['n'])
 
 
 def check_qrs():
@@ -593,9 +613,8 @@ def meet_page(book, found=()):
           '<p>%s <strong>A tool</strong> is a helper you use on the website%s. You use it and it gives you something back.</p>'
           '<p class="ps-meet-note">Workpapers and tools are kept in separate lists. Both are free and need no account, and what you '
           'type stays on your own device.</p>'
-          '<p class="ps-meet-codes"><strong>The codes in the margin.</strong> A small code in the margin opens a page on the website, '
-          'at the thing named in bold beside it. Under each code is its short address, such as go/self: type '
-          'spreadloveandacceptance.com/go/self to open the same page.</p></div>') % (
+          '<p class="ps-meet-codes"><strong>The codes.</strong> Names in bold are things you can find on the website. At the end of '
+          'each chapter, one code opens this book’s page at that chapter, with everything the chapter names in one list.</p></div>') % (
         hints.tag('wp', wp), esc(hints.wp_label(wp)), esc(wp['name']), esc(wb), hints.tag('tool'),
         (', such as “Tool: %s”' % esc(tl['name'])) if tl else '')
     s += '<p class="ps-meet-h">Three friends who give hints</p><ul class="bh-friends ps-friends">'
@@ -801,7 +820,7 @@ def research_short(book, here):
         book['color'], book['tint'], mark('notes'))
     s += ('<div class="ps-online-box">%s<p>The %s these chapters draw on, briefly. The full list, '
           'with what each study found, how strong the finding is and where to read it, is online: '
-          '<span class="ps-addr">spreadloveandacceptance.com/go/read</span>.</p></div>') % (qr('/research.html'), ('%d entries' % n) if n == n_diff else '%d entries (%d different sources, some under more than one chapter)' % (n, n_diff))
+          '<span class="ps-addr">spreadloveandacceptance.com/go/read</span>.</p></div>') % (bq('/research.html'), ('%d entries' % n) if n == n_diff else '%d entries (%d different sources, some under more than one chapter)' % (n, n_diff))
     for slug in book['chapters']:
         if slug not in notes:
             continue
@@ -850,14 +869,14 @@ def logic_free_page(book, epub=False):
              'reactions that can look odd or over the top from the outside, each laid out the same way, with the other person’s side and one small step.</p>'
              '<p>You can type what happened in your own words and see the closest situations, pick another picture when the first doesn’t click, and build a card of '
              'your own. It is free, with no account, and what you type stays on your device.</p>'
-             '<p>The pocket guide in this series, <em>%s</em>, collects %d of them, one to a page. It is free to download as a PDF or ebook at %s; the code on the series page opens the download.</p>') % (esc(POCKET['title']), n, DL_ADDR)
+             '<p>The pocket guide in this series, <em>%s</em>, collects %d of them, one to a page. It is free to download as a PDF or ebook at %s.</p>') % (esc(POCKET['title']), n, DL_ADDR)
     if epub:
         return ('<section class="pe-back ps-logic" id="logic"><h1 class="pe-back-h">The Logic Behind It: more examples on the website</h1>%s'
                 '<p><a href="%s%s">spreadloveandacceptance.com/the-logic-behind-it</a></p></section>') % (words, SITE, LOGIC_PAGE)
     return ('<section class="pe-back ps-logic no-bubble" data-no-bubble id="logic" style="--pc:%s;--pt:%s">%s<p class="lg-box-k">%s<span>On the website</span></p>'
             '<h1 class="pe-back-h">The Logic Behind It: more examples on the website</h1>%s'
-            '<div class="ps-logic-code">%s<p><strong>Scan to open</strong>Or type the address.<span class="ps-addr">spreadloveandacceptance.com/the-logic-behind-it</span></p></div>'
-            '</section>') % (book['color'], book['tint'], mark('logic'), __import__('pocket').puzzle_svg(), words, qr(LOGIC_PAGE))
+            '<div class="ps-logic-code">%s<p><strong>To open it</strong>Type the address.<span class="ps-addr">spreadloveandacceptance.com/the-logic-behind-it</span></p></div>'
+            '</section>') % (book['color'], book['tint'], mark('logic'), __import__('pocket').puzzle_svg(), words, bq(LOGIC_PAGE))
 
 
 IDEAS = json.load(open(os.path.join(ROOT, 'tools', 'book', 'ideas-map.json'), encoding='utf-8'))
@@ -970,7 +989,7 @@ def alltools_pages(book, kind='book', epub=False):
             continue
         groups.setdefault(MC.cat_of(g), []).append((r, g))
     lede = ('The main tools and worksheets on the website, free, with no account, on seven pages. ' +
-            ('Tap a name to open it.' if epub else 'Scan a page’s code with your phone’s camera, or type its address, then pick the tool by name.') +
+            ('Tap a name to open it.' if epub else 'Scan a page’s code with your phone’s camera, or type its address, then pick the tool by name.' if (BACK_CODES or kind == 'workbook') else 'Type a page’s address, then pick the tool by name.') +
             ' What you type stays on your device.')
     col, tint = book['color'], book['tint']
     blocks = ''
@@ -994,7 +1013,7 @@ def alltools_pages(book, kind='book', epub=False):
         if cid == 'read' and not items:
             lis = ''.join('<li><b>%s</b><span class="ps-gc-d">%s</span></li>' % (esc(t), esc(d)) for t, d in READ_ITEMS)
         head = ('<a href="%s%s">%s</a>' % (SITE, url, esc(title))) if epub else esc(title)
-        code = '' if epub else '<div class="ps-gc-q">%s<span class="ps-gc-cap">go/%s</span></div>' % (qr(url), cid)
+        code = '' if (epub or not (BACK_CODES or kind == 'workbook')) else '<div class="ps-gc-q">%s<span class="ps-gc-cap">go/%s</span></div>' % (qr(url), cid)
         blocks += ('<div class="ps-gc">%s<div class="ps-gc-t"><h2 class="ps-gc-h">%s</h2><p class="ps-gc-a">%s</p><p class="ps-gc-l">%s</p>'
                    '<ul class="ps-gc-list">%s</ul></div></div>') % (code, head, 'spreadloveandacceptance.com/go/' + cid, esc(cl), lis)
     cls = 'ps-alltools ps-alltools-one' if kind == 'workbook' else 'ps-alltools'
@@ -1013,9 +1032,9 @@ def series_page(book):
     s += '</ol>'
     # listing26 (owner): the books that are free to download, with one code to the download page
     s += ('<div class="ps-copy-dl ps-series-free">%s<p><strong>Free to download:</strong> <em>%s</em> (the pocket guide), <em>%s</em> (the workbook) '
-          'and The Frequency Buddies Books (two books for children with Tidbit and Sugarfoot). Scan the code, or go to '
+          'and The Frequency Buddies Books (two books for children with Tidbit and Sugarfoot). Go to '
           '<span class="ps-addr">%s</span>.</p></div>') % (
-        qr('/book/download.html'), esc(POCKET['title']), esc(CFG['workbook']['title']), DL_ADDR)
+        bq('/book/download.html'), esc(POCKET['title']), esc(CFG['workbook']['title']), DL_ADDR)
     s += '</section>'
     return s
 
@@ -1159,12 +1178,12 @@ def showcase(book, epub=False):
     head = ('<p class="ps-sc-k">On the website</p><h1 class="ps-sc-h">More help on the website</h1>'
             '<p class="ps-sc-lede">At spreadloveandacceptance.com you’ll find tools that do the math for you, guided journeys, '
             'a raindrop professor with kind hints and a few cozy games. They are free, with no account.</p>')
-    home = ('<div class="ps-sc-home">%s<p><strong>Start here</strong>Scan with your phone’s camera to open the home page.'
-            '<span class="ps-addr">spreadloveandacceptance.com</span></p></div>') % ('' if epub else qr('/'))
+    home = ('<div class="ps-sc-home">%s<p><strong>Start here</strong>Type the address to open the home page.'
+            '<span class="ps-addr">spreadloveandacceptance.com</span></p></div>') % ('' if epub else bq('/'))
 
     def panel(item):
         key, t, words, link, artk = item
-        q = '' if epub else qr(link)
+        q = '' if epub else bq(link)
         t_html = ('<a href="%s%s">%s</a>' % (SITE, link, esc(t))) if epub else esc(t)
         return ('<div class="ps-sc-card ps-sc-%s">%s<div class="ps-sc-txt">%s<p class="ps-sc-t">%s</p><p class="ps-sc-d">%s</p>'
                 '</div><p class="ps-addr">%s</p></div>') % (key, q, _sc_art(artk, c) if not epub or artk in ('puddles', 'pups') else '', t_html, esc(words),
@@ -1218,9 +1237,6 @@ def page_rules(book, here_order, back_keys):
     for k, label in back_keys:
         r.append('#%s{page:sb-%s}' % (k, k))
         r.append(rules('sb-' + k, label))
-        if k not in CODED_NOW:
-            # book31: a back page with no margin codes keeps the book's earlier, wider text column
-            r.append('@page sb-%s:right{margin:15.24mm 12.7mm 19.05mm 19.05mm}@page sb-%s:left{margin:15.24mm 19.05mm 19.05mm 12.7mm}' % (k, k))
 
     return '<style media="print">%s</style>' % '\n'.join(r)
 
@@ -1269,6 +1285,10 @@ def build_book(book, where):
         QRS.extend(SITE + g for g in coded)
         SCAN_COUNT[(book['id'], slug)] = len(coded)
         margin_codes[slug] = list(coded)
+        cc = chapter_code(book, slug, coded)
+        if cc:
+            k_ = art.rfind('</aside>')
+            art = art[:k_] + cc + art[k_:]
         arts.append((slug, art))
         body.append(art)
     # the back of the book: built before finish_package, so their page references get markers

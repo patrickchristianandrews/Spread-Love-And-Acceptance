@@ -4,12 +4,12 @@
    the paper and the parts the series adds; the type and the boxes are the book's own.
    - Plain white pages: no cream paper and no full-page tinted panels (heavy ink shows through 55# paper).
    - Colour for headings, the character hints, the Workpaper and Tool tags and the figures.
-   - Margins: 0.6 in inside (KDP's minimum gutter is 0.5 in from 151 pages), 1.14 in outside, where the codes sit. No bleed.
+   - Margins: 0.6 in inside (KDP's minimum gutter is 0.5 in from 151 pages), 0.5 in outside. No bleed.
    - Body text 11 pt. */
-/* book31: 0.6 in inside, 1.14 in outside: the outside margin holds the codes (0.71 in wide, 0.14 in from the text, 0.29 in from the trim) */
-@page { size: 6in 9in; margin: 15.24mm 29mm 19.05mm 15.24mm; }
-@page :right { margin: 15.24mm 29mm 19.05mm 15.24mm; }
-@page :left { margin: 15.24mm 15.24mm 19.05mm 29mm; }
+/* owner, Dec 2026: no codes in the margin any more (one code on page 6, one at the end of each chapter), so 0.6 in inside, 0.5 in outside */
+@page { size: 6in 9in; margin: 15.24mm 12.7mm 19.05mm 15.24mm; }
+@page :right { margin: 15.24mm 12.7mm 19.05mm 15.24mm; }
+@page :left { margin: 15.24mm 15.24mm 19.05mm 12.7mm; }
 @page pe-front { @bottom-left { content: none; border: 0; } @bottom-center { content: none; border: 0; } @bottom-right { content: none; border: 0; } }
 
 :root { --paper: #fff; --line: #D9CBA3; }
@@ -414,3 +414,7 @@ body { font-size: 11pt; line-height: 1.55; }
 .ps-copy-dl p { margin: 0 !important; }
 .ps-copy-dl .pe-qr, .ps-copy-dl .pe-qr svg { flex: 0 0 17mm; width: 17mm; height: 17mm; }
 .ps-series-free { margin-top: 3mm; border: 1pt solid var(--pc, #6A52A0); border-radius: 2mm; padding: 2.4mm 3mm; font-size: 8.1pt; line-height: 1.4; break-inside: avoid; }
+
+/* owner, Dec 2026: the code at the end of each chapter */
+.pe-end-go { margin: 3mm 0 0; break-inside: avoid; }
+.pe-end-go p { font-size: 9.6pt; line-height: 1.45; }

@@ -29,6 +29,7 @@ VOID = {'br', 'img', 'hr', 'wbr', 'input', 'meta', 'link', 'source', 'col', 'pat
         'polygon', 'ellipse', 'use', 'stop'}
 HIDDEN = re.compile(r'\b(?:no-print|pe-noprint|noprint|ps-scan)\b')
 COUNTER = [0]
+PRINT_CODES = True   # owner, Dec 2026: build_series.py turns this off (Books 1 to 4 keep the bold names, not the margin codes)
 
 
 def cats():
@@ -146,6 +147,8 @@ def strip_codes(s):
 
 
 def marker(g, url):
+    if not PRINT_CODES:
+        return ''
     COUNTER[0] += 1
     return ('<span class="pe-mark pe-mq" aria-hidden="true" data-mq="%d" data-mq-u="%s" data-mq-c="%s">zqmqx%dqz</span>' % (
         COUNTER[0], html.escape(url, quote=True), caption(g), COUNTER[0]))

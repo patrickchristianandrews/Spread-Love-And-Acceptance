@@ -3,23 +3,23 @@
  "samples": {
   "book-1-know-yourself-kindly": {
    "file": "sample-book-1-know-yourself-kindly.pdf",
-   "pages": 25,
-   "bytes": 451378
+   "pages": 23,
+   "bytes": 387452
   },
   "book-2-heal-and-steady": {
    "file": "sample-book-2-heal-and-steady.pdf",
    "pages": 25,
-   "bytes": 535088
+   "bytes": 447881
   },
   "book-3-understanding-each-other": {
    "file": "sample-book-3-understanding-each-other.pdf",
-   "pages": 23,
-   "bytes": 437507
+   "pages": 21,
+   "bytes": 372756
   },
   "book-4-share-the-load": {
    "file": "sample-book-4-share-the-load.pdf",
    "pages": 25,
-   "bytes": 493680
+   "bytes": 422188
   }
  }
 }

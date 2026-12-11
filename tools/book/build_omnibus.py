@@ -32,7 +32,7 @@ import series_text as ST  # noqa: E402
 B = S.B
 ID = 'omnibus-complete-series'
 TRIM = [7, 10]
-COL_MM = 177.8 - 29 - 19.05          # the text column: 7 in, less the outside margin (29 mm) and the inside margin (0.75 in)
+COL_MM = 177.8 - 12.7 - 19.05        # the text column: 7 in, less the outside margin (0.5 in) and the inside margin (0.75 in)
 SUB = 'Four books on understanding yourself, growing together and building healthy, resilient bonds with partners, family, friends, roommates and coworkers'   # owner, Dec 2026: written for readers new to the series
 TITLE = 'The Complete Series'
 COLOR, TINT = '#2B2620', '#F3EEE2'
@@ -432,9 +432,9 @@ def front(books):
 
 CSS = '''<style media="print">
 /* the combined volume (build_omnibus.py): 7 x 10 in, KDP large trim, a 0.75 in inside margin */
-@page { size: 7in 10in; margin: 15.24mm 29mm 19.05mm 19.05mm; }
-@page :right { margin: 15.24mm 29mm 19.05mm 19.05mm; }
-@page :left { margin: 15.24mm 19.05mm 19.05mm 29mm; }
+@page { size: 7in 10in; margin: 15.24mm 12.7mm 19.05mm 19.05mm; }
+@page :right { margin: 15.24mm 12.7mm 19.05mm 19.05mm; }
+@page :left { margin: 15.24mm 19.05mm 19.05mm 12.7mm; }
 @page pe-full:right { margin: 15.24mm 12.7mm 19.05mm 19.05mm; }
 @page pe-full:left { margin: 15.24mm 19.05mm 19.05mm 12.7mm; }
 .ps-title, .ps-copy { height: 211.4mm; }
@@ -485,6 +485,8 @@ def build():
             head = t.split('<body', 1)[0]
         t, ol, _keys = renumber(t, b['n'], slugs)
         rules.append(page_rules_of(t, b['n']))
+        # a page that names its footer rules inline (the right-hand "Cozy, calm and free" page: style="page:sb-free") follows the renaming too
+        t = re.sub(r'(style="[^"]*\bpage:)(sb-[a-z0-9-]+)(?=[;"])', lambda m_: '%s%s-b%d' % (m_.group(1), m_.group(2), b['n']), t)
         body = body_of(t)
         # the book's own copyright page is left out: the volume's covers all four
         body = re.sub(r'<section class="ps-copy pe-only">.*?</section>', '', body, count=1, flags=re.S)
@@ -494,12 +496,15 @@ def build():
         outline += [[x[0], x[1], 1] for x in ol.get('outline', []) if not x[1].endswith('copyright')]
     # every book's running footers, not only Book 1's (final panel, Dec 2026: the back pages of Books 2 to 4 and the left-hand
     # footers there read "Book 1" or the series name)
-    head = re.sub(r'<style media="print">(?:(?!</style>).)*\{page:s[bc]-.*?</style>', lambda _m: '\n'.join(rules), head, count=1, flags=re.S)
     head = re.sub(r'<title>.*?</title>', '<title>%s: %s</title>' % (B.esc(S.SERIES_TITLE), TITLE), head, count=1)
     head = head.replace('</head>', CSS + '</head>') if '</head>' in head else head + CSS
     meta = {'outline': [['Title page', 'titlep', 0], ['Contents', 'contents', 0], [GUIDE_TITLE, 'guide', 0]] + outline, 'title': '%s: %s' % (S.SERIES_TITLE, TITLE),
             'author': B.AUTHOR, 'subject': LINE}
     tail = book_html(books[0]).split('</main>', 1)[1]
+    # (the rules sit after </main> in each book's file, so Book 1's block there is the one swapped for all four)
+    tail, k_ = re.subn(r'<style media="print">(?:(?!</style>).)*?\{page:s[bc]-.*?</style>', lambda _m: '\n'.join(rules), tail, count=1, flags=re.S)
+    if not k_:
+        raise SystemExit('build_omnibus: the running-footer rules were not found after </main>')
     tail = re.sub(r'<script type="application/json" id="pe-outline">.*?</script>',
                   lambda _m: '<script type="application/json" id="pe-outline">%s</script>' % json.dumps(meta).replace('</', '<\\/'), tail, count=1, flags=re.S)
     # owner, Dec 2026: printed in black ink, so the page is drawn in grays (build_pdfs.js calls peGray before printing)
