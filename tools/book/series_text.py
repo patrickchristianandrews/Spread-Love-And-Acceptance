@@ -161,7 +161,12 @@ def series_links(body, slug, namer, xref_add):
         page = namer.page_html(tgt, key)
         in_here = tgt in namer.here
         # a section of a chapter in another book: that section's own page, when the last print run measured it
-        if not in_here and frag and not deep and not OMNIBUS:
+        if not in_here and frag and not deep and OMNIBUS:
+            # the combined book: the other book is in the same print, so the section's page is a slot too
+            sec_key = frag if frag.startswith(tgt + '--') else '%s--%s' % (tgt, frag)
+            xref_add(sec_key)
+            page = namer.pg('a-' + sec_key)
+        elif not in_here and frag and not deep:
             sec_key = frag if frag.startswith(tgt + '--') else '%s--%s' % (tgt, frag)
             ob = namer.where.get(tgt)
             sp = PAGEMAPS.get(ob['id'], {}).get('a-' + sec_key) if ob else None
