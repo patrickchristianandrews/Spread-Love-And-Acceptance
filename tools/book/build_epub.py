@@ -895,7 +895,7 @@ def opf(book, items, spine, modified, ident):
     # voice18 (owner): the Kindle "Publisher" field is left blank, so the EPUBs carry no publisher or imprint either
     md.append('<dc:rights>Copyright © 2026 %s. All rights reserved.</dc:rights>' % xesc(B.AUTHOR))
     desc_ = book.get('blurb', book['line']).replace('Each section has a code to its free online version, and blank cards at the back help you figure out your own.',
-                                                  'Each section links to more situations online, and a “Build your own” guide at the back helps you work out your own.')
+                                                  'Each section links to more situations online, and a “Build your own” guide at the back helps you figure out your own.')
     md.append('<dc:description>%s</dc:description>' % xesc(desc_))
     md.append('<dc:subject>Self-help</dc:subject><dc:subject>Relationships</dc:subject>')
     md.append('<dc:source>%s%s</dc:source>' % (SITE, book.get('source', '/book/')))
