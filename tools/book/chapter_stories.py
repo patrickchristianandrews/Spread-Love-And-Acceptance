@@ -9,7 +9,7 @@ STORIES = {
     # ---------- Book 1: Know Yourself Kindly
     'self-1-then': ('The frog in the well', [
         'A frog lived at the bottom of an old well. One day a great sea turtle came by, and the frog called up to it. “Look how good I have it! I can hop along the edge, rest in the cracks between the stones and splash in my little pool. Come down and see.”',
-        'The turtle tried, but its leg got stuck before it was halfway in. So it told the frog about the sea instead. A thousand miles across, it said, and deeper than anyone has measured. Floods don’t raise it and droughts don’t lower it.',
+        'The turtle tried, but its leg got stuck before it was halfway in. So it told the frog about the sea instead. Wider than a thousand miles, it said, and deeper than anyone has measured. Floods don’t raise it and droughts don’t lower it.',
         'The frog went quiet. It had never imagined anything bigger than its well.',
     ], 'A story from the Chinese philosopher Zhuangzi.',
      'Each of us grew up in a well of some size. Seeing its walls is not an insult to where you came from. It is how you start to see past them.'),
@@ -46,7 +46,7 @@ STORIES = {
      'Your mistakes and hard times are not the end of your worth. The places where you have mended can be part of what makes you you.'),
 
     'understanding-14-personality': ('The ship rebuilt plank by plank', [
-        'The people of Athens kept the ship of their great hero Theseus in the harbor for hundreds of years. Whenever a plank rotted, they took it out and put in a new, strong one.',
+        'The people of Athens kept the ship of their great hero Theseus for hundreds of years. Whenever a plank rotted, they took it out and put in a new, strong one.',
         'After a long time, not one of the original planks was left. So the philosophers argued: is this still the same ship?',
         'Some said no, every piece is different. Others said yes, it has the same shape, the same name and the same story, and it changed so slowly that it never stopped being itself.',
     ], 'A puzzle recorded by the Greek writer Plutarch.',
@@ -58,7 +58,7 @@ STORIES = {
         '“You are not me,” the first one answered. “How do you know what I know?”',
         'They went back and forth. In the end the first friend smiled. “I know it,” he said, “from standing here on the bridge, watching them.”',
     ], 'A conversation recorded by the Chinese philosopher Zhuangzi.',
-     'No one can see inside another mind. But we can stand close, watch kindly and ask. Meeting in the middle starts with being curious instead of certain.'),
+     'Nobody can see inside another mind. Standing close and watching kindly is a good start. Asking, and believing the answer, is how you finish.'),
 
     # ---------- Book 2: Heal and Steady
     'understanding-2-stress': ('Let the water settle', [
@@ -116,11 +116,11 @@ STORIES = {
 
     # ---------- Book 3: Understanding Each Other
     'chapter-1': ('The cook and the ox', [
-        'A cook was preparing an ox for a great feast. He moved so smoothly that it looked like a dance, and the king stopped to watch in wonder. “How did you get so skilled?”',
-        'The cook put down his knife. “A good cook changes his knife once a year, because he cuts. An ordinary cook changes it once a month, because he hacks. I have used this knife for nineteen years, and it is still sharp.”',
+        'A cook was cutting up an ox for his lord. He moved so smoothly that it looked like a dance, and the lord stopped to watch in wonder. “How did you get so skilled?”',
+        'The cook put down his knife. “A good cook changes his knife once a year, because he cuts. An ordinary cook changes it once a month, because he hacks. I have used this knife for nineteen years, and it is still sharp.',
         '“When I started, all I saw was the whole ox. Now I feel for the natural spaces between the joints and let the blade follow them. When I reach a hard spot, I slow down, look carefully and go gently.”',
     ], 'A story from the Chinese philosopher Zhuangzi.',
-     'Two people get out of tune when they push against each other’s grain. Slowing down and feeling for the other person’s pace works better than forcing.'),
+     'Forcing your way through a hard moment jams the blade. Slowing down and feeling for the other person’s pace gets you through.'),
 
     'understanding-4-communication': ('The wind and the sun', [
         'The North Wind and the Sun argued about which of them was stronger. They saw a traveler walking along a road and agreed on a test: whoever could get his coat off him would win.',
@@ -138,7 +138,7 @@ STORIES = {
      'Nothing about the boy changed. Only the story in the man’s head did. Once we decide what someone is, we tend to see proof everywhere.'),
 
     'understanding-5-belonging': ('The porcupines in winter', [
-        'On a bitter cold day, a group of porcupines huddled close together to share their warmth.',
+        'On a bitterly cold day, a group of porcupines huddled close together to share their warmth.',
         'But as soon as they got close, they pricked each other with their quills, and they moved apart. Then the cold drove them back together, and again they got pricked.',
         'They went back and forth like this until they found just the right distance: close enough to keep each other warm, and far enough apart not to hurt each other.',
     ], 'A parable by the German philosopher Arthur Schopenhauer.',
@@ -156,13 +156,13 @@ STORIES = {
         'The man who felt the ear said, “An elephant is like a big basket.” The one who felt a tusk said, “No, it’s like a plow.” The one who felt the trunk said, “It’s like a pole.” One who touched a leg said, “It’s a pillar.” The one holding the tail said, “It’s a brush.”',
         'Soon they were shouting, each certain the others were wrong. Every one of them was describing something true. None of them had the whole elephant.',
     ], 'A parable from India, told in early Buddhist, Jain and Hindu writings.',
-     'Groups often argue like this. Before we decide the other side is wrong, it helps to ask which part of the elephant they are touching.'),
+     'Groups often argue like this. Before we decide the other group is wrong, it helps to ask which part of the elephant they are touching.'),
 
-    'understanding-12-helping': ('The king and the seabird', [
-        'A rare seabird once landed outside a royal city. The king was delighted. He had it brought to the temple and gave it the finest welcome he knew.',
+    'understanding-12-helping': ('The ruler and the seabird', [
+        'A rare seabird once landed outside the capital of Lu. The ruler was delighted. He had it brought to the temple and gave it the finest welcome he knew.',
         'He had musicians play grand music for it. He set out fine wine and the best meat from his own table.',
-        'But the bird was frightened and confused. It wouldn’t eat a bite or drink a sip, and in three days it was gone.',
-        'The king had cared for the bird the way he would want to be cared for, not the way a seabird needs: open water, quiet and small fish.',
+        'But the bird was frightened and confused. It wouldn’t eat a bite or drink a sip, and in three days it died.',
+        'The ruler had cared for the bird the way he would want to be cared for, not the way a seabird needs: open water, quiet and small fish.',
     ], 'A story from the Chinese philosopher Zhuangzi.',
      'Kind help starts with asking what the other person needs. Giving them what we would want, however lovingly, can miss them entirely.'),
 

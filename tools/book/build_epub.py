@@ -596,7 +596,7 @@ def series_page(book):
         s += ('<li class="%s"><p class="ps-series-k">%s</p><p class="ps-series-t"><strong>%s</strong>%s</p><p class="ps-series-l">%s</p>'
               '<p class="ps-series-a">%s</p></li>') % (
             'is-this' if this else '', k, B.esc(b['title']), ' <em>(this book)</em>' if this else '', B.esc(b['line']), ' · '.join(links))
-    s += ('</ol><p class="ps-series-note">The series and other great books can be found on Amazon. '
+    s += ('</ol><p class="ps-series-note">The series is available on Amazon. '
           'The workbook is free to download and print, and every form can be filled out on the website.</p>'
           '<p class="ps-series-note"><strong>Free to download:</strong> %s, %s, and The Frequency Buddies Books (two books for children with Tidbit and Sugarfoot), at <a href="%s/book/download.html">spreadloveandacceptance.com/book/download</a>.</p></section>') % (B.esc(S.POCKET['title']), B.esc(S.CFG['workbook']['title']), SITE)
     return s
@@ -1201,9 +1201,9 @@ def build_boxset(built, images):
         B.esc(SERIES_TITLE), B.esc(bx['short_title']), B.esc(bx['sub']), bx['art'], B.AUTHOR, SITE)))
     cp = ('<section class="ps-copy" epub:type="copyright-page"><h1 class="ps-copy-h">Copyright and notes</h1>'
           '<p><em>%s</em>. %s, in one ebook.<br/>By %s. Independently published.</p>'
-          '<p>Copyright © 2026 %s. Text and pictures by the author. First ebook edition, %s. All rights reserved.</p>'
+          '<p>Copyright © 2026 %s.. First ebook edition, %s. All rights reserved.</p>'
           '<p><strong>More on the website.</strong> Every workpaper and tool the books mention is on the website at spreadloveandacceptance.com. '
-          'The series and other great books can be found on Amazon.</p>'
+          'The series is available on Amazon.</p>'
           '<p><strong>Not therapy.</strong> These books are general education about people and relationships. They are not a diagnosis or a treatment, and they can’t know your situation.</p>'
           '<p><strong>The examples are made up.</strong> The people in these books’ examples are made up; any likeness to real people is coincidence. None of them is a testimonial.</p>'
           '<p>Each book that follows keeps its own title page and copyright page.</p></section>') % (

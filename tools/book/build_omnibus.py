@@ -402,13 +402,13 @@ def front(books):
         COLOR, B.mark('titlep'), esc(S.SERIES_TITLE), esc(TITLE), esc(SUB), S.series_site.art('boxset'), B.AUTHOR)
     copy = ('<section class="ps-copy pe-only"><div class="ps-copy-in">'
             '<p><em>%s</em>: <em>%s</em>. %s.<br>By %s. Independently published.</p>'
-            '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s. Printed on demand.</p>'
+            '<p>Copyright © 2026 %s.. First print edition, %s. Printed on demand.</p>'
             '<p>This volume holds four books, each also sold on its own: Book 1, <em>Know Yourself Kindly</em>; Book 2, <em>Heal and Steady</em>; '
             'Book 3, <em>Understanding Each Other</em>; and Book 4, <em>Share the Load</em>. Each book keeps its own title page, contents and back matter, '
             'and the page numbers run through the whole volume. A reference to another book gives its page in this volume. '
             # owner, Dec 2026: each book's page on the website; all four are listed at go/books
             'Each book has its own page on the website, with everything it mentions, chapter by chapter. All four are at spreadloveandacceptance.com/go/books.</p>'
-            '<p>The series and other great books can be found on Amazon. To learn more about the program, visit spreadloveandacceptance.com.</p>'
+            '<p>The series is available on Amazon. To learn more about the program, visit spreadloveandacceptance.com.</p>'
             '<p>You may copy pages of this book for personal use and for non-commercial teaching, with credit to “Spread Love &amp; Acceptance, spreadloveandacceptance.com.” All other rights reserved.</p>'
             '<p><strong>Not therapy.</strong> These books are general education about people and relationships. They are not a diagnosis or a treatment, and they can’t know your situation. '
             'The author and publisher are not responsible for any loss or harm from the use of these books.</p>'

@@ -578,7 +578,7 @@ def title_page(book):
 
 
 DL_ADDR = 'spreadloveandacceptance.com/book/download'
-AMAZON_LINE = 'The series and other great books can be found on Amazon. To learn more about the program, visit spreadloveandacceptance.com.'
+AMAZON_LINE = 'The series is available on Amazon. To learn more about the program, visit spreadloveandacceptance.com.'
 
 
 def copyright_page(book, workbook=False, bw=False):
@@ -590,7 +590,7 @@ def copyright_page(book, workbook=False, bw=False):
         s += '<p><em>%s</em>. Part of the <em>%s</em> series.<br>By %s. Independently published.</p>' % (esc(book['title']), esc(SERIES_TITLE), B.AUTHOR)
     else:
         s += '<p><em>%s</em>, Book %d: <em>%s</em>.<br>By %s. Independently published.</p>' % (esc(SERIES_TITLE), book['n'], esc(book['title']), B.AUTHOR)
-    s += '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s. Printed on demand%s.</p>' % (
+    s += '<p>Copyright © 2026 %s.. First print edition, %s. Printed on demand%s.</p>' % (
         B.AUTHOR, B.UPDATED, ', with a black-and-white interior' if bw else '')
     if workbook:
         # listing26 (owner): the workbook is free to download, with a code to its place on the download page

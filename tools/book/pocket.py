@@ -242,7 +242,7 @@ def copyright_html(p, S, bw=False):
     s = '<section class="ps-copy pe-only"><div class="ps-copy-in">'
     s += ('<p><em>%s: %s</em>. Part of the %s series.<br>By %s. Independently published.</p>') % (
         esc(p['title']), esc(p['sub']), esc(S.SERIES_TITLE), S.B.AUTHOR)
-    s += '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s%s. Printed on demand.</p>' % (S.B.AUTHOR, S.B.UPDATED, ', with a black-and-white interior' if bw else '')
+    s += '<p>Copyright © 2026 %s.. First print edition, %s%s. Printed on demand.</p>' % (S.B.AUTHOR, S.B.UPDATED, ', with a black-and-white interior' if bw else '')
     # listing26 (owner): the pocket guide is free to download, with a code to its place on the download page
     s += ('<div class="ps-copy-dl">%s<p><strong>Free to download.</strong> This guide is free to download as a PDF or ebook (the site asks for an email address once) at '
           '<span class="ps-addr">%s</span>. Scan the code to open it. Every situation in it, and more than seventy in all, is also free at '
