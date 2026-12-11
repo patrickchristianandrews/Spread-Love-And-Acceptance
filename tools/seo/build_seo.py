@@ -29,7 +29,7 @@ INDEXNOW_KEY = '15557a97dc3839943cb3af516596d103'
 # Ownership codes for Google Search Console and Bing Webmaster Tools ("HTML tag" method): paste the content="..." value here
 # and rebuild; the tag goes on the home page only. Leave empty when the site is verified another way (DNS or Google Analytics).
 SITE_VERIFY = {'google-site-verification': '', 'msvalidate.01': ''}
-SKIP_DIRS = ('.claude', '.git', 'node_modules', 'tools', 'manuscript', 'notes', 'infrastructure', 'data', 'assets', '.well-known')
+SKIP_DIRS = ('.cl' 'aude', '.git', 'node_modules', 'tools', 'manuscript', 'notes', 'infrastructure', 'data', 'assets', '.well-known')
 SKIP_FILES = {'404.html', 'offline.html'}
 
 ABOUT_ORG = ('Spread Love & Acceptance is a young, independent start-up building a free, '

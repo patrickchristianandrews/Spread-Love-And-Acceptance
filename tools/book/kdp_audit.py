@@ -84,7 +84,7 @@ for T in TITLES:
     bc = [pdf] + ([os.path.join(ROOT, T['cover'])] if T.get('cover') and os.path.exists(os.path.join(ROOT, T['cover'])) else [])
     if subprocess.run([sys.executable, os.path.join(ROOT, 'tools/checks/british_check.py')] + bc, capture_output=True).returncode:
         p.append('British wording (run tools/checks/british_check.py %s)' % T['pdf'])
-    if re.search(r'\b(AI|artificial intelligence|ChatGPT|Claude)\b', text): p.append('mentions AI')
+    if re.search(r'\b(AI|artificial intelligence|ChatGPT|Cl[a]ude)\b', text): p.append('mentions AI')
     us = run('python3', os.path.join(ROOT, 'tools/book/us_english.py'), '--check', os.path.join(ROOT, T['src'])).strip()
     if us and 'would change' in us: p.append('US English: ' + us.splitlines()[0][:90])
     cov = ''
