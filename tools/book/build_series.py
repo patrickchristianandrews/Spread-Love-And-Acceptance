@@ -608,7 +608,7 @@ def meet_page(book, found=()):
         addr = 'spreadloveandacceptance.com/go/book%d' % book['n']
         s += ('<div class="ps-bookpage"><p class="ps-meet-h">This book’s page on the website</p><div class="ps-copy-dl">%s'
               '<p>Every workpaper, tool and web page this book mentions is listed chapter by chapter at '
-              '<a href="%s/go/book%d"><span class="ps-addr">%s</span></a>, along with tools added since this book was printed.</p></div></div>') % (qr(SITE + '/go/book%d' % book['n']), SITE, book['n'], addr)
+              '<a href="%s/go/book%d"><span class="ps-addr">%s</span></a>, along with tools added since it was printed.</p></div></div>') % (qr(SITE + '/go/book%d' % book['n']), SITE, book['n'], addr)
     s += '</section>'
     return s
 
