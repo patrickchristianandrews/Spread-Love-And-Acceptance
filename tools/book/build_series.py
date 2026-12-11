@@ -1301,7 +1301,12 @@ def build_book(book, where):
         cc = chapter_code(book, slug, coded)
         if cc:
             k_ = art.rfind('</aside>')
-            art = art[:k_] + cc + art[k_:]
+            # the code moves with the chapter's last list and its closing line, so it never sits alone on a page
+            u_ = art.rfind('<div class="pe-end-use">', 0, k_)
+            if u_ > 0:
+                art = art[:u_] + '<div class="pe-end-tail">' + art[u_:k_] + cc + '</div>' + art[k_:]
+            else:
+                art = art[:k_] + cc + art[k_:]
         sy = chapter_story(book, slug)
         if sy:
             k_ = art.rfind('<aside class="pe-end')

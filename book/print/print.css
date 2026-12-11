@@ -231,6 +231,7 @@ body { font-size: 11pt; line-height: 1.55; }
 .pe-series .pe-use li { align-items: flex-start; }
 .pe-series .pe-end-use { break-inside: avoid; }
 .pe-series .pe-end-use .pe-end-k { break-after: avoid; }
+.pe-end-tail { break-inside: avoid; }
 .ps-find { page: pe-front; break-before: page; }
 .ps-find h1 { font-size: 17pt; padding-bottom: 2mm; border-bottom: .6pt solid var(--brass); margin: 0 0 2.4mm; }
 .ps-find-lede { font-size: 9pt; line-height: 1.42; margin: 0 0 3mm; }
@@ -434,3 +435,4 @@ body { font-size: 11pt; line-height: 1.55; }
 .pe-story .pe-story-src { font-size: 8.8pt; font-style: italic; color: var(--soft); }
 .pe-story .pe-story-tie { margin: 0; padding-top: 2.4mm; padding-bottom: 3mm; font-weight: bold; background-image: linear-gradient(var(--pc), var(--pc)); background-size: calc(100% - 8.8mm) .5pt; background-position: 4.4mm .6mm; background-repeat: no-repeat; }
 .pe-end-k { break-after: avoid; }
+.pe-end-tail { break-inside: avoid; }
