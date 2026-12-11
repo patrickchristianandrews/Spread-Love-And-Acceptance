@@ -1,0 +1,9 @@
+{
+ "about": "Enhancements: tools and pages added to the website after a book was printed, shown at the top of that book's page (go/book1 to go/book4). Add an entry under the book's number, then run python3 tools/go/build_book_pages.py. An entry is either a card already on a /go/ page, {\"go\": \"/go/self#brainmap\", \"added\": \"January 2027\"}, or a new one, {\"name\": \"...\", \"href\": \"/page.html\", \"line\": \"what it does, in one line\", \"kind\": \"Tool\", \"added\": \"January 2027\"}.",
+ "books": {
+  "1": [],
+  "2": [],
+  "3": [],
+  "4": []
+ }
+}

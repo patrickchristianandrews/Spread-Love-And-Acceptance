@@ -1,0 +1,509 @@
+{
+ "about": "Written by tools/book/build_series.py: the cards each book's margin codes open, chapter by chapter. tools/go/build_book_pages.py turns it into go/book1.html to go/book4.html.",
+ "books": {
+  "1": {
+   "title": "Know Yourself Kindly",
+   "id": "book-1-know-yourself-kindly",
+   "color": "#3E6B4C",
+   "chapters": [
+    {
+     "slug": "self-1-then",
+     "label": "Chapter 1",
+     "title": "Know yourself: then, where your lens came from",
+     "codes": [
+      "/go/self#growing-up--home",
+      "/go/read#family-rifts",
+      "/go/self#roots",
+      "/go/read#two-faiths",
+      "/go/read#friends--reaching-out",
+      "/go/read",
+      "/go/self",
+      "/go/self#know-yourself",
+      "/go/self#self-path--lens",
+      "/"
+     ]
+    },
+    {
+     "slug": "self-2-now",
+     "label": "Chapter 2",
+     "title": "Know yourself: now, your wiring, your weather and your words",
+     "codes": [
+      "/go/read#different-hours",
+      "/go/self#wavelength",
+      "/go/self#wiring-card",
+      "/go/self#weather",
+      "/go/read#long-distance",
+      "/go/worksheets#wp-11",
+      "/go/read#neurodivergent-relationships",
+      "/go/self#wired-differently",
+      "/go/read#when-one-is-ill",
+      "/go/read#grown-up-children",
+      "/go/read#the-logic-behind-it",
+      "/go/read#on-my-own",
+      "/go/self#know-yourself",
+      "/go/worksheets#wp-02",
+      "/go/self#self-path--wiring",
+      "/"
+     ]
+    },
+    {
+     "slug": "self-3-next",
+     "label": "Chapter 3",
+     "title": "Know yourself: next, shaping who you are becoming",
+     "codes": [
+      "/go/self#wavelength",
+      "/go/read#empty-nest",
+      "/go/share#sharing-a-room--agreement",
+      "/go/read#different-hours",
+      "/go/ask#start10",
+      "/go/read#on-my-own",
+      "/go/calm#recheck-drive",
+      "/go/worksheets#wp-11",
+      "/go/read#co-parenting--handoff-bag",
+      "/go/worksheets#wp-04",
+      "/go/ask#explore",
+      "/go/read#family-rifts--reaching-out",
+      "/go/self#self-path--steps",
+      "/go/self#self-path",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-1-feelings",
+     "label": "Chapter 4",
+     "title": "How feelings work: signals, the body and naming what you feel",
+     "codes": [
+      "/go/self#weather",
+      "/go/self#feelings",
+      "/go/talk#bonding",
+      "/go/read#the-logic-behind-it",
+      "/go/read#on-my-own",
+      "/go/worksheets#wp-11",
+      "/go/calm#calm",
+      "/go/self",
+      "/go/read",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-7-worth",
+     "label": "Chapter 5",
+     "title": "Self-worth, shame and self-compassion",
+     "codes": [
+      "/go/self#small-wins--flip-it",
+      "/go/talk#write",
+      "/go/talk#decoder",
+      "/go/read#the-logic-behind-it",
+      "/go/calm#calm",
+      "/go/ask#ask",
+      "/go/self",
+      "/go/read",
+      "/go/share",
+      "/go/read#by-relationship",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-14-personality",
+     "label": "Chapter 6",
+     "title": "Personality, temperament and change across life",
+     "codes": [
+      "/go/self#wiring-card",
+      "/go/self#wavelength",
+      "/go/self#know-yourself",
+      "/go/read#the-logic-behind-it",
+      "/go/read",
+      "/go/share",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-9-minds",
+     "label": "Chapter 7",
+     "title": "Minds that work differently",
+     "codes": [
+      "/go/self#brainmap",
+      "/go/self#wiring-card",
+      "/go/self#take-in",
+      "/go/read#neurodivergent-relationships",
+      "/go/self#wired-differently",
+      "/go/read#the-logic-behind-it",
+      "/go/self#self-path--wiring",
+      "/go/self#wavelength",
+      "/go/read",
+      "/go/share",
+      "/go/read#by-relationship",
+      "/go/self#wired-differently--double-empathy",
+      "/"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "title": "Heal and Steady",
+   "id": "book-2-heal-and-steady",
+   "color": "#6A52A0",
+   "chapters": [
+    {
+     "slug": "understanding-2-stress",
+     "label": "Chapter 1",
+     "title": "Stress and the nervous system: the ladder, flooding, rest and recovery",
+     "codes": [
+      "/go/self#quick-checks--ladder",
+      "/go/worksheets#wp-02",
+      "/go/worksheets#wp-11",
+      "/go/calm#pauseplay",
+      "/go/calm#soundscapes",
+      "/go/read#the-logic-behind-it",
+      "/go/talk#pursue-withdraw--plan",
+      "/go/read#different-hours",
+      "/go/read#caregivers",
+      "/go/calm#calm",
+      "/go/calm#calm-visualizer",
+      "/go/talk",
+      "/go/read",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-13-anger",
+     "label": "Chapter 2",
+     "title": "Anger: what it’s for and what to do with it",
+     "codes": [
+      "/go/calm#calm",
+      "/go/worksheets#wp-11",
+      "/go/talk#tools-soften-a-tense-moment",
+      "/go/read#the-logic-behind-it",
+      "/go/read",
+      "/go/share",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-16-worry",
+     "label": "Chapter 3",
+     "title": "Worry, sadness and trauma",
+     "codes": [
+      "/go/self#small-wins--flip-it",
+      "/go/calm#soundscapes",
+      "/go/read#the-logic-behind-it",
+      "/go/read#on-my-own--lonely",
+      "/go/worksheets#wp-11",
+      "/go/calm#calm",
+      "/go/self#weather",
+      "/go/read",
+      "/go/share",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-8-loss",
+     "label": "Chapter 4",
+     "title": "Loss, grief and big life changes",
+     "codes": [
+      "/go/talk#write-it-through--write",
+      "/go/talk#write",
+      "/go/read#grief",
+      "/go/calm#calm",
+      "/go/read",
+      "/go/read#by-relationship",
+      "/go/calm#soundscapes",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-11-healing",
+     "label": "Chapter 5",
+     "title": "Healing after hurt: repair, forgiveness and old hurts",
+     "codes": [
+      "/go/talk#write-it-through--write",
+      "/go/talk#decoder",
+      "/go/talk#apology-languages",
+      "/go/calm#calm",
+      "/go/read#the-logic-behind-it",
+      "/go/self#weather",
+      "/go/read",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-6-change",
+     "label": "Chapter 6",
+     "title": "Habits and change: why change is hard and how small steps work",
+     "codes": [
+      "/go/self#small-wins--done",
+      "/go/worksheets#wp-03",
+      "/go/calm#recheck-drive",
+      "/go/self#self-path",
+      "/go/worksheets#wp-13",
+      "/go/self#weather",
+      "/go/read",
+      "/go/share",
+      "/go/talk#complacency",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-10-values",
+     "label": "Chapter 7",
+     "title": "Values, meaning and a good life: what philosophy offers everyday life",
+     "codes": [
+      "/go/worksheets#wp-15",
+      "/go/talk#love-languages--ll-card",
+      "/go/self#self-path",
+      "/go/ask#ask",
+      "/go/read",
+      "/go/share",
+      "/go/self",
+      "/"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "title": "Understanding Each Other",
+   "id": "book-3-understanding-each-other",
+   "color": "#2B5B8C",
+   "chapters": [
+    {
+     "slug": "chapter-1",
+     "label": "Chapter 1",
+     "title": "Why we get out of tune: communication at home",
+     "codes": [
+      "/go/self#quick-checks--ladder",
+      "/go/self#rhythms",
+      "/go/worksheets#wp-09",
+      "/go/worksheets#wp-13",
+      "/go/read#two-faiths",
+      "/go/read#on-my-own",
+      "/go/read#by-relationship",
+      "/go/talk#decoder",
+      "/go/worksheets#prog-01--week-5",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-4-communication",
+     "label": "Chapter 2",
+     "title": "How communication works: meaning, listening, repair and messages",
+     "codes": [
+      "/go/worksheets#wp-09",
+      "/go/talk#signal",
+      "/go/read#the-logic-behind-it",
+      "/go/talk#decoder",
+      "/go/self#wiring-card",
+      "/go/self#wavelength",
+      "/go/share",
+      "/go/read",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-3-seeing",
+     "label": "Chapter 3",
+     "title": "How we see each other: perception, bias and the stories we tell",
+     "codes": [
+      "/go/talk#decoder",
+      "/go/talk#signal",
+      "/go/read#the-logic-behind-it",
+      "/go/talk#carrier-wave-decoder-tab-their-side",
+      "/go/read",
+      "/go/ask",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-5-belonging",
+     "label": "Chapter 4",
+     "title": "Attachment, trust and belonging",
+     "codes": [
+      "/go/talk#pursue-withdraw--plan",
+      "/go/worksheets#wp-15",
+      "/go/read#the-logic-behind-it",
+      "/go/talk#bonding",
+      "/go/read#on-my-own",
+      "/go/talk#turning-toward",
+      "/go/talk#apology-languages",
+      "/go/read",
+      "/go/share",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-15-love",
+     "label": "Chapter 5",
+     "title": "Closeness and love: being known, at every age",
+     "codes": [
+      "/go/worksheets#wp-15",
+      "/go/talk#love-languages--ll-card",
+      "/go/read#gaming-and-time-together--deal",
+      "/go/read#the-logic-behind-it",
+      "/go/read#on-my-own",
+      "/go/read",
+      "/go/talk#bonding",
+      "/go/talk#turning-toward",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-17-groups",
+     "label": "Chapter 6",
+     "title": "Fitting in: groups, influence and culture",
+     "codes": [
+      "/go/worksheets#wp-03-house-rules",
+      "/go/talk#check-ins-for-family--card",
+      "/go/talk#signal",
+      "/go/worksheets#wp-09",
+      "/go/read#the-logic-behind-it",
+      "/go/read",
+      "/go/share",
+      "/go/self#wiring-card",
+      "/go/read#groups",
+      "/"
+     ]
+    },
+    {
+     "slug": "understanding-12-helping",
+     "label": "Chapter 7",
+     "title": "Helping others well: support without fixing, boundaries and not burning out",
+     "codes": [
+      "/go/worksheets#wp-02",
+      "/go/talk#refusals--make",
+      "/go/read#caregivers",
+      "/go/worksheets#wp-03-care",
+      "/go/talk#checkincard",
+      "/go/ask#ask",
+      "/go/read",
+      "/go/share",
+      "/go/read#learn-index-in-depth--circles",
+      "/"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "title": "Share the Load",
+   "id": "book-4-share-the-load",
+   "color": "#96412B",
+   "chapters": [
+    {
+     "slug": "preface",
+     "label": "Chapter 1",
+     "title": "The work nobody sees: invisible labor at home",
+     "codes": [
+      "/go/worksheets#wp-01",
+      "/go/share#lemon-quick",
+      "/go/read#on-my-own",
+      "/go/read#by-relationship",
+      "/go/read#the-logic-behind-it",
+      "/go/talk#turning-toward--thanks",
+      "/go/read#for-counselors",
+      "/go/worksheets#prog-01--week-1",
+      "/"
+     ]
+    },
+    {
+     "slug": "chapter-2",
+     "label": "Chapter 2",
+     "title": "Is the split working? A fair look at chores at home",
+     "codes": [
+      "/go/share#split",
+      "/go/worksheets#wp-03",
+      "/go/share#lemon-quick",
+      "/go/share#chore-chart-for-couples",
+      "/go/worksheets#wp-02",
+      "/go/read#on-my-own",
+      "/go/read#different-hours",
+      "/go/read#when-one-is-ill",
+      "/go/share#sharing-a-room--agreement",
+      "/go/read#the-logic-behind-it",
+      "/go/worksheets#wp-01",
+      "/go/share",
+      "/go/read",
+      "/go/share#is-the-setup-working",
+      "/go/worksheets#prog-01--week-2",
+      "/"
+     ]
+    },
+    {
+     "slug": "chapter-3",
+     "label": "Chapter 3",
+     "title": "Full tanks and different angles: stress and perspective",
+     "codes": [
+      "/go/self#roots",
+      "/go/worksheets#wp-02",
+      "/go/self#quick-checks--ladder",
+      "/go/talk#carrier-wave-decoder-tab-their-side",
+      "/go/self#weather",
+      "/go/worksheets#wp-11",
+      "/go/worksheets#wp-14",
+      "/go/read#on-my-own",
+      "/go/read#the-logic-behind-it",
+      "/go/read",
+      "/go/share",
+      "/go/worksheets#prog-01--week-3",
+      "/"
+     ]
+    },
+    {
+     "slug": "chapter-4",
+     "label": "Chapter 4",
+     "title": "Two kinds of fair: equal vs fair at home",
+     "codes": [
+      "/go/share#lemon-quick",
+      "/go/worksheets#wp-03-foster",
+      "/go/talk#complacency",
+      "/go/self#small-wins--flip-it",
+      "/go/read#different-hours",
+      "/go/worksheets#wp-09",
+      "/go/read#co-parenting--handoff-bag",
+      "/go/read#on-my-own",
+      "/go/read#the-logic-behind-it",
+      "/go/read#by-relationship",
+      "/go/read",
+      "/go/share",
+      "/go/worksheets#wp-03",
+      "/go/worksheets#prog-01--week-4",
+      "/"
+     ]
+    },
+    {
+     "slug": "chapter-5",
+     "label": "Chapter 5",
+     "title": "The monthly look-back: a calm relationship check-in",
+     "codes": [
+      "/go/worksheets",
+      "/go/worksheets#workpapers-fill-suite",
+      "/go/worksheets#wp-03-coparents",
+      "/go/share#plans",
+      "/go/read#co-parenting--handoff-bag",
+      "/go/worksheets#wp-04",
+      "/go/talk#complacency",
+      "/go/worksheets#workpapers-report-01",
+      "/go/talk#checkincard",
+      "/go/read#the-logic-behind-it",
+      "/go/self#growing-up--home",
+      "/go/talk#pursue-withdraw--plan",
+      "/go/read#by-relationship",
+      "/go/read",
+      "/go/share",
+      "/go/worksheets#prog-01--week-6",
+      "/"
+     ]
+    },
+    {
+     "slug": "afterword",
+     "label": "Afterword",
+     "title": "What the series adds up to",
+     "codes": [
+      "/go/self",
+      "/go/worksheets",
+      "/go/ask",
+      "/go/read",
+      "/"
+     ]
+    }
+   ]
+  }
+ }
+}

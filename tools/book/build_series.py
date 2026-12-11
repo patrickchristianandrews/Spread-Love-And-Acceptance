@@ -601,13 +601,16 @@ def meet_page(book, found=()):
     s += '<li><span class="bh-badge" aria-hidden="true">%s</span><span><strong>Tidbit</strong>, the quick, curious pup, points you at something to try.</span></li>' % hints.SVG_TIDBIT
     s += '<li><span class="bh-badge" aria-hidden="true">%s</span><span><strong>Sugarfoot</strong>, the slower, steadier pup, shows up when a page needs a calmer pace.</span></li>' % hints.SVG_SUGARFOOT
     s += '</ul><p class="ps-meet-note">They keep to the lighter pages.</p>'
-    # voice17: the maker's own words, quoted exactly from /about.html (nothing here is written for him)
-    s += ('<div class="ps-maker"><p class="ps-meet-h">From the person who made this</p>'
-          '<blockquote><p>“I spent my career as a government auditor and audit manager in tax enforcement, internal controls and compliance. … '
-          'Everyone else seemed to have been handed a set of instructions about being human that nobody ever gave me, so I went looking for them myself. … '
-          'Everything here exists so that you can do the same thing in far less time than it took me.”</p></blockquote>'
-          '<p class="ps-meet-note">Patrick Christian Andrews, quoted from the About page at spreadloveandacceptance.com/about. Where the chapters say “I,” '
-          'they speak for the website and these books; any fact about the author in them comes from that page.</p></div></section>')
+    # owner, Dec 2026: no section about the author in the books (the "From the person who made this" box is gone for good).
+    # In its place, the book's own page on the website (go/book1 to go/book4, tools/go/build_book_pages.py): every
+    # workpaper, tool and page this book points to, chapter by chapter, plus what is new since it was printed.
+    if book.get('n'):
+        addr = 'spreadloveandacceptance.com/go/book%d' % book['n']
+        s += ('<div class="ps-bookpage"><p class="ps-meet-h">This book’s page on the website</p><div class="ps-copy-dl">%s'
+              '<p>Every workpaper, tool and page this book points to is listed chapter by chapter at '
+              '<a href="%s/go/book%d"><span class="ps-addr">%s</span></a>. That page is kept up to date, so the links always work, '
+              'and it also shows tools added since this book was printed.</p></div></div>') % (qr(SITE + '/go/book%d' % book['n']), SITE, book['n'], addr)
+    s += '</section>'
     return s
 
 
@@ -691,6 +694,7 @@ def printed_mentions(articles):
 
 _GO_CACHE = {}
 FOUND_BY_BOOK = {}
+BOOK_PAGES = {}   # owner, Dec 2026: per book, its chapters and the /go/ cards their margin codes open (tools/go/book-pages.json)
 
 
 def go_key(g):
@@ -1268,6 +1272,9 @@ def build_book(book, where):
         body.append(art)
     # the back of the book: built before finish_package, so their page references get markers
     extra = []
+    BOOK_PAGES[str(book['n'])] = {'title': book['title'], 'id': book['id'], 'color': book['color'], 'chapters': [
+        {'slug': s_, 'label': chapter_label(s_, book)[1], 'title': ch_title(s_),
+         'codes': [g_[len(SITE):] if g_.startswith(SITE) else g_ for g_ in dict.fromkeys(margin_codes.get(s_, []))]} for s_ in chs]}
     found = printed_mentions(arts)
     # re-audit (Dec 2026): the codes in the outside margin send readers to workpapers and tools too, so they count
     for slug_, codes_ in margin_codes.items():
@@ -1858,6 +1865,13 @@ def main():
         ERRORS.append('the road-rage tip is for the website only (logic-boxes.json)')
     B.write(os.path.join(SRC, 'series-src.json'), json.dumps({'jobs': jobs(), 'costs': COSTS, 'paper_in': PAPER_IN,
                                                                'paper_note': 'KDP standard color (white paper): 0.002252 in a page (kdp.amazon.com/help/topic/G201953020)'}, indent=1) + '\n')
+    # owner, Dec 2026: each book's own page on the website (go/book1 to go/book4), from the codes printed in it
+    B.write(os.path.join(ROOT, 'tools', 'go', 'book-pages.json'), json.dumps({'about': 'Written by tools/book/build_series.py: the cards each '
+            'book\'s margin codes open, chapter by chapter. tools/go/build_book_pages.py turns it into go/book1.html to go/book4.html.',
+            'books': BOOK_PAGES}, indent=1, ensure_ascii=False) + '\n')
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'go'))
+    import build_book_pages
+    build_book_pages.main()
     # the series on /book/ (also made by build_book.py's build_home, so a full rebuild keeps it)
     series_site.patch_home(os.path.join(ROOT, 'book', 'index.html'))
     # owner17: and the four books on /book/download.html (page counts from book/print/series.json; run again after build_pdfs.js)

@@ -41,10 +41,9 @@ body { font-size: 11pt; line-height: 1.55; }
 .ps-meet-h { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); margin: 4mm 0 2mm; }
 
 /* voice17: the maker's own words on the "Workpapers, tools and three friends" page, quoted from /about.html */
-.ps-maker { margin-top: 3mm; padding-top: 0; border-top: .5pt solid var(--rule, #d9d2c3); break-inside: avoid; }
-.ps-maker blockquote { margin: 0 0 1.5mm; padding: 0 0 0 3.5mm; border-left: 1.4pt solid var(--brass); }
-.ps-maker blockquote p { font-family: Lora, Georgia, serif; font-style: italic; font-size: 9pt; line-height: 1.42; margin: 0; }
-.ps-maker .ps-meet-h { margin-top: 2.5mm; }
+.ps-bookpage { margin-top: 3mm; padding-top: 0; border-top: .5pt solid var(--rule, #d9d2c3); break-inside: avoid; }
+.ps-bookpage .ps-meet-h { margin-top: 2.5mm; }
+.ps-bookpage a { color: inherit; text-decoration: none; }
 .ps-maker .ps-meet-note { font-size: 8.4pt !important; line-height: 1.4; }
 .ps-friends { list-style: none; padding: 0; margin: 0 0 3mm; }
 .ps-friends li { display: flex; gap: 3mm; align-items: center; margin: 0 0 1.6mm; }
