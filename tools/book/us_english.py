@@ -239,7 +239,9 @@ P = [
     (r'\bcross about\b', 'mad about'), (r'\bcross with\b', 'annoyed with'), (r'\bcross at\b', 'mad at'), (r'\bis cross\b', 'is annoyed'), (r'\bgets cross\b', 'gets annoyed'),
     # rows (arguments), never rows of a table
     (r'(?<!in )\b(a|the|this|that|big|every|another|our|their|your|same|huge|blazing) row\b(?=( about| over| between| with (his|her|their|my|your|a|an|the)| was| is| didn| happen| that| starts| started| began| begins| blew| brewing| coming| kicked|[.,;:!?)”’]))', r'\1 fight'),
-    (r'\bstart the rows\b', 'start the fights'), (r'\browing\b', 'fighting'),
+    (r'\bstart the rows\b', 'start the fights'),
+    # "rowing" means arguing only after these words; a boat is still rowed
+    (r'\b(were|are|was|is|been|keep|kept|stop|stopped|start|started|always|forever) rowing\b', r'\1 fighting'), (r'\browing (about|over)\b', r'fighting \1'),
     (r'\bThe row\b(?! (of|for|above|below))', 'The fight'), (r'\bMid-row\b', 'Mid-fight'), (r'\bmid-row\b', 'mid-fight'),
     # food and things
     (r'\bChinese takeaway\b', 'Chinese takeout'), (r'\ba takeaway menu\b', 'a takeout menu'), (r'\bover a takeaway\b', 'over takeout'), (r'\bwith a takeaway\b', 'with takeout'),

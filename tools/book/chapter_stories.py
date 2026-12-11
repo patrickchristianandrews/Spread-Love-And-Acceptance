@@ -92,15 +92,15 @@ STORIES = {
      'Loss can make us feel like the only one. It is something nearly every home has known, and sharing it is part of how we carry it.'),
 
     'understanding-11-healing': ('Still carrying her', [
-        'Two monks were walking along a muddy road after a heavy rain. At a flooded crossing they met a young woman in a silk robe who could not get across.',
-        'The older monk simply picked her up, carried her over the water and set her down on the other side. Then the two monks walked on in silence.',
+        'Two monks were walking along a muddy road after a heavy rain. At a crossing deep in mud, they met a young woman in a silk robe who could not get across.',
+        'The older monk simply picked her up, carried her through the mud and set her down on the other side. Then the two monks walked on in silence.',
         'Hours later the younger monk could hold it in no longer. “Monks aren’t supposed to touch women. How could you carry her like that?”',
-        '“I put her down back at the river,” said the older monk. “Are you still carrying her?”',
+        '“I put her down back at the crossing,” said the older monk. “Are you still carrying her?”',
     ], 'A traditional Zen story from Japan.',
-     'Old hurts can be like that. The moment passed long ago, but we keep picking it back up. Healing often starts with noticing what you are still carrying.'),
+     'Old hurts can be like that. The moment passed long ago, but we keep picking it back up. Healing often starts with noticing what you are still carrying, and setting it down a little at a time, when you are ready.'),
 
     'understanding-6-change': ('Tied to the mast', [
-        'Sailing home after a long war, the hero Odysseus learned that his ship would pass the Sirens. Their song was so beautiful that sailors steered straight onto the rocks to get closer.',
+        'Sailing home after a long war, the hero Odysseus learned that his ship would pass the Sirens. Their song was so beautiful that sailors who stopped to listen never made it home.',
         'Odysseus wanted to hear it, but he knew he would not be able to resist. So before they got close, he made a plan. He gave his crew wax for their ears. Then he had them tie him to the mast and told them, “Whatever I say when we pass, don’t untie me.”',
         'When the song came, he begged to be let go. The crew rowed on. The ship sailed safely past.',
     ], 'From the Odyssey, the ancient Greek poem by Homer.',
@@ -112,7 +112,7 @@ STORIES = {
         'Socrates looked at it all for a long time. Then he said, “How many things there are in the world that I don’t need.”',
         'He wasn’t scolding anyone. He was glad. He already knew what mattered to him: good friends, good questions and living honestly.',
     ], 'Told about Socrates by the ancient writer Diogenes Laertius.',
-     'Knowing what you value makes a lot of choices simpler. It also makes it easier to let go of what was never yours to want.'),
+     'Knowing what you value makes a lot of choices simpler. It also makes it easier to let go of things you never really wanted.'),
 
     # ---------- Book 3: Understanding Each Other
     'chapter-1': ('The cook and the ox', [

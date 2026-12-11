@@ -223,8 +223,8 @@ def chapter_story(book, slug):
         return ''
     title, paras, src, tie = st
     return ('<section class="pe-story" aria-label="A story to keep"><p class="pe-story-k">A story to keep</p>'
-            '<h3 class="pe-story-t">%s</h3>%s<p class="pe-story-src">%s</p><p class="pe-story-tie">%s</p></section>') % (
-        esc(title), ''.join('<p>%s</p>' % esc(x) for x in paras), esc(src), esc(tie))
+            '<h3 class="pe-story-t">%s</h3>%s<div class="pe-story-end"><p>%s</p><p class="pe-story-src">%s</p><p class="pe-story-tie">%s</p></div></section>') % (
+        esc(title), ''.join('<p>%s</p>' % esc(x) for x in paras[:-1]), esc(paras[-1]), esc(src), esc(tie))
 
 
 def check_qrs():
