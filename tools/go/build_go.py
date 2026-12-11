@@ -239,6 +239,9 @@ def main():
               open(os.path.join(ROOT, 'tools/go/map.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     for c, n, _ in CATS: print('%-11s %3d cards' % (c, len(items[c])))
     print('mapped', len(mapping), 'targets')
+    # owner, Dec 2026: the book pages (go/book1 to go/book4, go/books) read these cards, so they are made again with them
+    import build_book_pages
+    build_book_pages.main()
 
 
 if __name__ == '__main__':
