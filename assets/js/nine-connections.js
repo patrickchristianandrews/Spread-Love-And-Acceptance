@@ -88,7 +88,7 @@ window.TOL_NINE = {
     ['mu', 'ar', 'state', 'o', 'Sound and scent both set the mood of a room before anyone speaks. A playlist in the kitchen does what a candle does.', ['Brain Breakers', '/soundscapes.html'], 3],
     ['mu', 'la', 'state', 'o', 'Laughter is rhythm too: breath, bounce and sound, in time with other people. A shared laugh and a shared song both say “we’re in step.”', ['Calm games', '/pause-and-play.html'], 3],
 
-    ['la', 'ps', 'state', 'o', 'A shared laugh tells the body “we’re safe.” Research on couples suggests that gentle humor during a disagreement can help calm it down.', ['Turning Toward', '/turning-toward.html'], 3],
+    ['la', 'ps', 'state', 'o', 'A shared laugh can help the body settle. Research on couples suggests that gentle humor during a disagreement can help calm it down.', ['Turning Toward', '/turning-toward.html'], 3],
     ['la', 'nb', 'state', 'o', 'Laughing is linked with looser muscles and lower stress afterward. It’s a quick way to let the body know the alarm can stand down.', ['Calm-down plan (WP-11)', '/wp-11.html'], 3],
     ['la', 'ph', 'signal', 'a', 'Thinkers have long said humor spots what’s out of place: the gap between how things are and how they should be. A good joke names the gap without blaming anyone.', ['See it from their side', '/carrier-wave-decoder.html?tab=their-side'], 4],
     ['la', 'bs', 'loops', 'h', 'A small, shared bit of silliness gets repeated and sticks. The in-joke is a habit that keeps closeness going.', ['Turning Toward', '/turning-toward.html'], 4],
@@ -134,8 +134,8 @@ window.TOL_NINE = {
         ['fi', 'Underneath sits a ledger: the unseen work each person has carried, and how much goodwill is left in reserve.'],
         ['bu', 'Much of the heat is about a job with no clear owner. Naming one owner turns blame into a plan.'],
         ['ht', 'Body first: a glass of water, a short walk or a few slow breaths, then the words.'],
-        ['la', 'If it fits, a small laugh together, never at them, tells the body the danger has passed. It’s a reset, and it’s a repair.'],
-        ['mu', 'And the tone. Pace, volume and tempo carry more than the words, and slowing down is a beat you can both follow.'],
+        ['la', 'If it fits, a small laugh together, never at them, can help the body settle. It’s a reset, and it’s a repair.'],
+        ['mu', 'And the tone. Pace, volume and tempo can matter as much as the words, and slowing down is a beat you can both follow.'],
         ['ar', 'And the setting. For some people, a quieter room or a familiar scent is a quick cue to slow down.']
       ],
       decide: 'Then you decide: talk now, or name a better time. Either way, you’re choosing with the whole picture.',
