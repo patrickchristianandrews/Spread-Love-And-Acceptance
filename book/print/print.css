@@ -418,3 +418,10 @@ body { font-size: 11pt; line-height: 1.55; }
 /* owner, Dec 2026: the code at the end of each chapter */
 .pe-end-go { margin: 3mm 0 0; break-inside: avoid; }
 .pe-end-go p { font-size: 9.6pt; line-height: 1.45; }
+/* A story to keep: one short old story at the end of each chapter */
+.pe-story { margin: 7mm 0 0; padding: 3.4mm 4.4mm 2.6mm; background: var(--pt); border-left: 2.4pt solid var(--pc); break-inside: avoid; }
+.pe-story-k { margin: 0; font-size: 8.4pt; letter-spacing: .12em; text-transform: uppercase; color: var(--pc); font-weight: bold; }
+.pe-story .pe-story-t { margin: 1mm 0 2mm; font-size: 13pt; }
+.pe-story p { margin: 0 0 2mm; font-size: 10.2pt; line-height: 1.5; }
+.pe-story .pe-story-src { font-size: 8.8pt; font-style: italic; color: var(--soft); }
+.pe-story .pe-story-tie { margin: 2.4mm 0 1mm; padding-top: 2mm; border-top: .5pt solid var(--pc); font-weight: bold; }

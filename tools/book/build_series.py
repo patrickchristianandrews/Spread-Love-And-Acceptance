@@ -106,6 +106,7 @@ WB_CSS = '/book/print/workbook.css'
 # this catches words that come from site data the books reuse (the logic library, the workpaper sheets, tool option lists).
 import us_english  # noqa: E402
 import margin_codes as MC  # noqa: E402  (book31: the codes sit in the outside margin and open the /go/ pages)
+import chapter_stories  # noqa: E402  (one short story at the end of each chapter)
 _b_write = B.write
 
 
@@ -213,6 +214,17 @@ def chapter_code(book, slug, coded):
         return ''
     return ('<div class="pe-end-go ps-copy-dl">%s<p><strong>Everything this chapter names, in one list.</strong> Scan the code, or go to '
             '<span class="ps-addr">spreadloveandacceptance.com/go/book%d</span>.</p></div>') % (qr(SITE + '/go/book%d#ch-%s' % (book['n'], slug)), book['n'])
+
+
+def chapter_story(book, slug):
+    """"A story to keep": a short old story at the end of the chapter, before the closing box (tools/book/chapter_stories.py)"""
+    st = chapter_stories.STORIES.get(slug)
+    if not book.get('n') or not st:
+        return ''
+    title, paras, src, tie = st
+    return ('<section class="pe-story" aria-label="A story to keep"><p class="pe-story-k">A story to keep</p>'
+            '<h3 class="pe-story-t">%s</h3>%s<p class="pe-story-src">%s</p><p class="pe-story-tie">%s</p></section>') % (
+        esc(title), ''.join('<p>%s</p>' % esc(x) for x in paras), esc(src), esc(tie))
 
 
 def check_qrs():
@@ -1289,6 +1301,10 @@ def build_book(book, where):
         if cc:
             k_ = art.rfind('</aside>')
             art = art[:k_] + cc + art[k_:]
+        sy = chapter_story(book, slug)
+        if sy:
+            k_ = art.rfind('<aside class="pe-end')
+            art = art[:k_] + sy + art[k_:]
         arts.append((slug, art))
         body.append(art)
     # the back of the book: built before finish_package, so their page references get markers

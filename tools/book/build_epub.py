@@ -736,6 +736,13 @@ figcaption { text-align: left; font-size: .88em; margin-top: .5em; }
 .bk-ex-box { display: inline-block; min-width: 1em; border: 1px solid #9A9283; text-align: center; line-height: 1; }
 .bk-ex-link { font-size: .92em; }
 
+/* A story to keep */
+.pe-story { margin: 2em 0 0; padding: .8em 1em; border-left: 3px solid %(acc)s; }
+.pe-story-k { margin: 0; font-size: .8em; letter-spacing: .1em; text-transform: uppercase; font-weight: bold; }
+.pe-story-t { margin: .2em 0 .5em; }
+.pe-story-src { font-size: .85em; font-style: italic; }
+.pe-story-tie { font-weight: bold; border-top: 1px solid %(acc)s; padding-top: .5em; }
+
 /* end of chapter */
 .pe-end { border-top: 2px solid %(acc)s; margin-top: 2em; padding-top: .6em; }
 .pe-end-k { font-size: 1.1em; margin: 1em 0 .4em; }
