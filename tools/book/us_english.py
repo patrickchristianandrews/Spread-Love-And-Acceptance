@@ -321,7 +321,7 @@ P = [
     (r'\bleft on the side\b', 'left on the counter'), (r'\bOn a train out of Sheffield\b', 'On a train out of Philadelphia'), (r'\bdown the carriage\b', 'down the car'), (r'“Hiya!', '“Hi!'),
     (r'\bFetching a member of staff\b', 'Getting a staff member'), (r'\bThen came the fundraiser\b', 'Then came the fundraiser'),
     (r'\bFish fingers\b', 'Fish sticks'), (r'\bcome and find you at half past\.', 'come and find you in half an hour.'), (r'\bat half past\.', 'in half an hour.'),
-    (r'\blike a lens any more,', 'like a lens anymore,'), (r'\bYou finish your tea\b', 'You finish your coffee'), (r'\bTherapists call this exposure\.', 'Psychologists call this exposure.'),
+    (r'\blike a lens any more,', 'like a lens anymore,'), (r'\bTherapists call this exposure\.', 'Psychologists call this exposure.'),
     # book20, bookqa20 round 2: grammar left by earlier swaps, and the last idioms
     (r'\b([Aa]) assistant principal\b', r'\1n assistant principal'), (r'\bat a indoor\b', 'at an indoor'), (r'\bthe trash are the surface\b', 'the trash is the surface'),
     (r'\bfrom noticing they’re full to putting them out\b', 'from noticing it’s full to putting it out'), (r'\bthe rows often feel\b', 'the fights often feel'),

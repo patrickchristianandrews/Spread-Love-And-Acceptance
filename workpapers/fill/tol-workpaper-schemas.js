@@ -767,7 +767,7 @@
       },
       {
         type: 'note', pdf: true,
-        text: 'Part B, in the moment: say your pause word or line, then do your first calming step. Nothing in this plan works by cold, pain or shock, and none of it is treatment.'
+        text: 'Part B, in the moment: say your pause word or line, then do your first calming step. Nothing in this plan uses cold, pain or shock, and none of it is treatment.'
       },
       {
         id: 'reentry', type: 'table', title: 'Part C: Coming back',

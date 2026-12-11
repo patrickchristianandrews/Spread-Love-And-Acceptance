@@ -211,7 +211,7 @@ POCKET_BLURB = {
     'plans': 'Last-minute changes, running late and what “sometime” and “maybe” mean.',
     'energy': 'Leaving early, headphones, hunger and tiredness, canceled plans and time alone.',
     'talk': 'Blunt words, “I’m fine,” hints, teasing and looking away while listening.',
-    'social': 'Small talk, white lies, the passing “How are you?”, long goodbyes and falling apart at home.',
+    'social': 'Small talk, white lies, long goodbyes, the passing “How are you?” and falling apart at home.',
     'work': 'Written instructions, last-minute work, meetings and feedback.',
     'family': 'Love shown in deeds, going quiet, reassurance, “you’d know” and advice.',
     'feelings': 'Meltdowns, shutdowns, not knowing how you feel, and the last straw.',
@@ -245,7 +245,7 @@ def copyright_html(p, S, bw=False):
     s += '<p>Copyright © 2026 %s. Text and pictures by the author. First print edition, %s%s. Printed on demand.</p>' % (S.B.AUTHOR, S.B.UPDATED, ', with a black-and-white interior' if bw else '')
     # listing26 (owner): the pocket guide is free to download, with a code to its place on the download page
     s += ('<div class="ps-copy-dl">%s<p><strong>Free to download.</strong> This guide is free to download as a PDF or ebook (the site asks for an email address once) at '
-          '<span class="ps-addr">%s</span>. Scan the code to go straight to it. Every situation in it, and more than seventy in all, is also free at '
+          '<span class="ps-addr">%s</span>. Scan the code to open it. Every situation in it, and more than seventy in all, is also free at '
           'spreadloveandacceptance.com/the-logic-behind-it. The print book is optional.</p></div>') % (S.qr('/book/download.html#pocket'), S.DL_ADDR)
     s += ('<p>You may copy pages of this guide for personal use and for non-commercial teaching, with credit to “%s, spreadloveandacceptance.com.” All other rights reserved.</p>') % esc(p['title'])
     s += '<p><strong>Not therapy.</strong> This guide is general education about people and relationships. It is not a diagnosis or a treatment, and it can’t know your situation. No page labels anyone.</p>'
@@ -375,7 +375,7 @@ def notes_html(secs, S, nums, epub=False):
         rows.append('<li><span class="pe-ref-a">%s (%s).</span> <span class="pe-ref-t">%s</span> <span class="pk-ref-w">%s</span></li>' % (
             esc(S.smart(r.get('authors', ''))), esc(str(r.get('year_label') or r.get('year') or 'n.d.')), esc(S.smart(t)), where))
     return ('<section class="pk-back pk-notes" id="notes">%s<h1>Research notes</h1><p class="pk-lede">The %d studies and essays these pages lean on, briefly, with the '
-            'situations that use them. Each one was looked up and checked. The full list, with what each study found and how strong the finding is, is free at '
+            'situations that use them. The full list, with what each study found and how strong the finding is, is free at '
             'spreadloveandacceptance.com/go/read.</p><ul class="pe-refs ps-refs pk-refs">%s</ul></section>') % ('' if epub else S.mark('notes'), len(rows), ''.join(rows))
 
 
@@ -479,7 +479,7 @@ def epub_docs(S, Doc, B):
         esc(S.SERIES_TITLE), esc(p['kicker']), esc(p['title']), esc(p['sub']), p['art'], B.AUTHOR, S.SITE)))
     cp = copyright_html(p, S)
     cp = cp.replace('First print edition, %s. Printed on demand.</p>' % B.UPDATED, 'First ebook edition, %s.</p>' % B.UPDATED)
-    cp = cp.replace('Scan the code to go straight to it. ', '')   # no code to scan in the ebook
+    cp = cp.replace('Scan the code to open it. ', '')   # no code to scan in the ebook
     cp = cp.replace('The print book is optional.', 'The print book and ebook are optional.').replace('<p>Set in Lora, Fraunces and IBM Plex Mono.</p>', '')
     cp = cp.replace('<section class="ps-copy pe-only">', '<section class="ps-copy" epub:type="copyright-page"><h1 class="ps-copy-h">Copyright and notes</h1>', 1)
     docs.append(Doc('copyright.xhtml', 'Copyright and notes', cp))

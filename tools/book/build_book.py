@@ -1262,7 +1262,7 @@ GLOSS_OVERRIDE = {
 # Words from the chapters (Part Three above all) that the site's glossary doesn't define: (id, word, definition,
 # what to look for in the text). Each is printed only in a book whose chapters use it.
 GLOSS_EXTRA = [
-    ('alexithymia', 'Alexithymia', 'Finding it hard to notice, name or describe your own feelings. It is a trait on a scale, not an illness, and it is more common in some autistic people. Naming body signals first can help.', r'alexithymi\w*'),
+    ('alexithymia', 'Alexithymia', 'Finding it hard to notice, name or describe your own feelings. It is a trait on a scale, not an illness, and it is more common among autistic people. Naming body signals first can help.', r'alexithymi\w*'),
     ('double-empathy', 'Double empathy', 'The idea, from the autistic researcher Damian Milton, that misunderstandings between autistic and non-autistic people run both ways: each finds the other hard to read, so neither side is simply “missing” something.', r'double empathy'),
     ('interoception', 'Interoception', 'Your sense of what is happening inside your body: heartbeat, breathing, hunger, tension. Feelings often show up here first.', r'interocepti\w*'),
     ('monotropism', 'Monotropism', 'A theory of autistic attention: attention gathers deeply on a few things at a time, rather than spreading thinly across many. Switching away can take real effort.', r'monotrop\w*'),

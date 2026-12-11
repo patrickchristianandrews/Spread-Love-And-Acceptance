@@ -314,8 +314,10 @@ def s_end(e, book, here, where, remember=None):
             elif tgt in where:
                 ob = where[tgt]
                 lab = '<a href="%s">Book %d, %s</a>' % (online, ob['n'], chapter_label(tgt, ob)[1])
-                op = ST.PAGEMAPS.get(ob['id'], {}).get(tgt)
-                at = '<a href="%s">%s%s</a>' % (online, esc(ob['title']), ('<span class="pe-only">, page %d</span>' % op) if op else '')
+                # the combined book: the other book is in the same print, so its page is a slot (QR panel, Dec 2026:
+                # the single-book numbers printed here before)
+                op = pg(tgt) if ST.OMNIBUS else ST.PAGEMAPS.get(ob['id'], {}).get(tgt)
+                at = '<a href="%s">%s%s</a>' % (online, esc(ob['title']), ('<span class="pe-only">, page %s</span>' % op) if op else '')
             else:
                 lab = '<a href="%s">Online</a>' % online
                 at = '<a href="%s">read online</a>' % online
@@ -751,7 +753,7 @@ def about_page(book, namer):
     eb = next(b for b in books() if b['n'] == (2 if book['n'] != 2 else 1))
     epage = namer.other_page(eb['chapters'][0])
     example = 'Book %d, Chapter 1%s' % (eb['n'], (', page %s' % epage) if epage else '')
-    s += '<p>%s %s %s.</p>' % (ab['series_lead'], others, ab['refs'].replace('{example}', example))
+    s += '<p>%s %s %s.</p>' % (ab['series_lead'], others, (ab['refs'].replace('the page in that book', 'the page in this volume') if ST.OMNIBUS else ab['refs']).replace('{example}', example))
     s += '<p class="ps-about-h">Five big ideas</p><p class="ps-about-small">%s</p><ul class="ps-about-ideas">%s</ul>' % (
         ab['ideas_lead'], ''.join('<li><strong>%s.</strong> %s</li>' % (esc(t), d) for t, d in ab['ideas']))
     s += '<p class="ps-about-small">%s</p></section>' % (ab['program'] if book['n'] == 4 else ab.get('program_other', ab['program']))
@@ -797,7 +799,7 @@ def research_short(book, here):
     n_diff = len(set((r.get('title') or '').strip().lower() for v in notes.values() for r in v.values()))
     s = '<section class="pe-back ps-notes no-bubble no-cheer no-dive" data-no-bubble id="notes" style="--pc:%s;--pt:%s">%s<h1 class="pe-back-h">Research notes</h1>' % (
         book['color'], book['tint'], mark('notes'))
-    s += ('<div class="ps-online-box">%s<p>The %s these chapters draw on, briefly. Each one was looked up and checked. The full list, '
+    s += ('<div class="ps-online-box">%s<p>The %s these chapters draw on, briefly. The full list, '
           'with what each study found, how strong the finding is and where to read it, is online: '
           '<span class="ps-addr">spreadloveandacceptance.com/go/read</span>.</p></div>') % (qr('/research.html'), ('%d entries' % n) if n == n_diff else '%d entries (%d different sources, some under more than one chapter)' % (n, n_diff))
     for slug in book['chapters']:
@@ -844,7 +846,7 @@ def series_items():
 def logic_free_page(book, epub=False):
     """logicbook14: one short page near the end of each book: the free situations online, and the pocket guide"""
     n = len(POCKET['items'])
-    words = ('<p class="pe-back-lede">The “Two ways to read this” boxes in this book use the same six-part lens as a free page on the website. It has more than seventy everyday '
+    words = ('<p class="pe-back-lede">The “Two ways to read this” boxes in this book use the same lens as a free page on the website. It has more than seventy everyday '
              'reactions that can look odd or over the top from the outside, each laid out the same way, with the other person’s side and one small step.</p>'
              '<p>You can type what happened in your own words and see the closest situations, pick another picture when the first doesn’t click, and build a card of '
              'your own. It is free, with no account, and what you type stays on your device.</p>'
