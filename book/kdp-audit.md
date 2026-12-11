@@ -4,7 +4,7 @@ Made by tools/book/kdp_audit.py from the built files.
 
 | Book | Title | Pages | Interior (in) | Cover | Lowest picture ppi | Result |
 |---|---|---|---|---|---|---|
-| book-1-know-yourself-kindly | Know Yourself Kindly | 144 | 6.00 x 9.00 | 12.574 x 9.250 in, spine 0.3243 in | 488 | OK |
+| book-1-know-yourself-kindly | Know Yourself Kindly | 146 | 6.00 x 9.00 | 12.579 x 9.250 in, spine 0.3288 in | 488 | OK |
 | book-2-heal-and-steady | Heal and Steady | 146 | 6.00 x 9.00 | 12.579 x 9.250 in, spine 0.3288 in | 488 | OK |
 | book-3-understanding-each-other | Understanding Each Other | 142 | 6.00 x 9.00 | 12.570 x 9.250 in, spine 0.3198 in | 488 | OK |
 | book-4-share-the-load | Share the Load | 144 | 6.00 x 9.00 | 12.574 x 9.250 in, spine 0.3243 in | 488 | OK |

@@ -129,10 +129,10 @@ STORIES = {
     ], 'A fable told by Aesop in ancient Greece.',
      'Pushing hard makes people hold on tighter. Warmth makes it safe to open up. The same is true of how we talk to each other.'),
 
-    'understanding-3-seeing': ('The lost axe', [
-        'A man lost his axe and suspected his neighbor’s son had stolen it.',
+    'understanding-3-seeing': ('The lost ax', [
+        'A man lost his ax and suspected his neighbor’s son had stolen it.',
         'He began to watch the boy. The way the boy walked looked like a thief’s walk. His face looked like a thief’s face. Even the way he said hello sounded guilty. Everything he did, the man thought, was the act of a thief.',
-        'A few days later the man was digging in his garden and found the axe right where he had left it.',
+        'A few days later the man was digging in his garden and found the ax right where he had left it.',
         'The next time he saw his neighbor’s son, the boy walked, looked and talked just like any other boy.',
     ], 'A story from the Liezi, an ancient Chinese book.',
      'Nothing about the boy changed. Only the story in the man’s head did. Once we decide what someone is, we tend to see proof everywhere.'),
