@@ -195,14 +195,6 @@
    "why": "Topic key and a regex alternative matched against typed text. The shown request says trash."
   },
   {
-   "file": "assets/js/creator-kb.js",
-   "rule": "british",
-   "hits": [
-    "counsellor"
-   ],
-   "why": "Keyword list that also holds the American spelling; matches what a visitor types."
-  },
-  {
    "file": "assets/js/learn-play.js",
    "rule": "british",
    "hits": [
@@ -289,14 +281,6 @@
     "housemates"
    ],
    "why": "Title of a Psychology Today article, cited exactly as published."
-  },
-  {
-   "file": "assets/js/creator-chat.js",
-   "rule": "ai",
-   "hits": [
-    "bot"
-   ],
-   "why": "CSS class name (tide-bot) for the speech bubble. Never shown."
   },
   {
    "file": "tools/collab/test-collab.js",

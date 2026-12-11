@@ -388,8 +388,8 @@
       { href: '/soundscapes.html', code: 'Audio', title: 'Brain Breakers', note: 'Four instrumental pieces to see and feel, by Christian’s Lab' },
       { href: '/echoes-of-gold.html', code: 'Album', title: 'Echoes of Gold', note: 'The companion album: the music that came before the framework, for settling first (Pillar III)' }
     ]},
-    { id: 'about', title: 'About & status', blurb: 'Who made this and why, what’s finished so far, and the site’s policies.', items: [
-      { href: '/about.html', code: '', title: 'About the creator', note: 'The person behind it, their story, and why this exists' },
+    { id: 'about', title: 'About & status', blurb: 'How the books came together, what’s finished so far, and the site’s policies.', items: [
+      { href: '/about.html', code: '', title: 'How these books came together', note: 'Where the ideas come from, and how the research was checked' },
       { href: '/contact.html', code: '', title: 'Contact us', note: 'Tell us what would make this better, and every way to reach us' },
       { href: '/polymath.html', code: '', title: 'The polymath way', note: 'How every field grows from the same few roots, and how thirteen of them became one program' },
       { href: '/method-and-limits.html', code: '', title: 'Method and limits', note: 'Every score, formula and cut-off on the site, written out, with what each can’t tell you' },
@@ -446,9 +446,9 @@
       { href: '/how-you-take-things-in.html', title: 'Read your way', note: 'Make every page fit how your mind takes things in' },
       { href: '/install.html', title: 'Get the app', note: 'Its own icon, full screen, works offline' },
       { sub: 'About and contact', id: 'about-contact', hub: '/contents.html', hubLabel: 'Every page on the site',
-        desc: 'Meet the creator, find out why this exists, and tell us what would make it better. Email updates are optional.',
-        short: 'The story behind it, and how to reach us.' },
-      { href: '/about.html', title: 'About the creator', note: 'Christian’s story, and why this exists' },
+        desc: 'How the books came together, and how to tell us what would make them better. Email updates are optional.',
+        short: 'How it came together, and how to reach us.' },
+      { href: '/about.html', title: 'How these books came together', note: 'Where the ideas come from, and how the research was checked' },
       { href: '/contact.html', title: 'Contact us', note: 'Feedback, email updates and every way to reach us' },
       { href: '/membership.html', title: 'Email updates', note: 'Optional: at most one email a week, one small idea and what’s new' },
       { sub: 'How it works', id: 'how-it-works',
@@ -5580,7 +5580,7 @@
     // About: right beside the "please pass it on" line
     if (current === '/about.html') {
       var line = document.querySelector('.share-line');
-      var ab = shareMount(shareButton('Pass it on', { title: 'Spread Love & Acceptance', text: 'A free site about sharing the load kindly, made by one person, for anyone.', url: '/index.html' }));
+      var ab = shareMount(shareButton('Pass it on', { title: 'Spread Love & Acceptance', text: 'A free site about sharing the load kindly, for anyone.', url: '/index.html' }));
       var wrap = el('p', { class: 'tol-share-row is-inline tol-plain no-bubble' }); wrap.appendChild(ab);
       if (line) line.after(wrap); else main.appendChild(wrap);
       return;

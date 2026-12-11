@@ -9962,7 +9962,7 @@
       ],
       "how": [
         "Wavelength (Wave Codes) and the Wiring Card are ways to describe preferences, not tests that measure you. They aren’t validated psychometric instruments like a clinical assessment.",
-        "The site was made by Christian, a former government auditor, not a psychologist or clinician. It’s self-help, not therapy or diagnosis.",
+        "It’s self-help, written as general education, not therapy or diagnosis.",
         "For the research behind a topic, open its Library entry and read the sources and limits section."
       ],
       "script": [],
@@ -12540,7 +12540,7 @@
         "You never need to give your name, email or bank details to use anything here.",
         "If anything ever asks you for money or card details claiming to be this site, it isn’t us.",
         "You can see exactly what the site keeps on this device, and clear it with one button.",
-        "It was made by Christian, a former government auditor, as a free self-help project. (“Spread Love & Acceptance” is the name of the site, the program and the book, not a different company.)"
+        "It’s a free self-help project. (“Spread Love & Acceptance” is the name of the site, the program and the books, not a different company.)"
       ],
       "script": [],
       "plain": [
@@ -16250,10 +16250,10 @@
         "~creator",
         "~author"
       ],
-      "what": "The program was made by Christian, who worked as a government auditor and audit manager and has spent a lifetime studying how people work: psychology, philosophy, neurobiology and more. He’s autistic, with ADHD, OCD and anxiety in the mix, and built the program from what he learned about his own wiring and about systems.",
+      "what": "The books and the site draw mostly on psychology, behavioral science and the science of stress, with ideas from philosophy, economics and business. How these books came together explains where the ideas come from and how the research was checked.",
       "links": [
         [
-          "About the creator",
+          "How these books came together",
           "/about.html"
         ]
       ]
@@ -18010,12 +18010,12 @@
         "thirteen fields",
         "the thirteen fields"
       ],
-      "what": "The polymath page explains how different fields (psychology, economics, nature, music and more) grow from the same few roots: balance, signal and noise, feedback loops, limited capacity, ownership and structure, quiet incentives, and state and setting. Christian, the creator, is a polymath who studied thirteen fields (the newest four are the art of debating, politics, music and the healing power of laughter) and found where they meet, and those meeting points became the Five Pillars.",
+      "what": "The polymath page explains how different fields (psychology, economics, nature, music and more) grow from the same few roots: balance, signal and noise, feedback loops, limited capacity, ownership and structure, quiet incentives, and state and setting. The site draws on thirteen fields and looks for where they meet, and those meeting points became the Five Pillars.",
       "how": [
         "Read the seven roots and the fields each one shows up in.",
         "See which fields meet in each of the Five Pillars, and the twelve moments where many fields meet at once (an apology, a money talk, a new baby, a tired week and more).",
         "Try “connect two fields”: pick any two and see the root they share and the tool it became.",
-        "Or ask me about any field (“why did Christian study music?”) or any two (“how does finance connect to neurobiology?”)."
+        "Or ask me about any field (“how does music help?”) or any two (“how does finance connect to neurobiology?”)."
       ],
       "chips": [
         [
@@ -18027,18 +18027,14 @@
           "What are the deepest connections?"
         ],
         [
-          "Who is the creator?",
-          "Who made this site?"
+          "How did the books come together?",
+          "How did the books come together?"
         ]
       ],
       "links": [
         [
           "The polymath way",
           "/polymath.html"
-        ],
-        [
-          "Ask Tide about Christian",
-          "/about.html#ask-tide"
         ]
       ]
     },
@@ -18050,7 +18046,7 @@
       "pat": "\\b(how|what|which|where|in what way)\\b[^?]*\\b(fields|areas|subjects|inputs|disciplines|things (you|christian|they) studied|(nine|thirteen|13) (fields|areas|inputs|subjects)|learnings|studies)\\b[^?]*\\b(connect\\w*|link\\w*|relate\\w*|tie\\w*|fit together|overlap\\w*|intersect\\w*)\\b|\\bconnections? (between|across|among|in) (the )?(nine|thirteen|9|13|fields|areas|subjects|inputs|disciplines)\\b|\\b(nine|thirteen|9|13) (fields|areas|inputs|subjects)\\b[^?]*\\b(connect\\w*|link\\w*|relate\\w*|tie\\w*)\\b|\\bhow (does|do) (it|they|everything|all of (it|this|them)) (all )?(connect|tie together|fit together)\\b|\\bshow me (the )?(obvious|main|first) connections\\b",
       "keys": [],
       "what": [
-        "Christian’s thirteen fields (neurobiology, psychology, philosophy, the art of debating, politics, behavioral science, economics, finance, business, holistic therapies, laughter therapy, music, aromatherapy) connect in every one of their 78 possible pairs. I sort them into three layers: 28 obvious, 29 hidden and 21 abstract. There’s also a chain where each field leads logically into the next, all the way round.",
+        "The thirteen fields (neurobiology, psychology, philosophy, the art of debating, politics, behavioral science, economics, finance, business, holistic therapies, laughter therapy, music, aromatherapy) connect in every one of their 78 possible pairs. I sort them into three layers: 28 obvious, 29 hidden and 21 abstract. There’s also a chain where each field leads logically into the next, all the way round.",
         "They connect along seven kinds of root: balance, signal and noise, feedback loops, limited capacity, ownership and structure, quiet incentives, and state and setting. Here are the 28 most obvious, where two fields share an idea in plain sight:"
       ],
       "how": [

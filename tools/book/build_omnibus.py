@@ -334,6 +334,21 @@ def book_html(b):
     return B.read(os.path.join(S.SRC, b['id'] + '.html'))
 
 
+def page_rules_of(t, n):
+    """the book's running-footer rules (build_series.page_rules), pointed at its places as renumber() named them"""
+    m = [x for x in re.findall(r'<style media="print">.*?</style>', t, re.S) if '{page:s' in x]
+    if not m:
+        return ''
+    r = m[0]
+    for k, name in re.findall(r'#([a-z0-9-]+)\{page:(sb-[a-z0-9-]+)\}', r):
+        nk = k if (' id="%s"' % k) in t else 'b%d%s' % (n, k)
+        r = r.replace('#%s{page:%s}' % (k, name), '#%s{page:%s-b%d}' % (nk, name, n))
+        r = re.sub(r'@page %s(:right|:left)' % re.escape(name), lambda mm: '@page %s-b%d%s' % (name, n, mm.group(1)), r)
+    if n > 1:   # the series-wide defaults come once, from Book 1
+        r = re.sub(r'^(<style media="print">)@page :right\{@bottom-left\{content:[^}]*\}\}@page :left\{@bottom-right\{content:[^}]*\}\}', r'\1', r)
+    return r
+
+
 def body_of(t):
     m = re.search(r'<main class="read whole" id="main">(.*)</main>', t, re.S)
     return m.group(1)
@@ -462,13 +477,14 @@ def build():
         for b in books:
             S.build_book(b, where)
     slugs = set(s for b in books for s in b['chapters'])
-    parts, outline = [], []
+    parts, outline, rules = [], [], []
     head = None
     for b in books:
         t = book_html(b)
         if head is None:
             head = t.split('<body', 1)[0]
         t, ol, _keys = renumber(t, b['n'], slugs)
+        rules.append(page_rules_of(t, b['n']))
         body = body_of(t)
         # the book's own copyright page is left out: the volume's covers all four
         body = re.sub(r'<section class="ps-copy pe-only">.*?</section>', '', body, count=1, flags=re.S)
@@ -476,6 +492,9 @@ def build():
         parts.append('<!-- Book %d -->\n%s' % (b['n'], body))
         outline.append(['Book %d: %s' % (b['n'], b['title']), 'b%dtitlep' % b['n'], 0])
         outline += [[x[0], x[1], 1] for x in ol.get('outline', []) if not x[1].endswith('copyright')]
+    # every book's running footers, not only Book 1's (final panel, Dec 2026: the back pages of Books 2 to 4 and the left-hand
+    # footers there read "Book 1" or the series name)
+    head = re.sub(r'<style media="print">(?:(?!</style>).)*\{page:s[bc]-.*?</style>', lambda _m: '\n'.join(rules), head, count=1, flags=re.S)
     head = re.sub(r'<title>.*?</title>', '<title>%s: %s</title>' % (B.esc(S.SERIES_TITLE), TITLE), head, count=1)
     head = head.replace('</head>', CSS + '</head>') if '</head>' in head else head + CSS
     meta = {'outline': [['Title page', 'titlep', 0], ['Contents', 'contents', 0], [GUIDE_TITLE, 'guide', 0]] + outline, 'title': '%s: %s' % (S.SERIES_TITLE, TITLE),

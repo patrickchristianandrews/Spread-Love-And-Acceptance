@@ -644,10 +644,8 @@ Keep every image free of prices, review quotes and claims like "bestseller". [OW
 - The pocket guide reaches its first situation on page %d, after a short introduction to the six parts.
 - For Kindle, KDP shows about the first 10%%. The EPUBs keep the same short front matter: title, copyright, contents, About this book, Find it fast, then the three friends, so Chapter 1 comes early.
 ''' % POCKET_FIRST)
-    md.append('## Author Central bio (short, warm and true)\n')
-    md.append('''> Patrick Christian Andrews spent a career as a government auditor and audit manager, walking into complicated situations and finding out calmly what had really happened, without looking for someone to blame. They brought the same habit home, to the quiet, everyday work of living and working alongside other people, and built Spread Love & Acceptance: a free website and a series of books about understanding yourself and the people you share a home, work or care with. Everything on the site is free, needs no account, and stays on your own device.
-
-[OWNER: confirm every detail (the About page uses they/them for Christian), and whether you want a photo. Keep it to things that are true and that you're happy to share.]
+    md.append('## Author Central bio\n')
+    md.append('''Leave it empty (owner, Dec 2026: no bio anywhere, in the books, on the website or on Amazon). Amazon doesn't require one.
 ''')
     md.append('## Sources (looked up October 2026)\n')
     md.append('''- KDP printing cost, standard color regular trim $1.00 + $0.0255 a page (72 to 600 pages; 72 is the minimum for standard color), large trim $1.00 + $0.0402: [KDP help, printing costs](https://kdp.amazon.com/en_US/help/topic/G201834340); [Cambric KDP printing cost guide](https://cambric.pub/guides/kdp-printing-cost-guide/).
