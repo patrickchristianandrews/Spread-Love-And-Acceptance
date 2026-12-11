@@ -443,7 +443,7 @@ CSS = '''<style media="print">
 .om-toc .pe-toc-row.om-book .pe-toc-l { color: var(--brass); }
 .om-toc .pe-toc-row.om-book .pe-toc-t { font-family: "Fraunces", serif; font-weight: 600; font-size: 11pt; }
 .om-toc .pe-toc-row.om-ch .pe-toc-t { font-size: 9.4pt; }
-.om-toc .pe-toc-row.om-ch .pe-toc-l { font-size: 9pt; }
+.om-toc .pe-toc-row.om-ch .pe-toc-l { font-size: 9pt; flex-basis: 22mm; }
 .om-guide { break-before: page; }
 .om-guide h1 { margin-bottom: 2.5mm; }
 .om-guide-lede { font-size: 10.4pt; line-height: 1.5; margin: 0 0 5mm; color: var(--soft, #5A5346); }

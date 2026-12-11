@@ -1372,6 +1372,9 @@ def build_book(book, where):
     front += '\n' + about_page(book, namer) + '\n' + find_page(book, namer) + '\n' + meet_page(book, list(found)) + '\n' + hn_html
     both, figs, exs = B.finish_package(front + '\n<!--pe-split-->\n' + '\n'.join(body) + '\n<!--pe-split-->\n' + ''.join(h for _k, _t, h in extra))
     front, body_html, extra_html = both.split('\n<!--pe-split-->\n', 2)
+    # places other prints cite by page (B.XREFS) are measured only when this book asks for their page: ask, unseen
+    body_html += ''.join('<span class="pe-pg" data-pg="a-%s" hidden></span>' % x_ for x_ in sorted(B.XREFS)
+                         if ('id="%s"' % x_) in body_html and ('data-pg="a-%s"' % x_) not in body_html)
     backm = extra_html + research_short(book, here) + showcase(book) + logic_free_page(book) + series_page(book) + notes_pages(book, book.get("notes_pages", 2))
     ol = [['Contents', 'contents', 0], ['About this book, and how to use it', 'about', 0], ['Find it fast', 'find', 0], ['Workpapers, tools and three friends', 'meet', 0]] + ([[hn_toc, 'help-now', 0]] if hn_html else [])
     ol += [['%s: %s' % (chapter_label(s_, book)[1], ch_title(s_)), s_, 0] for s_ in chs]
