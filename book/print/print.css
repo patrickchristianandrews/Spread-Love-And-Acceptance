@@ -283,8 +283,11 @@ body { font-size: 11pt; line-height: 1.55; }
 /* a link whose words are an address is set like one */
 .ps-scan-a { font-family: "IBM Plex Mono", monospace; font-size: 6.5pt; }
 .ps-scan-a .pe-nb { white-space: nowrap; }
-/* an "Another way to see it" box never splits over a page turn: the builder lets it move to the next page whole */
-.lg-box { break-inside: avoid; }
+/* council (Dec 2026): a box that would leave most of a page empty may continue over the page turn; its heading stays with its first row */
+.lg-box { break-inside: auto; }
+.lg-box-k, .lg-box .lg-t, .lg-box h3 { break-after: avoid; }
+.lg-box p { orphans: 3; widows: 3; }
+.lg-row { break-inside: avoid; }
 /* a long contents list (Book 4) stays on one page */
 .ps-toc.is-long .pe-toc-row a { padding: .45mm 0; }
 .ps-toc.is-long h1 { margin-bottom: 2mm; }
