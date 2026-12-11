@@ -3,7 +3,7 @@
   "book-1-know-yourself-kindly": {
    "file": "book/print/epub/book-1-know-yourself-kindly.epub",
    "kind": "book",
-   "bytes": 1290261,
+   "bytes": 1290260,
    "mb": 1.23,
    "identifier": "urn:uuid:d00c2d3a-15af-5fff-88f2-45d53e666c2f",
    "chapters": 7,
@@ -48,7 +48,7 @@
   "book-4-share-the-load": {
    "file": "book/print/epub/book-4-share-the-load.epub",
    "kind": "book",
-   "bytes": 1133202,
+   "bytes": 1133207,
    "mb": 1.08,
    "identifier": "urn:uuid:7663a143-8376-5290-b9df-e8c52e039fa0",
    "chapters": 6,
@@ -63,7 +63,7 @@
   "pocket-the-logic-behind-it": {
    "file": "book/print/epub/pocket-the-logic-behind-it.epub",
    "kind": "pocket",
-   "bytes": 326611,
+   "bytes": 326612,
    "mb": 0.31,
    "identifier": "urn:uuid:33b0bed3-99e8-53b0-8a56-024abff9a832",
    "chapters": 9,
@@ -78,7 +78,7 @@
   "boxset-complete-series": {
    "file": "book/print/epub/boxset-complete-series.epub",
    "kind": "boxset",
-   "bytes": 3927270,
+   "bytes": 3927275,
    "mb": 3.75,
    "identifier": "urn:uuid:53207083-e866-53c9-a95c-fc8c179971bd",
    "chapters": 27,

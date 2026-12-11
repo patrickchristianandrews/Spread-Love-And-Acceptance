@@ -48,7 +48,7 @@ KDP asks, on the Content screen of every book, whether you used AI-based tools t
 
 ## Book 1: Know Yourself Kindly
 
-Paperback: 142 pages, 6 x 9 in, spine 0.3198 in (8.12 mm), list price $14.99.
+Paperback: 146 pages, 6 x 9 in, spine 0.3288 in (8.35 mm), list price $14.99.
 
 Kindle: book-1-know-yourself-kindly.epub with cover-book-1-know-yourself-kindly-kindle.jpg as the cover, $5.99.
 
@@ -94,11 +94,11 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Print Options: Bleed Settings | No Bleed |
 | Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
 | Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Manuscript | Upload book-1-know-yourself-kindly.pdf from the package (142 pages; KDP reads the count from the file). |
-| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-1-know-yourself-kindly.pdf (full wrap 12.5698 x 9.25 in, spine 0.3198 in = 142 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
+| Manuscript | Upload book-1-know-yourself-kindly.pdf from the package (146 pages; KDP reads the count from the file). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-1-know-yourself-kindly.pdf (full wrap 12.5788 x 9.25 in, spine 0.3288 in = 146 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
 | Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
-| Summary | KDP shows the printing cost. It should be $4.62 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
+| Summary | KDP shows the printing cost. It should be $4.72 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
 
@@ -109,13 +109,13 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
-| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.62, so you keep about $4.37 a copy (60% x $14.99 - ($1.00 + 142 x $0.0255)). |
+| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.72, so you keep about $4.27 a copy (60% x $14.99 - ($1.00 + 146 x $0.0255)). |
 | Amazon.co.uk | £11.99 [OWNER: KDP shows the exact royalty] |
 | Amazon.de, .fr, .es, .it, .nl, .ie, .be | €13.99 |
 | Amazon.ca | CA$19.99 |
 | Amazon.com.au | AU$23.99 |
 | Other marketplaces (.co.jp, .pl, .se and so on) | Leave them “based on Amazon.com.” KDP converts the price. |
-| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.38 a copy). |
+| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.28 a copy). |
 | Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
 | Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
 
@@ -181,7 +181,7 @@ Click “Save and Continue” to get here.
 
 ## Book 2: Heal and Steady
 
-Paperback: 138 pages, 6 x 9 in, spine 0.3108 in (7.89 mm), list price $14.99.
+Paperback: 144 pages, 6 x 9 in, spine 0.3243 in (8.24 mm), list price $14.99.
 
 Kindle: book-2-heal-and-steady.epub with cover-book-2-heal-and-steady-kindle.jpg as the cover, $5.99.
 
@@ -227,11 +227,11 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Print Options: Bleed Settings | No Bleed |
 | Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
 | Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Manuscript | Upload book-2-heal-and-steady.pdf from the package (138 pages; KDP reads the count from the file). |
-| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-2-heal-and-steady.pdf (full wrap 12.5608 x 9.25 in, spine 0.3108 in = 138 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
+| Manuscript | Upload book-2-heal-and-steady.pdf from the package (144 pages; KDP reads the count from the file). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-2-heal-and-steady.pdf (full wrap 12.5743 x 9.25 in, spine 0.3243 in = 144 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
 | Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
-| Summary | KDP shows the printing cost. It should be $4.52 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
+| Summary | KDP shows the printing cost. It should be $4.67 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
 
@@ -242,13 +242,13 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
-| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.52, so you keep about $4.47 a copy (60% x $14.99 - ($1.00 + 138 x $0.0255)). |
+| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.67, so you keep about $4.32 a copy (60% x $14.99 - ($1.00 + 144 x $0.0255)). |
 | Amazon.co.uk | £11.99 [OWNER: KDP shows the exact royalty] |
 | Amazon.de, .fr, .es, .it, .nl, .ie, .be | €13.99 |
 | Amazon.ca | CA$19.99 |
 | Amazon.com.au | AU$23.99 |
 | Other marketplaces (.co.jp, .pl, .se and so on) | Leave them “based on Amazon.com.” KDP converts the price. |
-| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.48 a copy). |
+| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.33 a copy). |
 | Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
 | Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
 
@@ -314,7 +314,7 @@ Click “Save and Continue” to get here.
 
 ## Book 3: Understanding Each Other
 
-Paperback: 136 pages, 6 x 9 in, spine 0.3063 in (7.78 mm), list price $14.99.
+Paperback: 142 pages, 6 x 9 in, spine 0.3198 in (8.12 mm), list price $14.99.
 
 Kindle: book-3-understanding-each-other.epub with cover-book-3-understanding-each-other-kindle.jpg as the cover, $5.99.
 
@@ -360,11 +360,11 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Print Options: Bleed Settings | No Bleed |
 | Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
 | Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Manuscript | Upload book-3-understanding-each-other.pdf from the package (136 pages; KDP reads the count from the file). |
-| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-3-understanding-each-other.pdf (full wrap 12.5563 x 9.25 in, spine 0.3063 in = 136 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
+| Manuscript | Upload book-3-understanding-each-other.pdf from the package (142 pages; KDP reads the count from the file). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-book-3-understanding-each-other.pdf (full wrap 12.5698 x 9.25 in, spine 0.3198 in = 142 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
 | Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
-| Summary | KDP shows the printing cost. It should be $4.47 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
+| Summary | KDP shows the printing cost. It should be $4.62 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
 
@@ -375,13 +375,13 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
-| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.47, so you keep about $4.52 a copy (60% x $14.99 - ($1.00 + 136 x $0.0255)). |
+| Amazon.com list price | $14.99 (the owner’s rule: 100 pages or more is $14.99). Printing $4.62, so you keep about $4.37 a copy (60% x $14.99 - ($1.00 + 142 x $0.0255)). |
 | Amazon.co.uk | £11.99 [OWNER: KDP shows the exact royalty] |
 | Amazon.de, .fr, .es, .it, .nl, .ie, .be | €13.99 |
 | Amazon.ca | CA$19.99 |
 | Amazon.com.au | AU$23.99 |
 | Other marketplaces (.co.jp, .pl, .se and so on) | Leave them “based on Amazon.com.” KDP converts the price. |
-| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.53 a copy). |
+| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $14.99 it would pay only $1.38 a copy). |
 | Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
 | Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
 
@@ -419,7 +419,7 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload book-3-understanding-each-other.epub from the package (EPUB 3, 1.12 MB). Do not upload the PDF. |
+| Manuscript | Upload book-3-understanding-each-other.epub from the package (EPUB 3, 1.11 MB). Do not upload the PDF. |
 | Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-book-3-understanding-each-other-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions.” The same honest answers as for the paperback. |
@@ -438,7 +438,7 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $5.99 [OWNER]: about $4.08 a copy at 70% (1.12 MB file). |
+| Amazon.com list price | $5.99 [OWNER]: about $4.08 a copy at 70% (1.11 MB file). |
 | Other marketplaces | Let KDP set them “based on Amazon.com,” then round to .99 if you like. Keep each at least 20% below that marketplace’s paperback price (a 70% rule). |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
@@ -849,7 +849,7 @@ Click “Save and Continue” to get here.
 
 | Box on the screen | What to type or choose |
 |---|---|
-| Manuscript | Upload boxset-complete-series.epub from the package (EPUB 3, 3.74 MB). Do not upload the PDF. |
+| Manuscript | Upload boxset-complete-series.epub from the package (EPUB 3, 3.75 MB). Do not upload the PDF. |
 | Digital Rights Management (DRM) | Choose No (do not apply DRM). The tools and workpapers are free online, and DRM only gets in readers’ way. KDP’s help page now says this setting can be changed later, and that without DRM verified buyers can download an EPUB and PDF copy (from January 20, 2026). [OWNER] |
 | Kindle eBook Cover | “Upload a cover you already have,” then upload cover-boxset-complete-series-kindle.jpg (1,600 × 2,560 px, JPG, the 1.6:1 shape KDP prefers). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions.” The same honest answers as for the four books. |
@@ -868,7 +868,7 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty Plan | 70% (the 70% band on Amazon.com is $2.99 to $12.99 since July 7, 2026, according to several guides; KDP’s screen shows the band). With 70%, KDP also takes a delivery fee of about $0.15 a megabyte. |
-| Amazon.com list price | $9.99 [OWNER: recommended]: about $6.60 a copy at 70% (3.74 MB file). |
+| Amazon.com list price | $9.99 [OWNER: recommended]: about $6.60 a copy at 70% (3.75 MB file). |
 | Other marketplaces | Let KDP set them “based on Amazon.com,” then round to .99 if you like. |
 | Book Lending (if shown) | Leave lending on. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
 | Terms & Conditions | Read, then “Publish Your Kindle eBook.” |
@@ -877,9 +877,9 @@ Click “Save and Continue” to get here.
 
 ## Combined book (Books 1 to 4, 7 x 10 in, paperback and hardcover): Spread Love & Acceptance: The Complete Series
 
-Paperback: 486 pages, 7 x 10 in, spine 1.0945 in (27.80 mm), list price $29.99.
+Paperback: 496 pages, 7 x 10 in, spine 1.1170 in (28.37 mm), list price $29.99.
 
-Hardcover: the same 486 pages and the same inside file, its own cover (cover-omnibus-complete-series-hardcover.pdf, 16.8575 x 11.4170 in, spine 1.2835 in), list price $39.99.
+Hardcover: the same 496 pages and the same inside file, its own cover (cover-omnibus-complete-series-hardcover.pdf, 16.8800 x 11.4170 in, spine 1.3060 in), list price $39.99.
 
 Printed in black ink under a color cover, in paperback and hardcover (owner, December 2026). No Kindle edition: the Kindle box set is the ebook of the same four books. Each format gets its own free KDP ISBN. Publish the paperback first, then add the hardcover to the same title (on your Bookshelf, “+ Create hardcover” next to it; the exact link name was not confirmed), so both show on one product page.
 
@@ -925,11 +925,11 @@ Click “Save and Continue” at the bottom of screen 1 to get here.
 | Print Options: Bleed Settings | No Bleed |
 | Print Options: Paperback cover finish | Matte [OWNER: choose Glossy only if the proof looks dull] |
 | Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Manuscript | Upload omnibus-complete-series.pdf from the package (486 pages; KDP reads the count from the file). |
-| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-omnibus-complete-series.pdf (full wrap 15.3445 x 10.25 in, spine 1.0945 in = 486 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
+| Manuscript | Upload omnibus-complete-series.pdf from the package (496 pages; KDP reads the count from the file). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-omnibus-complete-series.pdf (full wrap 15.3670 x 10.25 in, spine 1.1170 in = 496 pages x 0.002252 in, 0.125 in bleed, barcode area left clear). Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
 | Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
-| Summary | KDP shows the printing cost. It should be $9.26 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
+| Summary | KDP shows the printing cost. It should be $9.43 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Paperback, screen 3 of 3: Paperback Rights & Pricing
 
@@ -940,13 +940,13 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
-| Amazon.com list price | $29.99 (owner, December 2026; the four paperbacks cost $59.96 bought one by one). Printing $9.26, so you keep about $8.73 a copy (60% x $29.99 - ($1.00 + 486 x $0.017)). |
+| Amazon.com list price | $29.99 (owner, December 2026; the four paperbacks cost $59.96 bought one by one). Printing $9.43, so you keep about $8.56 a copy (60% x $29.99 - ($1.00 + 496 x $0.017)). |
 | Amazon.co.uk | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER: KDP shows the exact royalty] |
 | Amazon.de, .fr, .es, .it, .nl, .ie, .be | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER] |
 | Amazon.ca | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER] |
 | Amazon.com.au | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER] |
 | Other marketplaces (.co.jp, .pl, .se and so on) | Leave them “based on Amazon.com.” KDP converts the price. |
-| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $29.99 it would pay only $2.74 a copy). |
+| Expanded Distribution | Leave it unticked. The books are sold on Amazon only (and at $29.99 it would pay only $2.57 a copy). |
 | Request a proof copy | Do this before you publish. On your Bookshelf, click the “…” button next to the book and choose “Request Printed Proofs.” Up to 5 copies an order; they carry a “Not for Resale” mark; shipping is not free. |
 | Terms & Conditions | Read, then “Publish Your Paperback Book” only after the proof has been checked. |
 
@@ -986,11 +986,11 @@ Click “Save and Continue” to get here.
 | Print Options: Bleed Settings | No Bleed |
 | Print Options: Cover finish | Matte (case laminate: the cover is printed on the boards) [OWNER: choose Glossy only if the proof looks dull] |
 | Reading direction (if shown) | Left to right. Not confirmed: KDP’s own screens could not be opened from the build machine, and the help pages found by search did not mention this box. If KDP shows it, the answer here is the safe one. |
-| Manuscript | Upload omnibus-complete-series.pdf, the same file as the paperback (486 pages; KDP allows 75 to 550 in hardcover). |
-| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-omnibus-complete-series-hardcover.pdf (full wrap 16.8575 x 11.4170 in: the art runs 0.787 in past the trim at each side and 0.7085 in at the top and bottom, to wrap around the boards; spine 1.2835 in = 486 pages x 0.002252 in + 0.189 in for the boards; barcode area left clear). [OWNER: before you upload, open KDP’s cover calculator (Hardcover, 7 x 10 in, white paper, 486 pages) and check that its full size matches; the hardcover figures here are the ones cover calculators quote for KDP, because KDP’s own pages could not be opened from the build machine. If KDP’s size is different, send the numbers and the cover is rebuilt to match.] Do not use Cover Creator. |
+| Manuscript | Upload omnibus-complete-series.pdf, the same file as the paperback (496 pages; KDP allows 75 to 550 in hardcover). |
+| Book Cover | “Upload a cover you already have (print-ready PDF only),” then upload cover-omnibus-complete-series-hardcover.pdf (full wrap 16.8800 x 11.4170 in: the art runs 0.787 in past the trim at each side and 0.7085 in at the top and bottom, to wrap around the boards; spine 1.3060 in = 496 pages x 0.002252 in + 0.189 in for the boards; barcode area left clear). [OWNER: before you upload, open KDP’s cover calculator (Hardcover, 7 x 10 in, white paper, 496 pages) and check that its full size matches; the hardcover figures here are the ones cover calculators quote for KDP, because KDP’s own pages could not be opened from the build machine. If KDP’s size is different, send the numbers and the cover is rebuilt to match.] Do not use Cover Creator. |
 | AI-Generated Content | See “The AI questions” near the start of this guide. Answer truthfully about how this book was made. |
 | Book Preview | Click “Launch Previewer.” Wait for it to load, then page through every spread: nothing important near the edges, the spine text centered (on books with spine text), no red warnings, the QR codes sharp. Click “Approve” when it looks right. If it reports a problem, stop and see “If the previewer complains.” |
-| Summary | KDP shows the printing cost. It should be about $11.33 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
+| Summary | KDP shows the printing cost. It should be about $11.45 on Amazon.com. If it is different, check that the page count and ink choice above are right. |
 
 ### Hardcover, screen 3 of 3: Hardcover Rights & Pricing
 
@@ -1001,7 +1001,7 @@ Click “Save and Continue” to get here.
 | Territories | “All territories (worldwide rights)” |
 | Primary marketplace | Amazon.com |
 | Royalty | 60% (KDP pays 60% of the list price minus printing at $9.99 and above on Amazon.com, 50% below that). |
-| Amazon.com list price | $39.99 (owner, December 2026: the gift edition). Printing $11.33, so you keep about $12.66 a copy (60% x $39.99 - ($5.50 + 486 x $0.012)). |
+| Amazon.com list price | $39.99 (owner, December 2026: the gift edition). Printing $11.45, so you keep about $12.54 a copy (60% x $39.99 - ($5.50 + 496 x $0.012)). |
 | Amazon.co.uk | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER: KDP shows the exact royalty] |
 | Amazon.de, .fr, .es, .it, .nl, .ie, .be | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER] |
 | Amazon.ca | Let KDP fill it “based on Amazon.com,” then round to .99. [OWNER] |
