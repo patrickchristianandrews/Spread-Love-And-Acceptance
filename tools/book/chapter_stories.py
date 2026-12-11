@@ -187,12 +187,12 @@ STORIES = {
         '“All right, all right,” said the man. “You will get four in the morning and three in the evening.”',
         'The monkeys were thrilled. They had the same seven chestnuts a day as before. Only the way they saw it had changed.',
     ], 'A story from the Chinese philosopher Zhuangzi.',
-     'A big reaction isn’t always about the thing in front of us. How we look at it, and what we brought into the room, can change everything.'),
+     'Same seven chestnuts, two very different reactions. When a reaction looks too big for the facts, ask which angle it’s coming from.'),
 
     'chapter-4': ('Two ears and one mouth', [
         'In ancient Athens, a philosopher named Zeno taught his students on a painted porch in the city’s market.',
-        'One day a young man joined them who would not stop talking. He interrupted, he argued, and he answered questions before anyone had finished asking them.',
-        'At last Zeno turned to him. “We were given two ears,” he said, “and only one mouth, so that we would listen twice as much as we speak.”',
+        'One day a young man in the group talked on and on, saying very little.',
+        'At last Zeno turned to him. “We have two ears,” he said, “and only one mouth, so that we will listen more and talk less.”',
     ], 'Told about Zeno by the ancient writer Diogenes Laertius.',
      'Before we can agree on what is fair, each of us needs to be heard. Letting words land before answering is a kind of listening with both ears.'),
 
@@ -201,7 +201,7 @@ STORIES = {
         'He asked himself: what did I do well today? Where did I fall short? Was I too harsh in that argument? Did I give advice to someone who wasn’t ready to hear it?',
         'He wasn’t trying to punish himself. When he found a mistake, he would tell himself, “See that you don’t do that again. This time, I forgive you.” Then he slept, he said, more peacefully than ever.',
     ], 'From the Roman philosopher Seneca’s writing on anger.',
-     'A regular look back works best when it is honest and kind at the same time. Notice it, learn from it, forgive it and move on.'),
+     'A regular look-back works best when it is honest and kind at the same time. Notice it, learn from it, forgive it and move on.'),
 
     'afterword': ('Planting for someone else', [
         'A traveler walking along a road saw an old man planting a carob tree.',

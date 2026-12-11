@@ -50,7 +50,8 @@ ROOT = B.ROOT
 # review (Dec 2026): the worked examples in "How the numbers work" (Book 4 and the workbook) cite the example's own
 # page, so those places get page markers in every run
 B.XREFS.update(['chapter-3--ex-wp02-rosa', 'chapter-2--ex-setup-rosemary-ken', 'chapter-2--balance', 'preface--ex-wp01-marcus-theo',
-                'self-2-now--ex-weather-joel'])
+                'self-2-now--ex-weather-joel',
+                'chapter-1--faith-culture'])  # Book 4's "Find it fast" points at this section of Book 3
 OUT = os.path.join(ROOT, 'book', 'print')
 SRC = os.path.join(OUT, 'src')
 CFG = series_site.config()
