@@ -1201,7 +1201,7 @@ def build_boxset(built, images):
         B.esc(SERIES_TITLE), B.esc(bx['short_title']), B.esc(bx['sub']), bx['art'], B.AUTHOR, SITE)))
     cp = ('<section class="ps-copy" epub:type="copyright-page"><h1 class="ps-copy-h">Copyright and notes</h1>'
           '<p><em>%s</em>. %s, in one ebook.<br/>By %s. Independently published.</p>'
-          '<p>Copyright © 2026 %s.. First ebook edition, %s. All rights reserved.</p>'
+          '<p>Copyright © 2026 %s. First ebook edition, %s. All rights reserved.</p>'
           '<p><strong>More on the website.</strong> Every workpaper and tool the books mention is on the website at spreadloveandacceptance.com. '
           'The series is available on Amazon.</p>'
           '<p><strong>Not therapy.</strong> These books are general education about people and relationships. They are not a diagnosis or a treatment, and they can’t know your situation.</p>'

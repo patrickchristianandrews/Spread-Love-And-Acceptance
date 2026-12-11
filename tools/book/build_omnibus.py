@@ -402,7 +402,7 @@ def front(books):
         COLOR, B.mark('titlep'), esc(S.SERIES_TITLE), esc(TITLE), esc(SUB), S.series_site.art('boxset'), B.AUTHOR)
     copy = ('<section class="ps-copy pe-only"><div class="ps-copy-in">'
             '<p><em>%s</em>: <em>%s</em>. %s.<br>By %s. Independently published.</p>'
-            '<p>Copyright © 2026 %s.. First print edition, %s. Printed on demand.</p>'
+            '<p>Copyright © 2026 %s. First print edition, %s. Printed on demand.</p>'
             '<p>This volume holds four books, each also sold on its own: Book 1, <em>Know Yourself Kindly</em>; Book 2, <em>Heal and Steady</em>; '
             'Book 3, <em>Understanding Each Other</em>; and Book 4, <em>Share the Load</em>. Each book keeps its own title page, contents and back matter, '
             'and the page numbers run through the whole volume. A reference to another book gives its page in this volume. '
