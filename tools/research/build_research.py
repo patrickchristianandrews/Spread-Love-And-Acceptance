@@ -515,7 +515,7 @@ HEAD = '''<!DOCTYPE html>
 <link rel="alternate" hreflang="x-default" href="%(url)s">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="keywords" content="self-help, relationships, kindness, love, appreciation, acceptance, connection, communication, calm, peace, harmony, reconciliation, emotional wellbeing, self-discovery, fairness at home, mental load, invisible work, free self-help tools, psychology, relationship research">
-<meta name="author" content="Christian, Spread Love &amp; Acceptance">
+<meta name="author" content="Spread Love &amp; Acceptance">
 <meta name="application-name" content="Spread Love &amp; Acceptance">
 <meta name="theme-color" content="#F5EFDE">
 <link rel="icon" href="/favicon.ico" sizes="any">

@@ -618,8 +618,8 @@ IMAGE_INFO = {
 PAGE_IMAGE = {p: SEASON_VIDEO['thumb'] for p in ('frequency-buddies.html', 'frequency-buddies-shuffle.html', 'frequency-buddies-live.html', 'frequency-buddies-music-video.html', 'frequency-buddies-music-video-maker.html')}
 PAGE_IMAGE.update({'start/%s.html' % n: SITE + '/assets/img/og/start-%s.png' % n for n in ('chores', 'text-check', 'breakup')})
 
-AUTHOR_NAME = 'Christian'
-AUTHOR = {'@type': 'Person', '@id': SITE + '/about.html#christian', 'name': AUTHOR_NAME, 'url': SITE + '/about.html'}
+# the site names no person: pages credit the organization
+AUTHOR = {'@id': SITE + '/#org'}
 PUBLISHER = {'@type': 'Organization', '@id': SITE + '/#org', 'name': BRAND, 'url': SITE + '/',
              'logo': {'@type': 'ImageObject', 'url': LOGO}}
 
@@ -861,12 +861,9 @@ def ld_for(path, title, desc, url, kw, modified, published, body, image):
                       'alternateName': ['Spread Love and Acceptance', 'spreadloveandacceptance'],
                       'url': SITE + '/', 'logo': {'@type': 'ImageObject', '@id': SITE + '/#logo', 'url': LOGO, 'contentUrl': LOGO, 'caption': BRAND},
                       'image': {'@id': SITE + '/#logo'}, 'email': EMAIL, 'slogan': TAGLINE, 'description': ABOUT_ORG,
-                      'founder': AUTHOR,
                       'knowsAbout': ['self-help', 'relationships', 'love and acceptance', 'kindness', 'appreciation', 'communication in relationships',
                                      'mental load', 'invisible labor', 'division of labor at home', 'household chores for couples', 'calm',
                                      'breathing exercises', 'mindfulness', 'neurodiversity', 'neurodivergent relationships', 'self-discovery']})
-        graph.append(dict(AUTHOR, **{'jobTitle': 'Creator of ' + BRAND, 'worksFor': {'@id': SITE + '/#org'},
-                                     'description': 'Christian (they/them) created ' + BRAND + ' after working as a government auditor.'}))
     if path == 'index.html':
         graph.append({'@type': 'WebSite', '@id': SITE + '/#website', 'name': BRAND, 'alternateName': ['Spread Love and Acceptance'],
                       'url': SITE + '/', 'description': desc, 'inLanguage': 'en-US', 'publisher': {'@id': SITE + '/#org'}, 'keywords': ', '.join(kw),
@@ -1046,7 +1043,7 @@ def process(path, report):
              '<link rel="alternate" hreflang="x-default" href="' + attr(url) + '">',
              '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">',
              '<meta name="keywords" content="' + attr(', '.join(kw)) + '">',
-             '<meta name="author" content="' + attr(AUTHOR_NAME + ', ' + BRAND) + '">',
+             '<meta name="author" content="' + attr(BRAND) + '">',
              '<meta name="application-name" content="' + attr(BRAND) + '">' if not has('name="application-name"') else '']
     if path == 'index.html':      # search-console ownership tags, once the owner has the codes (see SITE_VERIFY)
         lines += ['<meta name="%s" content="%s">' % (n, attr(v)) for n, v in SITE_VERIFY.items() if v]
