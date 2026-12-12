@@ -66,7 +66,6 @@ t('tools', 'What is the pal cam?', { kind: 'card', id: 'palcam', text: /Journey/
 t('tools', 'How do I check in on Tidbit and Sugarfoot?', { kind: 'card', id: 'palcam', steps: true });
 t('tools', 'What are the soundscapes?', { kind: 'card', id: 'soundscapes' });
 t('tools', 'What is Echoes of Gold?', { kind: 'card', id: 'album' });
-t('tools', 'Is there a podcast?', { kind: 'card', id: 'podcast' });
 t('tools', 'What is Turning Toward?', { kind: 'card', id: 'turning', link: '/turning-toward.html' });
 t('tools', 'What is complacency?', { kind: 'term', link: '/complacency.html' });
 t('tools', 'What is the Re-check Drive?', { kind: 'card', id: 'recheckdrive', link: '/recheck-drive.html' });
@@ -1735,7 +1734,6 @@ t('chat10', 'the book: three parts, free', { q: 'tell me about the book', kind: 
 t('chat10', 'download the book', { q: 'can I download the book', id: 'bookdownload', link: '/book/download.html', text: /free PDF[\s\S]*ask for your email[\s\S]*without an email/ });
 t('chat10', 'the app: free, no App Store', { q: 'is there an app', kind: 'card', id: 'app', link: '/install.html', text: /free[\s\S]*Android[\s\S]*iPhone/, not: /coming soon|App Store version is coming/i });
 t('chat10', 'the app on iPhone', { q: 'how do I install the app on my iphone', kind: 'card', id: 'app', text: /Add to Home Screen/, not: /coming soon/i });
-t('chat10', 'no podcast', { q: 'is there a podcast', kind: 'card', id: 'podcast', text: /no podcast/, not2: /Listen/, not: /Kane and Christian Experience explores|Episode 1|coming soon/ });
 t('chat10', 'no podcast in the preface steps', { q: 'how do I read the preface', not: /podcast/i });
 t('chat10', 'does it cost anything: free, never a "yes"', { q: 'does it cost anything', id: 'free', text: /^Everything here is free|Everything here is free/, not: /^Yes\. Everything/ });
 

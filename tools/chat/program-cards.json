@@ -15328,36 +15328,6 @@
       ]
     },
     {
-      "id": "podcast",
-      "kind": "tool",
-      "name": "audio and the podcast",
-      "keys": [
-        "podcast",
-        "the podcast",
-        "kane and christian",
-        "audiobook",
-        "audio book",
-        "listen to the book",
-        "~episodes",
-        "~episode"
-      ],
-      "what": "There’s no podcast or audiobook yet. You can read every chapter of the book on this site, and play the music on Brain Breakers and Echoes of Gold.",
-      "how": [
-        "Open any chapter of the book.",
-        "Looking for music? Brain Breakers and Echoes of Gold are ready to play."
-      ],
-      "links": [
-        [
-          "Listening to the book",
-          "/podcast-index.html"
-        ],
-        [
-          "The book",
-          "/book/index.html"
-        ]
-      ]
-    },
-    {
       "id": "turning",
       "kind": "tool",
       "name": "Turning Toward",

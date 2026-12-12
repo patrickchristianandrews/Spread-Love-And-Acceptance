@@ -159,8 +159,7 @@
     '/pause-and-play.html': { p: [3], n: {
       3: ['Settle your mind with a calm game.', 'Come back to people with a fuller battery.'] } },
     '/soundscapes.html': { p: [3], n: {
-      3: ['Sound for settling down and focusing.', 'Settle first, then talk.'] } },
-    '/podcast-index.html': OVERVIEW
+      3: ['Sound for settling down and focusing.', 'Settle first, then talk.'] } }
   };
   // other addresses for the same thing
   var SAME = {

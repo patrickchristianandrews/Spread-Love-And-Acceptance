@@ -914,7 +914,7 @@
     'work': 'work appreciation-at-work workpapers/wp-09-say-it-so-it-lands library/teams coming-out different-hours groups for-counselors wiring-card',
     'life-changes': 'new-parent living-alone grown-up-children money-together coming-home when-one-is-ill caregivers empty-nest retired-together grief on-my-own coming-out library/life',
     'play': 'frequency-journey word-bloom quiet-crossword daily-ledger-crossword quiet-words recheck-drive pause-and-play keepsakes surprise night-garden bears-dojo coin-pusher',
-    'media': 'calm-visualizer soundscapes echoes-of-gold frequency-buddies frequency-buddies-live frequency-buddies-shuffle frequency-buddies-music-video frequency-buddies-music-video-maker frequency-buddies-season-2 pal-cam-tv sleeping-pals-cam podcast-index'
+    'media': 'calm-visualizer soundscapes echoes-of-gold frequency-buddies frequency-buddies-live frequency-buddies-shuffle frequency-buddies-music-video frequency-buddies-music-video-maker frequency-buddies-season-2 pal-cam-tv sleeping-pals-cam'
   };
   // pages that are never "outside your focus": the start, help and the site's own pages
   var FOCUS_NEUTRAL = /^\/(index|saved|contact|start-here|upset-right-now|ask|on-this-device|contents|by-relationship|whats-new|404|offline|about|membership|install|sent-this|someone-sent-you-this|examples|is-this-for-you|method-and-limits|roadmap|glossary)\.html$|^\/legal\//;
@@ -2431,11 +2431,10 @@
   // a grandparent asking about support groups means the kinship support section first
   PRE.push([/\bgrand(parent|parents|ma|pa|mother|father|kids?|child|children|son|daughter)s?\b.*\b(support|group|groups|help|benefits?|allowance|money)\b|\bkinship (support|carers?|group)\b/, 'r13kin']);
   ACT.r13kin = ['/foster-and-kinship.html#kinship', '/grandparents.html'];
-  // these pages only show when they're asked for: the album, the crossword, the podcast
+  // these pages only show when they're asked for: the album, the crossword
   var ONLY_ASKED = [
     [/^\/echoes-of-gold\.html$/, /^(album|albums|music|song|songs|echoes|gold|listen|listening|track|tracks)$/],
-    [/^\/(daily-ledger-crossword|quiet-crossword)\.html$/, /^(crosswords?|puzzles?|games?|clues?|words?|play)$/],
-    [/^\/podcast-index\.html$/, /^(podcasts?|episodes?|listen|listening|audio|talks?)$/]
+    [/^\/(daily-ledger-crossword|quiet-crossword)\.html$/, /^(crosswords?|puzzles?|games?|clues?|words?|play)$/]
   ];
   // how the check-ins page reads in the results (it's for anyone who shares a home)
   // home16b: the tools' current names, not the old SEO titles ("Chore and Bill Tracker…", "Daily Mood Check-In…"), so a

@@ -612,7 +612,6 @@ SYN = {
     'game': ['play', 'games', 'crossword', 'garden'],
     'puzzle': ['crossword', 'games', 'play'],
     'music': ['soundscapes', 'album', 'echoes', 'audio'],
-    'podcast': ['episodes', 'kane'],
     'meditate': ['breathing', 'calm', 'garden'],
     'meditation': ['breathing', 'calm', 'garden'],
     'mood': ['mood arbitrage', 'weather', 'battery'],
