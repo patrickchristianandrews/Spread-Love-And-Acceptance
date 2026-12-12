@@ -95,10 +95,17 @@ async function detect({ fresh = false } = {}) {
     adapters: [],
   };
   const llama = engines.resolve('llama', null);
-  let gpus = await nvidia();
-  const viaEngine = await llamaDevices(llama?.bin);
+  let gpus = await nvidia();          // nvidia-smi: safe, does not initialise Vulkan
+  hw.adapters = await osAdapters();   // WMI / lspci: safe, does not initialise Vulkan
+  // The general-purpose Vulkan engine can crash the graphics driver — and reboot the whole PC — the
+  // moment it initialises on the newest NVIDIA cards (RTX 50-series / Blackwell). So on one of those
+  // we NEVER run the engine's device probe: nvidia-smi and the card name already tell us what we need.
+  // The probe only runs when it is safe — not a 50-series, or a CUDA engine (which supports these cards).
+  const safeNames = [...gpus.map((g) => g.name), ...hw.adapters].join(' | ');
+  const isBlackwell = /(nvidia|geforce|rtx)/i.test(safeNames) && /\b(rtx\s*)?50[1-9]0\b/i.test(safeNames);
+  const engineIsCuda = /cuda/i.test(llama?.variant || '');
+  const viaEngine = (isBlackwell && !engineIsCuda) ? [] : await llamaDevices(llama?.bin);
   if (!gpus.length) gpus = viaEngine;
-  hw.adapters = await osAdapters();
   if (hw.unifiedMemory && !gpus.length) gpus = [{ name: 'Apple GPU (shared memory)', vramGB: hw.ramGB * 0.7, freeGB: hw.freeRamGB * 0.7, vendor: 'apple' }];
   // Last resort: neither nvidia-smi nor the engine reported a usable card, but the operating system
   // names a discrete graphics card we recognise. Use its known memory so it is still offloaded to,

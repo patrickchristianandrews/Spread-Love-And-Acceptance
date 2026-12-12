@@ -1,12 +1,16 @@
 ### Download
 
-**Quicksilver-Web-Setup-2.24.5.exe** (below, about 200 MB, with a matching `.sha256`) is the installer. It's small and quick to download. The first time Quicksilver opens, its setup screen downloads the whole Liquid Edition before the app starts — the three abliterated chat models (Qwen3.5 4B Brain, Gemma 3 12B Closer, Mistral Nemo 12B Muse), Lustify for pictures, Wan 2.2 for video, and the search models: about 38 GB in all — and the app opens once it's done. Keep about 45 GB free on the drive you install to. If the download stops, close and reopen Quicksilver and it picks up where it left off.
+**Quicksilver-Web-Setup-2.24.6.exe** (below, about 200 MB, with a matching `.sha256`) is the installer. It's small and quick to download. The first time Quicksilver opens, its setup screen downloads the whole Liquid Edition before the app starts — the three abliterated chat models (Qwen3.5 4B Brain, Gemma 3 12B Closer, Mistral Nemo 12B Muse), Lustify for pictures, Wan 2.2 for video, and the search models: about 38 GB in all — and the app opens once it's done. Keep about 45 GB free on the drive you install to. If the download stops, close and reopen Quicksilver and it picks up where it left off.
 
 (A full offline package — the installer with all ~38 GB of models already beside it, so it needs no internet from the first minute — is built for tagged releases and lives as the **Quicksilver-Windows-installer** build artifact on those build runs, for anyone who wants to install with no download.)
 
 Updating from 2.19 or 2.20: nothing extra to download; your chats, settings and models are kept.
 
 Updating from 2.18: the Liquid Edition now includes its Closer and its picture and video makers, and Quicksilver does not open until all of them are installed. After the update the setup screen downloads what is missing (about 38 GB) before the app starts. Your chats, settings and the models you already have are kept.
+
+### New in 2.24.6
+
+- **Fixes the PC reboot on RTX 50-series cards at its real source.** The previous version stopped using the graphics card to *run* models on these cards, but Quicksilver still briefly started the graphics engine every launch just to *check* what card you have — and on a 50-series card even that check can crash the driver and reboot the PC. It no longer does that: on a 50-series card Quicksilver reads your card from Windows and NVIDIA's own tool only (which can't crash anything) and never starts the graphics engine until the proper NVIDIA (CUDA) engine is in place. It also fetches a small, safe processor engine right away as an immediate fallback, and prefers it over the general-purpose engine on these cards, so nothing touches the card in an unsafe way until CUDA is ready. If your PC was rebooting even on startup or while just chatting, this is the fix.
 
 ### New in 2.24.5
 

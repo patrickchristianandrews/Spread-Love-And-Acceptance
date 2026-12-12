@@ -62,6 +62,10 @@ function resolve(kind, hw) {
   if (hw?.nvidia) {
     const cuda = list.find((e) => e.variant === 'cuda');
     if (cuda) return cuda;
+    // On the newest NVIDIA cards (RTX 50-series / Blackwell) the general-purpose Vulkan engine can
+    // crash the graphics driver and reboot the PC even just by initialising. Until CUDA is installed,
+    // prefer a plain CPU engine if one is present — slower, but it cannot take the machine down.
+    if (hw.blackwell) { const cpu = list.find((e) => e.variant === 'cpu'); if (cpu) return cpu; }
   }
   return list.find((e) => e.source === 'env') || list.find((e) => e.source === 'bundled') || list[0];
 }
@@ -276,6 +280,26 @@ function version(bin) {
 // can't launch the model loader already retries on the processor).
 async function autoInstallBest(hw, onEvent) {
   if (process.platform !== 'win32' || !hw?.nvidia) return;
+  // On a 50-series card (Blackwell) the bundled Vulkan engine can crash the PC. Fetch the small
+  // CPU engines FIRST, so there is an immediate, safe (non-Vulkan) way to run while the larger CUDA
+  // engines download in the background. resolve() prefers these over Vulkan on a Blackwell card.
+  if (hw.blackwell) {
+    for (const kind of ['llama', 'sd']) {
+      try {
+        if (!(ENGINES[kind].variants.win32 || {}).cpu) continue;
+        const choice = store.config().engine?.[kind] || 'auto';
+        if (choice === 'vulkan') continue; // the user explicitly wants Vulkan
+        if (installed(kind).some((e) => e.variant === 'cpu' && e.source === 'downloaded')) continue;
+        const flags = store.config().engineAuto || {};
+        const flagKey = `cpu-${kind}`;
+        if (Date.now() - (flags[flagKey] || 0) < 6 * 3600 * 1000) continue;
+        store.saveConfig({ engineAuto: { ...flags, [flagKey]: Date.now() } });
+        onEvent?.({ kind: 'engine', text: 'Setting up a safe processor engine for your graphics card…' });
+        await install(kind, 'cpu', (p) => onEvent?.({ kind: 'engine', text: `Downloading the safe processor engine… ${p.total ? Math.round((p.downloaded / p.total) * 100) : 0}%` }));
+        { const f2 = store.config().engineAuto || {}; delete f2[flagKey]; store.saveConfig({ engineAuto: f2 }); }
+      } catch { /* keep the included engine; nothing is broken */ }
+    }
+  }
   for (const kind of ['llama', 'sd']) {
     try {
       if (!(ENGINES[kind].variants.win32 || {}).cuda) continue;
