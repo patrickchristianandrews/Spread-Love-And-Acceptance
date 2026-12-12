@@ -115,7 +115,6 @@ html body main.read.h18 .h-week .tw-card a.tw-exlink{ background:transparent; bo
 /* ---------- 5. one idea from the book: a big plain claim, and the four books beside it ---------- */
 .h18 .h-ideasec{ display:grid; gap:1.4rem 3rem; align-items:center; }
 .h18 .h-ideasec > .h-h2{ grid-column:1 / -1; margin:0; }
-@media (min-width:900px){ .h18 .h-ideasec{ grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); } }
 .h18 .h-idea-body{ min-height:11rem; }
 html body main.read.h18 .h-idea-t{ margin:0 0 .5rem; font:italic 500 clamp(1.7rem, 1.3rem + 2vw, 2.6rem)/1.12 var(--h-head); letter-spacing:-.015em; color:var(--h-ink); }
 .h18 .h-idea-n{ margin:0 0 .5rem; font:400 1.12rem/1.6 var(--h-read); color:var(--h-ink); max-width:36rem !important; }
@@ -126,7 +125,12 @@ html body main.read.h18 .h-idea-t{ margin:0 0 .5rem; font:italic 500 clamp(1.7re
 .h18 .h-series img{ display:block; width:min(23%, 112px); height:auto; margin-left:-3%; border-radius:3px; box-shadow:0 3px 10px rgba(43,38,32,.22); transform:rotate(var(--r, 0deg)); transform-origin:bottom center; transition:transform .2s; }
 .h18 .h-series img:nth-child(1){ --r:-4deg; margin-left:0; } .h18 .h-series img:nth-child(2){ --r:-1deg; } .h18 .h-series img:nth-child(3){ --r:2deg; } .h18 .h-series img:nth-child(4){ --r:5deg; }
 .h18 .h-series:hover img, .h18 .h-series:focus-visible img{ transform:rotate(0) translateY(-4px); }
-@media (min-width:900px){ .h18 .h-series img{ width:min(24%, 150px); } .h18 .h-series{ grid-column:2; grid-row:2; } .h18 .h-idea{ grid-column:1; grid-row:2; } }
+@media (min-width:900px){ .h18 .h-series img{ width:min(24%, 150px); } }
+/* ---------- 1c. the four books, under the first screen ---------- */
+.h18 .h-booksec{ display:grid; gap:.4rem 3rem; align-items:center; padding:1.2rem 0 0; border-top:1px solid var(--h-line); }
+.h18 .h-booksec .h-series{ padding:.5rem 0 .4rem; }
+.h18 .h-booksec .h-sub{ max-width:30rem; }
+@media (min-width:900px){ .h18 .h-booksec{ grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); } .h18 .h-booksec .h-series{ justify-content:flex-start; } }
 
 /* ---------- 6. who made this ---------- */
 .h18 .h-back{ display:grid; gap:1.2rem 3rem; align-items:end; padding-top:1.6rem !important; border-top:1px solid var(--h-rule) !important; }
